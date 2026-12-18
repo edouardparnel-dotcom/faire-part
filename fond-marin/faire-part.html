@@ -39,11 +39,29 @@ body.capture #passer{display:none}
 #points i{width:9px;height:9px;border-radius:50%;border:1.5px solid rgba(232,246,251,.8);cursor:pointer;transition:all .4s}
 #points i.ici{background:#ffe08a;border-color:#ffe08a;box-shadow:0 0 10px #ffe08a}
 body.capture #suite,body.capture #actions,body.capture #points{display:none}
+#chargement{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;
+  background:linear-gradient(#3d9fbe,#11678a 38%,#0a4766 70%,#06283f);transition:opacity 1.1s ease;color:#e8f6fb;font:500 12px 'Karla',system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase}
+#chargement.fini{opacity:0;pointer-events:none}
+#chargement .rai{position:absolute;top:-20%;width:18%;height:140%;background:linear-gradient(rgba(255,255,255,.22),rgba(255,255,255,0) 75%);transform-origin:top;filter:blur(8px);animation:rai 6s ease-in-out infinite alternate}
+#chargement .rai:nth-child(1){left:18%;transform:rotate(14deg)}#chargement .rai:nth-child(2){left:48%;width:10%;transform:rotate(8deg);animation-delay:-2s}#chargement .rai:nth-child(3){left:70%;width:14%;transform:rotate(3deg);animation-delay:-4s}
+@keyframes rai{from{opacity:.35;translate:-30px 0}to{opacity:1;translate:30px 0}}
+#chargement .bul{position:absolute;bottom:-20px;width:8px;height:8px;border-radius:50%;border:1px solid rgba(232,246,251,.6);animation:bul 5s linear infinite}
+@keyframes bul{to{transform:translateY(-110vh)}}
+#chargement p{position:relative;margin:0 0 18px}
+#chargement .barre{position:relative;width:150px;height:2px;background:rgba(232,246,251,.25);border-radius:2px;overflow:hidden}
+#chargement .barre i{position:absolute;left:0;top:0;bottom:0;width:4%;background:#ffe08a;transition:width .5s ease}
+body.capture #chargement{display:none}
 #mv-collection{position:fixed;top:calc(14px + env(safe-area-inset-top));right:14px;z-index:6;font:500 11px 'Karla',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#e8f6fb;text-decoration:none;padding:9px 14px;border:1px solid rgba(232,246,251,.45);border-radius:20px;background:rgba(6,40,63,.35)}
 body.capture #mv-collection{display:none}
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/utils/BufferGeometryUtils.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/EffectComposer.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/RenderPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/UnrealBloomPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/OutputPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/BokehPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/ShaderPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/Pass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/MaskPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/shaders/OutputShader.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/shaders/CopyShader.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/shaders/BokehShader.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/shaders/LuminosityHighPassShader.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/geometries/ParametricGeometry.js">
+<link rel="preload" as="image" href="textures-web/sable_diff.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="textures-web/sable_nor.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="textures-web/sable_rough.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="textures-web/roche_diff.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="textures-web/roche_nor.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="textures-web/roche_rough.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="textures-web/corail_diff.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="textures-web/corail_nor.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="textures-web/corail_rough.jpg" crossorigin="anonymous">
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 </head><body>
+<div id="chargement"><span class="rai"></span><span class="rai"></span><span class="rai"></span>
+<span class="bul" style="left:22%;animation-duration:6s"></span><span class="bul" style="left:41%;animation-delay:-2s;width:5px;height:5px"></span><span class="bul" style="left:63%;animation-delay:-4s"></span><span class="bul" style="left:78%;animation-delay:-1s;width:6px;height:6px;animation-duration:7s"></span>
+<p>Plongée en cours</p><div class="barre"><i></i></div></div>
 <div id="vignette"></div><div id="hud"><i></i><i></i><i></i></div><div id="fleche">&#10148;</div><div id="consigne"></div><button id="rejouer">Rejouer</button><button id="passer">Passer</button><a id="mv-collection" href="index.html">Maison Vivat</a><div id="actions"></div><div id="points"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="suite"><button class="second" id="prec">Précédent</button><button id="suiv">Découvrir l’invitation</button></div>
 <script type="module">
 import * as THREE from 'three';
@@ -137,6 +155,9 @@ if (MV_E) document.getElementById('mv-collection').remove();
 const lien = document.createElement('link'); lien.rel = 'stylesheet'; lien.href = P.fonts; document.head.appendChild(lien);
 const policesPretes = new Promise(r => { lien.onload = r; lien.onerror = r; setTimeout(r, 6000); });
 
+// Barre de chargement : chaque étape laisse le navigateur respirer (l'écran de plongée reste fluide)
+const etape = p => { const b = document.querySelector('#chargement i'); if (b) b.style.width = p + '%'; return new Promise(fin => setTimeout(fin, 0)); };
+const finChargement = () => { const c = document.getElementById('chargement'); if (!c) return; c.querySelector('i').style.width = '100%'; requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('fini'))); setTimeout(() => c.remove(), 1400); };
 // ---------- Hasard reproductible et bruit
 let graine = 20271007;
 const alea = () => { graine |= 0; graine = graine + 0x6D2B79F5 | 0; let t = Math.imul(graine ^ graine >>> 15, 1 | graine); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -269,6 +290,7 @@ const projeter = (g, k = .45, dx = 0) => { g.computeVertexNormals(); const p = g
     if (ay >= ax && ay >= az) uv.push(x * k, z * k); else if (ax >= az) uv.push(z * k, y * k); else uv.push(x * k, y * k); }
   g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); };
 
+await etape(14);
 // ---------- Fond de sable (grain et rides dessinés dans un canevas, taches de couleur par sommet)
 const PERLES_POS = [[9, 22], [-7, 14], [5, 7]], DEPART = [3, 32], ROCS = [], BASES = [];
 const STATIONS = [[-3, -10], [3.2, -15.5], [-3, -21], [3, -26.5], [-3.2, -32], [0, -37.5]];
@@ -297,6 +319,7 @@ const grain = (() => {
   sable.receiveShadow = true; sable.name = 'sable'; scene.add(sable);
 }
 
+await etape(20);
 // ---------- Rochers (lisses, mousse verte sur le dessus, creux plus sombres)
 {
   const geos = [];
@@ -323,6 +346,7 @@ const grain = (() => {
   rocs.castShadow = rocs.receiveShadow = true; rocs.name = 'rocs'; scene.add(rocs);
 }
 
+await etape(26);
 // ---------- Coraux branchus et éponges
 {
   const branches = [];
@@ -371,6 +395,7 @@ const grain = (() => {
   const coraux = new THREE.Mesh(g, eclairer(new THREE.MeshStandardMaterial({ vertexColors: true, map: corC, roughness: .7, emissive: new THREE.Color('#2a0d12'), emissiveIntensity: .6 }), 'corail', .4, '', 1.4, .5)); coraux.castShadow = coraux.receiveShadow = true; coraux.name = 'coraux'; scene.add(coraux);
 }
 
+await etape(34);
 // ---------- Herbier (milliers de brins fins) et laminaires dorées, qui ondulent dans le shader
 const libre = (x, z) => !((z > -1.5 && Math.abs(x) < 2.6) || Math.hypot(x, z) < 3) && horsChemin(x, z, 1.7);
 {
@@ -419,6 +444,7 @@ const libre = (x, z) => !((z > -1.5 && Math.abs(x) < 2.6) || Math.hypot(x, z) < 
   }
 }
 
+await etape(40);
 // ---------- Étoiles de mer
 {
   const s = new THREE.Shape();
@@ -489,6 +515,7 @@ STATIONS.forEach(([x, z], k) => {
   const monts = new THREE.Mesh(mg, sable.material); monts.receiveShadow = true; scene.add(monts);
 }
 
+await etape(44);
 // ---------- Le coquillage (coquille Saint-Jacques géante qui s'ouvre)
 const coquille = new THREE.Group(); coquille.position.set(0, .1, 0); coquille.scale.setScalar(1.25); scene.add(coquille);
 const charniere = new THREE.Group(); charniere.position.set(0, .02, -.05); coquille.add(charniere);
@@ -618,6 +645,7 @@ const surprise = (() => {
   return o;
 })();
 
+await etape(48);
 // ---------- Poissons (deux bancs, queue qui ondule dans le shader)
 function geoPoisson() {
   const corps = new THREE.SphereGeometry(.5, 18, 12); corps.scale(1, .34, .14);
@@ -699,7 +727,7 @@ async function graver() {
     x.fillRect(W / 2 - 110, 560, 220, 5);
     x.font = `500 50px ${P.F.texte}`; x.letterSpacing = '16px'; x.fillText(P.lieu.toUpperCase(), W / 2 + 8, 650); x.letterSpacing = '0px';
   }, true);
-  graverPlaques();
+  if (CAPTURE) graverPlaques(); else (window.requestIdleCallback || (f => setTimeout(f, 2500)))(graverPlaques, { timeout: 9000 });
 }
 
 // ---------- Les plaques du déroulé (1200 × 1740 px ; le bas, enfoncé dans le sable, reste vide)
@@ -828,7 +856,11 @@ function image(t, ta) {
 }
 
 // ---------- Pilotage : capture image par image (vidéo), ou le jeu
+await etape(52);
 await graver();
+await etape(58);
+{ const b = document.querySelector('#chargement i'); if (b) { b.style.transition = 'width 5s cubic-bezier(.2,.6,.3,1)'; b.style.width = '94%'; } }
+if (renderer.compileAsync) { try { await renderer.compileAsync(scene, camera); } catch {} }
 if (CAPTURE) {
   window.rendre = t => new Promise(r => { image(t, t); requestAnimationFrame(() => requestAnimationFrame(r)); });
   window.pret = true;
@@ -1054,7 +1086,7 @@ function jouer() {
       if (Math.hypot(vx, vz) > 1e-4) fant.rotation.set(0, Math.atan2(-vz, vx), 0);
       fant.position.copy(gPos); fant.scale.setScalar(.5); fant.updateMatrix(); guide.setMatrixAt(0, fant.matrix); guide.instanceMatrix.needsUpdate = true;
     }
-    composer.render(); requestAnimationFrame(boucle);
+    composer.render(); if (!window.__vu) { window.__vu = true; finChargement(); } requestAnimationFrame(boucle);
   }
   recommencer(); boucle();
 }
