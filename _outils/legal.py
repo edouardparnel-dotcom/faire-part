@@ -185,26 +185,26 @@ LEGAL_A_VERIFIER = [
 ]
 
 
-def page_legale(sites, titre, etiquette, corps):
+def page_legale(sites, titre, etiquette, corps, image):
     site = sites.SITES[0]
     return sites.tete(site, '../', f'{sites.MARQUE} · {titre}', f'{titre} de {sites.MARQUE}.') + f"""
 <header class="entete"><div class="conteneur">
   <a class="marque" href="../index.html"><b>{sites.MARQUE}</b><span>{etiquette}</span></a>
   <nav class="nav" aria-label="Pages légales"><a href="../mentions-legales/index.html">Mentions légales</a><a href="../confidentialite/index.html">Confidentialité</a><a href="../cgv/index.html">CGV</a><a class="rdv" href="../index.html">Retour au site</a></nav>
 </div></header>
-<main class="conteneur legal">
-  <span class="etq">{etiquette}</span>
-  <h1 class="serif">{titre}</h1>
-  <p class="maj">Dernière mise à jour : {MISE_A_JOUR}</p>
+<main id="haut">
+  {sites.ouverture_page('../', etiquette, titre, f"{sites.MARQUE}, l'art de recevoir dès l'invitation. Dernière mise à jour : {MISE_A_JOUR}.", image, classe='ouverture-courte')}
+  <div class="conteneur"><div class="legal">
 {corps}
+  </div></div>
 </main>
 """ + sites.pied(site, '../')
 
 
 def construire_legal(sites, racine):
-    for dossier, titre, etiquette, corps in [('mentions-legales', 'Mentions légales', 'Informations légales', MENTIONS),
-                                             ('confidentialite', 'Politique de confidentialité', 'Vos données', CONFIDENTIALITE),
-                                             ('cgv', 'Conditions générales de vente', 'Conditions de vente', cgv(sites))]:
+    for dossier, titre, etiquette, corps, image in [('mentions-legales', 'Mentions légales', 'Informations légales', MENTIONS, 'classique/photo.jpg'),
+                                             ('confidentialite', 'Politique de confidentialité', 'Vos données', CONFIDENTIALITE, 'champetre/photo.jpg'),
+                                             ('cgv', 'Conditions générales de vente', 'Conditions de vente', cgv(sites), 'toghu/photo.jpg')]:
         (racine / dossier).mkdir(exist_ok=True)
-        (racine / dossier / 'index.html').write_text(page_legale(sites, titre, etiquette, corps), encoding='utf-8')
+        (racine / dossier / 'index.html').write_text(page_legale(sites, titre, etiquette, corps, image), encoding='utf-8')
         print('legal ok', dossier)

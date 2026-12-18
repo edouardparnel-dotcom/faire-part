@@ -5,6 +5,7 @@ EMOTIONS = {
     # À la une
     'grand-hotel': "Le frisson d'un grand soir parisien : on ouvre l'enveloppe et l'on entend déjà les verres tinter sous le lustre. Une fête pour ceux qui aiment que tout soit beau, jusqu'au moindre détail.",
     'heritage': "La fierté des siens, portée comme un tissu précieux. Une invitation qui dit d'où l'on vient, pour que chaque aîné se reconnaisse et que chaque enfant s'en souvienne.",
+    'fond-marin': "La lumière qui danse sur le sable, trois perles à trouver, un coquillage qui s'ouvre sur vos prénoms. Une invitation que l'on ne lit pas seulement : on y plonge.",
     'marine': "L'odeur du sel, le vent dans le voile, la lumière qui tombe doucement sur l'eau. Un mariage qui respire, pour ceux qui ont toujours rêvé de se dire oui face à la mer.",
     # Héritages
     'lakay': "Rentrer à la maison. La cour où l'on a grandi, les voix des tantes, la table trop petite pour tout le monde et pourtant chacun y trouve sa place.",

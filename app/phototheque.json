@@ -375,6 +375,21 @@
 "nom": "Marine"
 },
 {
+"src": "../fond-marin/lieu.webp",
+"cat": "Lieux",
+"nom": "Fond marin"
+},
+{
+"src": "../fond-marin/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "Fond marin"
+},
+{
+"src": "../fond-marin/photo.jpg",
+"cat": "Ambiances",
+"nom": "Fond marin"
+},
+{
 "src": "../soie/lieu.webp",
 "cat": "Lieux",
 "nom": "Soie"

@@ -10,7 +10,21 @@ from html import escape
 from emotions import EMOTIONS
 
 MARQUE = 'Maison Vivat'   # domaine maisonvivat.com (acheté le 08/11/2026)
-CSS_V = 20               # augmenter à chaque modification de _commun/maison.css (cache GitHub Pages)
+CSS_V = 27            # augmenter à chaque modification de _commun/maison.css (cache GitHub Pages)
+# Package : la vidéo de chaque option s'ouvre au survol (souris), chargée seulement à la demande ; au clic, la page de l'option
+JS_VIDEOS_PACKAGE = """document.querySelectorAll('.a-video').forEach(a => {
+    const v = a.querySelector('video');
+    // à côté de la carte (à droite, sinon à gauche), centrée sur elle et toujours entière dans l'écran ; sur téléphone, sous le texte (CSS)
+    const placer = b => { if (matchMedia('(max-width: 560px)').matches) return; const p = b.querySelector('.apercu-video'), r = b.getBoundingClientRect(), w = p.offsetWidth, h = p.offsetHeight;
+      p.style.left = Math.max(16, Math.min(innerWidth - w - 16, r.right + 16 + w < innerWidth ? r.right + 16 : r.left - 16 - w)) + 'px'; p.style.top = Math.max(80, Math.min(innerHeight - h - 16, r.top + r.height / 2 - h / 2)) + 'px'; };
+    const fermer = b => { b.classList.remove('ouvert'); b.querySelector('video').pause(); };
+    const ouvrir = () => { document.querySelectorAll('.a-video.ouvert').forEach(b => b !== a && fermer(b)); placer(a); a.classList.add('ouvert'); if (!v.getAttribute('src')) v.src = v.dataset.src; v.play().catch(() => {}); };
+    if (matchMedia('(hover: hover)').matches) { a.addEventListener('mouseenter', ouvrir); a.addEventListener('mouseleave', () => fermer(a)); }
+    addEventListener('scroll', () => a.classList.contains('ouvert') && placer(a), { passive: true });
+  });"""
+# La page de chaque option du package (pages par besoin de recherches.py), ouverte au clic sur sa carte
+PAGE_OPTION = {'langue': 'faire-part-mariage-multilingue', 'whatsapp': 'faire-part-mariage-whatsapp', 'ceremonies': 'invitations-par-ceremonie',
+               'direct': 'mariage-en-direct', 'qr': 'qr-code-entree-mariage', 'mur': 'mur-photo-mariage'}
 
 ORN = '<svg class="orn" viewBox="0 0 120 14" aria-hidden="true"><path d="M0 7h50M70 7h50" stroke="currentColor" stroke-width=".8"/><path d="M60 1l6 6-6 6-6-6z" fill="none" stroke="currentColor" stroke-width=".8"/></svg>'
 
@@ -118,12 +132,13 @@ SITES = [
     # le package de la niche (Parnel 14/11) : ce qu'un mariage entre plusieurs cultures demande, tout compris dans Prestige
     package=('Le package Héritage', "Tout ce qu'un mariage entre deux cultures demande",
              "Pour les familles qui viennent de plusieurs pays et les mariages en plusieurs cérémonies.",
-             [('Dans la langue de chacun', "Chaque invité répond dans sa langue : jusqu'à trois par mariage parmi quatorze, dont l'arabe, le créole haïtien, le yoruba, le swahili et le vietnamien."),
-              ('Envoyé sur WhatsApp', "Chaque invité reçoit son lien à son prénom et ouvre l'enveloppe sur son téléphone, sans rien installer."),
-              ('Chaque cérémonie, ses invités', "Dot, coutumier, henné, mairie, église, soirée : chacun ne reçoit que ce à quoi il est convié."),
-              ('Le plan de table', "Vous placez vos invités par table ; chacun retrouve la sienne sur son téléphone."),
-              ("Le QR code à l'entrée", "Le jour J, votre équipe scanne les invitations : vous savez qui est arrivé, sans liste papier."),
-              ('Le mur photo', "Les photos de vos invités s'affichent en direct sur grand écran, puis restent dans votre album.")],
+             [('Dans la langue de chacun', "Chaque invité répond dans sa langue : jusqu'à trois par mariage parmi quatorze, dont l'arabe, le créole haïtien, le yoruba, le swahili et le vietnamien.", 'langue'),
+              ('Envoyé sur WhatsApp', "Chaque invité reçoit son lien à son prénom et ouvre l'enveloppe sur son téléphone, sans rien installer.", 'whatsapp'),
+              ('Chaque cérémonie, ses invités', "Dot, coutumier, henné, mairie, église, soirée : chacun ne reçoit que ce à quoi il est convié.", 'ceremonies'),
+              # le direct à la place du plan de table (Parnel 18/11) ; le plan de table reste dans « l'organisation, en prime »
+              ('Le mariage en direct', "La famille restée au pays suit la cérémonie en direct sur son téléphone : jusqu'à trois proches filment, sans application, et la rediffusion reste 30 jours.", 'direct'),
+              ("Le QR code à l'entrée", "Le jour J, votre équipe scanne les invitations : vous savez qui est arrivé, sans liste papier.", 'qr'),
+              ('Le mur photo', "Les photos de vos invités s'affichent en direct sur grand écran, puis restent dans votre album.", 'mur')],
              'Prestige'),
     # ordre alterné : deux collections voisines ne s'ouvrent pas de la même façon (livre, enveloppe, portes, papillon…)
     # la niche à la une (Parnel 14/11) : les Héritages d'abord, les signatures intemporelles ensuite
@@ -131,7 +146,7 @@ SITES = [
              ('Héritages', "Les codes des cultures d'Afrique, d'Orient, des Antilles et des Amériques, travaillés avec finesse.",
               ['karakou', 'kente', 'teranga', 'kanaval', 'keswa', 'owambe', 'huipil', 'bindalli', 'lakay', 'bazin', 'heritage', 'karabela', 'madras', 'toghu', 'sape', 'kita', 'tibeb', 'imbali', 'liputa', 'adinkra']),
              ('Asie', "Les tenues de mariage d'Asie, leurs couleurs et leurs gestes, vérifiés avec soin.", ['qunkwa', 'aodai', 'lehenga', 'hanbok', 'kanchipuram', 'shiromuku']),
-             ('Intemporels', "Des lignes classiques, pour un mariage hors du temps.", ['grand-hotel', 'lanternes', 'marine', 'gatsby', 'porcelaine', 'chapelle', 'versailles', 'faubourg', 'opera', 'orangerie', 'classique', 'emeraude', 'bordeaux', 'ivoire', 'soie', 'monogramme', 'boheme', 'champetre']),
+             ('Intemporels', "Des lignes classiques, pour un mariage hors du temps.", ['grand-hotel', 'lanternes', 'marine', 'fond-marin', 'gatsby', 'porcelaine', 'chapelle', 'versailles', 'faubourg', 'opera', 'orangerie', 'classique', 'emeraude', 'bordeaux', 'ivoire', 'soie', 'monogramme', 'boheme', 'champetre']),
              ('Univers', "Pour les passionnés : une saga au château, une nuit gothique, un mariage sous les étoiles.", ['citadelle', 'nocturne', 'celeste'])]),
   dict(cle='anniversaire', dossier='anniversaires', nom='Anniversaires', accent='#8E4A52', evenements=('anniversaire',),
     image='anniversaire-gala/decor-detail.jpg', image2='anniversaire-disco/decor-detail.jpg',
@@ -208,7 +223,7 @@ def themes_moteur():
 THEMES = themes_moteur()
 # Collection faite main et direction du moteur du même nom : la seconde sert de « site » à la première.
 SITE_DU_MODELE = {'lakay': 'lakou', 'madras': 'madras', 'kente': 'kente', 'owambe': 'owambe', 'toghu': 'toghu', 'teranga': 'teranga', 'sape': 'sape',
-                  'kita': 'kita', 'bogolan': 'bogolan', 'tibeb': 'tibeb', 'champetre': 'champetre', 'boheme': 'pampa', 'classique': 'ivoire', 'gatsby': 'gatsby', 'versailles': 'versailles', 'orangerie': 'orangerie', 'opera': 'opera', 'lanternes': 'lanternes', 'hanbok': 'hanbok', 'aodai': 'aodai', 'shiromuku': 'shiromuku', 'lehenga': 'lehenga', 'qunkwa': 'qunkwa', 'karabela': 'karabela', 'imbali': 'imbali', 'liputa': 'liputa', 'ndop': 'ndop', 'kreyol': 'kreyol', 'bazin': 'bazin', 'adinkra': 'adinkra', 'kanaval': 'kanaval', 'monogramme': 'monogramme', 'soie': 'soie', 'marine': 'marine', 'porcelaine': 'porcelaine', 'ivoire': 'ivoire', 'faubourg': 'faubourg', 'emeraude': 'emeraude', 'bordeaux': 'bordeaux', 'chapelle': 'chapelle',
+                  'kita': 'kita', 'bogolan': 'bogolan', 'tibeb': 'tibeb', 'champetre': 'champetre', 'boheme': 'pampa', 'classique': 'ivoire', 'gatsby': 'gatsby', 'versailles': 'versailles', 'orangerie': 'orangerie', 'opera': 'opera', 'lanternes': 'lanternes', 'hanbok': 'hanbok', 'aodai': 'aodai', 'shiromuku': 'shiromuku', 'lehenga': 'lehenga', 'qunkwa': 'qunkwa', 'karabela': 'karabela', 'imbali': 'imbali', 'liputa': 'liputa', 'ndop': 'ndop', 'kreyol': 'kreyol', 'bazin': 'bazin', 'adinkra': 'adinkra', 'kanaval': 'kanaval', 'monogramme': 'monogramme', 'soie': 'soie', 'marine': 'marine', 'fond-marin': 'marine', 'porcelaine': 'porcelaine', 'ivoire': 'ivoire', 'faubourg': 'faubourg', 'emeraude': 'emeraude', 'bordeaux': 'bordeaux', 'chapelle': 'chapelle',
                   'anniversaire-gala': 'gala', 'anniversaire-disco': 'disco', 'anniversaire-tropical': 'tropicana', 'bapteme-lumiere': 'cierge',
                   'bapteme-nuage': 'nuage', 'bapteme-etoiles': 'aube', 'gender-reveal': 'ballons', 'gender-boite': 'rosebleu', 'gender-secret': 'secret'}
 
@@ -316,8 +331,9 @@ def pied(site, pre):
   <div><h4>Nos maisons</h4><ul>
 {maisons}
   </ul></div>
-  {'<div><h4>Par tradition</h4><ul>' + ''.join(f'<li><a href="{pre}{p["dossier"]}/">{e(p["titre"].replace("Faire-part de mariage ", "Mariage ").replace("Invitation pour la dot et le mariage coutumier", "Dot et coutumier"))}</a></li>' for p in __import__('recherches').PAGES if not p.get('pays')) + '</ul></div>' if site['cle'] == 'mariage' else ''}
-  <div><h4>Pour vous</h4><ul><li><a href="{pre}creer/?evt={site['cle']}">{e(site['cta'])}</a></li>{espace}<li><a href="{pre}app/organisateur.html">Mon espace (déjà client)</a></li><li><a href="{accueil}#formules">Formules</a></li><li><a href="{accueil}#assistance">Assistance</a></li><li><a href="{pre}partenaires/index.html">Wedding planners</a></li></ul></div>
+  {'<div><h4>Par tradition</h4><ul>' + ''.join(f'<li><a href="{pre}{p["dossier"]}/">{e(p["titre"].replace("Faire-part de mariage ", "Mariage ").replace("Invitation pour la dot et le mariage coutumier", "Dot et coutumier"))}</a></li>' for p in __import__('recherches').PAGES if not p.get('pays') and not p.get('court')) + '</ul></div>' if site['cle'] == 'mariage' else ''}
+  {'<div><h4>Pour votre mariage</h4><ul>' + ''.join(f'<li><a href="{pre}{p["dossier"]}/">{e(p["court"])}</a></li>' for p in __import__('recherches').PAGES if p.get('court')) + '</ul></div>' if site['cle'] == 'mariage' else ''}
+  <div><h4>Pour vous</h4><ul><li><a href="{pre}creer/?evt={site['cle']}">{e(site['cta'])}</a></li>{espace}<li><a href="{pre}app/organisateur.html">Mon espace (déjà client)</a></li><li><a href="{accueil}#formules">Formules</a></li><li><a href="{accueil}#assistance">Assistance</a></li><li><a href="{pre}partenaires/index.html">Wedding planners</a></li>{f'<li><a href="{pre}journal/">Le Journal</a></li>' if site['cle'] == 'mariage' else ''}</ul></div>
   <p class="mention"><a href="{pre}mentions-legales/index.html">Mentions légales</a> · <a href="{pre}confidentialite/index.html">Confidentialité</a> · <a href="{pre}cgv/index.html">CGV</a> · démonstrations : personnes et lieux fictifs, photos Pexels</p>
 </div></footer>
 <script>
@@ -345,6 +361,66 @@ def pied(site, pre):
 </script>
 </body>
 </html>
+"""
+
+
+def donnees_structurees():
+    # Accueil mariage : la marque, le site et le service avec ses trois formules (prix pleins, affichés sur la page).
+    # sameAs : les comptes de la marque, mêmes informations partout (Google et les IA relient la marque à ces profils).
+    import json
+    tarifs = json.loads((Path(__file__).parent.parent / 'app' / 'tarifs.json').read_text(encoding='utf-8'))
+    formules = tarifs['mariage']['formules']
+    ld = {'@context': 'https://schema.org', '@graph': [
+        {'@type': 'Organization', '@id': 'https://maisonvivat.com/#marque', 'name': MARQUE, 'url': 'https://maisonvivat.com/',
+         'logo': 'https://maisonvivat.com/apple-touch-icon.png', 'email': 'contact@maisonvivat.com', 'slogan': "L'art de recevoir",
+         'sameAs': ['https://www.tiktok.com/@maisonvivat', 'https://fr.pinterest.com/maisonvivat/', 'https://www.linkedin.com/company/maisonvivat/',
+                    'https://www.youtube.com/@MaisonVivat',
+                    'https://venuivo.com/prestataires/maison-vivat/', 'https://bridebook.com/fr/wedding-stationery/maison-vivat-bagneux-hauts-de-seine-frBXdAKk5g']},
+        {'@type': 'WebSite', '@id': 'https://maisonvivat.com/#site', 'url': 'https://maisonvivat.com/', 'name': MARQUE, 'inLanguage': 'fr-FR',
+         'publisher': {'@id': 'https://maisonvivat.com/#marque'}},
+        {'@type': 'Service', 'name': 'Faire-part et site de mariage numériques', 'serviceType': 'Faire-part de mariage numérique',
+         'provider': {'@id': 'https://maisonvivat.com/#marque'}, 'areaServed': 'FR',
+         'description': "Faire-part animé et site de mariage envoyés sur WhatsApp, dans la langue de chaque invité : une invitation par cérémonie, "
+                        "réponses des invités, QR code à l'entrée, mur photo et mariage en direct pour la famille restée loin.",
+         'offers': [{'@type': 'Offer', 'name': f"Formule {f['nom']}", 'price': f['prix'], 'priceCurrency': 'EUR', 'url': 'https://maisonvivat.com/#formules'}
+                    for f in formules.values()]},
+    ]}
+    return f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
+
+
+def bloc_jour_j(pre):
+    # Accueil mariage, juste sous l'ouverture : ce que fait l'espace le jour J (la vidéo du vrai direct), puis ce qui est inclus
+    # dans chaque formule. Tableau tiré de app/tarifs.json : il suit les formules sans retouche à la main.
+    e = escape
+    tarifs = json.loads((Path(__file__).parent.parent / 'app' / 'tarifs.json').read_text(encoding='utf-8'))['mariage']
+    formules = list(tarifs['formules'].values())
+    promesses = [('ceremonies', 'Une invitation par cérémonie', "Dot, mairie, église, soirée : chaque invité ne voit que ce à quoi il est convié."),
+                 ('langue', 'Chaque invité dans sa langue', "Français, créole, arabe, anglais… il lit et répond dans la sienne."),
+                 ('qr', "Le QR code à l'entrée", "Un pass personnel par invité : l'équipe scanne, l'entrée est validée."),
+                 ('direct', 'La famille au loin, en direct', "Trois proches filment avec leur téléphone ; ceux qui n'ont pas pu venir suivent la cérémonie.")]
+    cartes = ''.join(f'<a class="jj-carte" href="{pre}{PAGE_OPTION[k]}/"><h3>{e(t)}</h3><p>{e(p)}</p><span>Voir la démonstration →</span></a>' for k, t, p in promesses)
+    lignes = [("Faire-part animé, page des invités et réponses en direct", None), ("Envoi sur WhatsApp, un lien au prénom de chaque invité", None),
+              ("Invitations par cérémonie", 'ceremonies'), ("Save-the-date animé", 'savethedate'), ("Une langue en plus", 'langue'),
+              ("Contrôle d'entrée par QR code", 'qr'), ("Mur photo en direct", 'murphoto'), ("Album partagé", 'album'),
+              ("Direct privé pour la famille au loin", 'direct')]
+    def case(f, cle):
+        return '<td class="oui">Inclus</td>' if cle is None or cle in f.get('inclus', []) else '<td><a href="#options">En option</a></td>'
+    corps = ''.join(f'<tr><th scope="row">{e(t)}</th>{"".join(case(f, c) for f in formules)}</tr>' for t, c in lignes)
+    return f"""  <section class="jour-j" id="jour-j"><div class="conteneur">
+    <div class="titre-section revele"><span class="etq">Le jour J</span><h2>Plus qu'une enveloppe : <em>votre mariage, de l'invitation à la fête</em></h2>
+      <p>Ici, la famille restée loin suit la cérémonie en direct sur son téléphone. Rien à installer, ni pour vos proches qui filment, ni pour ceux qui regardent.</p></div>
+    <div class="jj-video revele"><video id="video-direct" data-src="{pre}options/direct.mp4" poster="{pre}options/direct.jpg" muted loop playsinline preload="none" aria-label="Démonstration du mariage en direct"></video></div>
+    <script>
+      // Lecture automatique (Parnel 22/11), chargée seulement quand la vidéo arrive à l'écran ; pause quand elle en sort
+      (() => {{ const v = document.getElementById("video-direct"); if (!v || !("IntersectionObserver" in window)) {{ if (v) {{ v.src = v.dataset.src; v.autoplay = true; }} return; }}
+        new IntersectionObserver(es => es.forEach(x => {{ if (x.isIntersecting) {{ if (!v.getAttribute("src")) v.src = v.dataset.src; v.play().catch(() => {{}}); }} else v.pause(); }}), {{ threshold: .35 }}).observe(v); }})();
+    </script>
+    <div class="jj-cartes revele">{cartes}</div>
+    <div class="jj-tableau revele"><h3>Ce qui est inclus</h3><div class="jj-defile"><table>
+      <thead><tr><th></th>{''.join(f'<th scope="col">{e(f["nom"])}</th>' for f in formules)}</tr></thead>
+      <tbody>{corps}</tbody></table></div>
+      <p class="rassure">Toutes les options se prennent à la carte, avec n'importe quelle formule. <a href="#formules">Voir les formules</a></p></div>
+  </div></section>
 """
 
 
@@ -400,7 +476,14 @@ def page(site, modeles):
         f = next(x for x in site['formules'] if x[0] == formule)
         l = lancement(formule, f[1]) if site['cle'] == 'mariage' else None
         prix_txt = f"{prix(l['prix'])} au lancement, puis {prix(f[1])}" if l else prix(f[1])
-        cartes = '\n'.join(f'      <article class="revele"><h3>{e(t)}</h3><p>{e(p)}</p></article>' for t, p in points)
+        # 3e élément facultatif : la vidéo de démonstration (options/<clé>.mp4), qui s'ouvre au survol ou au toucher
+        def carte(t, p, video=None):
+            if not video:
+                return f'      <article class="revele"><h3>{e(t)}</h3><p>{e(p)}</p></article>'
+            # toute la carte mène à la page de l'option (sa vidéo et son contenu) : lien étiré sur la carte en CSS
+            return (f'      <article class="revele a-video"><h3>{e(t)}</h3><p>{e(p)}</p><a class="voir-video" href="{pre}{PAGE_OPTION[video]}/">Voir la démonstration</a>'
+                    f'<span class="apercu-video"><video data-src="{pre}options/{video}.mp4" poster="{pre}options/{video}.jpg" muted loop playsinline preload="none"></video></span></article>')
+        cartes = '\n'.join(carte(*pt) for pt in points)
         return f"""  <section id="package" class="package"><div class="conteneur">
     <div class="titre-section revele"><span class="etq">{e(etq)}</span><h2>{e(titre)}</h2><p>{e(intro)}</p></div>
     <div class="fonctions">
@@ -409,6 +492,7 @@ def page(site, modeles):
     <p class="note revele package-prix">Tout est inclus dans la formule <b>{e(formule)}</b> : {prix_txt}.</p>
     <p class="note revele"><a class="btn" href="{creer}">{e(site['cta'])}</a> <a class="lien-or" href="#formules">Comparer les formules →</a></p>
   </div></section>
+  <script>{JS_VIDEOS_PACKAGE}</script>
 
 """
     # Directions du moteur pour cet événement (le mariage renvoie au catalogue complet, trop long pour cette page).
@@ -459,7 +543,10 @@ def page(site, modeles):
     essai = f'<a class="btn clair" href="{pre}{site["essai"][0]}">{e(site["essai"][1])}</a>' if site['essai'] else f'<a class="btn clair" href="#collections">Voir les collections</a>'
     nav_essai = f'<a href="{pre}espace/#tableau">Démonstration</a>' if site['cle'] == 'mariage' else ''
 
-    return tete(site, pre, f"{MARQUE} · {site['nom']}", site['sous']) + f"""
+    entete = tete(site, pre, f"{MARQUE} · {site['nom']}", site['sous'])
+    if site['cle'] == 'mariage':
+        entete = entete.replace('</head>', donnees_structurees() + '</head>', 1)
+    return entete + f"""
 <header class="entete"><div class="conteneur">
   <a class="marque" href="#haut"><b>{e(MARQUE)}</b><span>{e(site['nom'])}</span></a>
   <nav class="nav" aria-label="Sections"><a href="#collections">Collections</a>{'<a href="#package">Le package</a>' if site.get('package') else ''}<a href="#espace">L'espace</a><a href="#formules">Formules</a><a href="#options">Options</a>{nav_essai}<a class="espace" href="{pre}app/organisateur.html">Mon espace</a>{'<a class="langue" href="en/" lang="en" aria-label="English version">EN</a>' if site['cle'] == 'mariage' else ''}<a class="rdv" href="{creer}">{e(site['cta'])}</a></nav>
@@ -472,13 +559,13 @@ def page(site, modeles):
       <h1>{site['h1']}</h1>
       <p>{e(site['sous'])}</p>
       <div class="actions"><a class="btn" href="{creer}">{e(site['cta'])}</a>{essai}</div>
-      <p class="rassure">Gratuit jusqu'à la publication : vous préparez tout, vous ne payez qu'au moment d'envoyer le lien à vos invités.</p>
+      <p class="rassure">Gratuit jusqu'à la publication : vous préparez tout, vous ne payez qu'au moment d'envoyer le lien à vos invités. <b>Votre save-the-date animé est offert</b> : annoncez la date dès maintenant, sans rien payer.</p>
       {f'<p class="lancement-accueil"><a href="#formules">Lancement, pour les 50 premiers couples : {texte_lancement()} sur toutes les formules et les options.</a></p>' if site['cle'] == 'mariage' and palier() else ''}
     </div>
     <div class="arche revele">{f'<video src="{pre}{site["video"]}" poster="{pre}{site["image"]}" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>' if site.get('video') else f'<img src="{pre}{site["image"]}" alt="" fetchpriority="high">'}</div>
   </div>
 
-{bloc_package()}  <section class="manifeste">{decor_paral(pre, [('lanternes/ouverture.webp', 'left:-50px;top:14%;width:260px', -12, .18), ('takchita/sceau.webp', 'right:9%;top:16%;width:104px', 10, -.14),
+{bloc_jour_j(pre) if site['cle'] == 'mariage' else ''}{bloc_package()}  <section class="manifeste">{decor_paral(pre, [('lanternes/ouverture.webp', 'left:-50px;top:14%;width:260px', -12, .18), ('takchita/sceau.webp', 'right:9%;top:16%;width:104px', 10, -.14),
                                     ('kanaval/papillon.webp', 'right:4%;bottom:10%;width:92px', 16, .32), ('grand-hotel/cachet.webp', 'left:12%;bottom:8%;width:74px', -6, -.24)]) if site['cle'] == 'mariage' else ''}<div class="conteneur revele">
     <span class="etq">L'art de recevoir</span>
     <div style="height:22px"></div>
@@ -615,7 +702,7 @@ def page_creer(modeles):
     <label class="case"><input type="checkbox" id="c-cgv"><span>J'accepte les <a href="../cgv/index.html" target="_blank" rel="noopener">conditions générales de vente</a>.</span></label>
     <label class="case"><input type="checkbox" id="c-debut"><span>Je demande que la réalisation commence tout de suite. Je sais que je perdrai mon droit de rétractation une fois l'invitation validée par moi et mise en ligne.</span></label>
     <button class="btn" type="button" id="b-payer" style="width:100%" disabled>Créer mon espace, gratuitement</button>
-    <p class="rassure">Gratuit tant que vous préparez. Vous validez votre formule après avoir vu votre faire-part, par carte, sur la page sécurisée de Stripe.</p>
+    <p class="rassure">Gratuit tant que vous préparez, et votre save-the-date animé est offert. Vous validez votre formule après avoir vu votre faire-part, par carte, sur la page sécurisée de Stripe.</p>
     <p class="rassure">Sans rendez-vous. Assistance écrite sous 24 heures.</p>
     <p class="rassure">Vos données et celles de vos invités restent en France : <a href="../confidentialite/index.html">confidentialité</a>.</p>
   </aside>
@@ -701,6 +788,19 @@ history.replaceState(null, '', `?evt=${evt}` + (choix.formule ? `&formule=${choi
 
 
 
+def ouverture_page(pre, etq, titre, texte, image, actions='', classe=''):
+    """Haut de page des pages secondaires : même mise en page que l'accueil (Parnel 22/11 : jamais un bloc étroit
+    centré). titre et actions sont du HTML déjà échappé ; image = chemin d'une photo Pexels du site (ex. kente/photo.jpg)."""
+    return f"""<div class="conteneur ouverture {classe}">
+    <div class="revele">
+      <span class="etq">{escape(etq)}</span>
+      <h1>{titre}</h1>
+      <p>{escape(texte)}</p>
+      {actions}
+    </div>
+    <div class="arche revele"><img src="{pre}{image}" alt="" fetchpriority="high"></div>
+  </div>"""
+
 def page_partenaires():
     """Page des wedding planners : vos couples ont 10 % de remise avec votre code, vous touchez 20 % de ce qu'ils paient."""
     site, pre, e = SITES[0], '../', escape
@@ -709,14 +809,12 @@ def page_partenaires():
     return tete(site, pre, f"{MARQUE} · Partenaires wedding planners", "Wedding planners : vos couples ont 10 % de remise sur leur espace mariage, vous touchez 20 % de ce qu'ils paient.") + f"""
 <header class="entete"><div class="conteneur">
   <a class="marque" href="{pre}index.html"><b>{e(MARQUE)}</b><span>Partenaires</span></a>
-  <nav class="nav" aria-label="Sections"><a href="#principe">Le principe</a><a href="#exemples">Exemples</a><a href="#rejoindre">Nous rejoindre</a><a class="rdv" href="mailto:contact@maisonvivat.com?subject=Partenariat%20wedding%20planner">Demander mon code</a></nav>
+  <nav class="nav" aria-label="Sections"><a href="#principe">Le principe</a><a href="#exemples">Exemples</a><a href="#referencement">Référencement</a><a href="#rejoindre">Nous rejoindre</a><a class="rdv" href="mailto:contact@maisonvivat.com?subject=Partenariat%20wedding%20planner">Demander mon code</a></nav>
 </div></header>
 <main id="haut">
-  <section><div class="conteneur mesure-texte revele">
-    <span class="etq">Wedding planners, lieux de réception</span>
-    <h1 class="serif" style="font-weight:500;font-size:clamp(36px,5vw,58px);line-height:1.06;margin:16px 0 20px">Offrez à vos couples<br><em>l'espace de leur mariage</em></h1>
-    <p>Invitation animée, site du mariage, réponses par cérémonie, plan de table, entrée des invités, photos : tout se pilote depuis un seul espace, que vous pouvez suivre avec eux. Vos couples ont <b>10 % de remise</b> avec votre code ; vous recevez <b>20 % de ce qu'ils paient</b>.</p>
-  </div></section>
+  {ouverture_page(pre, 'Wedding planners, lieux de réception', "Offrez à vos couples <em>l'espace de leur mariage</em>",
+                   "Invitation animée, site du mariage, réponses par cérémonie, plan de table, entrée des invités, photos : tout se pilote depuis un seul espace, que vous pouvez suivre avec eux. Vos couples ont 10 % de remise avec votre code ; vous recevez 20 % de ce qu'ils paient.",
+                   'madras/photo.jpg', f'<div class="actions"><a class="btn" href="#rejoindre">Demander mon code</a><a class="btn clair" href="#referencement">Le référencement gratuit</a></div>')}
 
   <section id="principe"><div class="conteneur">
     <div class="titre-section revele"><span class="etq">Le principe</span><h2>Simple pour vous, avantageux pour eux</h2></div>
@@ -733,6 +831,12 @@ def page_partenaires():
     <table class="tableau-partenaires revele"><thead><tr><th>Formule</th><th>Prix public</th><th>Le couple paie</th><th>Votre commission</th></tr></thead><tbody>{lignes}</tbody></table>
   </div></section>
 
+  <section id="referencement"><div class="conteneur revele"><div class="mesure-texte">
+    <span class="etq">Pour commencer, sans rien signer</span>
+    <h2 class="serif" style="font-weight:500;font-size:clamp(28px,3.4vw,40px);margin:12px 0 14px">Un référencement gratuit</h2>
+    <p>Avant tout partenariat, nous pouvons simplement vous recommander : votre agence sur notre page <a class="lien-or" href="{pre}planners/">Wedding planners recommandés</a>, avec un lien vers votre site, devant des couples qui préparent un mariage entre plusieurs cultures. Sans code, sans commission, retrait sur simple demande.</p>
+  </div></div></section>
+
   <section class="rendezvous" id="rejoindre"><div class="conteneur revele">
     {ORN}
     <span class="etq">Nous rejoindre</span>
@@ -743,6 +847,143 @@ def page_partenaires():
 </main>
 
 """ + pied(site, pre)
+
+TEXTES_PLANNERS = {'fr': {'pre': '../', 'voir_fiche': 'Voir sa fiche', 'voir_site': 'Voir son site', 'tous': 'Tous', 'remise': '-10 % sur votre espace Maison Vivat avec ce planner', 'titre': 'Wedding planners recommandés · Maison Vivat', 'desc': 'Des wedding planners qui connaissent les mariages africains, antillais, haïtiens, maghrébins et asiatiques, sélectionnés par Maison Vivat. Aucune commission sur votre contrat avec eux.', 'nav': '<a href="#selection">La sélection</a><a href="#choix">Comment nous choisissons</a><a href="#planner">Vous êtes planner</a><a class="langue" href="../en/planners/" lang="en" aria-label="English version">EN</a><a class="rdv" href="../creer/?evt=mariage">Créer mon espace</a>', 'etq': 'Wedding planners recommandés', 'h1': 'Des planners qui connaissent <em>vos traditions</em>', 'intro': 'Dot, henné, coutumier, mairie, église : des planners qui connaissent chaque cérémonie. Vous traitez directement avec eux, nous ne prenons rien.', 'actions': '<div class="actions"><a class="btn" href="#selection">Voir la sélection</a><a class="btn clair" href="#planner">Vous êtes planner</a></div>', 'vide_t': 'La sélection est en cours.', 'vide_p': "Nous réunissons des planners qui connaissent les mariages entre plusieurs cultures : dot, coutumier, henné, mairie, église et soirée. Vous cherchez quelqu'un dès maintenant ? Écrivez-nous en indiquant votre ville et vos traditions : nous vous orientons, gratuitement.", 'vide_b': 'Demander une recommandation', 'vide_sujet': 'Je%20cherche%20un%20wedding%20planner', 'transp': 'Transparence', 'choix': 'Comment nous choisissons', 'c1': ('Aucune place payée', "Personne ne paie pour figurer ici. L'ordre est celui des régions, puis l'ordre alphabétique."), 'c2': ('Des spécialistes', 'Nous retenons des planners qui mettent en avant les mariages africains, antillais, haïtiens, maghrébins, asiatiques ou entre deux cultures.'), 'c3': ('Leurs informations', "Nom, ville et site tels qu'ils les publient. Les coordonnées et les tarifs sont sur leur propre site."), 'p_etq': 'Vous êtes wedding planner', 'p_h2': 'Apparaître sur cette page, gratuitement', 'p_txt': 'Sans contrat, sans code et sans commission à nous reverser : un lien vers votre site, devant des couples qui préparent justement un mariage entre plusieurs cultures. Envoyez-nous le nom de votre agence, votre ville et votre site. Une correction ou un retrait se fait sur simple demande, le jour même.', 'p_btn': 'Demander mon référencement', 'p_sujet': 'R%C3%A9f%C3%A9rencement%20wedding%20planner', 'p_part': 'Vous voulez aussi offrir une remise à vos couples ? <a href="../partenaires/index.html" style="color:inherit">Voir le programme partenaires</a>'}, 'en': {'pre': '../../', 'voir_fiche': 'See their listing', 'voir_site': 'Visit their website', 'tous': 'All', 'remise': '-10% on your Maison Vivat space with this planner', 'titre': 'Recommended wedding planners · Maison Vivat', 'desc': 'Wedding planners who know African, Caribbean, Haitian, North African and Asian weddings, selected by Maison Vivat. No commission on your contract with them.', 'nav': '<a href="#selection">The selection</a><a href="#choix">How we choose</a><a href="#planner">For planners</a><a class="langue" href="../../planners/" lang="fr" aria-label="Version française">FR</a><a class="rdv" href="../../creer/?evt=mariage">Start for free</a>', 'etq': 'Recommended wedding planners', 'h1': 'Planners who know <em>your traditions</em>', 'intro': 'Dowry, henna, traditional, civil, church: planners who know every ceremony. You deal with them directly; we take nothing.', 'actions': '<div class="actions"><a class="btn" href="#selection">See the selection</a><a class="btn clair" href="#planner">For planners</a></div>', 'vide_t': 'The selection is under way.', 'vide_p': 'We are gathering planners who know weddings between several cultures. Looking for someone now? Write to us with your city and your traditions and we will point you in the right direction, free of charge.', 'vide_b': 'Ask for a recommendation', 'vide_sujet': 'Looking%20for%20a%20wedding%20planner', 'transp': 'Transparency', 'choix': 'How we choose', 'c1': ('No paid placement', 'Nobody pays to appear here. Planners are listed by region, then alphabetically.'), 'c2': ('Specialists', 'We select planners who highlight African, Caribbean, Haitian, North African, Asian or intercultural weddings.'), 'c3': ('Their own information', 'Name, city and website as they publish them. Contact details and prices are on their own website.'), 'p_etq': 'Are you a wedding planner?', 'p_h2': 'Be listed on this page, for free', 'p_txt': 'No contract, no code and no commission to pay us: a link to your website, in front of couples planning a wedding between several cultures. Send us your agency name, your city and your website. Corrections or removal on request, the same day.', 'p_btn': 'Ask to be listed', 'p_sujet': 'Wedding%20planner%20listing', 'p_part': 'Want to offer your couples a discount too? <a href="../../partenaires/index.html" style="color:inherit" lang="fr">See the partner programme</a> (in French)'}}
+
+
+def page_planners(lang='fr'):
+    """Wedding planners recommandés (données : planners.py), en français (/planners/) et en anglais (/en/planners/).
+    Référencement gratuit, sans commission exigée : on donne avant de demander. Moins de planners.MINIMUM fiches : page non indexée."""
+    import planners as P
+    t = TEXTES_PLANNERS[lang]
+    en = lang == 'en'
+    site, pre, e = SITES[0], t['pre'], escape
+    trad_nom = lambda k: (getattr(P, 'TRADITIONS_EN', {}).get(k) if en else None) or P.TRADITIONS[k][0]
+    zone_nom = lambda z: (getattr(P, 'ZONES_EN', {}).get(z) if en else None) or z
+    ordre = getattr(P, 'ORDRE_ZONES', [])
+    liste = sorted(P.PLANNERS, key=lambda x: (ordre.index(x['zone']) if x['zone'] in ordre else len(ordre), x['zone'], x['nom'].lower()))
+    sur = lambda u: u if re.match(r'^https://[^\s"<>]{4,200}$', u or '') else ''
+    # sur leur propre site, le lien porte utm_source=maisonvivat : le planner voit dans ses statistiques les visites qu'on lui envoie
+    marque = lambda u: u if not u or 'mariages.net' in u else u + ('&' if '?' in u else '?') + 'utm_source=maisonvivat&utm_medium=referral&utm_campaign=planners'
+    cartes, zone = '', None
+    for x in liste:
+        ville, phrase = (getattr(P, 'EN', {}).get(x['nom']) if en else None) or (x['ville'], x['phrase'])
+        if x['zone'] != zone:
+            zone = x['zone']
+            cartes += f'<h3 class="planners-zone revele">{e(zone_nom(zone))}</h3>'
+        trad = ''.join(f'<span class="planner-trad">{e(trad_nom(k))}</span>' for k in x.get('traditions', []) if k in P.TRADITIONS)
+        code = x.get('code', '')
+        remise = (f'<p class="planner-remise"><a href="{pre}index.html?partenaire={e(code)}">{t["remise"]}</a></p>'
+                  if re.match(r'^[A-Z0-9-]{3,20}$', code or '') else '')
+        lien = f'<a class="lien-or" href="{e(marque(sur(x.get("site"))))}" target="_blank" rel="noopener">{t["voir_fiche"] if "mariages.net" in x.get("site", "") else t["voir_site"]}</a>' if sur(x.get('site')) else ''
+        # en tête de carte : leur logo (ou leurs initiales), pour lire d'un coup d'œil plutôt qu'un bloc de texte
+        if x.get('logo') and re.match(r'^[a-z0-9-]+\.(png|webp|jpg|svg)$', x['logo']):
+            visuel = f'<img src="{pre}planners/logos/{x["logo"]}" alt="{e(x["nom"])}" loading="lazy">'
+        else:
+            visuel = f'<span class="planner-initiales">{e("".join(m[0] for m in re.findall(r"[A-Za-zÀ-ÿ]+", x["nom"].replace("Les ", "").replace("La ", ""))[:2]).upper())}</span>'
+        insta = x.get('instagram', '')
+        insta = f'<a class="planner-insta" href="https://www.instagram.com/{e(insta)}/" target="_blank" rel="noopener">@{e(insta)}</a>' if re.match(r'^[A-Za-z0-9._]{2,30}$', insta) else ''
+        cartes += (f'<article class="planner revele" data-trad="{e(" ".join(x.get("traditions", [])))}">'
+                   f'<div class="planner-logo{" sombre" if x.get("fond_logo") == "sombre" else ""}">{visuel}</div><div class="planner-corps"><h4>{e(x["nom"])}</h4>'
+                   f'<p class="planner-ville">{e(ville)}</p><div>{trad}</div><p>{e(phrase)}</p>{remise}<p class="planner-liens">{lien}{insta}</p></div></article>')
+    filtres = ''
+    if liste:
+        presentes = [k for k in P.TRADITIONS if any(k in x.get('traditions', []) for x in liste)]
+        filtres = (f'<div class="planners-filtres revele"><button class="actif" data-f="">{t["tous"]}</button>'
+                   + ''.join(f'<button data-f="{k}">{e(trad_nom(k))}</button>' for k in presentes) + '</div>')
+    vide = '' if liste else f"""<div class="planners-vide revele"><p class="serif" style="font-size:24px;font-style:italic">{t['vide_t']}</p>
+      <p>{e(t['vide_p'])}</p>
+      <p style="margin-top:18px"><a class="btn clair" href="mailto:contact@maisonvivat.com?subject={t['vide_sujet']}">{t['vide_b']}</a></p></div>"""
+    html = tete(site, pre, t['titre'], t['desc']) + f"""
+<style>
+.planners-filtres{{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 34px}}
+.planners-filtres button{{font:inherit;font-size:13px;padding:8px 14px;border:1px solid var(--filet);background:transparent;color:var(--encre);cursor:pointer}}
+.planners-filtres button.actif{{background:var(--encre);color:var(--ivoire);border-color:var(--encre)}}
+.planners{{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}}
+.planners-zone{{grid-column:1/-1;font-family:'Bodoni Moda',serif;font-weight:500;font-size:26px;border-bottom:1px solid var(--encre);padding-bottom:8px;margin-top:12px}}
+.planner{{border:1px solid var(--filet);display:flex;flex-direction:column}}
+.planner-corps{{padding:20px 22px 22px}}
+.planner-logo{{height:120px;display:flex;align-items:center;justify-content:center;background:#FFFDF8;border-bottom:1px solid var(--filet);padding:16px}}
+.planner-logo.sombre{{background:#1E1B18}}
+.planner-logo img{{max-height:88px;max-width:80%;object-fit:contain}}
+.planner-initiales{{font-family:'Bodoni Moda',serif;font-size:40px;font-style:italic;color:var(--accent);letter-spacing:.04em}}
+.planner-liens{{display:flex;gap:18px;flex-wrap:wrap;align-items:baseline}}
+.planner-insta{{font-size:14px;color:var(--doux);text-decoration:none}}
+.planner h4{{font-family:'Bodoni Moda',serif;font-weight:600;font-size:22px}}
+.planner p{{color:var(--doux);font-size:15px;margin:8px 0}}
+.planner .planner-ville{{font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}}
+.planner-trad{{display:inline-block;font-size:12px;border:1px solid var(--accent);color:var(--encre);padding:3px 9px;margin:0 6px 6px 0}}
+.planner .planner-remise a{{color:var(--encre);font-weight:500}}
+.planners-vide{{max-width:640px}}
+@media (max-width:960px){{.planners{{grid-template-columns:1fr 1fr}}}}
+@media (max-width:560px){{.planners{{grid-template-columns:1fr}}}}
+</style>
+<header class="entete"><div class="conteneur">
+  <a class="marque" href="{pre}{'en/' if en else 'index.html'}"><b>{e(MARQUE)}</b><span>Planners</span></a>
+  <nav class="nav" aria-label="Sections">{t['nav']}</nav>
+</div></header>
+<main id="haut">
+  {ouverture_page(pre, t['etq'], t['h1'], t['intro'], 'kente/photo.jpg', t['actions'])}
+
+  <section id="selection"><div class="conteneur">
+    {filtres}{vide}
+    <div class="planners">{cartes}</div>
+  </div></section>
+
+  <section id="choix" class="tarifs"><div class="conteneur">
+    <div class="titre-section revele"><span class="etq">{t['transp']}</span><h2>{t['choix']}</h2></div>
+    <div class="fonctions">
+      {''.join(f'<article class="revele"><h3>{e(a)}</h3><p>{e(b)}</p></article>' for a, b in (t['c1'], t['c2'], t['c3']))}
+    </div>
+  </div></section>
+
+  <section class="rendezvous" id="planner"><div class="conteneur revele">
+    {ORN}
+    <span class="etq">{t['p_etq']}</span>
+    <h2>{t['p_h2']}</h2>
+    <p>{e(t['p_txt'])}</p>
+    <a class="btn" href="mailto:contact@maisonvivat.com?subject={t['p_sujet']}">{t['p_btn']}</a>
+    <p style="margin-top:22px;font-size:14px">{t['p_part']}</p>
+  </div></section>
+</main>
+<script>
+  document.querySelectorAll(".planners-filtres button").forEach(b => b.addEventListener("click", () => {{
+    document.querySelectorAll(".planners-filtres button").forEach(x => x.classList.toggle("actif", x === b));
+    document.querySelectorAll(".planner").forEach(c => c.hidden = !!b.dataset.f && !c.dataset.trad.split(" ").includes(b.dataset.f));
+    document.querySelectorAll(".planners-zone").forEach(z => {{ let n = z.nextElementSibling, vu = false;
+      while (n && n.classList.contains("planner")) {{ vu = vu || !n.hidden; n = n.nextElementSibling; }} z.hidden = !vu; }});
+  }}));
+  // Arrivée depuis une page par tradition (?f=antillais) : la sélection s'ouvre déjà filtrée
+  {{ const f = new URLSearchParams(location.search).get("f"); const b = f && document.querySelector(`.planners-filtres button[data-f="${{CSS.escape(f)}}"]`); if (b) b.click(); }}
+  // Clics vers un planner (site, fiche, Instagram) : comptés comme une page « /planners/clic/<planner>/<lien> » par le compteur sans cookie,
+  // pour pouvoir dire honnêtement à chacun combien de visiteurs nous lui avons envoyés.
+  document.querySelectorAll(".planner-liens a").forEach(a => a.addEventListener("click", () => {{
+    if (!/(^|\.)maisonvivat\.com$/.test(location.hostname)) return;
+    const nom = a.closest(".planner").querySelector("h4").textContent.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const quoi = a.classList.contains("planner-insta") ? "instagram" : "site";
+    const corps = JSON.stringify({{ p: (document.documentElement.lang === "en" ? "/en" : "") + "/planners/clic/" + nom + "/" + quoi, s: "", n: false, m: matchMedia("(max-width: 760px)").matches }});
+    navigator.sendBeacon && navigator.sendBeacon("https://europe-west9-maison-vivat.cloudfunctions.net/compter", new Blob([corps], {{ type: "text/plain" }}));
+  }}));
+</script>
+"""
+    alternates = '<link rel="alternate" hreflang="fr" href="https://maisonvivat.com/planners/"><link rel="alternate" hreflang="en" href="https://maisonvivat.com/en/planners/">'
+    html = html.replace('</head>', alternates + '\n</head>', 1)
+    if en:
+        html = html.replace('<html lang="fr">', '<html lang="en">', 1)
+        html += """<footer class="pied"><div class="conteneur"><p>Maison Vivat · The art of hosting · <a href="../../en/">Weddings</a> · <a href="../../planners/">Version française</a></p></div></footer>
+<script>
+  const vu = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('vu'); vu.unobserve(x.target); } }), { threshold: .12 });
+  document.querySelectorAll('.revele').forEach(el => vu.observe(el));
+</script>
+<script src="/_commun/compteur.js" defer></script>
+</body>
+</html>
+"""
+    else:
+        html += pied(site, pre)
+    if len(liste) < P.MINIMUM:
+        html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>', 1)
+    return html
 
 def page_collections(modeles=()):
     """Catalogue : d'abord les collections faites main (Grand Hôtel et Héritage en tête), puis toutes les directions
@@ -777,8 +1018,7 @@ def page_collections(modeles=()):
         cartes += [carte(g, titre, titre == 'À la une') for g in slugs]
     nb_main = len(vus)
     filtres = ''.join(f'<button data-groupe="{e(t)}">{e(t)} ({k})</button>' for t, k in groupes_vus)
-    faites_main = f"""  <div class="titre-section"><span class="etq">Mariage</span><h2>{nb_main} collections signées</h2>
-    <p>Dessinées une à une, avec leur ouverture animée, leur musique, leur site, leur plan de table, leur mur photo et leur livre d'or. Toutes existent en faire-part, en save-the-date et en site.</p></div>
+    faites_main = f"""  <div class="titre-section" style="text-align:left;margin-left:0"><span class="etq">Mariage</span><h2>Les collections de mariage</h2></div>
   <div class="filtres" id="filtres-main"><button data-groupe="tous" class="actif">Toutes ({nb_main})</button>{filtres}</div>
   <div class="bascule" id="bascule-main"><button data-fmt="fp" class="actif">Faire-part</button><button data-fmt="std">Save-the-date</button><button data-fmt="site">Site</button></div>
   <div class="catalogue" id="catalogue-main">
@@ -792,7 +1032,11 @@ def page_collections(modeles=()):
   <a class="marque" href="../index.html"><b>{escape(MARQUE)}</b><span>Collections</span></a>
   <nav class="nav" aria-label="Sites">{nav}<a class="rdv" href="../creer/index.html">Créer</a></nav>
 </div></header>
-<main class="conteneur" style="padding-top:56px;padding-bottom:96px">
+<main id="haut">
+  {ouverture_page('../', 'Mariage · ' + str(nb_main) + ' collections', f'{nb_main} collections <em>signées</em>',
+                   "Dessinées une à une, avec leur ouverture animée, leur musique, leur site, leur plan de table, leur mur photo et leur livre d'or. Toutes existent en faire-part, en save-the-date et en site.",
+                   'lakay/photo.jpg', '<div class="actions"><a class="btn" href="../creer/index.html">Créer mon espace</a><a class="btn clair" href="#catalogue-main">Voir les collections</a></div>')}
+<div class="conteneur" style="padding-bottom:96px">
 <style>.banque-groupe{{font-family:'Bodoni Moda',serif;font-weight:400;font-size:30px;margin:48px 0 22px}}
 .vignette-cat.main{{position:relative}}.vignette-cat.main small{{display:block;margin-top:6px}}
 .vignette-cat.reelle img{{aspect-ratio:420/700;object-position:top}}
@@ -809,6 +1053,7 @@ def page_collections(modeles=()):
   <div class="bascule" id="bascule"><button data-format="fp" class="actif">Faire-part</button><button data-format="std">Save-the-date</button><button data-format="site">Site</button></div>
   <div class="catalogue" id="catalogue"></div>
   </div></section>
+</div>
 </main>
 <script>
   // Les autres fêtes restent repliées sous les mariages : on les ouvre d'un clic (ou en arrivant par #autres-fetes)
@@ -877,6 +1122,7 @@ REALISTES = [
     dict(slug='ivoire', modele='Ivoire', culture='Intemporel · broderie', da="Volets brodés de perles qui s'ouvrent, branches en relief dans les coins, papier gaufré", a='Clarisse', b='Daniel'),
     dict(slug='porcelaine', modele='Porcelaine', culture='Intemporel · faïence', da="Cabinet de porcelaine peint en bleu de cobalt qui s'ouvre, cartouche festonné autour des prénoms", a='Joanne', b='Malick'),
     dict(slug='marine', modele='Marine', culture='Intemporel · aquarelle', da="Enveloppe de papier coton aux vagues peintes, sceau coquillage, phare et voiliers à l'aquarelle", a='Salomé', b='Ibrahim'),
+    dict(slug='fond-marin', modele='Fond marin', culture='Intemporel · en 3D', da="Une plongée en 3D : trois perles à trouver, un coquillage gravé à vos prénoms, puis l'invitation sur des cartes de nacre le long du récif", a='Salomé', b='Ibrahim'),
     dict(slug='soie', modele='Soie', culture='Intemporel · dessin à l’encre', da="Paravent de soie peint à l'encre qui se déplie, glycine dessinée le long de la carte", a='Adèle', b='Kwame'),
     dict(slug='monogramme', modele='Monogramme', culture='Intemporel · papier découpé', da="Portail de papier ciselé, diorama de trois feuilles découpées, silhouettes et monogramme doré", a='Lina', b='Gabriel'),
     dict(slug='karabela', modele='Karabela', culture='Karabela · robe quadrille', da="Enveloppe de chambray bordée de dentelle, fermée d'un hibiscus ; broderie anglaise et fleurs tropicales autour de la carte", a='Fabienne', b='Stanley'),
@@ -941,6 +1187,11 @@ def construire_sites(modeles, racine):
     (racine / 'partenaires').mkdir(exist_ok=True)
     (racine / 'partenaires' / 'index.html').write_text(page_partenaires(), encoding='utf-8')
     print('partenaires ok')
+    (racine / 'planners').mkdir(exist_ok=True)
+    (racine / 'planners' / 'index.html').write_text(page_planners(), encoding='utf-8')
+    (racine / 'en' / 'planners').mkdir(parents=True, exist_ok=True)
+    (racine / 'en' / 'planners' / 'index.html').write_text(page_planners('en'), encoding='utf-8')
+    print('planners ok')
     (racine / 'collections').mkdir(exist_ok=True)
     (racine / 'collections' / 'index.html').write_text(page_collections(visibles), encoding='utf-8')
     print('collections ok')

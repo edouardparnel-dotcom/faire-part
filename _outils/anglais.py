@@ -30,6 +30,7 @@ COLLECTIONS_EN = {
     'ivoire': ('Ivoire', 'Timeless · embroidery', 'Pearl-embroidered gatefold that opens, raised branches in the corners, embossed paper'),
     'porcelaine': ('Porcelaine', 'Timeless · faience', 'Cobalt-painted porcelain cabinet that opens, scalloped cartouche around the names'),
     'marine': ('Marine', 'Timeless · watercolour', 'Cotton-paper envelope with painted waves, seashell wax seal, lighthouse and sailboats in watercolour'),
+    'fond-marin': ('Under the Sea', 'Timeless · in 3D', 'A 3D dive: find three pearls, open a seashell engraved with your names, then discover the invitation on mother-of-pearl cards along the reef'),
     'soie': ('Soie', 'Timeless · ink drawing', 'Ink-painted silk folding screen that unfolds, wisteria drawn along the edge of the card'),
     'monogramme': ('Monogramme', 'Timeless · paper cut', 'Laser-cut paper gate, three-layer paper diorama with silhouettes and a gold monogram'),
     'karabela': ('Karabela', 'Karabela · quadrille dress', 'Chambray envelope edged with eyelet lace, hibiscus seal; broderie anglaise and tropical flowers around the card'),
@@ -144,7 +145,7 @@ def page():
     <p class="note revele">The ordering space is currently in French; write to us from your space if you need help in English.</p>
   </div></section>
 </main>
-<footer class="pied"><div class="conteneur"><p>Maison Vivat · The art of hosting · <a href="../">Version française</a></p></div></footer>
+<footer class="pied"><div class="conteneur"><p>Maison Vivat · The art of hosting · <a href="planners/">Recommended wedding planners</a> · <a href="../">Version française</a></p></div></footer>
 <script>
   const vu = new IntersectionObserver(es => es.forEach(x => {{ if (x.isIntersecting) {{ x.target.classList.add('vu'); vu.unobserve(x.target); }} }}), {{ threshold: .12 }});
   document.querySelectorAll('.revele').forEach(el => vu.observe(el));
