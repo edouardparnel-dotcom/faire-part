@@ -89,6 +89,8 @@ html,body{overflow-x:clip}
 </aside>
 <script>
   (() => { const b = document.querySelector(".mv-desc-btn"), p = document.getElementById("mv-desc");
+    // Vraie invitation d'un couple (?e=) : pas de description de démonstration
+    if (new URLSearchParams(location.search).has("e")) { b.remove(); p.remove(); return; }
     const ouvrir = o => { p.hidden = !o; b.setAttribute("aria-expanded", o); };
     b.addEventListener("click", () => ouvrir(p.hidden));
     p.querySelector(".mv-fermer").addEventListener("click", () => ouvrir(false));
