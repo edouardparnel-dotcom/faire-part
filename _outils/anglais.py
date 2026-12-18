@@ -56,6 +56,7 @@ COLLECTIONS_EN = {
     'shiromuku': ('Shiromuku', 'Shiromuku · Shinto ceremony', 'Washi envelope with a mizuhiki knot, a round window onto a cherry blossom garden, a painted branch'),
     'aodai': ('Áo dài', 'Áo dài · lotus', 'Gold-leaf lacquer doors, a lotus pond painted on silk, a dragonfly and a rippling reflection'),
     'hanbok': ('Hanbok', 'Hanbok · pyebaek', 'Hanok doors with hanji paper, plum and rose of Sharon branch across the card, celadon'),
+    'lanternes-celestes': ('Sky Lanterns', 'Timeless · in 3D', 'A lake at night in 3D: light three lanterns that fly away, then a great lantern rises with your names and the invitation appears on glowing paper sheets'),
     'lanternes': ('Lanternes', 'Timeless · lakeside night', 'Midnight-blue envelope with gold stars, a lake at blue hour and lanterns rising into the sky'),
     'boheme': ('Bohème', 'Timeless · Provence', 'Pampas curtain, natural linen and late-summer light'),
     'champetre': ('Champêtre', 'Timeless · countryside', 'Linen envelope tied with lavender, by the old mill'),

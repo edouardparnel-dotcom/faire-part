@@ -765,6 +765,21 @@
 "nom": "Orangerie"
 },
 {
+"src": "../lanternes-celestes/lieu.webp",
+"cat": "Lieux",
+"nom": "Lanternes célestes"
+},
+{
+"src": "../lanternes-celestes/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "Lanternes célestes"
+},
+{
+"src": "../lanternes-celestes/photo.jpg",
+"cat": "Ambiances",
+"nom": "Lanternes célestes"
+},
+{
 "src": "../lanternes/lieu.webp",
 "cat": "Lieux",
 "nom": "Lanternes"

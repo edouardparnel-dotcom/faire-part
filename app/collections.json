@@ -270,6 +270,12 @@
   "img": "../orangerie/apercus/vignette.webp"
  },
  {
+  "slug": "lanternes-celestes",
+  "nom": "Lanternes célestes",
+  "culture": "Intemporel · en 3D",
+  "img": "../lanternes-celestes/apercus/vignette.webp"
+ },
+ {
   "slug": "lanternes",
   "nom": "Lanternes",
   "culture": "Intemporel · nuit au bord de l’eau",

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lanternes célestes : faire-part de mariage en 3D animé · Maison Vivat</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Great+Vibes&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_commun/suite.css?v=10">
+<link rel="stylesheet" href="../_commun/vivant.css?v=16">
+<link rel="stylesheet" href="../_commun/trames.css?v=55">
+<script src="../_commun/vivant.js?v=25" defer></script>
+<style>
+:root{--fond:#0F1733;--carte:#FBF7EF;--encre:#1A2240;--doux:#5D6380;--or1:#D4A44C;--or2:#F1D79A;--or3:#8C6A24;--accent:#1F2E63;
+  --f-titre:'Cormorant Garamond',serif;--f-script:'Great Vibes',cursive;--f-texte:'Raleway',system-ui,sans-serif;--decor:radial-gradient(ellipse at 50% 0%,rgba(80,90,170,.35),rgba(0,0,0,0) 60%),url('fond-tuile.jpg') center top/640px auto repeat fixed;--couv:var(--carte);--sur-fond:#F1E6CF;}
+
+/* Lanternes du haut de page : la vue change pendant la montée (d'au-dessus en bas, de face, d'en dessous en haut) */
+.couv-scene .lanternes .lsq{position:absolute;bottom:-14%;left:var(--x);width:var(--t);aspect-ratio:195/240;opacity:0;background:url('decor-3d/lanterne-seq.webp') 0 0/4800% 100% no-repeat;
+  filter:drop-shadow(0 0 12px rgba(255,170,60,.7)) brightness(var(--l,1));animation:lanterne var(--d) linear var(--r) infinite,vues var(--d) steps(48,end) var(--r) infinite}
+@keyframes vues{from{background-position-x:0%}to{background-position-x:calc(100% * 48 / 47)}}
+@media (prefers-reduced-motion:reduce){.couv-scene .lanternes .lsq{animation:none;opacity:.8;bottom:auto;top:var(--y,40%);background-position-x:50%}}
+/* Haut de page en plans : ciel → lanternes lointaines → montagnes, forêt et lac → lanternes → sapins et ponton */
+.couv-scene .scene-plan{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;z-index:1;pointer-events:none;animation:scene-zoom 18s ease-out both}
+.couv-scene .lanternes.loin .lsq{filter:drop-shadow(0 0 8px rgba(255,170,60,.6)) brightness(var(--l,1))}
+/* Ordinateur : le lac en plein écran (bande montagnes, lac et ciel), la suite reste en colonne entourée des lanternes 3D */
+@media (min-width:720px){
+  .couv-scene.carte{width:100%;max-width:none;margin:0!important;min-height:100vh!important;box-shadow:none;padding-top:16vh}
+  .couv-scene :is(.scene-fond,.scene-plan){object-position:50% 70%}
+  .couv-scene .noms{font-size:clamp(56px,7vw,96px)}
+}
+</style>
+<!-- seo:debut --><meta name="description" content="Pour une fête de nuit au bord de l&#x27;eau, et pour des invités qui aiment être surpris. Faire-part animé, save-the-date et site du mariage Lanternes célestes."><meta property="og:title" content="Lanternes célestes : faire-part de mariage en 3D animé · Maison Vivat"><meta property="og:description" content="Pour une fête de nuit au bord de l&#x27;eau, et pour des invités qui aiment être surpris. Faire-part animé, save-the-date et site du mariage Lanternes célestes."><!-- seo:fin -->
+<link rel="canonical" href="https://maisonvivat.com/lanternes-celestes/">
+</head>
+<body data-blocs="cartes" data-titres="grand" data-images="pleine" data-revele="glisse" data-paral="vertical" data-cadre="plein" data-prog="numeros" data-lieu="postale" data-tenue="nuancier" data-compte="chiffres" data-rep="sombre" data-btn="pilule" data-teinte="sombre" data-collection="lanternes-celestes" data-particules="or" data-trame="scene">
+<nav class="suite-nav" aria-label="La collection Lanternes célestes"><a class="suite-marque" href="index.html">✦ Lanternes célestes</a><div><a href="index.html" aria-current=page>La collection</a><a href="faire-part.html">Faire-part</a><a href="faire-part.html?f=std">Save-the-date</a><a href="site.html">Site</a><a href="plan-de-table.html">Plan de table</a><a href="mur-photo.html">Mur photo</a><a href="livre-or.html">Livre d&#x27;or</a></div></nav>
+
+<header class="mood-tete">
+  <p class="chapeau">Maison Vivat · Collection réaliste</p>
+  <h1>Lanternes célestes</h1>
+  <p class="intro">Le lac est calme, le ciel se remplit de lumières. Vos invités allument eux-mêmes trois lanternes, les regardent s&#x27;envoler, puis la grande lanterne s&#x27;élève avec vos prénoms.</p>
+  <p class="accroche-mood">Un faire-part en 3D à vivre comme un petit jeu : au bord d&#x27;un lac, la nuit, on allume trois lanternes qui s&#x27;envolent, puis la grande lanterne s&#x27;élève avec vos prénoms.</p>
+  <div class="mood-matieres"><span class="nuancier"><i style="background:#0F1733"></i><i style="background:#FBF7EF"></i><i style="background:#D4A44C"></i><i style="background:#1F2E63"></i><i style="background:#1A2240"></i></span></div>
+  <p class="consigne-mood">Touchez un visuel pour l'ouvrir</p>
+</header>
+<main class="mood"><a class="tuile grand" href="faire-part.html"><span class="tel"><img src="apercus/faire-part.webp" alt="Aperçu : Faire-part" loading="lazy"></span><b>Faire-part</b><small>On allume trois lanternes, la grande lanterne s’élève</small></a><a class="tuile " href="faire-part.html?f=std"><span class="tel"><img src="apercus/save-the-date.webp" alt="Aperçu : Save-the-date" loading="lazy"></span><b>Save-the-date</b><small>Pour réserver la date</small></a><a class="tuile grand" href="site.html"><span class="tel"><img src="apercus/site.webp" alt="Aperçu : Site du mariage" loading="lazy"></span><b>Site du mariage</b><small>Programme, lieu, hébergement, réponse</small></a><a class="tuile " href="plan-de-table.html"><span class="tel"><img src="apercus/plan-de-table.webp" alt="Aperçu : Plan de table" loading="lazy"></span><b>Plan de table</b><small>Chacun trouve sa place</small></a><a class="tuile " href="mur-photo.html"><span class="tel"><img src="apercus/mur-photo.webp" alt="Aperçu : Mur photo" loading="lazy"></span><b>Mur photo</b><small>Les photos des invités, en direct</small></a><a class="tuile " href="livre-or.html"><span class="tel"><img src="apercus/livre-or.webp" alt="Aperçu : Livre d&#x27;or" loading="lazy"></span><b>Livre d&#x27;or</b><small>Mots, voix et vidéos</small></a></main>
+
+<!-- texte:debut -->
+<section class="collection-texte" style="max-width:760px;margin:56px auto 8px;padding:0 20px;font-family:var(--f-texte);color:var(--encre);line-height:1.7">
+  <h2 style="font-family:var(--f-titre);font-weight:400;font-size:clamp(26px,3.4vw,36px);line-height:1.15;margin:0 0 14px">La collection Lanternes célestes en détail</h2>
+  <p style="margin:0 0 12px">Pour une fête de nuit au bord de l&#x27;eau, et pour des invités qui aiment être surpris.</p><p style="margin:0 0 12px">Un vrai petit monde en 3D : on allume trois lanternes qui s&#x27;envolent, la grande lanterne s&#x27;élève avec vos prénoms, puis le programme, le lieu et la tenue apparaissent sur des feuilles de papier lumineux au-dessus du lac.</p>
+  <h3 style="font-family:var(--f-titre);font-weight:400;font-size:22px;margin:24px 0 8px">Ce que comprend la collection</h3>
+  <p style="margin:0 0 12px">Le faire-part animé, qui s'ouvre en musique ; le save-the-date ; le site du mariage, avec le programme, le lieu, l'hébergement et les réponses ; le plan de table ; le mur photo et le livre d'or. Chaque invité reçoit son lien sur WhatsApp, ne voit que les cérémonies où il est attendu et répond dans sa langue. Couleurs, textes et photos se changent dans votre espace, et vous ne payez qu'au moment d'envoyer le lien à vos invités.</p>
+  <p style="margin:0"><a href="/faire-part-mariage-anime/" style="color:inherit">Toutes nos invitations pour un faire-part de mariage animé</a> · <a href="/journal/" style="color:inherit">Nos conseils dans le Journal</a> · <a href="/collections/" style="color:inherit">Les cinquante collections</a></p>
+</section>
+<!-- texte:fin -->
+<section class="mood-cta"><a class="bouton plein" href="/creer/?evt=mariage">Créer mon espace avec Lanternes célestes</a></section>
+<footer class="suite-pied"><p class="script">Aïcha <span class="esp">&amp;</span> Hugo</p><p>Merci d’avoir éclairé notre nuit</p>
+<small>Démonstration de la collection Lanternes célestes · couple et lieu fictifs · <a href="/">Maison Vivat</a></small></footer>
+<script src="/_commun/compteur.js" defer></script>
+</body></html>

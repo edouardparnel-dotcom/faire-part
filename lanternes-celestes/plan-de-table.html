@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aïcha &amp; Hugo — Plan de table (démonstration)</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Great+Vibes&family=Raleway:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_commun/suite.css?v=10">
+<link rel="stylesheet" href="../_commun/vivant.css?v=16">
+<link rel="stylesheet" href="../_commun/trames.css?v=55">
+<script src="../_commun/vivant.js?v=25" defer></script>
+<style>
+:root{--fond:#0F1733;--carte:#FBF7EF;--encre:#1A2240;--doux:#5D6380;--or1:#D4A44C;--or2:#F1D79A;--or3:#8C6A24;--accent:#1F2E63;
+  --f-titre:'Cormorant Garamond',serif;--f-script:'Great Vibes',cursive;--f-texte:'Raleway',system-ui,sans-serif;--decor:radial-gradient(ellipse at 50% 0%,rgba(80,90,170,.35),rgba(0,0,0,0) 60%),url('fond-tuile.jpg') center top/640px auto repeat fixed;--couv:var(--carte);--sur-fond:#F1E6CF;}
+
+/* Lanternes du haut de page : la vue change pendant la montée (d'au-dessus en bas, de face, d'en dessous en haut) */
+.couv-scene .lanternes .lsq{position:absolute;bottom:-14%;left:var(--x);width:var(--t);aspect-ratio:195/240;opacity:0;background:url('decor-3d/lanterne-seq.webp') 0 0/4800% 100% no-repeat;
+  filter:drop-shadow(0 0 12px rgba(255,170,60,.7)) brightness(var(--l,1));animation:lanterne var(--d) linear var(--r) infinite,vues var(--d) steps(48,end) var(--r) infinite}
+@keyframes vues{from{background-position-x:0%}to{background-position-x:calc(100% * 48 / 47)}}
+@media (prefers-reduced-motion:reduce){.couv-scene .lanternes .lsq{animation:none;opacity:.8;bottom:auto;top:var(--y,40%);background-position-x:50%}}
+/* Haut de page en plans : ciel → lanternes lointaines → montagnes, forêt et lac → lanternes → sapins et ponton */
+.couv-scene .scene-plan{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;z-index:1;pointer-events:none;animation:scene-zoom 18s ease-out both}
+.couv-scene .lanternes.loin .lsq{filter:drop-shadow(0 0 8px rgba(255,170,60,.6)) brightness(var(--l,1))}
+/* Ordinateur : le lac en plein écran (bande montagnes, lac et ciel), la suite reste en colonne entourée des lanternes 3D */
+@media (min-width:720px){
+  .couv-scene.carte{width:100%;max-width:none;margin:0!important;min-height:100vh!important;box-shadow:none;padding-top:16vh}
+  .couv-scene :is(.scene-fond,.scene-plan){object-position:50% 70%}
+  .couv-scene .noms{font-size:clamp(56px,7vw,96px)}
+}
+</style>
+</head>
+<body data-blocs="cartes" data-titres="grand" data-images="pleine" data-revele="glisse" data-paral="vertical" data-cadre="plein" data-prog="numeros" data-lieu="postale" data-tenue="nuancier" data-compte="chiffres" data-rep="sombre" data-btn="pilule" data-teinte="sombre" data-collection="lanternes-celestes" data-particules="or" data-trame="scene">
+<nav class="suite-nav" aria-label="La collection Lanternes célestes"><a class="suite-marque" href="index.html">✦ Lanternes célestes</a><div><a href="index.html">La collection</a><a href="faire-part.html">Faire-part</a><a href="faire-part.html?f=std">Save-the-date</a><a href="site.html">Site</a><a href="plan-de-table.html" aria-current=page>Plan de table</a><a href="mur-photo.html">Mur photo</a><a href="livre-or.html">Livre d&#x27;or</a></div></nav>
+
+<header class="suite-titre carte"><p class="chapeau">Aïcha &amp; Hugo · 28 · 08 · 2027</p><h1>Trouvez votre place</h1>
+  <label class="recherche"><input id="cherche" type="search" placeholder="Tapez votre nom" autocomplete="off"></label><p class="trouve" id="trouve"></p></header>
+<main class="suite-main"><div class="tables"><article class="table apparait" data-noms="aïssatou d. bruno m. camille r. david k. élise t. fatou n. grégoire l. hélène b."><div class="table-visu"><img src="table-ronde.webp" alt="" loading="lazy"><span>Étoile</span></div>
+    <h3>Table Étoile</h3><ul><li>Aïssatou D.</li><li>Bruno M.</li><li>Camille R.</li><li>David K.</li><li>Élise T.</li><li>Fatou N.</li><li>Grégoire L.</li><li>Hélène B.</li></ul></article><article class="table apparait" data-noms="ibrahim s. jeanne p. kofi a. laura v. mamadou c. nadia f. olivier g. pauline h."><div class="table-visu"><img src="table-ronde.webp" alt="" loading="lazy"><span>Comète</span></div>
+    <h3>Table Comète</h3><ul><li>Ibrahim S.</li><li>Jeanne P.</li><li>Kofi A.</li><li>Laura V.</li><li>Mamadou C.</li><li>Nadia F.</li><li>Olivier G.</li><li>Pauline H.</li></ul></article><article class="table apparait" data-noms="quentin j. rose e. samuel o. thérèse w. ulrich z. valérie q. william y. yasmine x."><div class="table-visu"><img src="table-ronde.webp" alt="" loading="lazy"><span>Aurore</span></div>
+    <h3>Table Aurore</h3><ul><li>Quentin J.</li><li>Rose E.</li><li>Samuel O.</li><li>Thérèse W.</li><li>Ulrich Z.</li><li>Valérie Q.</li><li>William Y.</li><li>Yasmine X.</li></ul></article><article class="table apparait" data-noms="zoé i. adrien u. béatrice m. cyril d. diane a. ernest k. flore b. gaston n."><div class="table-visu"><img src="table-ronde.webp" alt="" loading="lazy"><span>Luciole</span></div>
+    <h3>Table Luciole</h3><ul><li>Zoé I.</li><li>Adrien U.</li><li>Béatrice M.</li><li>Cyril D.</li><li>Diane A.</li><li>Ernest K.</li><li>Flore B.</li><li>Gaston N.</li></ul></article><article class="table apparait" data-noms="inès l. joël t. karima s. louis p. mélanie r. noé c. océane f. pierre g."><div class="table-visu"><img src="table-ronde.webp" alt="" loading="lazy"><span>Lune</span></div>
+    <h3>Table Lune</h3><ul><li>Inès L.</li><li>Joël T.</li><li>Karima S.</li><li>Louis P.</li><li>Mélanie R.</li><li>Noé C.</li><li>Océane F.</li><li>Pierre G.</li></ul></article><article class="table apparait" data-noms="rachel h. simon j. tania o. victor e. awa m. bilal k. chloé d. dimitri a."><div class="table-visu"><img src="table-ronde.webp" alt="" loading="lazy"><span>Bougie</span></div>
+    <h3>Table Bougie</h3><ul><li>Rachel H.</li><li>Simon J.</li><li>Tania O.</li><li>Victor E.</li><li>Awa M.</li><li>Bilal K.</li><li>Chloé D.</li><li>Dimitri A.</li></ul></article></div></main>
+<footer class="suite-pied"><p class="script">Aïcha <span class="esp">&amp;</span> Hugo</p><p>Merci d’avoir éclairé notre nuit</p>
+<small>Démonstration de la collection Lanternes célestes · couple et lieu fictifs · <a href="/">Maison Vivat</a></small></footer>
+<script>
+document.body.dataset.date = '2027-08-28T17:00:00+02:00'; document.body.dataset.evenement = 'Mariage Aïcha & Hugo'; document.body.dataset.ville = 'Talloires';
+document.querySelectorAll('[data-offrir]').forEach(b => b.addEventListener('click', () => { b.outerHTML = '<em class="a-vous">Réservé par vous ✓</em>'; }));
+document.querySelectorAll('[data-demo-cagnotte]').forEach(b => b.addEventListener('click', ev => { ev.preventDefault(); b.textContent = 'Démonstration : ouvre la cagnotte des mariés'; }));
+if (location.search.includes('long')) document.querySelectorAll('.suite-couv').forEach(x => x.style.minHeight = '1000px');
+const io = new IntersectionObserver(es => es.forEach(x => x.isIntersecting && x.target.classList.add('vu')), { threshold: .12 });
+document.querySelectorAll('.apparait').forEach(el => { io.observe(el); if (el.getBoundingClientRect().top < innerHeight) el.classList.add('vu'); });
+if (window.j) { const cible = new Date(document.body.dataset.date); const tic = () => { const r = Math.max(0, new Date(document.body.dataset.date) - Date.now()); j.textContent = Math.floor(r / 864e5); h.textContent = Math.floor(r / 36e5) % 24; m.textContent = Math.floor(r / 6e4) % 60; }; tic(); setInterval(tic, 30000);
+  const z = x => x.toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z'; agenda.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(document.body.dataset.evenement) + '&dates=' + z(cible) + '/' + z(new Date(+cible + 432e5)); agenda.target = '_blank'; }
+</script>
+<script type="module" src="../_commun/perso.js?v=21"></script>
+<script src="/_commun/compteur.js" defer></script>
+</body>
+</html>
+<script>
+const champ = document.getElementById('cherche'), trouve = document.getElementById('trouve');
+champ.addEventListener('input', () => {
+  const v = champ.value.trim().toLowerCase(); let premier = null;
+  document.querySelectorAll('.table').forEach(t => { const ok = v.length > 1 && t.dataset.noms.includes(v); t.classList.toggle('eclairee', ok); t.classList.toggle('attenuee', v.length > 1 && !ok); if (ok && !premier) premier = t; });
+  trouve.textContent = premier ? 'Vous êtes à la ' + premier.querySelector('h3').textContent.toLowerCase() + '.' : (v.length > 1 ? 'Aucun invité à ce nom pour l\'instant.' : '');
+  if (premier) premier.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+</script>
