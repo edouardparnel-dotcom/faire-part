@@ -765,6 +765,21 @@
 "nom": "Orangerie"
 },
 {
+"src": "../chateau/lieu.webp",
+"cat": "Lieux",
+"nom": "Château"
+},
+{
+"src": "../chateau/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "Château"
+},
+{
+"src": "../chateau/photo.jpg",
+"cat": "Ambiances",
+"nom": "Château"
+},
+{
 "src": "../lanternes-celestes/lieu.webp",
 "cat": "Lieux",
 "nom": "Lanternes célestes"

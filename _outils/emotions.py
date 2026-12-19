@@ -55,6 +55,7 @@ EMOTIONS = {
     'porcelaine': "La fraîcheur d'un jardin au printemps, le tintement d'une tasse fine. Un mariage gracieux et joyeux, pour ceux qui aiment les belles choses et les belles histoires.",
     'soie': "Un trait d'encre, une fleur de glycine, et tout un monde de tendresse. Un mariage poétique et intime, pour deux âmes qui se sont trouvées dans les détails.",
     'monogramme': "Deux initiales qui se mêlent pour n'en faire qu'une. Un mariage de conte, au château, où l'on a l'impression de vivre dans un livre d'images.",
+    'chateau': "Le soleil se couche sur le parc, la grille s'ouvre. Vos invités cherchent trois clés dorées entre les ifs et les parterres, puis le coffret du bassin s'ouvre et les jets d'eau s'éveillent sur vos prénoms.",
     'lanternes-celestes': "Le lac est calme, le ciel se remplit de lumières. Vos invités allument eux-mêmes trois lanternes, les regardent s'envoler, puis la grande lanterne s'élève avec vos prénoms.",
     'lanternes': "L'heure bleue, le silence du lac, puis des dizaines de petites lumières qui s'élèvent ensemble. Un vœu partagé par tous ceux que vous aimez, au-dessus de l'eau.",
     'boheme': "Les pieds dans l'herbe, les cheveux au vent, la lumière dorée de fin d'été. Un mariage libre et joyeux, qui ressemble à un long dimanche entre amis.",
