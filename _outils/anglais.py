@@ -44,6 +44,7 @@ COLLECTIONS_EN = {
     'bindalli': ('Bindallı', 'Bindallı · henna night', 'Burgundy velvet envelope embroidered with gold and pearls, red ribbon with gold tassels; red veil, henna and candles'),
     'huipil': ('Huipil', 'Huipil · lazo and arras', 'White cotton envelope embroidered with flowers, tied with a pearl lazo; hacienda courtyard and bougainvillea'),
     'keswa': ('Keswa', 'Keswa · fouta and blouza', 'Ivory satin envelope embroidered with gold thread, teal wax seal; white terrace facing the sea'),
+    'citadelle-3d': ('Citadelle in 3D', 'Worlds · in 3D', 'A fortress in 3D by moonlight: the drawbridge lowers, find three wax seals in the torch-lit courtyard, a velvet banner unrolls on your embroidered names, then the invitation on a scroll, a stained-glass window and a great book'),
     'citadelle': ('Citadelle', 'Worlds · medieval fantasy', 'Parchment envelope with a burgundy border, heraldic dragon wax seal; a castle in the mist, banners and wrought iron chandeliers'),
     'nocturne': ('Nocturne', 'Worlds · romantic gothic', 'Plum velvet envelope with gold lace, black wax seal with a rose; a candlelit gothic chapel under the moon'),
     'adinkra': ('Adinkra', 'Adinkra · Akan symbols', 'Ivory envelope with a heart seal, Akoma and Nkonsonkonson symbols printed as if stamped by hand, flame trees'),

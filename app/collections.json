@@ -306,6 +306,12 @@
   "img": "../celeste/apercus/vignette.webp"
  },
  {
+  "slug": "citadelle-3d",
+  "nom": "Citadelle en 3D",
+  "culture": "Univers · en 3D",
+  "img": "../citadelle-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "citadelle",
   "nom": "Citadelle",
   "culture": "Univers · fantasy médiévale",

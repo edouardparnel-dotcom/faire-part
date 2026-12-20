@@ -570,6 +570,21 @@
 "nom": "Keswa"
 },
 {
+"src": "../citadelle-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "Citadelle en 3D"
+},
+{
+"src": "../citadelle-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "Citadelle en 3D"
+},
+{
+"src": "../citadelle-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "Citadelle en 3D"
+},
+{
 "src": "../citadelle/lieu.webp",
 "cat": "Lieux",
 "nom": "Citadelle"
