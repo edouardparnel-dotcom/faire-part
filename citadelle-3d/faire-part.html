@@ -567,7 +567,7 @@ function majChaines() {
 }
 
 // ---------- Les sceaux de cire bordeaux à retrouver (au puits, près des tonneaux, sur la table du banquet)
-const PERLES_POS = [[-12.6, 16.4], [21.5, 27.5], [-19.5, -10.5]], DEPART = [3, 34], ROCS = [];
+const PERLES_POS = [[-12.6, 16.4], [21.5, 27.5], [-18.7, -11]], DEPART = [3, 34], ROCS = [];
 const geoSceau = (() => { const s = new THREE.Shape(); const n = 22;
   for (let i = 0; i <= n; i++) { const a = i / n * Math.PI * 2, r = .2 * (1 + Math.sin(i * 7.3) * .07 + (i % 3 ? 0 : .05)); if (i) s.lineTo(Math.cos(a) * r, Math.sin(a) * r); else s.moveTo(Math.cos(a) * r, Math.sin(a) * r); }
   const g = new THREE.ExtrudeGeometry(s, { depth: .07, bevelEnabled: true, bevelThickness: .03, bevelSize: .025, bevelSegments: 3 }); g.translate(0, 0, -.035); return g; })();
@@ -669,7 +669,7 @@ const matBanniere = new THREE.MeshStandardMaterial({ map: texBanniere, roughness
 { const c = toile(256, 768, (x, W, H) => { x.fillStyle = '#fff'; x.fillRect(0, 0, W, H - 92); x.beginPath(); x.moveTo(0, H - 92); x.lineTo(W, H - 92); x.lineTo(W, H); x.lineTo(W / 2, H - 82); x.lineTo(0, H); x.fill(); });
   c.wrapS = c.wrapT = THREE.ClampToEdgeWrapping; matBanniere.alphaMap = c; }
 matBanniere.onBeforeCompile = sh => { sh.uniforms.uTemps = U.uTemps;
-  sh.vertexShader = 'uniform float uTemps;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n float ond = clamp(-position.y / 6.0, 0.0, 1.3); transformed.z += sin(uTemps * 1.7 + uv.y * 5.0 + position.x * 2.0) * .18 * ond + sin(uTemps * 2.9 + uv.y * 9.0) * .05 * ond;'); };
+  sh.vertexShader = 'uniform float uTemps;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n float ond = clamp(-position.y / 6.0, 0.0, 1.3); transformed.z += (.5 + .5 * sin(uTemps * 1.7 + uv.y * 5.0 + position.x * 2.0)) * .2 * ond + (.5 + .5 * sin(uTemps * 2.9 + uv.y * 9.0)) * .05 * ond + .03;'); };
 const BANNIERES = [];
 const banniere = (x, y, z, w, h, ry = 0) => { const g = new THREE.PlaneGeometry(w, h, 6, 18); g.translate(0, -h / 2, 0); const m = new THREE.Mesh(g, matBanniere); m.position.set(x, y, z); m.rotation.y = ry; m.castShadow = true; scene.add(m);
   const t = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, w + .4, 8).rotateZ(Math.PI / 2), matBois); t.position.z = .02; m.add(t); BANNIERES.push(m); return m; };
@@ -1124,7 +1124,7 @@ function jouer() {
   const perles = PERLES_POS.map(([x, z], i) => {
     const m = cle();
     const h = new THREE.Sprite(new THREE.SpriteMaterial({ map: tache, color: '#ffc27a', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, opacity: .05 }));
-    h.scale.setScalar(1.5); m.add(h); Object.assign(m.userData, { i, y: hauteur(x, z) + .95 }); m.position.set(x, m.userData.y, z); scene.add(m); return m; });
+    h.scale.setScalar(1.5); m.add(h); Object.assign(m.userData, { i, y: hauteur(x, z) + (i === 2 ? 1.5 : .95) }); m.position.set(x, m.userData.y, z); scene.add(m); return m; });
   cibles.push(...perles);
   // Le poisson doré qui montre le chemin
   const guide = new THREE.InstancedMesh(geoPoisson(), matPoisson, 1); guide.setColorAt(0, new THREE.Color('#ffffff')); guide.frustumCulled = false; scene.add(guide);
