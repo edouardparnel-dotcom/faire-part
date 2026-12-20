@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Fond marin : faire-part de mariage en 3D (démonstration) · Maison Vivat</title>
+<title>Fond marin · faire-part de mariage en 3D · Maison Vivat</title>
 <meta name="description" content="Fond marin, le faire-part de mariage en 3D de Maison Vivat : vos invités plongent, trouvent trois perles, ouvrent un coquillage gravé à vos prénoms, puis découvrent l'invitation le long du récif.">
 <link rel="canonical" href="https://maisonvivat.com/fond-marin/faire-part.html">
 <meta property="og:title" content="Fond marin · faire-part de mariage en 3D">
@@ -24,7 +24,8 @@ body.capture #rejouer,body.capture #consigne,body.capture #hud,body.capture #fle
 #hud.vue{opacity:1}
 #hud i{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(232,246,251,.8);transition:all .5s}
 #hud i.pris{border-color:#fff;background:radial-gradient(circle at 35% 35%,#fff,#efe4da 55%,#bfae9e);box-shadow:0 0 12px #fff}
-#fleche{position:fixed;left:0;top:0;width:62px;height:62px;margin:-31px 0 0 -31px;display:none;cursor:pointer;color:#ffe08a;font:30px/58px system-ui,sans-serif;text-align:center;border-radius:50%;border:2px solid rgba(255,224,138,.85);background:radial-gradient(circle,rgba(255,200,60,.35),rgba(6,40,63,.35));text-shadow:0 0 10px rgba(255,200,60,.9);touch-action:none;-webkit-tap-highlight-color:transparent;animation:pouls 1.6s ease-in-out infinite}
+#fleche{position:fixed;left:0;top:0;width:62px;height:62px;margin:-31px 0 0 -31px;display:none;cursor:pointer;color:#ffe08a;font:30px/58px system-ui,sans-serif;text-align:center;border-radius:50%;border:2px solid rgba(255,224,138,.85);background:radial-gradient(circle,rgba(255,200,60,.35),rgba(6,40,63,.35));text-shadow:0 0 10px rgba(255,200,60,.9);touch-action:none;-webkit-tap-highlight-color:transparent;animation:pouls 1.1s ease-in-out infinite,clignote 1.1s ease-in-out infinite}
+@keyframes clignote{50%{opacity:.25}}
 @keyframes pouls{50%{box-shadow:0 0 0 10px rgba(255,224,138,0)}0%{box-shadow:0 0 0 0 rgba(255,224,138,.5)}}
 #passer{position:fixed;left:14px;top:14px;font:13px 'Karla',system-ui,sans-serif;color:#e8f6fb;background:rgba(6,40,63,.45);border:1px solid rgba(232,246,251,.4);border-radius:20px;padding:7px 14px;display:none;cursor:pointer}
 body.capture #passer{display:none}
@@ -60,7 +61,6 @@ body.capture .mv-desc-btn{display:none}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/utils/BufferGeometryUtils.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/EffectComposer.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/RenderPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/UnrealBloomPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/OutputPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/BokehPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/ShaderPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/Pass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/MaskPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/shaders/OutputShader.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/shaders/CopyShader.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/shaders/BokehShader.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/shaders/LuminosityHighPassShader.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/geometries/ParametricGeometry.js">
 <link rel="preload" as="image" href="textures-web/sable_diff.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="textures-web/sable_nor.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="textures-web/sable_rough.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="textures-web/roche_diff.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="textures-web/roche_nor.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="textures-web/roche_rough.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="textures-web/corail_diff.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="textures-web/corail_nor.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="textures-web/corail_rough.jpg" crossorigin="anonymous">
-<!-- seo:debut --><meta name="description" content="Pour un mariage au bord de l&#x27;océan, et pour des invités qui aiment être surpris. Démonstration de la collection Fond marin."><meta property="og:description" content="Pour un mariage au bord de l&#x27;océan, et pour des invités qui aiment être surpris. Démonstration de la collection Fond marin."><!-- seo:fin -->
 </head><body>
 <div id="chargement"><span class="rai"></span><span class="rai"></span><span class="rai"></span>
 <span class="bul" style="left:22%;animation-duration:6s"></span><span class="bul" style="left:41%;animation-delay:-2s;width:5px;height:5px"></span><span class="bul" style="left:63%;animation-delay:-4s"></span><span class="bul" style="left:78%;animation-delay:-1s;width:6px;height:6px;animation-duration:7s"></span>
@@ -704,7 +704,7 @@ function placerBanc(b, centre, dir, ecart, t) {
 // ---------- La gravure (polices du faire-part). 1 unité de coquille = 661 px ; haut du canevas = bord de la coquille
 async function graver() {
   await policesPretes;
-  await Promise.all([`230px ${P.F.script}`, `80px ${P.F.titre}`, `30px ${P.F.texte}`].map(f => document.fonts.load(f, P.a + P.b + 'MARIAGE&·0123456789')));
+  await Promise.all([`230px ${P.F.script}`, `80px ${P.F.titre}`, `30px ${P.F.texte}`].map(f => document.fonts.load(f, P.a + P.b + 'MARIAGE&·0123456789').catch(() => null)));
   await document.fonts.ready;
   const W = 2048, H = 1024, C = P.C;
   // dessin(x, couleurDuTexte) : écrit les lignes d'une valve ; retourne=true pour la valve du bas (lue depuis le bord)
@@ -927,8 +927,8 @@ function jouer() {
     if (D.i === -1) { D.actif = false; orbite.yaw = orbite.pitch = orbite.y = orbite.p = 0; depart = { pos: camera.position.clone(), quat: camera.quaternion.clone() }; ouvertA = performance.now() - 6000; rejouer.style.display = 'block'; return; }
     actionsEl.innerHTML = ACTIONS[D.i] || ''; actionsEl.classList.toggle('vue', !!ACTIONS[D.i]);
     actionsEl.querySelectorAll('[data-r]').forEach(b => b.onclick = () => dire('Démonstration : la réponse arrive directement dans l’espace des mariés', 4500));
-    if (D.i === 3 && !surprise.eclate) dire('Une surprise · touchez la bulle');
-    if (D.i === 0 && !D.astuce) { D.astuce = true; dire('Glissez vers le haut ou touchez « Suivant »', 3500); }
+    if (D.i === 3 && !surprise.eclate) dire('Touchez la bulle');
+    if (D.i === 0 && !D.astuce) { D.astuce = true; dire('Touchez « Suivant »', 3500); }
   }
   const suivant = () => { if (!ouvertA) return; aller(D.i < 5 ? D.i + 1 : -1); };
   const precedent = () => { if (D.actif && D.i >= 0) aller(D.i - 1); };
@@ -951,7 +951,7 @@ function jouer() {
   const allerVers = (p, marge) => { J.cible = { x: p.x, z: p.z, marge }; };
   function prendre(p) {
     if (p.userData.prise) return; p.userData.prise = performance.now(); prises++; majHud();
-    dire(prises < 3 ? `Perle ${prises} sur 3 : le poisson doré vous attend` : 'Les trois perles brillent : le coquillage s’éclaire. Touchez la flèche pour le rejoindre', prises < 3 ? 3200 : 0);
+    dire(prises < 3 ? `Perle ${prises} sur 3 ✓` : 'Touchez la flèche', prises < 3 ? 3200 : 0);
   }
   function ouvrir() { $('passer').style.display = 'none'; J.ouvrirEnArrivant = false; ouvertA = performance.now(); depart = { pos: camera.position.clone(), quat: camera.quaternion.clone() }; dire(''); fleche.style.display = 'none'; hud.classList.remove('vue'); }
   function toucher(x, y) {
@@ -962,7 +962,7 @@ function jouer() {
       if (v.z < 1 && Math.hypot((v.x + 1) / 2 * innerWidth - x, (1 - v.y) / 2 * innerHeight - y) < 70) { if (Math.hypot(p.position.x - J.pos.x, p.position.z - J.pos.z) < 6) prendre(p); else allerVers(p.position, .6); return; } }
     { const v = new THREE.Vector3(0, .8, 0).project(camera);
       if (v.z < 1 && Math.hypot((v.x + 1) / 2 * innerWidth - x, (1 - v.y) / 2 * innerHeight - y) < innerWidth * .28) {
-        if (prises < 3) { const n = 3 - prises; dire(`Il manque encore ${n} perle${n > 1 ? 's' : ''} pour ouvrir le coquillage`, 3000); }
+        if (prises < 3) { const n = 3 - prises; dire(`Encore ${n} · Touchez la flèche`, 3000); }
         else if (Math.hypot(J.pos.x, J.pos.z) < 9) ouvrir(); else allerVers(coquille.position, 5.5);
         return; } }
     const h = ray.intersectObjects(cibles, true)[0]; if (!h) return;
@@ -970,7 +970,7 @@ function jouer() {
     const dist = Math.hypot(J.pos.x, J.pos.z);
     if (o && perles.includes(o)) { if (o.position.distanceTo(J.pos) < 8) prendre(o); else allerVers(o.position, 1); return; }
     if (o === coquille) {
-      if (prises < 3) { const n = 3 - prises; dire(`Il manque encore ${n} perle${n > 1 ? 's' : ''} pour ouvrir le coquillage`, 3000); }
+      if (prises < 3) { const n = 3 - prises; dire(`Encore ${n} · Touchez la flèche`, 3000); }
       else if (dist < 9) ouvrir(); else allerVers(coquille.position, 5);
       return;
     }
@@ -1021,7 +1021,7 @@ function jouer() {
       // Nage vers le point touché, la vue se tourne doucement dans le sens de la nage
       if (J.cible) {
         const dx = J.cible.x - J.pos.x, dz = J.cible.z - J.pos.z, l = Math.hypot(dx, dz), d = l - J.cible.marge;
-        if (d < .25) { J.cible = null; if (prises === 3 && Math.hypot(J.pos.x, J.pos.z) < 9) dire('Touchez le coquillage pour l’ouvrir'); }
+        if (d < .25) { J.cible = null; if (prises === 3 && Math.hypot(J.pos.x, J.pos.z) < 9) dire('Touchez le coquillage'); }
         else { const v = Math.min(3.6, d * 1.4 + .5) * dt; J.pos.x += dx / l * v; J.pos.z += dz / l * v; bouge = true;
           if (!(appui && appui.glisse)) J.yaw += ecartAngle(Math.atan2(-dx, -dz), J.yaw) * Math.min(1, dt * 2.2); }
       }
@@ -1037,8 +1037,8 @@ function jouer() {
       else {
         camera.position.copy(J.pos); camera.position.y += Math.sin(ta * .7) * .05; camera.rotation.set(J.pitch, J.yaw, 0);
         hud.classList.add('vue'); $('passer').style.display = 'block';
-        if (conseil === 0 && prises === 0) { conseil = 1; dire('Touchez la flèche dorée pour nager vers la perle · Glissez le doigt pour regarder'); }
-        if (conseil === 1 && (bouge || ta > 12)) { conseil = 2; dire('Suivez le poisson doré, ou touchez la flèche : elle vous emmène', 5000); }
+        if (conseil === 0 && prises === 0) { conseil = 1; dire('Touchez la flèche pour avancer'); }
+        if (conseil === 1 && (bouge || ta > 12)) { conseil = 2; dire('Touchez la flèche', 3000); }
       }
       // Perles : on les ramasse en passant tout près
       for (const p of perles) {
@@ -1082,7 +1082,7 @@ function jouer() {
       camera.position.lerpVectors(depart.pos, posF, u); camera.quaternion.slerpQuaternions(depart.quat, qFin, u);
       animer(t, ta, true);
       bokeh.uniforms.focus.value = camera.position.distanceTo(viseFin); bokeh.uniforms.aperture.value = .0018;
-      if (e > 4.5 && e < 4.6) dire('Glissez le doigt pour admirer', 3500);
+      if (e > 4.5 && e < 4.6) dire('');
       if (e > 5) rejouer.style.display = 'block';
       if (e > 5.4 && !D.vu) { D.vu = true; majSuite(); }
       }
@@ -1100,43 +1100,4 @@ function jouer() {
   }
   recommencer(); boucle();
 }
-</script><script src="/_commun/compteur.js" defer></script>
-<!-- desc:debut -->
-<style>
-html,body{overflow-x:clip}
-.mv-desc-btn{position:fixed;z-index:60;bottom:calc(14px + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;
- border:1px solid rgba(185,138,62,.7);background:rgba(255,252,246,.88);backdrop-filter:blur(4px);color:#7E5A1F;
- font:italic 600 20px/1 Georgia,serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18);
- opacity:0;animation:mvDescIn .6s 3s forwards}
-@keyframes mvDescIn{to{opacity:1}}
-.mv-desc{position:fixed;z-index:70;left:50%;bottom:calc(72px + env(safe-area-inset-bottom));transform:translateX(-50%);
- width:min(560px,calc(100vw - 28px));max-height:70vh;overflow:auto;background:#FFFBF3;color:#2B2620;border:1px solid rgba(185,138,62,.5);
- border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.28);padding:22px 22px 18px;font:15px/1.65 system-ui,sans-serif}
-.mv-desc[hidden]{display:none}
-.mv-desc h2{font:500 22px/1.25 Georgia,serif;margin:0 30px 10px 0}
-.mv-desc h3{font:600 12px/1 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8C6E36;margin:16px 0 6px}
-.mv-desc p{margin:0 0 10px}
-.mv-desc a{color:#7E5A1F}
-.mv-desc .mv-fermer{position:absolute;top:10px;right:12px;border:0;background:none;font-size:22px;cursor:pointer;color:#7E5A1F}
-</style>
-<button class="mv-desc-btn" type="button" aria-label="Description" aria-controls="mv-desc" aria-expanded="false" style="right:calc(14px + env(safe-area-inset-right))">i</button>
-<aside class="mv-desc" id="mv-desc" hidden aria-label="Description">
-  <button class="mv-fermer" type="button" aria-label="Fermer">×</button>
-  <h2>Fond marin : faire-part de mariage en 3D</h2>
-  <p>Pour un mariage au bord de l&#x27;océan, et pour des invités qui aiment être surpris.</p><p>Un vrai petit monde en 3D : on nage jusqu&#x27;à trois perles, on ouvre un coquillage gravé à vos prénoms, puis le programme, le lieu et la tenue apparaissent sur des cartes de nacre le long du récif.</p>
-  <h3>Ce que comprend l'invitation</h3>
-  <p>Le faire-part animé, qui s&#x27;ouvre en musique ; le save-the-date ; le site du mariage, avec le programme, le lieu, l&#x27;hébergement et les réponses ; le plan de table ; le mur photo et le livre d&#x27;or. Chaque invité reçoit son lien sur WhatsApp, ne voit que les cérémonies où il est attendu et répond dans sa langue. Vous ne payez qu&#x27;au moment d&#x27;envoyer le lien.</p>
-  <p><a href="index.html">La collection Fond marin</a> · <a href="/faire-part-mariage-anime">Toutes nos invitations pour un faire-part de mariage animé</a> · <a href="/creer/?evt=mariage">Créer mon espace</a></p>
-  <p style="font-size:13px;color:#7A6A5C">Démonstration : couple, prénoms et lieux fictifs.</p>
-</aside>
-<script>
-  (() => { const b = document.querySelector(".mv-desc-btn"), p = document.getElementById("mv-desc");
-    // Vraie invitation d'un couple (?e=) : pas de description de démonstration
-    if (new URLSearchParams(location.search).has("e")) { b.remove(); p.remove(); return; }
-    const ouvrir = o => { p.hidden = !o; b.setAttribute("aria-expanded", o); };
-    b.addEventListener("click", () => ouvrir(p.hidden));
-    p.querySelector(".mv-fermer").addEventListener("click", () => ouvrir(false));
-    addEventListener("keydown", ev => { if (ev.key === "Escape") ouvrir(false); }); })();
-</script>
-<!-- desc:fin -->
-</body></html>
+</script></body></html>
