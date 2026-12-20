@@ -649,7 +649,11 @@ function torche(x, y, z, dx, dz) {   // support de fer, manche de bois, flamme ;
   B(.12, .5, .12, matFer, x, y - .35, z);
   poserGeo(cylM(.035, .05, .7, 8, 1).rotateX(dz * .35).rotateZ(-dx * .35), matBois, x + dx * .12, y - .1, z + dz * .12);
   poserGeo(new THREE.LatheGeometry([[.03, 0], [.11, .12], [.13, .22], [.1, .22]].map(([r, yy]) => new THREE.Vector2(r, yy)), 10), matFer, x + dx * .3, y + .5, z + dz * .3);
-  FEUX.push({ s: flamme(x + dx * .3, y + .85, z + dz * .3, .9), ph: entre(0, 6.28) });
+  const f = flamme(x + dx * .3, y + .85, z + dz * .3, .9); FEUX.push({ s: f, ph: entre(0, 6.28) });
+  // La lueur sur la pierre est posée à plat contre le mur (un halo face à la caméra traversait le mur et paraissait coupé net)
+  const h = f.children[0]; h.scale.set(1.3, 1.3, 1); h.material.opacity = .16;
+  const lueur = new THREE.Mesh(new THREE.PlaneGeometry(5.8, 3.6), new THREE.MeshBasicMaterial({ map: tache, color: '#ff8a30', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .26 }));
+  lueur.position.set(x + dx * .03, y + .8, z + dz * .03); lueur.rotation.y = Math.atan2(dx, dz); lueur.renderOrder = 1; scene.add(lueur);
 }
 function flamme(x, y, z, t) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: texFlamme, color: '#ffb060', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
   s.position.set(x, y, z); s.scale.set(t * .55, t, 1); s.userData.t = t; scene.add(s);
