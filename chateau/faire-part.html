@@ -66,6 +66,8 @@ body.capture .mv-desc-btn{display:none}
 #selfie .bt{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 #selfie button,#selfie a{font:500 13px 'Karla',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:#e8f6fb;background:rgba(255,255,255,.08);border:1px solid rgba(232,246,251,.7);border-radius:24px;padding:11px 20px;cursor:pointer}
 #selfie .plein{background:#FFE08A;color:#2a2410;border-color:#FFE08A}
+#selfie input[type=text]{font:500 17px 'Karla',system-ui,sans-serif;padding:12px 16px;border-radius:24px;border:1px solid rgba(232,246,251,.7);background:rgba(255,255,255,.1);color:#fff;text-align:center;width:min(280px,80vw);outline:none}
+#selfie input.manque{border-color:#ff8a7a;box-shadow:0 0 0 3px rgba(255,138,122,.35)}
 #selfie p{margin:0;font:400 12px 'Karla',system-ui,sans-serif;color:rgba(232,246,251,.7);text-align:center}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
@@ -1053,7 +1055,9 @@ function jouer() {
     const camera = Object.assign(document.createElement('input'), { type: 'file', accept: 'image/*' }); camera.setAttribute('capture', 'user'); camera.style.display = 'none'; document.body.appendChild(camera);   // l'appareil photo avant, directement
     const fen = document.createElement('div'); fen.id = 'selfie'; document.body.appendChild(fen);
     
-    const proposer = () => { fen.innerHTML = '<p style="font-size:15px;color:#e8f6fb">Votre photo souvenir, dans le cadre du mariage</p><div class="bt"><button class="plein" data-cam>📸 Prendre une photo</button><button class="plein" data-gal>Galerie</button><button data-f>Non merci</button></div><p>Votre photo reste sur votre téléphone : rien n’est envoyé.</p>'; fen.classList.add('vue'); };
+    let nom = '';
+    const prenomOk = () => { const c = document.getElementById('selfie-nom'); if (c) nom = c.value.trim(); if (nom) return true; if (c) { c.classList.add('manque'); c.focus(); } return false; };
+    const proposer = () => { fen.innerHTML = '<p style="font-size:15px;color:#e8f6fb">Votre photo souvenir, dans le cadre du mariage</p><input id="selfie-nom" type="text" placeholder="Votre prénom" maxlength="22" autocomplete="given-name" value="' + nom.replace(/"/g, '') + '"><div class="bt"><button class="plein" data-cam>📸 Prendre une photo</button><button class="plein" data-gal>Galerie</button><button data-f>Non merci</button></div><p>Votre photo reste sur votre téléphone : rien n’est envoyé.</p>'; fen.classList.add('vue'); };
     actionsEl.addEventListener('click', e => { if (e.target.closest('[data-selfie],[data-r="1"]')) setTimeout(proposer, e.target.closest('[data-r]') ? 1600 : 0); });
     // l'appareil photo, directement dans la page (vue en miroir, bouton pour déclencher) ; sinon le sélecteur du téléphone
     const arreter = () => { if (fen.flux) { fen.flux.getTracks().forEach(t => t.stop()); fen.flux = null; } };
@@ -1073,7 +1077,7 @@ function jouer() {
       x.strokeStyle = C.or1; x.lineWidth = 3; x.strokeRect(fx - 16, fy - 16, fw + 32, fh + 32);
       x.strokeStyle = C.encre; x.lineWidth = 1.2; x.strokeRect(fx - 26, fy - 26, fw + 52, fh + 52);
       x.textAlign = 'center'; x.textBaseline = 'middle';
-      const pastille = 'J’Y SERAI'; x.font = `600 32px ${F.texte}`; x.letterSpacing = '6px';
+      const pastille = (nom ? nom + ' y sera' : 'J’y serai').toUpperCase(); x.font = `600 32px ${F.texte}`; x.letterSpacing = '6px';
       const pw = x.measureText(pastille).width + 84, py = fy + fh - 54;
       x.fillStyle = C.or1; x.beginPath(); x.roundRect(W / 2 - pw / 2, py - 34, pw, 68, 34); x.fill();
       x.fillStyle = '#fff'; x.fillText(pastille, W / 2 + 3, py + 2, pw);
@@ -1090,7 +1094,8 @@ function jouer() {
     };
     entree.onchange = () => charger(entree); camera.onchange = () => charger(camera);
     const clic = async e => {
-                if (e.target.closest('[data-cam]')) {   // dans un cadre (aperçu, appli) ou sans caméra web : l'appareil photo du téléphone, tout de suite (sinon iPhone ignore le clic)
+                if (e.target.closest('[data-cam],[data-gal]') && !prenomOk()) return;   // le prénom d'abord : il s'écrit sur le cadre
+        if (e.target.closest('[data-cam]')) {   // dans un cadre (aperçu, appli) ou sans caméra web : l'appareil photo du téléphone, tout de suite (sinon iPhone ignore le clic)
           if (window.self !== window.top || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { camera.value = ''; camera.click(); return; }
           ouvrirCamera(); return; }
         if (e.target.closest('[data-cap]')) { camera.value = ''; camera.click(); return; }
