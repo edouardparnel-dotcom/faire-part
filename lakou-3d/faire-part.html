@@ -1515,7 +1515,7 @@ function jouer() {
       animer(t, ta, true);
       if (prises === 3) { halo.material.opacity = .16 + Math.sin(ta * 2.4) * .07; lueur.intensity = .5 + Math.sin(ta * 2.4) * .2; }
       // Flèche au bord de l'écran quand l'objectif est hors champ
-      const obj = objectif(), v = obj.clone().project(camera);
+      const obj = prises === 3 && !J.cible && Math.hypot(J.pos.x, J.pos.z) < 9 ? new THREE.Vector3(0, 1.75, .1) : objectif(), v = obj.clone().project(camera);   // devant la case : la flèche montre la porte
       if (ta <= 3.2) fleche.style.display = 'none';
       else if (v.z > 1 || Math.abs(v.x) > .8 || Math.abs(v.y) > .8) {
         let x = v.x, y = v.y; if (v.z > 1) { x = -x; y = -y; } const a = Math.atan2(y, x);
