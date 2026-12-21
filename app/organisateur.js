@@ -10,6 +10,19 @@ import { LANGUES, dateLangue } from './langues.js?v=14';
 import { STYLES, appliquerRetouche } from './retouche.js?v=2';
 import { lireCSV, invitesDepuisCSV, telephone, telechargerCSV, personnes, declineTout, prenom, MESSAGES, remplir, planningType, POSTES, METIERS, STATUTS, euros, LIENS, DISTANCE, infractions, MESSAGES_LANGUES, proposerPlacement } from './espace.js?v=4';
 
+// Idées de surprise : les couples ne savent pas quelle image choisir ; des exemples concrets pour se projeter (Parnel, 21/12)
+const IDEES_SURPRISE = `<details class="idees-surprise"><summary>Des idées de surprise</summary><ul>${[
+  ['Vous deux enfants', 'Deux photos d’enfance côte à côte : vos invités cherchent qui est qui.'],
+  ['Votre toute première photo ensemble', 'Même floue, même ancienne : c’est elle qui fait sourire.'],
+  ['La demande en mariage', 'La photo prise juste après le « oui », ou le lieu où c’est arrivé.'],
+  ['Le lieu de votre rencontre', 'Le café, la fac, la plage, la soirée : là où tout a commencé.'],
+  ['Vos parents le jour de leur mariage', 'Une photo de famille d’hier, qui répond à la vôtre aujourd’hui.'],
+  ['Votre compagnon à quatre pattes', 'Le chien ou le chat de la maison, avec un nœud papillon : le témoin le plus fidèle.'],
+  ['Un mot écrit à la main', 'Photographiez une carte : « Merci d’être dans notre vie ».'],
+  ['La destination du voyage de noces', 'Une image du lieu où vous partirez juste après.'],
+  ['Une nouvelle à annoncer', 'Une maison, un projet, une arrivée : à vous de voir ce que vous voulez partager.']
+].map(([t, d]) => `<li><b>${t}</b><span>${d}</span></li>`).join('')}</ul></details>`;
+
 if (LOCAL) bandeau('Mode local · émulateurs Firebase, données de test');
 const vue = $('#vue'), Q = new URLSearchParams(location.search);
 const TYPES = { mariage: 'Mariage', anniversaire: 'Anniversaire', bapteme: 'Baptême', gender: 'Gender reveal', naissance: 'Naissance' };
@@ -352,10 +365,10 @@ const VUES = {
           <div class="cadrage"><span class="app-note">Cadrage de la photo : déplacez-la pour bien centrer les visages.</span>
             <label>Gauche ↔ droite<input type="range" min="0" max="100" step="1" data-cadrage="x" value="${+(P.photoPos?.x ?? 50)}"></label>
             <label>Haut ↕ bas<input type="range" min="0" max="100" step="1" data-cadrage="y" value="${+(P.photoPos?.y ?? 50)}"></label></div>
-          <div class="photos-plus">${[['photoSurprise', 'Photo à gratter', 'Révélée quand vos invités grattent le médaillon « Une surprise » : une autre photo de vous, un lieu, un souvenir.'],
+          <div class="photos-plus">${[['photoSurprise', 'Photo à gratter', 'Révélée quand vos invités touchent « Une surprise ». Besoin d’une idée ? Voyez les exemples juste en dessous.'],
             ['photoGalerie', 'Photo de la galerie', 'La grande photo de la mosaïque, à côté du lieu et de la table.'],
             ['photoTenue', 'Image de la tenue', "Remplace l'illustration des invités en tenue : vos tissus, une inspiration, une photo de vos tenues."]]
-            .map(([k, lib, aide]) => `<label>${lib}<input type="file" data-photo-perso="${k}" accept="image/*"><small class="aide">${P[k] ? 'Votre photo est en place.' : aide}</small>${P[k] ? `<img class="vignette-perso" src="${esc(P[k])}" alt="">` : ''}</label>`).join('')}</div></fieldset>
+            .map(([k, lib, aide]) => `<label>${lib}<input type="file" data-photo-perso="${k}" accept="image/*"><small class="aide">${P[k] ? 'Votre photo est en place.' : aide}</small>${P[k] ? `<img class="vignette-perso" src="${esc(P[k])}" alt="">` : ''}</label>${k === 'photoSurprise' ? IDEES_SURPRISE : ''}`).join('')}</div></fieldset>
         <fieldset><legend>Votre site du mariage</legend>${zone('histoire', 'Notre histoire', P.histoire, 'Comment vous vous êtes rencontrés. Vide : pas de partie « Notre histoire ».')}
           ${zone('hebergement', 'Hébergement', P.hebergement, 'Une adresse par ligne, par exemple : Hôtel de la Gare — à 5 minutes, tarif invité. Vide : pas de partie hébergement.')}</fieldset>
         <fieldset><legend>Votre phrase</legend>${zone('citation', 'Citation', P.citation, 'Une phrase sur votre histoire, signée de vos prénoms. Vide : pas de citation.')}</fieldset>
