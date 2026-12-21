@@ -574,7 +574,17 @@ const GRILLES = [];
 {
   for (const sx of [-1, 1]) { B(1.1, 3.1, 1.1, matEnduit, sx * 3.65, 0, Z_AV); B(1.35, .2, 1.35, matBlanc, sx * 3.65, 3.1, Z_AV);
     poserGeo(new THREE.LatheGeometry([[0, 0], [.22, 0], [.3, .2], [.42, .55], [.46, .62], [0, .62]].map(([r, y]) => new THREE.Vector2(r, y)), 18), matTerre, sx * 3.65, 3.3, Z_AV);
-    B(sx > 0 ? 38 : 38, 1.1, .5, matEnduit, sx * (4.2 + 19), 0, Z_AV); B(38, .12, .62, matBlanc, sx * (4.2 + 19), 1.1, Z_AV); }
+    // clôture créole : muret bas, piliers blancs à chapeau, grille de fer forgé entre les piliers
+    B(38, .45, .5, matEnduit, sx * (4.2 + 19), 0, Z_AV); B(38, .08, .6, matBlanc, sx * (4.2 + 19), .45, Z_AV);
+    const PARTS = [], pas = 3.8;
+    for (let k = 0; k <= 10; k++) { const x = sx * (4.45 + k * pas); B(.45, 1.5, .45, matEnduit, x, 0, Z_AV); B(.58, .1, .58, matBlanc, x, 1.5, Z_AV);
+      poserGeo(new THREE.SphereGeometry(.13, 12, 8), matBlanc, x, 1.68, Z_AV); }
+    for (let k = 0; k < 10; k++) { const x0 = 4.45 + k * pas + .25, x1 = 4.45 + (k + 1) * pas - .25, xm = (x0 + x1) / 2, l = x1 - x0;
+      for (const y of [.6, 1.3]) { const g = new THREE.BoxGeometry(l, .05, .04); g.translate(sx * xm, y, Z_AV); PARTS.push(g); }
+      for (let xx = x0 + .06; xx < x1; xx += .12) { const g = new THREE.BoxGeometry(.025, .86, .025); g.translate(sx * xx, .96, Z_AV); PARTS.push(g);
+        const c = new THREE.ConeGeometry(.03, .1, 5); c.translate(sx * xx, 1.44, Z_AV); PARTS.push(c); }
+      for (let xx = x0 + .18; xx < x1 - .1; xx += .36) { const t = new THREE.TorusGeometry(.1, .012, 5, 14); t.translate(sx * xx, .95, Z_AV); PARTS.push(t); } }
+    const grille = new THREE.Mesh(mergeGeometries(PARTS.map(p => p.index ? p.toNonIndexed() : p).map(p => { for (const k of Object.keys(p.attributes)) if (!['position', 'normal'].includes(k)) p.deleteAttribute(k); return p; })), matFer); grille.castShadow = true; scene.add(grille); }
   for (const sx of [-1, 1]) {
     const G = new THREE.Group(); G.position.set(sx * 3.08, 0, Z_AV); scene.add(G); GRILLES.push([G, sx]);
     const parts = [], w = 3.05, barre = (bw, bh, x, y) => { const g = new THREE.BoxGeometry(bw, bh, .06); g.translate(x, y, 0); parts.push(g); };
@@ -767,8 +777,16 @@ for (let i = 0; i < 16; i++) BOUG.push([-12.5 + entre(-1.6, 1.6), entre(.3, 1.6)
 // jarre de terre cuite près du massif, banc blanc, table de fête sous le flamboyant
 {
   poserGeo(new THREE.LatheGeometry([[0, 0], [.3, 0], [.5, .4], [.52, .7], [.35, 1.05], [.3, 1.15], [.34, 1.2], [0, 1.2]].map(([r, y]) => new THREE.Vector2(r, y)), 20), matTerre, -14.3, 0, 19.6);
-  const bx = 14.2, bz = 29.6; B(2.2, .08, .55, matBlanc, bx, .5, bz, .3); B(2.2, .6, .07, matBlanc, bx, .55, bz - .3, .3);
-  for (const s of [-1, 1]) B(.07, .5, .5, matBlanc, bx + s * 1, 0, bz + s * .3, .3);
+  // banc de jardin créole : lattes peintes en blanc sur des flancs courbes de fer forgé vert, accoudoirs
+  { const bx = 14.2, bz = 29.6, g = new THREE.Group(); g.position.set(bx, 0, bz); g.rotation.y = .3; scene.add(g);
+    const tube = (pts, ray) => { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(([y, z, x]) => new THREE.Vector3(x, y, z))), 24, ray, 6), matFer); m.castShadow = true; g.add(m); };
+    for (const x of [-1.02, 0, 1.02]) {
+      tube([[0, .27, x], [.2, .24, x], [.44, .22, x], [.46, 0, x], [.44, -.24, x]], .022);   // pied avant et support d'assise
+      tube([[0, -.32, x], [.22, -.27, x], [.44, -.24, x], [.7, -.31, x], [.96, -.38, x]], .022);   // pied arrière et dossier
+      if (x) { tube([[.46, .22, x], [.6, .24, x], [.67, .12, x], [.66, -.1, x], [.7, -.27, x]], .02);   // accoudoir en volute
+        const v = new THREE.Mesh(new THREE.TorusGeometry(.05, .012, 6, 14).rotateY(Math.PI / 2), matFer); v.position.set(x, .62, .2); g.add(v); } }
+    for (let i = 0; i < 5; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(2.2, .028, .075), matBlanc); m.position.set(0, .475, .2 - i * .1); m.castShadow = true; g.add(m); }
+    for (let i = 0; i < 4; i++) { const y = .56 + i * .11, m = new THREE.Mesh(new THREE.BoxGeometry(2.2, .075, .028), matBlanc); m.position.set(0, y, -.25 - (y - .44) * .27); m.rotation.x = .26; m.castShadow = true; g.add(m); } }
   const nappe = new THREE.MeshStandardMaterial({ color: '#f5efe2', roughness: .85 }), chemin = new THREE.MeshStandardMaterial({ color: '#16707A', roughness: .9 });
   const tx = -16, tz = -9.5; B(6.4, .82, 1.3, nappe, tx, 0, tz); B(6.5, .02, .42, chemin, tx, .82, tz);
   // chaises créoles paillées : acajou, pieds tournés, assise de paille tressée, dossier à barreaux courbés
@@ -917,8 +935,12 @@ const H_GRANDE = 2.7, HAUT_B = Y_C + H_GRANDE, W_B = 1.7, H_B = H_GRANDE;
   // dans la pièce : deux appliques allumées de part et d'autre du panneau, un petit banc, un pot de fougère
   for (const sx of [-1, 1]) { add(new THREE.BoxGeometry(.12, .2, .08), matDore, sx * 1.35, Y_C + 2.3, -PD + .14);
     add(new THREE.SphereGeometry(.09, 12, 8), vitreAllumee, sx * 1.35, Y_C + 2.48, -PD + .2).castShadow = false; }
-  add(new THREE.BoxGeometry(1.4, .07, .4), new THREE.MeshStandardMaterial({ color: '#6a4a30', roughness: .7 }), 0, Y_C + .45, -PD + .4);
-  for (const sx of [-1, 1]) add(new THREE.BoxGeometry(.06, .42, .36), new THREE.MeshStandardMaterial({ color: '#6a4a30', roughness: .7 }), sx * .62, Y_C + .21, -PD + .4);
+  { const acajou = new THREE.MeshStandardMaterial({ color: '#5a2e1a', roughness: .45 });   // banc d'acajou à pieds tournés
+    add(new THREE.BoxGeometry(1.4, .05, .38), acajou, 0, Y_C + .45, -PD + .4);
+    add(new THREE.BoxGeometry(1.28, .07, .02), acajou, 0, Y_C + .39, -PD + .57); add(new THREE.BoxGeometry(1.28, .07, .02), acajou, 0, Y_C + .39, -PD + .23);
+    add(new THREE.BoxGeometry(1.2, .025, .02), acajou, 0, Y_C + .12, -PD + .4);
+    const pt = new THREE.LatheGeometry([[0, 0], [.024, 0], [.03, .05], [.02, .1], [.03, .17], [.034, .22], [.022, .3], [.028, .36], [.028, .43], [0, .43]].map(([a, b]) => new THREE.Vector2(a, b)), 10);
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) add(pt, acajou, sx * .6, Y_C, -PD + .4 + sz * .15); }
   // bougainvillées en pots devant la case
   for (const sx of [-1, 1]) { const p = new THREE.Mesh(new THREE.LatheGeometry([[0, 0], [.24, 0], [.32, .3], [.36, .55], [0, .55]].map(([r, y]) => new THREE.Vector2(r, y)), 16), matTerre); p.position.set(sx * 1.9, Y_C, .75); coquille.add(p);
     touffes('bougainvillier', [sx * 1.9, Y_C + .7, .75], couronneTouffes(sx * 1.9, Y_C + 1.25, .75, .5, .55, 9, .7)); }
