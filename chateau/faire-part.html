@@ -99,6 +99,7 @@ try { if (location.hash.length > 2) P = Object.assign({}, defaut, JSON.parse(dec
 // Save-the-date (?f=std) : celui de Marine, aux mêmes couleurs, personnalisé par perso.js
 if (new URLSearchParams(location.search).get('f') === 'std') location.replace('../classique/faire-part.html' + location.search);
 const MV_E = new URLSearchParams(location.search).get('e');
+if (!MV_E) { P.photo = '../_commun/surprises/surprise-enfants.jpg'; P.cadrage = [.5, .5, 1]; }
 if (MV_E) { try { await Promise.race([persoFondMarin(MV_E), new Promise(fin => setTimeout(fin, 9000))]); } catch (err) { console.warn('Personnalisation', err); } }
 async function persoFondMarin(E) {
   const q = new URLSearchParams(location.search), G = q.get('g');
@@ -1098,7 +1099,7 @@ function jouer() {
   function ouvrir() { $('passer').style.display = 'none'; $('direct').style.display = 'none'; try { localStorage.setItem(CLE_VU, '1'); } catch (e) {} J.ouvrirEnArrivant = false; ouvertA = performance.now(); depart = { pos: camera.position.clone(), quat: camera.quaternion.clone() }; dire(''); fleche.style.display = 'none'; hud.classList.remove('vue'); }
   function toucher(x, y) {
     const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1), camera);
-    if (ouvertA) { if (D.actif && D.i === 3 && D.arrive && !surprise.eclate) { surprise.eclate = performance.now(); dire(''); } return; }
+    if (ouvertA) { if (D.actif && D.i === 3 && D.arrive && !surprise.eclate) { surprise.eclate = performance.now(); dire(MV_E ? '' : 'Exemple de surprise : vos photos d’enfance', 6000); } return; }
     // Une perle touchée à moins de 70 px à l'écran compte, même si le doigt n'est pas pile dessus
     for (const p of perles) { if (p.userData.prise) continue; const v = p.position.clone().project(camera);
       if (v.z < 1 && Math.hypot((v.x + 1) / 2 * innerWidth - x, (1 - v.y) / 2 * innerHeight - y) < 70) { if (Math.hypot(p.position.x - J.pos.x, p.position.z - J.pos.z) < 6) prendre(p); else allerVers(p.position, 2.3); return; } }
