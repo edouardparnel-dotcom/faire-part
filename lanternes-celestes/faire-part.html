@@ -799,9 +799,17 @@ function jouer() {
     let mot = 'PRÉSENT·E';
     const proposer = () => { fen.innerHTML = '<p style="font-size:15px;color:#e8f6fb">Votre photo souvenir, dans le cadre du mariage</p><div class="bt"><button class="plein" data-m="PRÉSENT">Je serai présent</button><button class="plein" data-m="PRÉSENTE">Je serai présente</button><button data-f>Non merci</button></div><p>Un selfie ou une photo de votre galerie. Elle reste sur votre téléphone : rien n’est envoyé.</p>'; fen.classList.add('vue'); };
     actionsEl.addEventListener('click', e => { if (e.target.closest('[data-selfie],[data-r="1"]')) setTimeout(proposer, e.target.closest('[data-r]') ? 1600 : 0); });
+    // l'appareil photo, directement dans la page (vue en miroir, bouton pour déclencher) ; sinon le sélecteur du téléphone
+    const arreter = () => { if (fen.flux) { fen.flux.getTracks().forEach(t => t.stop()); fen.flux = null; } };
+    const ouvrirCamera = async () => {
+      try { fen.flux = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 1280 } }, audio: false }); }
+      catch { fen.flux = null; camera.value = ''; camera.click(); return; }
+      fen.innerHTML = '<video autoplay playsinline muted style="max-width:100%;max-height:62vh;border-radius:6px;transform:scaleX(-1)"></video><div class="bt"><button class="plein" data-clic>📸 Déclencher</button><button data-gal>Galerie</button><button data-f>Annuler</button></div>';
+      fen.querySelector('video').srcObject = fen.flux; };
     const charger = async src => {
       const f = src.files[0]; if (!f) { return; }
-      const img = await createImageBitmap(f, { imageOrientation: 'from-image' }).catch(() => null); if (!img) { return; }
+      const img = await createImageBitmap(f, { imageOrientation: 'from-image' }).catch(() => null); if (img) composer(img); };
+    const composer = async img => {
       const C = P.C, F = P.F, W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
       x.fillStyle = C.carte; x.fillRect(0, 0, W, H);
       const fx = 64, fy = 64, fw = W - 128, fh = H - 470, k = Math.max(fw / img.width, fh / img.height);
@@ -826,12 +834,14 @@ function jouer() {
     };
     entree.onchange = () => charger(entree); camera.onchange = () => charger(camera);
     const clic = async e => {
-        const m = e.target.closest('[data-m]'); if (m) { mot = m.dataset.m; fen.innerHTML = '<p style="font-size:15px;color:#e8f6fb">Votre photo souvenir</p><div class="bt"><button class="plein" data-cam>📸 Prendre un selfie</button><button class="plein" data-gal>Choisir dans la galerie</button><button data-f>Annuler</button></div><p>Votre photo reste sur votre téléphone : rien n’est envoyé.</p>'; return; }
-        if (e.target.closest('[data-cam]')) { camera.value = ''; camera.click(); return; }
-        if (e.target.closest('[data-gal]')) { entree.value = ''; entree.click(); return; }
+        const m = e.target.closest('[data-m]'); if (m) { mot = m.dataset.m; fen.innerHTML = '<p style="font-size:15px;color:#e8f6fb">Votre photo souvenir</p><div class="bt"><button class="plein" data-cam>📸 Prendre une photo</button><button class="plein" data-gal>Choisir dans la galerie</button><button data-f>Annuler</button></div><p>Votre photo reste sur votre téléphone : rien n’est envoyé.</p>'; return; }
+        if (e.target.closest('[data-cam]')) { ouvrirCamera(); return; }
+        if (e.target.closest('[data-clic]') && fen.flux) { const v = fen.querySelector('video'), cv = document.createElement('canvas'); cv.width = v.videoWidth; cv.height = v.videoHeight;
+          const cx = cv.getContext('2d'); cx.translate(cv.width, 0); cx.scale(-1, 1); cx.drawImage(v, 0, 0); arreter(); composer(await createImageBitmap(cv)); return; }
+        if (e.target.closest('[data-gal]')) { arreter(); entree.value = ''; entree.click(); return; }
         if (e.target.closest('[data-p]') && fen.fichier) { try { await navigator.share({ files: [fen.fichier], text: `Je serai au mariage de ${P.a} & ${P.b} !` }); } catch {} }
         else if (e.target.closest('[data-r2]')) { proposer(); fen.querySelector('[data-m="' + mot + '"]')?.click(); }
-        else if (e.target.closest('[data-f]')) { fen.classList.remove('vue'); if (fen.url) URL.revokeObjectURL(fen.url); }
+        else if (e.target.closest('[data-f]')) { arreter(); fen.classList.remove('vue'); if (fen.url) URL.revokeObjectURL(fen.url); }
     };
     fen.onclick = clic;
   }
