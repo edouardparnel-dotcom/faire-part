@@ -570,6 +570,21 @@
 "nom": "Keswa"
 },
 {
+"src": "../lakou-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "Lakou en 3D"
+},
+{
+"src": "../lakou-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "Lakou en 3D"
+},
+{
+"src": "../lakou-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "Lakou en 3D"
+},
+{
 "src": "../citadelle-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "Citadelle en 3D"

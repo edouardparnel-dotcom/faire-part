@@ -114,6 +114,12 @@
   "img": "../keswa/apercus/vignette.webp"
  },
  {
+  "slug": "lakou-3d",
+  "nom": "Lakou en 3D",
+  "culture": "Lakou · en 3D",
+  "img": "../lakou-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "adinkra",
   "nom": "Adinkra",
   "culture": "Adinkra · symboles akan",
