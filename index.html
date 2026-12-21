@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Maison Vivat · Mariage</title>
-<meta name="description" content="Pour les mariages afro, antillais, maghrébins, asiatiques et mixtes : une invitation aux codes de votre culture, qui s&#x27;ouvre en musique. Envoyée sur WhatsApp, chaque invité ne voit que les cérémonies auxquelles il est convié et répond dans sa langue. Sans publicité.">
+<meta name="description" content="Une invitation qu&#x27;on vit en 3D, des réponses sans relance, la cérémonie en direct pour ceux qui sont loin, et un film pour s&#x27;en souvenir.">
 <meta property="og:title" content="Maison Vivat · Mariage">
-<meta property="og:description" content="Pour les mariages afro, antillais, maghrébins, asiatiques et mixtes : une invitation aux codes de votre culture, qui s&#x27;ouvre en musique. Envoyée sur WhatsApp, chaque invité ne voit que les cérémonies auxquelles il est convié et répond dans sa langue. Sans publicité.">
+<meta property="og:description" content="Une invitation qu&#x27;on vit en 3D, des réponses sans relance, la cérémonie en direct pour ceux qui sont loin, et un film pour s&#x27;en souvenir.">
 <meta property="og:image" content="https://maisonvivat.com/kreyol/photo.jpg">
 <meta name="theme-color" content="#F7F3EC">
 <meta name="p:domain_verify" content="e429689e0f4edbe6245b75c5ab73d5c7">
@@ -21,62 +21,59 @@
 <body>
 <header class="entete"><div class="conteneur">
   <a class="marque" href="#haut"><b>Maison Vivat</b><span>Mariage</span></a>
-  <nav class="nav" aria-label="Sections"><a href="#collections">Collections</a><a href="#package">Le package</a><a href="#espace">L'espace</a><a href="#formules">Formules</a><a href="#options">Options</a><a href="espace/#tableau">Démonstration</a><a class="espace" href="app/organisateur.html">Mon espace</a><a class="langue" href="en/" lang="en" aria-label="English version">EN</a><a class="rdv" href="creer/?evt=mariage">Créer mon espace</a></nav>
+  <nav class="nav" aria-label="Sections"><a href="#parcours">Comment ça marche</a><a href="#collections">Les lieux</a><a href="#espace">L'espace</a><a href="#formules">Formules</a><a href="#options">Options</a><a href="espace/#tableau">Démonstration</a><a class="espace" href="app/organisateur.html">Mon espace</a><a class="langue" href="en/" lang="en" aria-label="English version">EN</a><a class="rdv" href="creer/?evt=mariage">Créer mon espace</a></nav>
 </div></header>
 
 <main id="haut">
   <div class="conteneur ouverture">
     <div class="revele">
-      <span class="etq">L'art de recevoir · Mariage</span>
-      <h1>Plusieurs cérémonies, des invités venus de partout : <em>un seul lien</em></h1>
-      <p>Pour les mariages afro, antillais, maghrébins, asiatiques et mixtes : une invitation aux codes de votre culture, qui s&#x27;ouvre en musique. Envoyée sur WhatsApp, chaque invité ne voit que les cérémonies auxquelles il est convié et répond dans sa langue. Sans publicité.</p>
-      <div class="actions"><a class="btn" href="creer/?evt=mariage">Créer mon espace</a><a class="btn clair" href="espace/#tableau">Essayer l&#x27;espace</a></div>
+      <span class="etq">Mariages · invitations vivantes</span>
+      <h1>Vos invités vivent votre mariage, <em>du premier message au dernier souvenir</em></h1>
+      <p>Une invitation qu&#x27;on vit en 3D, des réponses sans relance, la cérémonie en direct pour ceux qui sont loin, et un film pour s&#x27;en souvenir.</p>
+      <div class="actions"><a class="btn" href="chateau/faire-part.html">Vivre l’invitation en 3D</a><a class="btn clair" href="#parcours">Voir comment ça marche</a></div>
       <p class="rassure">Gratuit jusqu'à la publication : vous préparez tout, vous ne payez qu'au moment d'envoyer le lien à vos invités. <b>Votre save-the-date animé est offert</b> : annoncez la date dès maintenant, sans rien payer.</p>
       <p class="lancement-accueil"><a href="#formules">Lancement, pour les 50 premiers couples : -30 % jusqu’au 31 décembre, puis -15 % jusqu’au 31 mars sur toutes les formules et les options.</a></p>
     </div>
-    <div class="arche revele"><video src="kreyol/ouverture.mp4" poster="kreyol/photo.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video></div>
+    <div class="arche revele haute"><video src="options/accueil-film.mp4" poster="options/accueil-film.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Le direct pour les proches au loin, puis le film souvenir"></video></div>
   </div>
 
-  <section class="jour-j" id="jour-j"><div class="conteneur">
-    <div class="titre-section revele"><span class="etq">Le jour J</span><h2>Plus qu'une enveloppe : <em>votre mariage, de l'invitation à la fête</em></h2>
-      <p>Ici, la famille restée loin suit la cérémonie en direct sur son téléphone. Rien à installer, ni pour vos proches qui filment, ni pour ceux qui regardent.</p></div>
-    <div class="jj-video revele"><video id="video-direct" data-src="options/direct.mp4" poster="options/direct.jpg" muted loop playsinline preload="none" aria-label="Démonstration du mariage en direct"></video></div>
-    <script>
-      // Lecture automatique (Parnel 22/11), chargée seulement quand la vidéo arrive à l'écran ; pause quand elle en sort
-      (() => { const v = document.getElementById("video-direct"); if (!v || !("IntersectionObserver" in window)) { if (v) { v.src = v.dataset.src; v.autoplay = true; } return; }
-        new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { if (!v.getAttribute("src")) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }), { threshold: .35 }).observe(v); })();
-    </script>
-    <div class="jj-cartes revele"><a class="jj-carte" href="invitations-par-ceremonie/"><h3>Une invitation par cérémonie</h3><p>Dot, mairie, église, soirée : chaque invité ne voit que ce à quoi il est convié.</p><span>Voir la démonstration →</span></a><a class="jj-carte" href="faire-part-mariage-multilingue/"><h3>Chaque invité dans sa langue</h3><p>Français, créole, arabe, anglais… il lit et répond dans la sienne.</p><span>Voir la démonstration →</span></a><a class="jj-carte" href="qr-code-entree-mariage/"><h3>Le QR code à l&#x27;entrée</h3><p>Un pass personnel par invité : l&#x27;équipe scanne, l&#x27;entrée est validée.</p><span>Voir la démonstration →</span></a><a class="jj-carte" href="mariage-en-direct/"><h3>La famille au loin, en direct</h3><p>Trois proches filment avec leur téléphone ; ceux qui n&#x27;ont pas pu venir suivent la cérémonie.</p><span>Voir la démonstration →</span></a></div>
-    <div class="jj-tableau revele"><h3>Ce qui est inclus</h3><div class="jj-defile"><table>
-      <thead><tr><th></th><th scope="col">Faire-part</th><th scope="col">Signature</th><th scope="col">Prestige</th></tr></thead>
-      <tbody><tr><th scope="row">Faire-part animé, page des invités et réponses en direct</th><td class="oui">Inclus</td><td class="oui">Inclus</td><td class="oui">Inclus</td></tr><tr><th scope="row">Envoi sur WhatsApp, un lien au prénom de chaque invité</th><td class="oui">Inclus</td><td class="oui">Inclus</td><td class="oui">Inclus</td></tr><tr><th scope="row">Invitations par cérémonie</th><td><a href="#options">En option</a></td><td class="oui">Inclus</td><td class="oui">Inclus</td></tr><tr><th scope="row">Save-the-date animé</th><td><a href="#options">En option</a></td><td class="oui">Inclus</td><td class="oui">Inclus</td></tr><tr><th scope="row">Une langue en plus</th><td><a href="#options">En option</a></td><td><a href="#options">En option</a></td><td class="oui">Inclus</td></tr><tr><th scope="row">Contrôle d&#x27;entrée par QR code</th><td><a href="#options">En option</a></td><td><a href="#options">En option</a></td><td class="oui">Inclus</td></tr><tr><th scope="row">Mur photo en direct</th><td><a href="#options">En option</a></td><td><a href="#options">En option</a></td><td class="oui">Inclus</td></tr><tr><th scope="row">Album partagé</th><td><a href="#options">En option</a></td><td><a href="#options">En option</a></td><td class="oui">Inclus</td></tr><tr><th scope="row">Direct privé pour la famille au loin</th><td><a href="#options">En option</a></td><td><a href="#options">En option</a></td><td class="oui">Inclus</td></tr></tbody></table></div>
-      <p class="rassure">Toutes les options se prennent à la carte, avec n'importe quelle formule. <a href="#formules">Voir les formules</a></p></div>
-  </div></section>
-  <section id="package" class="package"><div class="conteneur">
-    <div class="titre-section revele"><span class="etq">Le package Héritage</span><h2>Tout ce qu&#x27;un mariage entre deux cultures demande</h2><p>Pour les familles qui viennent de plusieurs pays et les mariages en plusieurs cérémonies.</p></div>
-    <div class="fonctions">
-      <article class="revele a-video"><h3>Dans la langue de chacun</h3><p>Chaque invité répond dans sa langue : jusqu&#x27;à trois par mariage parmi quatorze, dont l&#x27;arabe, le créole haïtien, le yoruba, le swahili et le vietnamien.</p><a class="voir-video" href="faire-part-mariage-multilingue/">Voir la démonstration</a><span class="apercu-video"><video data-src="options/langue.mp4" poster="options/langue.jpg" muted loop playsinline preload="none"></video></span></article>
-      <article class="revele a-video"><h3>Envoyé sur WhatsApp</h3><p>Chaque invité reçoit son lien à son prénom et ouvre l&#x27;enveloppe sur son téléphone, sans rien installer.</p><a class="voir-video" href="faire-part-mariage-whatsapp/">Voir la démonstration</a><span class="apercu-video"><video data-src="options/whatsapp.mp4" poster="options/whatsapp.jpg" muted loop playsinline preload="none"></video></span></article>
-      <article class="revele a-video"><h3>Chaque cérémonie, ses invités</h3><p>Dot, coutumier, henné, mairie, église, soirée : chacun ne reçoit que ce à quoi il est convié.</p><a class="voir-video" href="invitations-par-ceremonie/">Voir la démonstration</a><span class="apercu-video"><video data-src="options/ceremonies.mp4" poster="options/ceremonies.jpg" muted loop playsinline preload="none"></video></span></article>
-      <article class="revele a-video"><h3>Le mariage en direct</h3><p>La famille restée au pays suit la cérémonie en direct sur son téléphone : jusqu&#x27;à trois proches filment, sans application, et la rediffusion reste 30 jours.</p><a class="voir-video" href="mariage-en-direct/">Voir la démonstration</a><span class="apercu-video"><video data-src="options/direct.mp4" poster="options/direct.jpg" muted loop playsinline preload="none"></video></span></article>
-      <article class="revele a-video"><h3>Le QR code à l&#x27;entrée</h3><p>Le jour J, votre équipe scanne les invitations : vous savez qui est arrivé, sans liste papier.</p><a class="voir-video" href="qr-code-entree-mariage/">Voir la démonstration</a><span class="apercu-video"><video data-src="options/qr.mp4" poster="options/qr.jpg" muted loop playsinline preload="none"></video></span></article>
-      <article class="revele a-video"><h3>Le mur photo</h3><p>Les photos de vos invités s&#x27;affichent en direct sur grand écran, puis restent dans votre album.</p><a class="voir-video" href="mur-photo-mariage/">Voir la démonstration</a><span class="apercu-video"><video data-src="options/mur.mp4" poster="options/mur.jpg" muted loop playsinline preload="none"></video></span></article>
+  <section id="parcours"><div class="conteneur">
+    <div class="titre-section revele"><span class="etq">Le parcours de vos invités</span><h2>Le faire-part <em>n'est que le début</em></h2>
+      <p>Maison Vivat accompagne chaque invité, de l'invitation jusqu'au souvenir. Vous, vous ne relancez plus personne.</p></div>
+    <div class="fonctions parcours">
+      <article class="revele"><span class="etq">1 · Ils reçoivent</span><h3>Une invitation qu&#x27;ils n&#x27;oublient pas</h3><p>Un petit monde en 3D à parcourir : on suit la flèche, on trouve trois objets cachés, et vos prénoms apparaissent.</p></article>
+      <article class="revele"><span class="etq">2 · Ils répondent</span><h3>En un geste, cérémonie par cérémonie</h3><p>Mairie, église, réception : chacun dit où il vient. Vous voyez tout dans votre espace, sans tableau à tenir.</p></article>
+      <article class="revele"><span class="etq">3 · Ils sont là</span><h3>Même ceux qui sont loin</h3><p>Le jour J : le QR code à l&#x27;entrée, leur place à table, et la cérémonie en direct pour la famille restée au pays.</p></article>
+      <article class="revele"><span class="etq">4 · Ils gardent</span><h3>Un souvenir à partager</h3><p>Les photos de vos invités, leurs mots dans le livre d&#x27;or, et le film souvenir de la journée.</p></article>
     </div>
-    <p class="note revele package-prix">Tout est inclus dans la formule <b>Prestige</b> : 347 € au lancement, puis 495 €.</p>
-    <p class="note revele"><a class="btn" href="creer/?evt=mariage">Créer mon espace</a> <a class="lien-or" href="#formules">Comparer les formules →</a></p>
   </div></section>
-  <script>document.querySelectorAll('.a-video').forEach(a => {
-    const v = a.querySelector('video');
-    // à côté de la carte (à droite, sinon à gauche), centrée sur elle et toujours entière dans l'écran ; sur téléphone, sous le texte (CSS)
-    const placer = b => { if (matchMedia('(max-width: 560px)').matches) return; const p = b.querySelector('.apercu-video'), r = b.getBoundingClientRect(), w = p.offsetWidth, h = p.offsetHeight;
-      p.style.left = Math.max(16, Math.min(innerWidth - w - 16, r.right + 16 + w < innerWidth ? r.right + 16 : r.left - 16 - w)) + 'px'; p.style.top = Math.max(80, Math.min(innerHeight - h - 16, r.top + r.height / 2 - h / 2)) + 'px'; };
-    const fermer = b => { b.classList.remove('ouvert'); b.querySelector('video').pause(); };
-    const ouvrir = () => { document.querySelectorAll('.a-video.ouvert').forEach(b => b !== a && fermer(b)); placer(a); a.classList.add('ouvert'); if (!v.getAttribute('src')) v.src = v.dataset.src; v.play().catch(() => {}); };
-    if (matchMedia('(hover: hover)').matches) { a.addEventListener('mouseenter', ouvrir); a.addEventListener('mouseleave', () => fermer(a)); }
-    addEventListener('scroll', () => a.classList.contains('ouvert') && placer(a), { passive: true });
-  });</script>
 
-  <section class="manifeste"><div class="decor-paral" aria-hidden="true"><img class="paral" src="lanternes/ouverture.webp" alt="" loading="lazy" style="left:-50px;top:14%;width:260px;--r:-12deg" data-v="0.18"><img class="paral" src="takchita/sceau.webp" alt="" loading="lazy" style="right:9%;top:16%;width:104px;--r:10deg" data-v="-0.14"><img class="paral" src="kanaval/papillon.webp" alt="" loading="lazy" style="right:4%;bottom:10%;width:92px;--r:16deg" data-v="0.32"><img class="paral" src="grand-hotel/cachet.webp" alt="" loading="lazy" style="left:12%;bottom:8%;width:74px;--r:-6deg" data-v="-0.24"></div><div class="conteneur revele">
+  <section id="loin" class="loin"><div class="conteneur">
+    <div class="loin-video revele"><video id="video-loin" data-src="options/accueil-loin.mp4" poster="options/accueil-loin.jpg" muted loop playsinline preload="none" aria-label="Une grand-mère suit le mariage en direct sur son téléphone"></video></div>
+    <div class="revele">
+      <span class="etq">Ceux qui sont loin</span>
+      <h2>La grand-mère restée au pays voit l'échange des alliances. <em>En direct, sur son téléphone.</em></h2>
+      <p>Un lien privé, réservé à la famille. Pas de compte à créer, pas d'application : elle touche le lien, elle est avec vous.</p>
+      <p class="loin-fin">Personne ne manque votre mariage.</p>
+      <a class="lien-or" href="mariage-en-direct/">Voir la démonstration du direct →</a>
+    </div>
+  </div></section>
+  <style>
+    .arche.haute{width:min(330px,100%)} .arche.haute video{aspect-ratio:9/16}
+    @media (max-width:860px){.arche.haute{order:0;width:min(280px,80%)}}
+    .fonctions.parcours{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+    .loin .conteneur{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}
+    .loin-video video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;background:#16130f;box-shadow:0 30px 70px -30px rgba(0,0,0,.5)}
+    .loin h2{font-family:var(--serif,'Cormorant Garamond',serif);font-weight:500;font-size:clamp(28px,3.4vw,42px);line-height:1.12;margin:12px 0 14px}
+    .loin-fin{font-family:var(--serif,'Cormorant Garamond',serif);font-style:italic;font-size:22px;margin:14px 0}
+    @media (max-width:860px){.loin .conteneur{grid-template-columns:1fr}}
+  </style>
+  <script>
+    (() => { const v = document.getElementById("video-loin"); if (!v) return; if (!("IntersectionObserver" in window)) { v.src = v.dataset.src; v.autoplay = true; return; }
+      new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { if (!v.getAttribute("src")) v.src = v.dataset.src; v.play().catch(() => {}); } else v.pause(); }), { threshold: .35 }).observe(v); })();
+  </script>
+
+  <section class="manifeste" hidden><div class="decor-paral" aria-hidden="true"><img class="paral" src="lanternes/ouverture.webp" alt="" loading="lazy" style="left:-50px;top:14%;width:260px;--r:-12deg" data-v="0.18"><img class="paral" src="takchita/sceau.webp" alt="" loading="lazy" style="right:9%;top:16%;width:104px;--r:10deg" data-v="-0.14"><img class="paral" src="kanaval/papillon.webp" alt="" loading="lazy" style="right:4%;bottom:10%;width:92px;--r:16deg" data-v="0.32"><img class="paral" src="grand-hotel/cachet.webp" alt="" loading="lazy" style="left:12%;bottom:8%;width:74px;--r:-6deg" data-v="-0.24"></div><div class="conteneur revele">
     <span class="etq">L'art de recevoir</span>
     <div style="height:22px"></div>
     <blockquote>«&nbsp;Recevoir, c&#x27;est penser à chacun, qu&#x27;il vienne de la rue d&#x27;à côté ou de l&#x27;autre bout du monde. Votre espace s&#x27;occupe d&#x27;eux ; vous profitez de votre journée.&nbsp;»</blockquote>
@@ -92,7 +89,7 @@
   </div></section>
 
   <section id="collections"><div class="conteneur">
-    <div class="titre-section revele"><span class="etq">Collections</span><h2>Cinquante collections, autant de façons de recevoir</h2><p>L&#x27;invitation donne le ton de votre réception. Chaque collection a sa direction artistique ; nous la reprenons à vos couleurs, à vos prénoms, à votre langue.</p></div>
+    <div class="titre-section revele"><span class="etq">Choisissez votre lieu</span><h2>Votre invitation se passe là où vous vous mariez</h2><p>Un domaine, une habitation, un riad, un château : l&#x27;ambiance vient du lieu. Votre touche (une fleur, une langue, une couleur) s&#x27;ajoute en option.</p></div>
       <div class="groupe une"><div class="groupe-tete"><h3>À la une</h3><p>Nos Héritages : le « Krik ? Krak ! » d&#x27;Haïti, la takchita du Maroc, l&#x27;indigo royal du Cameroun. Chaque tenue, chaque motif est vérifié.</p></div>
       <div class="oeuvres">
         <div class="revele"><a class="oeuvre" href="kreyol/index.html">
@@ -520,6 +517,13 @@
         <li><div><h3>Publiez et partagez</h3><p>Vous payez une seule fois, au moment de publier, puis envoyez le lien et suivez tout depuis votre espace jusqu'au dernier souvenir.</p></div></li>
       </ol>
     </div>
+  </div></section>
+
+  <section class="rendezvous" id="essayer"><div class="conteneur revele">
+    <svg class="orn" viewBox="0 0 120 14" aria-hidden="true"><path d="M0 7h50M70 7h50" stroke="currentColor" stroke-width=".8"/><path d="M60 1l6 6-6 6-6-6z" fill="none" stroke="currentColor" stroke-width=".8"/></svg>
+    <h2>Essayez-la comme vos invités la recevront</h2>
+    <p>Ouvrez la démonstration sur votre téléphone : une minute, une flèche à suivre, et vous saurez.</p>
+    <a class="btn" href="chateau/faire-part.html">Vivre l’invitation en 3D</a>
   </div></section>
 
   <section class="rendezvous avec-decor" id="assistance"><div class="decor-paral" aria-hidden="true"><img class="paral" src="lehenga/toran.webp" alt="" loading="lazy" style="left:50%;top:0;width:520px;margin-left:-260px;--r:0deg" data-v="0.1"><img class="paral" src="kanaval/papillon.webp" alt="" loading="lazy" style="left:8%;bottom:14%;width:84px;--r:-18deg" data-v="0.34"><img class="paral" src="takchita/sceau.webp" alt="" loading="lazy" style="right:9%;bottom:18%;width:92px;--r:8deg" data-v="-0.18"></div><div class="conteneur revele">

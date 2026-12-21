@@ -114,8 +114,8 @@ SITES = [
   dict(cle='mariage', dossier='', nom='Mariage', accent='#A8834A', evenements=('mariage',),
     image='kreyol/photo.jpg', video='kreyol/ouverture.mp4', image2='orangerie/photo.jpg',
     titre_page="L'espace de votre mariage",
-    h1="Plusieurs cérémonies, des invités venus de partout : <em>un seul lien</em>",
-    sous="Pour les mariages afro, antillais, maghrébins, asiatiques et mixtes : une invitation aux codes de votre culture, qui s'ouvre en musique. Envoyée sur WhatsApp, chaque invité ne voit que les cérémonies auxquelles il est convié et répond dans sa langue. Sans publicité.",
+    h1="Vos invités vivent votre mariage, <em>du premier message au dernier souvenir</em>",
+    sous="Une invitation qu'on vit en 3D, des réponses sans relance, la cérémonie en direct pour ceux qui sont loin, et un film pour s'en souvenir.",
     cta='Créer mon espace', essai=('espace/#tableau', "Essayer l'espace"),
     manifeste="Recevoir, c'est penser à chacun, qu'il vienne de la rue d'à côté ou de l'autre bout du monde. Votre espace s'occupe d'eux ; vous profitez de votre journée.",
     titre_espace="Pensé pour les mariages qui rassemblent",
@@ -127,8 +127,8 @@ SITES = [
             ('Envoyé par vous, au prénom de chacun', "Chaque invitation et chaque relance part de votre WhatsApp, de vos SMS ou de votre messagerie. Aucune publicité, ni pour vous ni pour vos invités."),
             ('Et l\'organisation, en prime', "Réponses, plan de table, budget, planning, liste et cagnotte sont inclus, sans supplément. Maison Vivat ne touche jamais l'argent.")],
     options=OPTIONS_MARIAGE, formules=FORMULES_MARIAGE,
-    intro_collections="L'invitation donne le ton de votre réception. Chaque collection a sa direction artistique ; nous la reprenons à vos couleurs, à vos prénoms, à votre langue.",
-    titre_collections='Cinquante collections, autant de façons de recevoir',
+    intro_collections="Un domaine, une habitation, un riad, un château : l'ambiance vient du lieu. Votre touche (une fleur, une langue, une couleur) s'ajoute en option.",
+    titre_collections="Votre invitation se passe là où vous vous mariez",
     # le package de la niche (Parnel 14/11) : ce qu'un mariage entre plusieurs cultures demande, tout compris dans Prestige
     package=('Le package Héritage', "Tout ce qu'un mariage entre deux cultures demande",
              "Pour les familles qui viennent de plusieurs pays et les mariages en plusieurs cérémonies.",
@@ -388,6 +388,50 @@ def donnees_structurees():
     return f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>\n'
 
 
+def bloc_parcours(pre):
+    # Accueil mariage (maquette validée le 21/12) : le faire-part n'est qu'un début ; ce qui distingue, c'est tout le parcours de l'invité.
+    e = escape
+    etapes = [('1 · Ils reçoivent', "Une invitation qu'ils n'oublient pas", "Un petit monde en 3D à parcourir : on suit la flèche, on trouve trois objets cachés, et vos prénoms apparaissent."),
+              ('2 · Ils répondent', 'En un geste, cérémonie par cérémonie', "Mairie, église, réception : chacun dit où il vient. Vous voyez tout dans votre espace, sans tableau à tenir."),
+              ('3 · Ils sont là', 'Même ceux qui sont loin', "Le jour J : le QR code à l'entrée, leur place à table, et la cérémonie en direct pour la famille restée au pays."),
+              ('4 · Ils gardent', 'Un souvenir à partager', "Les photos de vos invités, leurs mots dans le livre d'or, et le film souvenir de la journée.")]
+    cartes = '\n'.join(f'      <article class="revele"><span class="etq">{e(a)}</span><h3>{e(t)}</h3><p>{e(p)}</p></article>' for a, t, p in etapes)
+    return f"""  <section id="parcours"><div class="conteneur">
+    <div class="titre-section revele"><span class="etq">Le parcours de vos invités</span><h2>Le faire-part <em>n'est que le début</em></h2>
+      <p>Maison Vivat accompagne chaque invité, de l'invitation jusqu'au souvenir. Vous, vous ne relancez plus personne.</p></div>
+    <div class="fonctions parcours">
+{cartes}
+    </div>
+  </div></section>
+
+  <section id="loin" class="loin"><div class="conteneur">
+    <div class="loin-video revele"><video id="video-loin" data-src="{pre}options/accueil-loin.mp4" poster="{pre}options/accueil-loin.jpg" muted loop playsinline preload="none" aria-label="Une grand-mère suit le mariage en direct sur son téléphone"></video></div>
+    <div class="revele">
+      <span class="etq">Ceux qui sont loin</span>
+      <h2>La grand-mère restée au pays voit l'échange des alliances. <em>En direct, sur son téléphone.</em></h2>
+      <p>Un lien privé, réservé à la famille. Pas de compte à créer, pas d'application : elle touche le lien, elle est avec vous.</p>
+      <p class="loin-fin">Personne ne manque votre mariage.</p>
+      <a class="lien-or" href="{pre}{PAGE_OPTION['direct']}/">Voir la démonstration du direct →</a>
+    </div>
+  </div></section>
+  <style>
+    .arche.haute{{width:min(330px,100%)}} .arche.haute video{{aspect-ratio:9/16}}
+    @media (max-width:860px){{.arche.haute{{order:0;width:min(280px,80%)}}}}
+    .fonctions.parcours{{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}}
+    .loin .conteneur{{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,56px);align-items:center}}
+    .loin-video video{{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:18px;background:#16130f;box-shadow:0 30px 70px -30px rgba(0,0,0,.5)}}
+    .loin h2{{font-family:var(--serif,'Cormorant Garamond',serif);font-weight:500;font-size:clamp(28px,3.4vw,42px);line-height:1.12;margin:12px 0 14px}}
+    .loin-fin{{font-family:var(--serif,'Cormorant Garamond',serif);font-style:italic;font-size:22px;margin:14px 0}}
+    @media (max-width:860px){{.loin .conteneur{{grid-template-columns:1fr}}}}
+  </style>
+  <script>
+    (() => {{ const v = document.getElementById("video-loin"); if (!v) return; if (!("IntersectionObserver" in window)) {{ v.src = v.dataset.src; v.autoplay = true; return; }}
+      new IntersectionObserver(es => es.forEach(x => {{ if (x.isIntersecting) {{ if (!v.getAttribute("src")) v.src = v.dataset.src; v.play().catch(() => {{}}); }} else v.pause(); }}), {{ threshold: .35 }}).observe(v); }})();
+  </script>
+
+"""
+
+
 def bloc_jour_j(pre):
     # Accueil mariage, juste sous l'ouverture : ce que fait l'espace le jour J (la vidéo du vrai direct), puis ce qui est inclus
     # dans chaque formule. Tableau tiré de app/tarifs.json : il suit les formules sans retouche à la main.
@@ -542,6 +586,10 @@ def page(site, modeles):
         formules = '\n'.join(carte(k, n, p, lst) for k, (n, p, inc, lst) in tout)
     essai = f'<a class="btn clair" href="{pre}{site["essai"][0]}">{e(site["essai"][1])}</a>' if site['essai'] else f'<a class="btn clair" href="#collections">Voir les collections</a>'
     nav_essai = f'<a href="{pre}espace/#tableau">Démonstration</a>' if site['cle'] == 'mariage' else ''
+    mar = site['cle'] == 'mariage'
+    if mar:  # maquette validée par Parnel (21/12) : le parcours des invités d'abord, la démo 3D en premier bouton
+        essai = f'<a class="btn clair" href="#parcours">Voir comment ça marche</a>'
+    bouton1 = f'<a class="btn" href="{pre}chateau/faire-part.html">Vivre l’invitation en 3D</a>' if mar else f'<a class="btn" href="{creer}">{e(site["cta"])}</a>'
 
     entete = tete(site, pre, f"{MARQUE} · {site['nom']}", site['sous'])
     if site['cle'] == 'mariage':
@@ -549,23 +597,23 @@ def page(site, modeles):
     return entete + f"""
 <header class="entete"><div class="conteneur">
   <a class="marque" href="#haut"><b>{e(MARQUE)}</b><span>{e(site['nom'])}</span></a>
-  <nav class="nav" aria-label="Sections"><a href="#collections">Collections</a>{'<a href="#package">Le package</a>' if site.get('package') else ''}<a href="#espace">L'espace</a><a href="#formules">Formules</a><a href="#options">Options</a>{nav_essai}<a class="espace" href="{pre}app/organisateur.html">Mon espace</a>{'<a class="langue" href="en/" lang="en" aria-label="English version">EN</a>' if site['cle'] == 'mariage' else ''}<a class="rdv" href="{creer}">{e(site['cta'])}</a></nav>
+  <nav class="nav" aria-label="Sections">{'<a href="#parcours">Comment ça marche</a><a href="#collections">Les lieux</a>' if mar else '<a href="#collections">Collections</a>'}{'<a href="#package">Le package</a>' if site.get('package') and not mar else ''}<a href="#espace">L'espace</a><a href="#formules">Formules</a><a href="#options">Options</a>{nav_essai}<a class="espace" href="{pre}app/organisateur.html">Mon espace</a>{'<a class="langue" href="en/" lang="en" aria-label="English version">EN</a>' if site['cle'] == 'mariage' else ''}<a class="rdv" href="{creer}">{e(site['cta'])}</a></nav>
 </div></header>
 
 <main id="haut">
   <div class="conteneur ouverture">
     <div class="revele">
-      <span class="etq">L'art de recevoir · {e(site['nom'])}</span>
+      <span class="etq">{"Mariages · invitations vivantes" if mar else "L'art de recevoir · " + e(site['nom'])}</span>
       <h1>{site['h1']}</h1>
       <p>{e(site['sous'])}</p>
-      <div class="actions"><a class="btn" href="{creer}">{e(site['cta'])}</a>{essai}</div>
+      <div class="actions">{bouton1}{essai}</div>
       <p class="rassure">Gratuit jusqu'à la publication : vous préparez tout, vous ne payez qu'au moment d'envoyer le lien à vos invités. <b>Votre save-the-date animé est offert</b> : annoncez la date dès maintenant, sans rien payer.</p>
       {f'<p class="lancement-accueil"><a href="#formules">Lancement, pour les 50 premiers couples : {texte_lancement()} sur toutes les formules et les options.</a></p>' if site['cle'] == 'mariage' and palier() else ''}
     </div>
-    <div class="arche revele">{f'<video src="{pre}{site["video"]}" poster="{pre}{site["image"]}" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>' if site.get('video') else f'<img src="{pre}{site["image"]}" alt="" fetchpriority="high">'}</div>
+    <div class="arche revele{' haute' if mar else ''}">{f'<video src="{pre}options/accueil-film.mp4" poster="{pre}options/accueil-film.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Le direct pour les proches au loin, puis le film souvenir"></video>' if mar else f'<video src="{pre}{site["video"]}" poster="{pre}{site["image"]}" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>' if site.get('video') else f'<img src="{pre}{site["image"]}" alt="" fetchpriority="high">'}</div>
   </div>
 
-{bloc_jour_j(pre) if site['cle'] == 'mariage' else ''}{bloc_package()}  <section class="manifeste">{decor_paral(pre, [('lanternes/ouverture.webp', 'left:-50px;top:14%;width:260px', -12, .18), ('takchita/sceau.webp', 'right:9%;top:16%;width:104px', 10, -.14),
+{bloc_parcours(pre) if mar else bloc_package()}  <section class="manifeste"{' hidden' if mar else ''}>{decor_paral(pre, [('lanternes/ouverture.webp', 'left:-50px;top:14%;width:260px', -12, .18), ('takchita/sceau.webp', 'right:9%;top:16%;width:104px', 10, -.14),
                                     ('kanaval/papillon.webp', 'right:4%;bottom:10%;width:92px', 16, .32), ('grand-hotel/cachet.webp', 'left:12%;bottom:8%;width:74px', -6, -.24)]) if site['cle'] == 'mariage' else ''}<div class="conteneur revele">
     <span class="etq">L'art de recevoir</span>
     <div style="height:22px"></div>
@@ -573,7 +621,7 @@ def page(site, modeles):
   </div></section>
 
 {bloc_avis(site)}  <section id="collections"><div class="conteneur">
-    <div class="titre-section revele"><span class="etq">Collections</span><h2>{e(site['titre_collections'])}</h2><p>{e(site['intro_collections'])}</p></div>
+    <div class="titre-section revele"><span class="etq">{"Choisissez votre lieu" if mar else "Collections"}</span><h2>{e(site['titre_collections'])}</h2><p>{e(site['intro_collections'])}</p></div>
 {chr(10).join(groupes)}
 {'<p class="note revele voir-plus"><button class="btn clair" type="button" onclick="document.getElementById(\'collections\').classList.add(\'tout\');this.parentNode.remove()">Voir plus de collections</button></p>' if site['cle'] == 'mariage' else ''}
 {catalogue}
@@ -623,7 +671,14 @@ def page(site, modeles):
     </div>
   </div></section>
 
-  <section class="rendezvous avec-decor" id="assistance">{decor_paral(pre, [('lehenga/toran.webp', 'left:50%;top:0;width:520px;margin-left:-260px', 0, 0.1), ('kanaval/papillon.webp', 'left:8%;bottom:14%;width:84px', -18, 0.34), ('takchita/sceau.webp', 'right:9%;bottom:18%;width:92px', 8, -0.18)]) if site['cle'] == 'mariage' else ''}<div class="conteneur revele">
+{f'''  <section class="rendezvous" id="essayer"><div class="conteneur revele">
+    {ORN}
+    <h2>Essayez-la comme vos invités la recevront</h2>
+    <p>Ouvrez la démonstration sur votre téléphone : une minute, une flèche à suivre, et vous saurez.</p>
+    <a class="btn" href="{pre}chateau/faire-part.html">Vivre l’invitation en 3D</a>
+  </div></section>
+
+''' if mar else ''}  <section class="rendezvous avec-decor" id="assistance">{decor_paral(pre, [('lehenga/toran.webp', 'left:50%;top:0;width:520px;margin-left:-260px', 0, 0.1), ('kanaval/papillon.webp', 'left:8%;bottom:14%;width:84px', -18, 0.34), ('takchita/sceau.webp', 'right:9%;bottom:18%;width:92px', 8, -0.18)]) if site['cle'] == 'mariage' else ''}<div class="conteneur revele">
     {ORN}
     <span class="etq">Assistance</span>
     <h2>Une question ? Nous répondons par écrit</h2>
