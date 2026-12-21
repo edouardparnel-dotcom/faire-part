@@ -60,6 +60,13 @@ body.capture #chargement{display:none}
 body.capture #mv-collection{display:none}
 .mv-desc-btn{top:calc(60px + env(safe-area-inset-top));bottom:auto!important;left:14px;right:auto!important;width:38px!important;height:38px!important;font-size:17px!important}
 body.capture .mv-desc-btn{display:none}
+#selfie{position:fixed;inset:0;z-index:30;background:rgba(8,14,16,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px}
+#selfie.vue{display:flex}
+#selfie img{max-width:100%;max-height:68vh;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#selfie .bt{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#selfie button,#selfie a{font:500 13px 'Karla',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:#e8f6fb;background:rgba(255,255,255,.08);border:1px solid rgba(232,246,251,.7);border-radius:24px;padding:11px 20px;cursor:pointer}
+#selfie .plein{background:#FFE08A;color:#2a2410;border-color:#FFE08A}
+#selfie p{margin:0;font:400 12px 'Karla',system-ui,sans-serif;color:rgba(232,246,251,.7);text-align:center}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1142,6 +1149,49 @@ function jouer() {
   // Déroulé : i = -1 (coquillage), 0 à 5 (stations)
   const D = { actif: false, i: -1, vu: false, arrive: false, de: null, t0: 0, dur: 2.4, arc: .6, roue: 0, astuce: false };
   const suiteEl = $('suite'), suivEl = $('suiv'), precEl = $('prec'), actionsEl = $('actions'), pointsEl = $('points'), points = [...pointsEl.children];
+  // ---------- Selfie « j'y serai » : cadre aux prénoms ; la photo reste sur le téléphone
+  { const entree = Object.assign(document.createElement('input'), { type: 'file', accept: 'image/*' }); entree.style.display = 'none'; document.body.appendChild(entree);
+    const camera = Object.assign(document.createElement('input'), { type: 'file', accept: 'image/*' }); camera.setAttribute('capture', 'user'); camera.style.display = 'none'; document.body.appendChild(camera);   // l'appareil photo avant, directement
+    const fen = document.createElement('div'); fen.id = 'selfie'; document.body.appendChild(fen);
+    let mot = 'PRÉSENT·E';
+    const proposer = () => { fen.innerHTML = '<p style="font-size:15px;color:#e8f6fb">Votre photo souvenir, dans le cadre du mariage</p><div class="bt"><button class="plein" data-m="PRÉSENT">Je serai présent</button><button class="plein" data-m="PRÉSENTE">Je serai présente</button><button data-f>Non merci</button></div><p>Un selfie ou une photo de votre galerie. Elle reste sur votre téléphone : rien n’est envoyé.</p>'; fen.classList.add('vue'); };
+    actionsEl.addEventListener('click', e => { if (e.target.closest('[data-selfie],[data-r="1"]')) setTimeout(proposer, e.target.closest('[data-r]') ? 1600 : 0); });
+    const charger = async src => {
+      const f = src.files[0]; if (!f) { return; }
+      const img = await createImageBitmap(f, { imageOrientation: 'from-image' }).catch(() => null); if (!img) { return; }
+      const C = P.C, F = P.F, W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+      x.fillStyle = C.carte; x.fillRect(0, 0, W, H);
+      const fx = 64, fy = 64, fw = W - 128, fh = H - 470, k = Math.max(fw / img.width, fh / img.height);
+      x.save(); x.beginPath(); x.rect(fx, fy, fw, fh); x.clip(); x.drawImage(img, fx + (fw - img.width * k) / 2, fy + (fh - img.height * k) / 2, img.width * k, img.height * k); x.restore();
+      x.strokeStyle = C.or1; x.lineWidth = 3; x.strokeRect(fx - 16, fy - 16, fw + 32, fh + 32);
+      x.strokeStyle = C.encre; x.lineWidth = 1.2; x.strokeRect(fx - 26, fy - 26, fw + 52, fh + 52);
+      x.textAlign = 'center'; x.textBaseline = 'middle';
+      const pastille = 'JE SERAI ' + mot; x.font = `600 32px ${F.texte}`; x.letterSpacing = '6px';
+      const pw = x.measureText(pastille).width + 84, py = fy + fh - 54;
+      x.fillStyle = C.or1; x.beginPath(); x.roundRect(W / 2 - pw / 2, py - 34, pw, 68, 34); x.fill();
+      x.fillStyle = '#fff'; x.fillText(pastille, W / 2 + 3, py + 2, pw);
+      const y0 = fy + fh + 26;
+      x.fillStyle = C.doux; x.font = `500 28px ${F.texte}`; x.letterSpacing = '14px'; x.fillText('MARIAGE DE', W / 2 + 7, y0 + 50, W - 140);
+      x.letterSpacing = '0px'; x.fillStyle = C.encre; x.font = `104px ${F.script}`; x.fillText(`${P.a} & ${P.b}`, W / 2, y0 + 145, W - 140);
+      x.fillStyle = C.or3; x.font = `600 44px ${F.titre}`; x.letterSpacing = '8px'; x.fillText(P.date, W / 2 + 4, y0 + 245, W - 140);
+      x.fillStyle = C.doux; x.font = `500 26px ${F.texte}`; x.letterSpacing = '8px'; x.fillText([P.lieu, P.ville].filter(Boolean).join(' · ').toUpperCase(), W / 2 + 4, y0 + 305, W - 140); x.letterSpacing = '0px';
+      const blob = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .9)), url = URL.createObjectURL(blob);
+      const fichier = new File([blob], 'selfie-mariage.jpg', { type: 'image/jpeg' }), partage = navigator.canShare && navigator.canShare({ files: [fichier] });
+      fen.innerHTML = `<img src="${url}" alt="Votre selfie"><div class="bt">${partage ? '<button class="plein" data-p>Partager</button>' : ''}<a ${partage ? '' : 'class="plein"'} href="${url}" download="selfie-mariage.jpg">Enregistrer</a><button data-r2>Autre photo</button><button data-f>Fermer</button></div><p>Votre photo reste sur votre téléphone : rien n’est envoyé.</p>`;
+      fen.fichier = fichier; fen.url = url; fen.classList.add('vue');
+      fen.onclick = clic;
+    };
+    entree.onchange = () => charger(entree); camera.onchange = () => charger(camera);
+    const clic = async e => {
+        const m = e.target.closest('[data-m]'); if (m) { mot = m.dataset.m; fen.innerHTML = '<p style="font-size:15px;color:#e8f6fb">Votre photo souvenir</p><div class="bt"><button class="plein" data-cam>📸 Prendre un selfie</button><button class="plein" data-gal>Choisir dans la galerie</button><button data-f>Annuler</button></div><p>Votre photo reste sur votre téléphone : rien n’est envoyé.</p>'; return; }
+        if (e.target.closest('[data-cam]')) { camera.value = ''; camera.click(); return; }
+        if (e.target.closest('[data-gal]')) { entree.value = ''; entree.click(); return; }
+        if (e.target.closest('[data-p]') && fen.fichier) { try { await navigator.share({ files: [fen.fichier], text: `Je serai au mariage de ${P.a} & ${P.b} !` }); } catch {} }
+        else if (e.target.closest('[data-r2]')) { proposer(); fen.querySelector('[data-m="' + mot + '"]')?.click(); }
+        else if (e.target.closest('[data-f]')) { fen.classList.remove('vue'); if (fen.url) URL.revokeObjectURL(fen.url); }
+    };
+    fen.onclick = clic;
+  }
   const debutISO = new Date(P.iso), finISO = new Date(debutISO.getTime() + 8 * 36e5), compact = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
   const ACTIONS = {
     1: `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(P.lieu + ' ' + P.ville)}" target="_blank" rel="noopener">Voir le plan</a>`,
@@ -1170,7 +1220,7 @@ function jouer() {
   function arriver() {
     D.arrive = true;
     if (D.i === -1) { D.actif = false; orbite.yaw = orbite.pitch = orbite.y = orbite.p = 0; depart = { pos: camera.position.clone(), quat: camera.quaternion.clone() }; ouvertA = performance.now() - 6000; rejouer.style.display = 'block'; return; }
-    actionsEl.innerHTML = ACTIONS[D.i] || ''; actionsEl.classList.toggle('vue', !!ACTIONS[D.i]);
+    actionsEl.innerHTML = (ACTIONS[D.i] || '') + (P.repLien && /Répondre à l’invitation/.test(ACTIONS[D.i] || '') ? '<button data-selfie>Ma photo « j’y serai »</button>' : ''); actionsEl.classList.toggle('vue', !!ACTIONS[D.i]);
     actionsEl.querySelectorAll('[data-r]').forEach(b => b.onclick = () => dire('Démonstration : la réponse arrive directement dans l’espace des mariés', 4500));
     if (D.i === 3 && !surprise.eclate) setTimeout(() => { if (D.i === 3 && D.arrive && !surprise.eclate) { surprise.eclate = performance.now(); dire(''); } }, 600);
     if (D.i === 0 && !D.astuce) { D.astuce = true; dire('Touchez « Suivant »', 3500); }
