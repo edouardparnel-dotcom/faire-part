@@ -801,7 +801,7 @@ function jouer() {
     
     let nom = '';
     const prenomOk = () => { const c = document.getElementById('selfie-nom'); if (c) nom = c.value.trim(); if (nom) return true; if (c) { c.classList.add('manque'); c.focus(); } return false; };
-    const proposer = () => { fen.innerHTML = '<p style="font-size:15px;color:#e8f6fb">Votre photo souvenir, dans le cadre du mariage</p><input id="selfie-nom" type="text" placeholder="Votre prénom" maxlength="22" autocomplete="given-name" value="' + nom.replace(/"/g, '') + '"><div class="bt"><button class="plein" data-cam>📸 Prendre une photo</button><button class="plein" data-gal>Galerie</button><button data-f>Non merci</button></div><p>Votre photo reste sur votre téléphone : rien n’est envoyé.</p>'; fen.classList.add('vue'); };
+    const proposer = () => { fen.innerHTML = '<p style="font-size:15px;color:#e8f6fb">Votre photo souvenir, dans le cadre du mariage</p><input id="selfie-nom" type="text" placeholder="Votre prénom" maxlength="22" autocomplete="given-name" value="' + nom.replace(/"/g, '') + '"><div class="bt"><button class="plein" data-cam>📸 Prendre une photo</button><button class="plein" data-gal>Galerie</button><button data-f>Non merci</button></div><p>Votre photo et votre prénom sont envoyés aux mariés.</p>'; fen.classList.add('vue'); };
     actionsEl.addEventListener('click', e => { if (e.target.closest('[data-selfie],[data-r="1"]')) setTimeout(proposer, e.target.closest('[data-r]') ? 1600 : 0); });
     // l'appareil photo, directement dans la page (vue en miroir, bouton pour déclencher) ; sinon le sélecteur du téléphone
     const arreter = () => { if (fen.flux) { fen.flux.getTracks().forEach(t => t.stop()); fen.flux = null; } };
@@ -813,6 +813,29 @@ function jouer() {
     const charger = async src => {
       const f = src.files[0]; if (!f) { return; }
       const img = await createImageBitmap(f, { imageOrientation: 'from-image' }).catch(() => null); if (img) composer(img); };
+    // Envoi aux mariés : l'invité est reconnu par son lien personnel (?g=), comme sur sa page de réponse
+    const envoyer = async blob => {
+      const q = new URLSearchParams(location.search), E = q.get('e'), G = q.get('g');
+      if (!E) return 'Démonstration : la photo serait envoyée aux mariés.';
+      if (!G) return 'Pour l’envoyer aux mariés, ouvrez l’invitation depuis votre lien personnel.';
+      try {
+        const { db, auth, storage } = await import('../app/commun.js?v=5');
+        const fs = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js');
+        const fa = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js');
+        const st = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js');
+        await new Promise(ok => { const f = fa.onAuthStateChanged(auth, () => { f(); ok(); }); });
+        let moi = auth.currentUser;
+        if (moi && !moi.isAnonymous) return 'Vous êtes connecté comme organisateur : la photo n’est pas envoyée.';
+        moi = moi || (await fa.signInAnonymously(auth)).user;
+        let m = await fs.getDoc(fs.doc(db, `events/${E}/membres/${moi.uid}`));
+        if (m.exists() && m.data().token !== G) { await fa.signOut(auth); moi = (await fa.signInAnonymously(auth)).user; m = await fs.getDoc(fs.doc(db, `events/${E}/membres/${moi.uid}`)); }
+        if (!m.exists()) await fs.setDoc(fs.doc(db, `events/${E}/membres/${moi.uid}`), { token: G });
+        const chemin = `events/${E}/presences/${moi.uid}/${Date.now()}.jpg`, r = st.ref(storage, chemin);
+        await st.uploadBytes(r, blob, { contentType: 'image/jpeg' });
+        await fs.addDoc(fs.collection(db, `events/${E}/presences`), { token: G, auteur: nom.slice(0, 40), chemin, url: await st.getDownloadURL(r), creeLe: fs.serverTimestamp() });
+        return `Envoyée à ${P.a} & ${P.b} ✓`;
+      } catch (err) { console.warn('Photo « j’y serai »', err); return 'L’envoi n’a pas abouti : enregistrez la photo et réessayez plus tard.'; }
+    };
     const composer = async img => {
       const C = P.C, F = P.F, W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
       x.fillStyle = C.carte; x.fillRect(0, 0, W, H);
@@ -832,8 +855,9 @@ function jouer() {
       x.fillStyle = C.doux; x.font = `500 26px ${F.texte}`; x.letterSpacing = '8px'; x.fillText([P.lieu, P.ville].filter(Boolean).join(' · ').toUpperCase(), W / 2 + 4, y0 + 305, W - 140); x.letterSpacing = '0px';
       const blob = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .9)), url = URL.createObjectURL(blob);
       const fichier = new File([blob], 'selfie-mariage.jpg', { type: 'image/jpeg' }), partage = navigator.canShare && navigator.canShare({ files: [fichier] });
-      fen.innerHTML = `<img src="${url}" alt="Votre selfie"><div class="bt">${partage ? '<button class="plein" data-p>Partager</button>' : ''}<a ${partage ? '' : 'class="plein"'} href="${url}" download="selfie-mariage.jpg">Enregistrer</a><button data-r2>Autre photo</button><button data-f>Fermer</button></div><p>Votre photo reste sur votre téléphone : rien n’est envoyé.</p>`;
+      fen.innerHTML = `<img src="${url}" alt="Votre selfie"><div class="bt">${partage ? '<button class="plein" data-p>Partager</button>' : ''}<a ${partage ? '' : 'class="plein"'} href="${url}" download="selfie-mariage.jpg">Enregistrer</a><button data-r2>Autre photo</button><button data-f>Fermer</button></div><p id="selfie-envoi">Envoi aux mariés…</p>`;
       fen.fichier = fichier; fen.url = url; fen.classList.add('vue');
+      envoyer(blob).then(m => { const e = document.getElementById('selfie-envoi'); if (e) e.textContent = m; });
       fen.onclick = clic;
     };
     entree.onchange = () => charger(entree); camera.onchange = () => charger(camera);
