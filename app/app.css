@@ -267,3 +267,4 @@
 .idees-surprise li{display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:8px;background:#F6F1E7;font-size:14px;line-height:1.45}
 .idees-surprise li span{color:#6B6052;font-size:13px}
 .idees-surprise b{font-weight:600;color:#2A241C}
+.idees-surprise li img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px;margin-bottom:6px}

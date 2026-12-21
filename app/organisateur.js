@@ -12,16 +12,16 @@ import { lireCSV, invitesDepuisCSV, telephone, telechargerCSV, personnes, declin
 
 // Idées de surprise : les couples ne savent pas quelle image choisir ; des exemples concrets pour se projeter (Parnel, 21/12)
 const IDEES_SURPRISE = `<details class="idees-surprise"><summary>Des idées de surprise</summary><ul>${[
-  ['Vous deux enfants', 'Deux photos d’enfance côte à côte : vos invités cherchent qui est qui.'],
-  ['Votre toute première photo ensemble', 'Même floue, même ancienne : c’est elle qui fait sourire.'],
-  ['La demande en mariage', 'La photo prise juste après le « oui », ou le lieu où c’est arrivé.'],
-  ['Le lieu de votre rencontre', 'Le café, la fac, la plage, la soirée : là où tout a commencé.'],
-  ['Vos parents le jour de leur mariage', 'Une photo de famille d’hier, qui répond à la vôtre aujourd’hui.'],
-  ['Votre compagnon à quatre pattes', 'Le chien ou le chat de la maison, avec un nœud papillon : le témoin le plus fidèle.'],
-  ['Un mot écrit à la main', 'Photographiez une carte : « Merci d’être dans notre vie ».'],
-  ['La destination du voyage de noces', 'Une image du lieu où vous partirez juste après.'],
-  ['Une nouvelle à annoncer', 'Une maison, un projet, une arrivée : à vous de voir ce que vous voulez partager.']
-].map(([t, d]) => `<li><b>${t}</b><span>${d}</span></li>`).join('')}</ul></details>`;
+  ['enfants', 'Vous deux enfants', 'Deux photos d’enfance côte à côte : vos invités cherchent qui est qui.'],
+  ['premiere-photo', 'Votre toute première photo ensemble', 'Même floue, même ancienne : c’est elle qui fait sourire.'],
+  ['demande', 'La demande en mariage', 'La photo prise juste après le « oui », ou le lieu où c’est arrivé.'],
+  ['rencontre', 'Le lieu de votre rencontre', 'Le café, la fac, la plage, la soirée : là où tout a commencé.'],
+  ['parents', 'Vos parents ou grands-parents, le jour de leur mariage', 'Une photo de famille d’hier, qui répond à la vôtre aujourd’hui.'],
+  ['chien', 'Votre compagnon à quatre pattes', 'Le chien ou le chat de la maison, avec un nœud papillon : le témoin le plus fidèle.'],
+  ['carte', 'Un mot écrit à la main', 'Photographiez une carte : « Merci d’être dans notre vie ».'],
+  ['voyage', 'La destination du voyage de noces', 'Une image du lieu où vous partirez juste après.'],
+  ['nouvelle', 'Une nouvelle à annoncer', 'Une maison, un projet, une arrivée : à vous de voir ce que vous voulez partager.']
+].map(([img, t, d]) => `<li><img src="../_commun/surprises/${img}.webp" alt="Exemple : ${t}" loading="lazy" width="640" height="800"><b>${t}</b><span>${d}</span></li>`).join('')}</ul><p class="aide">Photos d’exemple, pour vous donner des idées.</p></details>`;
 
 if (LOCAL) bandeau('Mode local · émulateurs Firebase, données de test');
 const vue = $('#vue'), Q = new URLSearchParams(location.search);
