@@ -8,7 +8,8 @@ CSS = """
 body{background:#16130F}
 .mv a{color:#C9A86A}
 .mv *{box-sizing:border-box}
-.mv .lg{max-width:1240px;margin:0 auto}
+.mv .lg{max-width:1560px;margin:0 auto}
+.mv section{border-top:0}
 .mv .etq{margin:0;font-size:13px;letter-spacing:.3em;color:#C9A86A;text-transform:uppercase}
 .mv h1,.mv h2{font-family:'Italiana',serif;font-weight:400;margin:0}
 .mv h3{font-family:'Cormorant Garamond',serif;font-weight:500;margin:0}
@@ -18,7 +19,7 @@ body{background:#16130F}
 .mv .btn-ligne{display:inline-block;border:1px solid #6E5E45;color:#F3EDE2;text-decoration:none;padding:16px 28px;border-radius:999px;font-size:16px}
 .mv .btn-ligne:hover{border-color:#C9A86A;color:#F3EDE2}
 /* en-tête */
-.mv-haut{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding:28px 40px}
+.mv-haut{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding:28px clamp(24px,5vw,80px)}
 .mv-marque{text-decoration:none;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 .mv-marque .et{color:#C9A86A;font-size:14px;line-height:1}
 .mv-marque .nom{font-family:'Italiana',serif;font-size:26px;letter-spacing:.22em;color:#F3EDE2}
@@ -29,16 +30,16 @@ body{background:#16130F}
 .mv-nav .langue{border:1px solid #4A3F31;border-radius:999px;padding:6px 11px;font-size:12px;letter-spacing:.1em}
 .mv-nav .cta{background:#C9A86A;color:#16130F;padding:12px 22px;border-radius:999px;font-weight:600}
 /* ouverture */
-.mv-ouv{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding:56px 40px 96px}
+.mv-ouv{display:flex;flex-wrap:wrap;gap:clamp(40px,6vw,110px);align-items:center;padding:56px clamp(24px,5vw,80px) 110px}
 .mv-ouv .txt{flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:28px}
-.mv-ouv h1{font-size:clamp(40px,5.2vw,64px);line-height:1.08;color:#F8F3EA}
-.mv-ouv .sous{font-size:20px;line-height:1.6;color:#CFC5B5;max-width:560px}
+.mv-ouv h1{font-size:clamp(40px,5vw,84px);line-height:1.08;color:#F8F3EA}
+.mv-ouv .sous{font-size:clamp(18px,1.4vw,22px);line-height:1.6;color:#CFC5B5;max-width:640px}
 .mv-ouv .actions{display:flex;flex-wrap:wrap;gap:14px}
 .mv-ouv .petit{font-size:14px;color:#A99E8C;line-height:1.6}
 .mv-ouv .lance{font-size:14px;color:#C9A86A;line-height:1.6}
 /* diaporama de 3 vidéos dans un téléphone */
 .diapo{flex:1 1 380px;display:flex;flex-direction:column;align-items:center;gap:20px}
-.diapo .tel{position:relative;width:290px;aspect-ratio:9/16;border-radius:38px;border:9px solid #2B251E;overflow:hidden;background:#0d0b09;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.diapo .tel{position:relative;width:clamp(260px,22vw,340px);aspect-ratio:9/16;border-radius:38px;border:9px solid #2B251E;overflow:hidden;background:#0d0b09;box-shadow:0 30px 80px rgba(0,0,0,.55)}
 .diapo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
 .diapo video.vue{opacity:1}
 .diapo .onglets{display:flex;gap:6px;flex-wrap:nowrap;justify-content:center}
@@ -46,7 +47,7 @@ body{background:#16130F}
 .diapo .onglets button[aria-selected=true]{color:#16130F;background:#C9A86A;border-color:#C9A86A;font-weight:600}
 .diapo .legende{font-size:15px;color:#CFC5B5;text-align:center;max-width:330px;min-height:48px;line-height:1.55}
 /* sections */
-.mv-clair{background:#F6F1E7;color:#2A241C;padding:96px 40px}
+.mv-clair{background:#F6F1E7;color:#2A241C;padding:96px clamp(24px,5vw,80px)}
 .mv-clair .etq{color:#8A6A36}
 .mv-clair .intro{max-width:760px;display:flex;flex-direction:column;gap:14px}
 .mv-clair h2{font-size:clamp(34px,4vw,46px);line-height:1.15}
@@ -56,7 +57,7 @@ body{background:#16130F}
 .etapes4 .n{font-size:13px;letter-spacing:.2em;color:#8A6A36}
 .etapes4 h3{font-size:28px;line-height:1.15}
 .etapes4 p{font-size:16px;line-height:1.6;color:#5C5246}
-.mv-loin{padding:104px 40px;background:#1E1914}
+.mv-loin{padding:104px clamp(24px,5vw,80px);background:#1E1914}
 .mv-loin .lg{display:flex;flex-wrap:wrap;gap:64px;align-items:center}
 .mv-loin .vid{flex:1.2 1 420px;min-width:0}
 .mv-loin video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:22px;background:#0d0b09;box-shadow:0 30px 80px rgba(0,0,0,.55)}
@@ -64,7 +65,7 @@ body{background:#16130F}
 .mv-loin h2{font-size:clamp(32px,3.6vw,46px);line-height:1.12;color:#F8F3EA}
 .mv-loin .txt>p{font-size:19px;line-height:1.65;color:#CFC5B5}
 .mv-loin .fin{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;color:#C9A86A !important}
-.mv-lieux{padding:104px 40px;background:#16130F}
+.mv-lieux{padding:104px clamp(24px,5vw,80px);background:#16130F}
 .mv-lieux .tete{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end;margin-bottom:48px}
 .mv-lieux .tete>div{flex:1 1 560px;display:flex;flex-direction:column;gap:14px}
 .mv-lieux h2{font-size:clamp(34px,4vw,46px);line-height:1.15;color:#F8F3EA}
@@ -99,7 +100,7 @@ body{background:#16130F}
 .formules3 .sombre .choisir{background:#C9A86A;color:#16130F;border-color:#C9A86A}
 .mv-clair .note{margin-top:28px;font-size:15px;line-height:1.7;color:#6B6052}
 .mv-clair .note a{color:#8A6A36}
-.mv-essai{padding:112px 40px;background:#16130F;text-align:center}
+.mv-essai{padding:112px clamp(24px,5vw,80px);background:#16130F;text-align:center}
 .mv-essai .lg{max-width:820px;display:flex;flex-direction:column;gap:26px;align-items:center}
 .mv-essai h2{font-size:clamp(34px,4vw,48px);line-height:1.15;color:#F8F3EA}
 .mv-essai p{font-size:18px;line-height:1.6;color:#CFC5B5}
