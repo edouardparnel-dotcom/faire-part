@@ -1003,7 +1003,7 @@ function jouer() {
   ecran.addEventListener('touchcancel', () => { appui = null; });
   // La flèche dorée est un bouton : on nage tout seul vers la prochaine perle (ou le coquillage)
   const suivre = e => { e.preventDefault(); e.stopPropagation(); if (ouvertA || enIntro()) return; dire(''); const o = objectif();
-    if (prises === 3) allerVers(o, 5.5); else allerVers(o, .4); };
+    if (prises === 3) { if (!J.cible && Math.hypot(J.pos.x, J.pos.z) < 9) ouvrir(); else allerVers(o, 5.5); } else allerVers(o, .4); };
   fleche.addEventListener('click', suivre); fleche.addEventListener('touchend', suivre, { passive: false });
   const passer = $('passer'), sauter = e => { e.preventDefault(); e.stopPropagation(); if (!ouvertA && !enIntro()) ouvrir(); };
   passer.addEventListener('click', sauter); passer.addEventListener('touchend', sauter, { passive: false });
@@ -1023,7 +1023,7 @@ function jouer() {
       // Nage vers le point touché, la vue se tourne doucement dans le sens de la nage
       if (J.cible) {
         const dx = J.cible.x - J.pos.x, dz = J.cible.z - J.pos.z, l = Math.hypot(dx, dz), d = l - J.cible.marge;
-        if (d < .25) { J.cible = null; if (prises === 3 && Math.hypot(J.pos.x, J.pos.z) < 9) ouvrir(); }
+        if (d < .25) { J.cible = null;  }
         else { const v = Math.min(3.6, d * 1.4 + .5) * dt; J.pos.x += dx / l * v; J.pos.z += dz / l * v; bouge = true;
           if (!(appui && appui.glisse)) J.yaw += ecartAngle(Math.atan2(-dx, -dz), J.yaw) * Math.min(1, dt * 2.2); }
       }
@@ -1053,7 +1053,7 @@ function jouer() {
       if (prises === 3) { halo.material.opacity = .16 + Math.sin(ta * 2.4) * .07; lueur.intensity = .5 + Math.sin(ta * 2.4) * .2; }
       // Flèche au bord de l'écran quand l'objectif est hors champ
       const obj = objectif(), v = obj.clone().project(camera);
-      if (ta <= 3.2 || (prises === 3 && Math.hypot(J.pos.x, J.pos.z) < 9 && v.z < 1 && Math.abs(v.x) < .8 && Math.abs(v.y) < .8)) fleche.style.display = 'none';
+      if (ta <= 3.2) fleche.style.display = 'none';
       else if (v.z > 1 || Math.abs(v.x) > .8 || Math.abs(v.y) > .8) {
         let x = v.x, y = v.y; if (v.z > 1) { x = -x; y = -y; } const a = Math.atan2(y, x);
         fleche.style.display = 'block';
