@@ -1002,7 +1002,7 @@ function jouer() {
   ecran.addEventListener('touchend', e => { e.preventDefault(); const t = e.changedTouches[0]; fin(t.clientX, t.clientY); }, { passive: false });
   ecran.addEventListener('touchcancel', () => { appui = null; });
   // La flèche dorée est un bouton : on nage tout seul vers la prochaine perle (ou le coquillage)
-  const suivre = e => { e.preventDefault(); e.stopPropagation(); if (ouvertA || enIntro()) return; const o = objectif();
+  const suivre = e => { e.preventDefault(); e.stopPropagation(); if (ouvertA || enIntro()) return; dire(''); const o = objectif();
     if (prises === 3) allerVers(o, 5.5); else allerVers(o, .4); };
   fleche.addEventListener('click', suivre); fleche.addEventListener('touchend', suivre, { passive: false });
   const passer = $('passer'), sauter = e => { e.preventDefault(); e.stopPropagation(); if (!ouvertA && !enIntro()) ouvrir(); };
@@ -1040,7 +1040,7 @@ function jouer() {
         camera.position.copy(J.pos); camera.position.y += Math.sin(ta * .7) * .05; camera.rotation.set(J.pitch, J.yaw, 0);
         hud.classList.add('vue'); $('passer').style.display = 'block';
         if (conseil === 0 && prises === 0) { conseil = 1; dire('Touchez la flèche pour avancer'); }
-        if (conseil === 1 && (bouge || ta > 12)) { conseil = 2; dire('Touchez la flèche', 3000); }
+        if (conseil >= 1 && !J.cible && !consigne.classList.contains('vue')) dire('Touchez la flèche pour avancer');
       }
       // Perles : on les ramasse en passant tout près
       for (const p of perles) {
