@@ -913,6 +913,7 @@ function jouer() {
         else { const v = Math.min(3.6, d * 1.4 + .5) * dt; J.pos.x += dx / l * v; J.pos.z += dz / l * v; bouge = true;
           if (!(appui && appui.glisse)) J.yaw += ecartAngle(Math.atan2(-dx, -dz), J.yaw) * Math.min(1, dt * 2.2); }
       }
+      if (prises === 3 && !J.cible && Math.hypot(J.pos.x, J.pos.z) < 9 && !(appui && appui.glisse)) { J.yaw += ecartAngle(Math.atan2(J.pos.x, J.pos.z), J.yaw) * Math.min(1, dt * 2.5); J.pitch += (-.12 - J.pitch) * Math.min(1, dt * 2.5); }
       // Rochers et coquillage : on les contourne ; bords du monde
       let haut = hauteur(J.pos.x, J.pos.z) + 2.1;
       // Les rochers : on nage par-dessus (jamais bloqué)
