@@ -594,6 +594,9 @@ def page(site, modeles):
     entete = tete(site, pre, f"{MARQUE} · {site['nom']}", site['sous'])
     if site['cle'] == 'mariage':
         entete = entete.replace('</head>', donnees_structurees() + '</head>', 1)
+    if mar:  # maquette validée par Parnel le 21/12 : toute la page sur fond noir, diaporama de 3 vidéos en haut (accueil_mariage.py)
+        import accueil_mariage
+        return entete + accueil_mariage.corps(site, pre, creer) + pied(site, pre)
     return entete + f"""
 <header class="entete"><div class="conteneur">
   <a class="marque" href="#haut"><b>{e(MARQUE)}</b><span>{e(site['nom'])}</span></a>

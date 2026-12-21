@@ -1,0 +1,252 @@
+"""Accueil Mariage de maisonvivat.com : la maquette validée par Parnel le 21/12/2026, sur fond noir.
+En haut : un diaporama de 3 vidéos (le faire-part en 3D, le direct, le film souvenir).
+Appelé par sites.page() pour le site 'mariage' ; les formules et les prix viennent de sites.py (jamais recopiés à la main)."""
+from html import escape as e
+
+CSS = """
+.mv{font-family:'Karla',system-ui,sans-serif;color:#F3EDE2;background:#16130F;-webkit-font-smoothing:antialiased}
+body{background:#16130F}
+.mv a{color:#C9A86A}
+.mv *{box-sizing:border-box}
+.mv .lg{max-width:1240px;margin:0 auto}
+.mv .etq{margin:0;font-size:13px;letter-spacing:.3em;color:#C9A86A;text-transform:uppercase}
+.mv h1,.mv h2{font-family:'Italiana',serif;font-weight:400;margin:0}
+.mv h3{font-family:'Cormorant Garamond',serif;font-weight:500;margin:0}
+.mv p{margin:0}
+.mv .btn-or{display:inline-block;background:#C9A86A;color:#16130F;text-decoration:none;padding:16px 28px;border-radius:999px;font-weight:600;font-size:16px}
+.mv .btn-or:hover{background:#E2C891;color:#16130F}
+.mv .btn-ligne{display:inline-block;border:1px solid #6E5E45;color:#F3EDE2;text-decoration:none;padding:16px 28px;border-radius:999px;font-size:16px}
+.mv .btn-ligne:hover{border-color:#C9A86A;color:#F3EDE2}
+/* en-tête */
+.mv-haut{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding:28px 40px}
+.mv-marque{text-decoration:none;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.mv-marque .et{color:#C9A86A;font-size:14px;line-height:1}
+.mv-marque .nom{font-family:'Italiana',serif;font-size:26px;letter-spacing:.22em;color:#F3EDE2}
+.mv-marque .dev{font-size:10px;letter-spacing:.32em;color:#C9A86A}
+.mv-nav{display:flex;flex-wrap:wrap;gap:26px;align-items:center;font-size:15px}
+.mv-nav a{color:#D8CFC0;text-decoration:none}
+.mv-nav a:hover{color:#F3EDE2}
+.mv-nav .langue{border:1px solid #4A3F31;border-radius:999px;padding:6px 11px;font-size:12px;letter-spacing:.1em}
+.mv-nav .cta{background:#C9A86A;color:#16130F;padding:12px 22px;border-radius:999px;font-weight:600}
+/* ouverture */
+.mv-ouv{display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding:56px 40px 96px}
+.mv-ouv .txt{flex:999 1 520px;min-width:0;display:flex;flex-direction:column;gap:28px}
+.mv-ouv h1{font-size:clamp(40px,5.2vw,64px);line-height:1.08;color:#F8F3EA}
+.mv-ouv .sous{font-size:20px;line-height:1.6;color:#CFC5B5;max-width:560px}
+.mv-ouv .actions{display:flex;flex-wrap:wrap;gap:14px}
+.mv-ouv .petit{font-size:14px;color:#A99E8C;line-height:1.6}
+.mv-ouv .lance{font-size:14px;color:#C9A86A;line-height:1.6}
+/* diaporama de 3 vidéos dans un téléphone */
+.diapo{flex:1 1 380px;display:flex;flex-direction:column;align-items:center;gap:20px}
+.diapo .tel{position:relative;width:290px;aspect-ratio:9/16;border-radius:38px;border:9px solid #2B251E;overflow:hidden;background:#0d0b09;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.diapo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
+.diapo video.vue{opacity:1}
+.diapo .onglets{display:flex;gap:6px;flex-wrap:nowrap;justify-content:center}
+.diapo .onglets button{font:inherit;font-size:14px;white-space:nowrap;color:#D8CFC0;background:none;border:1px solid #4A3F31;border-radius:999px;padding:9px 14px;cursor:pointer;position:relative;overflow:hidden}
+.diapo .onglets button[aria-selected=true]{color:#16130F;background:#C9A86A;border-color:#C9A86A;font-weight:600}
+.diapo .legende{font-size:15px;color:#CFC5B5;text-align:center;max-width:330px;min-height:48px;line-height:1.55}
+/* sections */
+.mv-clair{background:#F6F1E7;color:#2A241C;padding:96px 40px}
+.mv-clair .etq{color:#8A6A36}
+.mv-clair .intro{max-width:760px;display:flex;flex-direction:column;gap:14px}
+.mv-clair h2{font-size:clamp(34px,4vw,46px);line-height:1.15}
+.mv-clair .intro p{font-size:18px;line-height:1.6;color:#5C5246}
+.etapes4{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:56px}
+.etapes4>div{background:#FFFDF8;border:1px solid #E5DCCB;border-radius:18px;padding:30px;display:flex;flex-direction:column;gap:14px}
+.etapes4 .n{font-size:13px;letter-spacing:.2em;color:#8A6A36}
+.etapes4 h3{font-size:28px;line-height:1.15}
+.etapes4 p{font-size:16px;line-height:1.6;color:#5C5246}
+.mv-loin{padding:104px 40px;background:#1E1914}
+.mv-loin .lg{display:flex;flex-wrap:wrap;gap:64px;align-items:center}
+.mv-loin .vid{flex:1.2 1 420px;min-width:0}
+.mv-loin video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:22px;background:#0d0b09;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.mv-loin .txt{flex:1 1 380px;display:flex;flex-direction:column;gap:22px}
+.mv-loin h2{font-size:clamp(32px,3.6vw,46px);line-height:1.12;color:#F8F3EA}
+.mv-loin .txt>p{font-size:19px;line-height:1.65;color:#CFC5B5}
+.mv-loin .fin{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:24px;color:#C9A86A !important}
+.mv-lieux{padding:104px 40px;background:#16130F}
+.mv-lieux .tete{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end;margin-bottom:48px}
+.mv-lieux .tete>div{flex:1 1 560px;display:flex;flex-direction:column;gap:14px}
+.mv-lieux h2{font-size:clamp(34px,4vw,46px);line-height:1.15;color:#F8F3EA}
+.mv-lieux .tete>p{flex:1 1 360px;font-size:17px;line-height:1.6;color:#CFC5B5}
+.cartes3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.cartes3 a{text-decoration:none;color:#F3EDE2;background:#221C16;border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s}
+.cartes3 a:hover{transform:translateY(-4px);color:#F3EDE2}
+.cartes3 img{display:block;width:100%;height:320px;object-fit:cover;object-position:center 30%}
+.cartes3 span.t{padding:20px 22px;display:flex;flex-direction:column;gap:6px}
+.cartes3 b{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:26px}
+.cartes3 small{font-size:15px;color:#B5AA97}
+.pastilles{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.pastilles a{border:1px solid #4A3F31;border-radius:999px;padding:10px 18px;font-size:15px;color:#D8CFC0;text-decoration:none}
+.pastilles a:hover{border-color:#C9A86A;color:#F3EDE2}
+.pastilles a.tout{border-color:#C9A86A;color:#C9A86A}
+.formules3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;align-items:stretch;margin-top:48px}
+.formules3>div{background:#FFFDF8;border:1px solid #E5DCCB;border-radius:20px;padding:34px;display:flex;flex-direction:column;gap:14px}
+.formules3 .reco{border:2px solid #A8834A}
+.formules3 .sombre{background:#221C16;color:#F3EDE2;border-color:#221C16}
+.formules3 .badge{align-self:flex-start;background:#A8834A;color:#FFFDF8;font-size:12px;letter-spacing:.2em;padding:6px 12px;border-radius:999px;text-transform:uppercase}
+.formules3 h3{font-size:30px}
+.formules3 .acc{font-size:15px;color:#6B6052}
+.formules3 .sombre .acc{color:#C9BFAE}
+.formules3 .prix{font-family:'Italiana',serif;font-size:44px;line-height:1}
+.formules3 .sombre .prix{color:#E2C891}
+.formules3 .lance{font-size:14px;color:#8A6A36;line-height:1.5}
+.formules3 .sombre .lance{color:#C9A86A}
+.formules3 ul{margin:4px 0 8px;padding-left:18px;font-size:15.5px;line-height:1.7;color:#4E453A}
+.formules3 .sombre ul{color:#D8CFC0}
+.formules3 .choisir{margin-top:auto;text-align:center;border:1px solid #8A6A36;color:#5E4520;text-decoration:none;padding:14px;border-radius:999px;font-weight:600}
+.formules3 .reco .choisir{background:#A8834A;color:#FFFDF8;border-color:#A8834A}
+.formules3 .sombre .choisir{background:#C9A86A;color:#16130F;border-color:#C9A86A}
+.mv-clair .note{margin-top:28px;font-size:15px;line-height:1.7;color:#6B6052}
+.mv-clair .note a{color:#8A6A36}
+.mv-essai{padding:112px 40px;background:#16130F;text-align:center}
+.mv-essai .lg{max-width:820px;display:flex;flex-direction:column;gap:26px;align-items:center}
+.mv-essai h2{font-size:clamp(34px,4vw,48px);line-height:1.15;color:#F8F3EA}
+.mv-essai p{font-size:18px;line-height:1.6;color:#CFC5B5}
+@media (max-width:760px){
+  .mv-haut{padding:20px 22px}.mv-nav{gap:16px;font-size:14px}.mv-nav .masque{display:none}
+  .mv-ouv{padding:28px 22px 72px;gap:44px}.mv-ouv .sous{font-size:18px}
+  .mv-clair,.mv-loin,.mv-lieux,.mv-essai{padding:72px 22px}
+  .diapo .tel{width:250px}
+  .mv-ouv{flex-direction:column;align-items:stretch;gap:24px}.mv-ouv .txt{display:contents}
+  .mv-ouv .etq{order:1}.mv-ouv h1{order:2}.diapo{order:3;margin:8px 0 12px}.mv-ouv .sous{order:4}.mv-ouv .actions{order:5}.mv-ouv .petit{order:6}.mv-ouv .lance{order:7}
+  .diapo .onglets button{font-size:13px;padding:8px 11px}
+}
+"""
+
+JS = """
+(() => {
+  // Diaporama : chaque vidéo joue jusqu'au bout, puis la suivante ; un onglet touché passe directement à sa vidéo.
+  const d = document.getElementById('diapo'); if (!d) return;
+  const vids = [...d.querySelectorAll('video')], ong = [...d.querySelectorAll('[role=tab]')], leg = d.querySelector('.legende');
+  let i = 0;
+  const montrer = k => {
+    i = k;
+    vids.forEach((v, j) => { if (j === k) { v.classList.add('vue'); v.currentTime = 0; v.play().catch(() => {}); } else { v.classList.remove('vue'); v.pause(); } });
+    ong.forEach((b, j) => { b.setAttribute('aria-selected', String(j === k)); });
+    leg.textContent = ong[k].dataset.legende;
+  };
+  vids.forEach((v, j) => { v.addEventListener('ended', () => { if (j === i) { montrer((i + 1) % vids.length); } }); });
+  ong.forEach((b, j) => { b.addEventListener('click', () => { montrer(j); }); });
+  montrer(0);
+  // La vidéo de la grand-mère ne se charge qu'en arrivant à l'écran
+  const l = document.getElementById('video-loin');
+  if (l && 'IntersectionObserver' in window) {
+    new IntersectionObserver(es => { es.forEach(x => { if (x.isIntersecting) { if (!l.getAttribute('src')) { l.src = l.dataset.src; } l.play().catch(() => {}); } else { l.pause(); } }); }, { threshold: .35 }).observe(l);
+  } else if (l) { l.src = l.dataset.src; l.autoplay = true; }
+})();
+"""
+
+
+def corps(site, pre, creer):
+    import sites as S
+    demo = f'{pre}citadelle-3d/faire-part.html'
+    # 1. le diaporama du haut
+    diapos = [('faire-part', 'Le faire-part 3D', "Vos invités entrent dans le lieu, trouvent trois objets cachés, et vos prénoms apparaissent."),
+              ('direct', 'Le direct', "Le jour J, la famille restée loin suit la cérémonie sur son téléphone, et vous écrit."),
+              ('film', 'Le film', "Le lendemain, le film de votre journée arrive, à partager avec tous vos invités.")]
+    videos = ''.join(f'<video src="{pre}accueil/diapo-{k}.mp4" poster="{pre}accueil/diapo-{k}.jpg" muted playsinline preload="{"auto" if n == 0 else "metadata"}" aria-label="{e(t)}"></video>'
+                     for n, (k, t, l) in enumerate(diapos))
+    onglets = ''.join(f'<button type="button" role="tab" aria-selected="{str(n == 0).lower()}" data-legende="{e(l)}">{e(t)}</button>' for n, (k, t, l) in enumerate(diapos))
+    # 2. les formules : les vraies (nom, prix, contenu, prix de lancement), jamais celles de la maquette
+    accroches = {'Faire-part': 'Ils reçoivent, ils répondent', 'Signature': '+ tout le mariage s’organise', 'Prestige': '+ personne ne manque rien'}
+    cartes_f = []
+    for k, (n, p, inc, lst) in enumerate(site['formules']):
+        if n not in accroches:
+            continue
+        lc = S.lancement(n, p) if S.palier() else None
+        classe = 'reco' if n == 'Signature' else 'sombre' if n == 'Prestige' else ''
+        cartes_f.append(f"""      <div class="{classe}">{'<p class="badge">Notre recommandation</p>' if n == 'Signature' else ''}
+        <h3>{e(n)}</h3><p class="acc">{e(accroches[n])}</p>
+        <p class="prix">{S.prix(lc['prix']) if lc else S.prix(p)}</p>{f'<p class="lance">Prix de lancement : {e(lc["texte"])}</p>' if lc else ''}
+        <ul>{''.join(f'<li>{e(x)}</li>' for x in lst)}</ul>
+        <a class="choisir" href="{creer}&amp;formule={k}">Choisir {e(n)}</a></div>""")
+    film = next((o for o in site['options'] if o[0] == 'montage'), None)
+    prix_film = ''
+    if film and isinstance(film[4], int):
+        prix_film = f"{S.prix(S.opt_lancement(film[4]))}, puis {S.prix(film[4])}" if S.palier() else S.prix(film[4])
+    lancement = f'<p class="lance">Lancement, pour les 50 premiers couples : {S.texte_lancement()} sur toutes les formules et les options.</p>' if S.palier() else ''
+    lieux3d = [('chateau', 'lieu-chateau', 'Le château', 'Un parc au coucher du soleil · en 3D'),
+               ('citadelle-3d', 'lieu-citadelle', 'La citadelle', 'Une forteresse au clair de lune · en 3D'),
+               ('fond-marin', 'lieu-fond-marin', 'Sous la mer', 'Un coquillage s’ouvre sous les vagues · en 3D')]
+    pastilles = [('lanternes-celestes', 'Sous les lanternes · en 3D'), ('grand-hotel', 'Le grand hôtel'), ('orangerie', 'L’orangerie'),
+                 ('chapelle', 'La chapelle au bord de mer'), ('bordeaux', 'Le vignoble'), ('champetre', 'La campagne'), ('versailles', 'Le palais')]
+    return f"""<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Karla:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>{CSS}</style>
+<div class="mv">
+<header class="mv-haut lg">
+  <a class="mv-marque" href="{pre}index.html"><span class="et" aria-hidden="true">✦</span><span class="nom">MAISON VIVAT</span><span class="dev">L’ART DE RECEVOIR</span></a>
+  <nav class="mv-nav" aria-label="Sections">
+    <a class="masque" href="#parcours">Comment ça marche</a><a class="masque" href="#lieux">Les lieux</a><a class="masque" href="#formules">Formules</a>
+    <a href="{pre}app/organisateur.html">Mon espace</a><a class="langue" href="{pre}en/" lang="en">EN</a>
+    <a class="cta" href="{creer}">Créer mon invitation</a>
+  </nav>
+</header>
+
+<main id="haut">
+<section class="mv-ouv lg">
+  <div class="txt">
+    <p class="etq">Mariages · invitations vivantes</p>
+    <h1>Vos invités vivent votre mariage, du premier message au dernier souvenir.</h1>
+    <p class="sous">Une invitation qu’on vit en 3D, des réponses sans relance, la cérémonie en direct pour ceux qui sont loin, et un film pour s’en souvenir.</p>
+    <div class="actions"><a class="btn-or" href="{demo}">Vivre l’invitation en 3D</a><a class="btn-ligne" href="#parcours">Voir comment ça marche</a></div>
+    <p class="petit">Sur le téléphone de vos invités, sans application à installer. Gratuit jusqu’à la publication : vous ne payez qu’au moment d’envoyer le lien.</p>
+    {lancement}
+  </div>
+  <div class="diapo" id="diapo">
+    <div class="tel">{videos}</div>
+    <div class="onglets" role="tablist" aria-label="Ce que vivent vos invités">{onglets}</div>
+    <p class="legende" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="parcours" class="mv-clair"><div class="lg">
+  <div class="intro"><p class="etq">Le parcours de vos invités</p><h2>Le faire-part n’est que le début.</h2>
+    <p>Maison Vivat accompagne chaque invité, de l’invitation jusqu’au souvenir. Vous, vous ne relancez plus personne.</p></div>
+  <div class="etapes4">
+    <div><p class="n">1 · ILS REÇOIVENT</p><h3>Une invitation qu’ils n’oublient pas</h3><p>Un petit monde en 3D à parcourir : on suit la flèche, on trouve trois objets cachés, et vos prénoms apparaissent.</p></div>
+    <div><p class="n">2 · ILS RÉPONDENT</p><h3>En un geste, cérémonie par cérémonie</h3><p>Mairie, église, réception : chacun dit où il vient. Vous voyez tout dans votre espace, sans tableau à tenir.</p></div>
+    <div><p class="n">3 · ILS SONT LÀ</p><h3>Même ceux qui sont loin</h3><p>Le jour J : le QR code à l’entrée, leur place à table, et la cérémonie en direct pour la famille restée au pays.</p></div>
+    <div><p class="n">4 · ILS GARDENT</p><h3>Un souvenir à partager</h3><p>Les photos de vos invités, leurs mots dans le livre d’or, et le film souvenir de la journée.</p></div>
+  </div>
+</div></section>
+
+<section id="loin" class="mv-loin"><div class="lg">
+  <div class="vid"><video id="video-loin" data-src="{pre}options/accueil-loin.mp4" poster="{pre}options/accueil-loin.jpg" muted loop playsinline preload="none" aria-label="Une grand-mère suit le mariage en direct sur son téléphone"></video></div>
+  <div class="txt">
+    <p class="etq">Ceux qui sont loin</p>
+    <h2>La grand-mère restée au pays voit l’échange des alliances. En direct, sur son téléphone.</h2>
+    <p>Un lien privé, réservé à la famille. Pas de compte à créer, pas d’application : elle touche le lien, elle est avec vous.</p>
+    <p class="fin">Personne ne manque votre mariage.</p>
+    <a href="{pre}{S.PAGE_OPTION['direct']}/">Voir la démonstration du direct →</a>
+  </div>
+</div></section>
+
+<section id="lieux" class="mv-lieux"><div class="lg">
+  <div class="tete"><div><p class="etq">Choisissez votre lieu</p><h2>Votre invitation se passe là où vous vous mariez.</h2></div>
+    <p>Un domaine, une habitation, un riad, un château : l’ambiance vient du lieu. Votre touche (une fleur, une langue, une couleur) s’ajoute en option.</p></div>
+  <div class="cartes3">
+{''.join(f'''    <a href="{pre}{slug}/faire-part.html"><img src="{pre}accueil/{img}.webp" alt="{e(t)}, invitation en 3D"><span class="t"><b>{e(t)}</b><small>{e(d)}</small></span></a>
+''' for slug, img, t, d in lieux3d)}  </div>
+  <div class="pastilles">{''.join(f'<a href="{pre}{s}/index.html">{e(t)}</a>' for s, t in pastilles)}<a class="tout" href="{pre}collections/index.html">Tous les lieux →</a></div>
+</div></section>
+
+<section id="formules" class="mv-clair"><div class="lg">
+  <div class="intro"><p class="etq">Formules</p><h2>Choisissez jusqu’où vous accompagnez vos invités.</h2>
+    <p>Paiement unique au moment de publier, quel que soit le nombre d’invités. Accès jusqu’à 12 mois après la date.</p></div>
+  <div class="formules3">
+{chr(10).join(cartes_f)}
+  </div>
+  <p class="note">{f'Le film souvenir de la journée s’ajoute en option à toute formule : {prix_film}. ' if prix_film else ''}Toutes les options se prennent aussi à l’unité. <a href="{creer}">Voir toutes les options →</a><br>Paiement en ligne sécurisé · droit de rétractation de 14 jours · TVA non applicable, art. 293 B du CGI.</p>
+</div></section>
+
+<section class="mv-essai"><div class="lg">
+  <span style="color:#C9A86A;font-size:18px" aria-hidden="true">✦</span>
+  <h2>Essayez-la comme vos invités la recevront.</h2>
+  <p>Ouvrez la démonstration sur votre téléphone : une minute, une flèche à suivre, et vous saurez.</p>
+  <a class="btn-or" href="{demo}">Vivre l’invitation en 3D</a>
+</div></section>
+</main>
+</div>
+<script>{JS}</script>
+"""
