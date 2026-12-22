@@ -333,6 +333,8 @@ const VUES = {
       budget.length && `<div class="app-stat"><b>${euros(paye)}</b><span>Payé sur ${euros(prevu)} prévus${cible ? ` · budget ${euros(cible)}` : ''}</span>${barre(paye, prevu || cible, cible && prevu > cible)}</div>`,
       taches.length && `<div class="app-stat"><b>${taches.length - restantes.length}/${taches.length}</b><span>Tâches faites${retard.length ? ` · ${retard.length} en retard` : ''}</span>${barre(taches.length - restantes.length, taches.length)}</div>`,
       places && `<div class="app-stat"><b>${places}/${nbAttendus}</b><span>Personnes placées</span>${barre(places, nbAttendus)}</div>`,
+      // Raccourci vers les photos « J'y serai » (faire-part 3D) : un clic ouvre la rubrique
+      (presences.length || ['lakou-3d', 'fond-marin', 'chateau', 'citadelle-3d', 'lanternes-celestes'].includes(evt.modele)) && `<button type="button" class="app-stat" data-onglet="souvenirs" data-vers="presences" style="text-align:left;cursor:pointer;font:inherit;color:inherit;width:100%"><b>${presences.length}</b><span>Photo${presences.length > 1 ? 's' : ''} « J’y serai » · voir →</span>${presences.length ? `<span style="display:flex;gap:4px;margin-top:10px">${presences.slice(0, 4).map(p => `<img src="${esc(p.url)}" alt="" style="width:34px;height:42px;object-fit:cover;border:1px solid var(--filet)">`).join('')}</span>` : ''}</button>`,
     ].filter(Boolean);
     const [prochaine, ...autres] = conseils, actives = Object.entries(NOMS_OPTIONS).filter(([k]) => a(k));
     return `${parcours()}${carteCollection()}
@@ -860,6 +862,7 @@ document.addEventListener('click', async ev => {
   if (d.collection) { choisirCollection = false; await updateDoc(doc(db, 'events', E), { modele: d.collection }); return; }
   if (d.retirerCollection) { if (!confirm('Retirer cette collection ? Votre personnalisation est conservée ; vous en choisirez une autre.')) return; choisirCollection = false; await updateDoc(doc(db, 'events', E), { modele: '' }); return; }
   if (d.prolonger) { choixOptions.add('conservation'); onglet = 'paiement'; msgPaiement = ''; rendre(); scrollTo(0, 0); return; }
+  if (d.onglet && d.vers === 'presences') setTimeout(() => { const h = [...document.querySelectorAll('h2')].find(x => /J’y serai/.test(x.textContent)); if (h) scrollTo({ top: h.getBoundingClientRect().top + scrollY - 80 }); }, 300);
   if (d.onglet) { onglet = d.onglet; msgImport = ''; msgPlacement = ''; msgOption = ''; avantPlacement = null; photoPour = null; rendre(); scrollTo(0, 0); if (onglet === 'reglages' && a('direct')) { const c = await getDoc(doc(db, `events/${E}/prive/config`)); if ($('#i-live')) $('#i-live').value = c.data()?.live || ''; } return; }
   if (d.copierTexte) { await navigator.clipboard?.writeText(d.copierTexte).catch(() => {}); t.textContent = 'Lien copié'; return; }
   // Direct : une caméra = un lien secret (camerasCles) et une fiche publique pour les invités (cameras)
