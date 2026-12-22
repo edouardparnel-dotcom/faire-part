@@ -33,6 +33,7 @@ EMOTIONS = {
     'bindalli': "Le velours brodé d'or, le voile rouge et les chants du henné à la lueur des bougies, entre femmes de la famille : un mariage turc, intense et tendre.",
     'huipil': "Les fleurs brodées à la main, les padrinos qui nouent le lazo et les guitares dans le patio jusqu'au bout de la nuit : un mariage mexicain, chaleureux et coloré.",
     'keswa': "Le satin brodé que l'on garde dans la famille, une terrasse blanche face à la mer, et la mariée qui se dévoile pendant la jelwa : un mariage tunisien, lumineux et tendre.",
+    'lakou-3d': "Le soleil descend sur les mornes, le portail du domaine s'ouvre. Vos invités passent le petit pont sur la rivière, suivent un colibri jusqu'à trois hibiscus, et la porte de la case de grand-mère s'ouvre sur vos prénoms.",
     'citadelle-3d': "La lune se lève sur la forteresse, le pont-levis s'abaisse et la herse se lève. Vos invités suivent une colombe blanche dans la cour aux torches, trouvent trois sceaux de cire, puis une bannière de velours se déroule sur vos prénoms brodés d'or.",
     'citadelle': "Un château dans la brume, des bannières qui claquent au vent et un banquet aux chandelles : le mariage de deux passionnés de sagas, épique et romantique à la fois.",
     'nocturne': "Des centaines de bougies, des roses presque noires et une chapelle sous la lune : un mariage de nuit, intense et romantique, pour celles et ceux qui aiment les ombres.",

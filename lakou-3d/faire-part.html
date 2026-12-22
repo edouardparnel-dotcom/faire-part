@@ -60,6 +60,7 @@ body.capture #chargement{display:none}
 body.capture #mv-collection{display:none}
 .mv-desc-btn{top:calc(60px + env(safe-area-inset-top));bottom:auto!important;left:14px;right:auto!important;width:38px!important;height:38px!important;font-size:17px!important}
 body.capture .mv-desc-btn{display:none}
+.mv-preciser{flex-basis:100%;text-align:center;font:500 11px 'Karla',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:inherit;opacity:.8;margin-top:4px}
 #selfie{position:fixed;inset:0;z-index:30;background:rgba(8,14,16,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px}
 #selfie.vue{display:flex}
 #selfie img{max-width:100%;max-height:68vh;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
@@ -144,7 +145,8 @@ async function persoFondMarin(E) {
   // Jamais la photo d'un autre couple : la leur, sinon une photo du lieu
   N.photo = X.photoSurprise || X.photo || 'lieu.webp';
   N.cadrage = X.photoPos ? [+X.photoPos.x / 100, +X.photoPos.y / 100, .8] : [.5, .45, .8];
-  N.repLien = 'site.html' + location.search + '#reponse';
+  N.jeton = new URLSearchParams(location.search).get('g') || '';
+  N.repLien = N.jeton ? `../app/invite.html?e=${encodeURIComponent(E)}&g=${encodeURIComponent(N.jeton)}` : 'site.html' + location.search + '#reponse';
   Object.assign(P, N);
   document.title = `${evt.titre || 'Votre invitation'} · votre faire-part`;
 }
@@ -1395,7 +1397,7 @@ function jouer() {
     let nom = '';
     const prenomOk = () => { const c = document.getElementById('selfie-nom'); if (c) nom = c.value.trim(); if (nom) return true; if (c) { c.classList.add('manque'); c.focus(); } return false; };
     const proposer = () => { fen.innerHTML = '<p style="font-size:15px;color:#e8f6fb">Votre photo souvenir, dans le cadre du mariage</p><input id="selfie-nom" type="text" placeholder="Votre prénom" maxlength="22" autocomplete="given-name" value="' + nom.replace(/"/g, '') + '"><div class="bt"><button class="plein" data-cam>📸 Prendre une photo</button><button class="plein" data-gal>Galerie</button><button data-f>Non merci</button></div><p>Votre photo et votre prénom sont envoyés aux mariés.</p>'; fen.classList.add('vue'); };
-    actionsEl.addEventListener('click', e => { if (e.target.closest('[data-selfie],[data-r="1"]')) setTimeout(proposer, e.target.closest('[data-r]') ? 1600 : 0); });
+    actionsEl.addEventListener('click', e => { if (!P.jeton && e.target.closest('[data-r="1"]')) setTimeout(proposer, 1600); });
     // l'appareil photo, directement dans la page (vue en miroir, bouton pour déclencher) ; sinon le sélecteur du téléphone
     const arreter = () => { if (fen.flux) { fen.flux.getTracks().forEach(t => t.stop()); fen.flux = null; } };
     const ouvrirCamera = async () => {
@@ -1407,22 +1409,44 @@ function jouer() {
       const f = src.files[0]; if (!f) { return; }
       const img = await createImageBitmap(f, { imageOrientation: 'from-image' }).catch(() => null); if (img) composer(img); };
     // Envoi aux mariés : l'invité est reconnu par son lien personnel (?g=), comme sur sa page de réponse
+    // L'invité est reconnu par son lien personnel (?g=), comme sur sa page de réponse
+    const connexion = async () => {
+      const q = new URLSearchParams(location.search), E = q.get('e'), G = q.get('g');
+      const { db, auth, storage } = await import('../app/commun.js?v=5');
+      const fs = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js');
+      const fa = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js');
+      await new Promise(ok => { const f = fa.onAuthStateChanged(auth, () => { f(); ok(); }); });
+      let moi = auth.currentUser;
+      if (moi && !moi.isAnonymous) return { orga: true };
+      moi = moi || (await fa.signInAnonymously(auth)).user;
+      let m = await fs.getDoc(fs.doc(db, `events/${E}/membres/${moi.uid}`));
+      if (m.exists() && m.data().token !== G) { await fa.signOut(auth); moi = (await fa.signInAnonymously(auth)).user; m = await fs.getDoc(fs.doc(db, `events/${E}/membres/${moi.uid}`)); }
+      if (!m.exists()) await fs.setDoc(fs.doc(db, `events/${E}/membres/${moi.uid}`), { token: G });
+      return { db, storage, fs, moi, E, G };
+    };
+    // Réponse dans la scène : « présent » ou « pas présent » pour tous ses moments ; le détail reste sur sa page (« Préciser ma réponse »)
+    window.mvRepondre = async oui => {
+      dire('Un instant…');
+      try {
+        const c = await connexion();
+        if (c.orga) { dire('Aperçu des mariés : la réponse n’est pas enregistrée', 4500); if (oui) setTimeout(proposer, 1200); return; }
+        const iref = c.fs.doc(c.db, `events/${c.E}/invites/${c.G}`), inv = (await c.fs.getDoc(iref)).data() || {};
+        const cles = inv.ceremonies && inv.ceremonies.length ? inv.ceremonies : (((await c.fs.getDoc(c.fs.doc(c.db, 'events', c.E))).data() || {}).ceremonies || []).map(x => x.cle);
+        const reponses = { ...(inv.reponses || {}) }; cles.forEach(k => { reponses[k] = oui ? 'oui' : 'non'; });
+        await c.fs.updateDoc(iref, { reponses, reponduLe: c.fs.serverTimestamp() });
+        if (!nom && inv.nom) nom = inv.nom.split(' ')[0].slice(0, 22);
+        dire(oui ? 'Merci ! Votre présence est notée' : 'Merci, votre réponse est notée. Vous nous manquerez', 4500);
+        if (oui) setTimeout(proposer, 1400);
+      } catch (err) { console.warn('Réponse', err); dire('La réponse n’a pas abouti : touchez « Préciser ma réponse »', 6000); }
+    };
     const envoyer = async blob => {
       const q = new URLSearchParams(location.search), E = q.get('e'), G = q.get('g');
       if (!E) return 'Démonstration : la photo serait envoyée aux mariés.';
       if (!G) return 'Pour l’envoyer aux mariés, ouvrez l’invitation depuis votre lien personnel.';
       try {
-        const { db, auth, storage } = await import('../app/commun.js?v=5');
-        const fs = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js');
-        const fa = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js');
-        const st = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js');
-        await new Promise(ok => { const f = fa.onAuthStateChanged(auth, () => { f(); ok(); }); });
-        let moi = auth.currentUser;
-        if (moi && !moi.isAnonymous) return 'Vous êtes connecté comme organisateur : la photo n’est pas envoyée.';
-        moi = moi || (await fa.signInAnonymously(auth)).user;
-        let m = await fs.getDoc(fs.doc(db, `events/${E}/membres/${moi.uid}`));
-        if (m.exists() && m.data().token !== G) { await fa.signOut(auth); moi = (await fa.signInAnonymously(auth)).user; m = await fs.getDoc(fs.doc(db, `events/${E}/membres/${moi.uid}`)); }
-        if (!m.exists()) await fs.setDoc(fs.doc(db, `events/${E}/membres/${moi.uid}`), { token: G });
+        const c = await connexion();
+        if (c.orga) return 'Vous êtes connecté comme organisateur : la photo n’est pas envoyée.';
+        const { db, storage, fs, moi } = c, st = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js');
         const chemin = `events/${E}/presences/${moi.uid}/${Date.now()}.jpg`, r = st.ref(storage, chemin);
         await st.uploadBytes(r, blob, { contentType: 'image/jpeg' });
         await fs.addDoc(fs.collection(db, `events/${E}/presences`), { token: G, auteur: nom.slice(0, 40), chemin, url: await st.getDownloadURL(r), creeLe: fs.serverTimestamp() });
@@ -1481,7 +1505,7 @@ function jouer() {
   const ACTIONS = {
     1: `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(P.lieu + ' ' + P.ville)}" target="_blank" rel="noopener">Voir le plan</a>`,
     4: `<a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Mariage ' + P.a + ' & ' + P.b)}&dates=${compact(debutISO)}/${compact(finISO)}&location=${encodeURIComponent(P.lieu + ', ' + P.ville)}" target="_blank" rel="noopener">Ajouter à mon agenda</a>`,
-    5: P.repLien ? `<a class="plein" href="${P.repLien}">Répondre à l’invitation</a>` : `<button class="plein" data-r="1">Je serai présent·e</button><button data-r="0">Je ne pourrai pas venir</button>` };
+    5: P.jeton ? `<button class="plein" data-r="1">Je serai présent·e</button><button data-r="0">Je ne pourrai pas venir</button><a class="mv-preciser" href="${P.repLien}">Préciser ma réponse</a>` : P.repLien ? `<a class="plein" href="${P.repLien}">Répondre à l’invitation</a>` : `<button class="plein" data-r="1">Je serai présent·e</button><button data-r="0">Je ne pourrai pas venir</button>` };
   const distFit = (w, h) => { const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)); return Math.max(h / (2 * t * .62), w / (2 * t * camera.aspect * .86)); };
   const vueStation = k => {
     if (k < 0) return { pos: posFin.clone(), vise: viseFin.clone() };
@@ -1505,8 +1529,8 @@ function jouer() {
   function arriver() {
     D.arrive = true;
     if (D.i === -1) { D.actif = false; orbite.yaw = orbite.pitch = orbite.y = orbite.p = 0; depart = { pos: camera.position.clone(), quat: camera.quaternion.clone() }; ouvertA = performance.now() - 6000; rejouer.style.display = 'block'; return; }
-    actionsEl.innerHTML = (ACTIONS[D.i] || '') + (P.repLien && /Répondre à l’invitation/.test(ACTIONS[D.i] || '') ? '<button data-selfie>Ma photo « j’y serai »</button>' : ''); actionsEl.classList.toggle('vue', !!ACTIONS[D.i]);
-    actionsEl.querySelectorAll('[data-r]').forEach(b => b.onclick = () => dire('Démonstration : la réponse arrive directement dans l’espace des mariés', 4500));
+    actionsEl.innerHTML = ACTIONS[D.i] || ''; actionsEl.classList.toggle('vue', !!ACTIONS[D.i]);
+    actionsEl.querySelectorAll('[data-r]').forEach(b => b.onclick = () => P.jeton && window.mvRepondre ? window.mvRepondre(b.dataset.r === '1') : dire('Démonstration : la réponse arrive directement dans l’espace des mariés', 4500));
     if (D.i === 3 && !surprise.eclate) setTimeout(() => { if (D.i === 3 && D.arrive && !surprise.eclate) { surprise.eclate = performance.now(); dire(MV_E ? '' : 'Exemple de surprise : une chanteuse en live', 6000); } }, 600);
     if (D.i === 0 && !D.astuce) { D.astuce = true; dire('Touchez « Suivant »', 3500); }
   }

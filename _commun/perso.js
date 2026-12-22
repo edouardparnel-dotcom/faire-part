@@ -276,7 +276,7 @@ function siteDuCouple(evt, P, esc, G) {
   const r = document.getElementById('reponse');
   if (r) {
     r.querySelectorAll('form, #demo').forEach(x => x.remove());
-    if (!r.querySelector('.repondre-site')) r.insertAdjacentHTML('beforeend', G
+    if (!r.querySelector('.repondre-site, .repondre-invite')) r.insertAdjacentHTML('beforeend', G
       ? `<a class="bouton plein repondre-site" href="${lien}">Répondre à l'invitation</a>`
       : `<p class="repondre-site">Vos invités répondent depuis leur lien personnel.</p>`);
   }
