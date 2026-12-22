@@ -207,6 +207,10 @@ const U = { uTemps: { value: 0 } };
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
 // Profondeur de champ : la mise au point suit le coquillage, le fond se brouille comme dans un vrai objectif
+// Image plus fine à l'arrêt : on mesure 40 images, on monte à 2 si l'appareil tient, on redescend pour de bon s'il peine
+const plusFin = (() => { let avant = 0, somme = 0, n = 0, etat = devicePixelRatio > 1.5 ? 0 : 2; const regler = v => { renderer.setPixelRatio(v); composer.setPixelRatio(v); };
+  return (arret, now) => { const d = now - avant; avant = now; if (etat === 2) return; if (!arret || d > 400) { somme = n = 0; return; } somme += d; if (++n < 40) return; const m = somme / n; somme = n = 0;
+    if (etat === 0 && m < 24) { regler(Math.min(devicePixelRatio, 2)); etat = 1; } else if (etat === 1 && m > 34) { regler(1.5); etat = 2; } else if (etat === 0) etat = 2; }; })();
 const bokeh = new BokehPass(scene, camera, { focus: 6, aperture: .0022, maxblur: .0035 }); composer.addPass(bokeh);
 { const rendre = bokeh.render.bind(bokeh), caches = [];
   bokeh.render = (...a) => { scene.traverse(o => { if (o.visible && (o.isSprite || o.isPoints || (o.material && !Array.isArray(o.material) && (o.material.blending === THREE.AdditiveBlending || (o.material.transparent && !o.material.depthWrite))))) { o.visible = false; caches.push(o); } });
@@ -1400,7 +1404,7 @@ function jouer() {
         camera.quaternion.slerpQuaternions(D.de.quat, qFin, u);
         if (D.i >= 0) lampe.position.copy(CENTRES[D.i]).add(new THREE.Vector3(-2.6, 3.2, 2)); lampe.intensity += ((D.i >= 0 ? 2.4 : 0) - lampe.intensity) * .05;
         animer(t, ta, true);
-        bokeh.uniforms.focus.value = camera.position.distanceTo(c.vise); bokeh.uniforms.aperture.value = .0014;
+        bokeh.uniforms.focus.value = camera.position.distanceTo(c.vise); bokeh.uniforms.aperture.value = .0014 * (1 - u); plusFin(u >= 1, now);
         if (k >= 1 && !D.arrive) arriver();
       } else {
       if (!appui) { orbite.yaw *= .94; orbite.pitch *= .94; } // on lâche : la vue revient de face
@@ -1410,7 +1414,7 @@ function jouer() {
       const u = doux(Math.min(1, e / 3));
       camera.position.lerpVectors(depart.pos, posF, u); camera.quaternion.slerpQuaternions(depart.quat, qFin, u);
       animer(t, ta, true);
-      bokeh.uniforms.focus.value = camera.position.distanceTo(viseFin); bokeh.uniforms.aperture.value = .0018;
+      bokeh.uniforms.focus.value = camera.position.distanceTo(viseFin); bokeh.uniforms.aperture.value = .0018 * (1 - u); plusFin(u >= 1, now);
       if (e > 4.5 && e < 4.6) dire('');
       if (e > 5) rejouer.style.display = 'block';
       if (e > 5.4 && !D.vu) { D.vu = true; majSuite(); }
