@@ -863,7 +863,7 @@ document.addEventListener('click', async ev => {
   if (d.retirerCollection) { if (!confirm('Retirer cette collection ? Votre personnalisation est conservée ; vous en choisirez une autre.')) return; choisirCollection = false; await updateDoc(doc(db, 'events', E), { modele: '' }); return; }
   if (d.prolonger) { choixOptions.add('conservation'); onglet = 'paiement'; msgPaiement = ''; rendre(); scrollTo(0, 0); return; }
   // la page se dessine en plusieurs fois : on descend jusqu'aux photos quand elles sont là, et encore une fois après les images
-  if (d.onglet && d.vers === 'presences') { let n = 0; const aller = () => { const h = [...document.querySelectorAll('h2')].find(x => /J’y serai/.test(x.textContent)); if (h) h.scrollIntoView({ block: 'start' }), scrollBy(0, -80); if (++n < 8) setTimeout(aller, 250); }; setTimeout(aller, 150); }
+  if (d.onglet && d.vers === 'presences') { let n = 0; const aller = () => { const h = [...document.querySelectorAll('h2')].find(x => /J’y serai/.test(x.textContent)); if (h) scrollTo({ top: h.getBoundingClientRect().top + scrollY - 80, behavior: 'instant' }); if (++n < 6) setTimeout(aller, 250); }; setTimeout(aller, 150); }
   if (d.onglet) { onglet = d.onglet; msgImport = ''; msgPlacement = ''; msgOption = ''; avantPlacement = null; photoPour = null; rendre(); scrollTo(0, 0); if (onglet === 'reglages' && a('direct')) { const c = await getDoc(doc(db, `events/${E}/prive/config`)); if ($('#i-live')) $('#i-live').value = c.data()?.live || ''; } return; }
   if (d.copierTexte) { await navigator.clipboard?.writeText(d.copierTexte).catch(() => {}); t.textContent = 'Lien copié'; return; }
   // Direct : une caméra = un lien secret (camerasCles) et une fiche publique pour les invités (cameras)
