@@ -114,6 +114,12 @@
   "img": "../keswa/apercus/vignette.webp"
  },
  {
+  "slug": "riad-3d",
+  "nom": "Riad en 3D",
+  "culture": "Riad · en 3D",
+  "img": "../riad-3d/apercus/faire-part.webp"
+ },
+ {
   "slug": "lakou-3d",
   "nom": "Lakou en 3D",
   "culture": "Lakou · en 3D",

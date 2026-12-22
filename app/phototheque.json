@@ -570,6 +570,21 @@
 "nom": "Keswa"
 },
 {
+"src": "../riad-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "Riad en 3D"
+},
+{
+"src": "../riad-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "Riad en 3D"
+},
+{
+"src": "../riad-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "Riad en 3D"
+},
+{
 "src": "../lakou-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "Lakou en 3D"

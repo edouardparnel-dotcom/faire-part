@@ -44,6 +44,7 @@ COLLECTIONS_EN = {
     'bindalli': ('Bindallı', 'Bindallı · henna night', 'Burgundy velvet envelope embroidered with gold and pearls, red ribbon with gold tassels; red veil, henna and candles'),
     'huipil': ('Huipil', 'Huipil · lazo and arras', 'White cotton envelope embroidered with flowers, tied with a pearl lazo; hacienda courtyard and bougainvillea'),
     'keswa': ('Keswa', 'Keswa · fouta and blouza', 'Ivory satin envelope embroidered with gold thread, teal wax seal; white terrace facing the sea'),
+    'riad-3d': ('Riad in 3D', 'Riad · in 3D', 'A riad in Fez in 3D: the cedar door opens, a swallow leads to three oranges, the petals of the pool drift apart to reveal your names in gold mosaic, and the invitation is read among the orange trees'),
     'lakou-3d': ('Lakou in 3D', 'Lakou · in 3D', 'A Creole estate in 3D at sunset: the gate opens, cross the bridge over the river, a hummingbird leads to three hibiscus, then the door of grandmother\'s cottage opens on your names, and the invitation is read in the garden'),
     'citadelle-3d': ('Citadelle in 3D', 'Worlds · in 3D', 'A fortress in 3D by moonlight: the drawbridge lowers, find three wax seals in the torch-lit courtyard, a velvet banner unrolls on your embroidered names, then the invitation on a scroll, a stained-glass window and a great book'),
     'citadelle': ('Citadelle', 'Worlds · medieval fantasy', 'Parchment envelope with a burgundy border, heraldic dragon wax seal; a castle in the mist, banners and wrought iron chandeliers'),
