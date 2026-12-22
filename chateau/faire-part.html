@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Château : faire-part de mariage en 3D au château (démonstration) · Maison Vivat</title>
+<title>Château · faire-part de mariage en 3D · Maison Vivat</title>
 <meta name="description" content="Château, le faire-part de mariage en 3D de Maison Vivat : dans le parc d'un château au coucher du soleil, vos invités cherchent trois clés dorées, le coffret du bassin s'ouvre sur vos prénoms, puis l'invitation se lit dans des cadres dorés.">
 <link rel="canonical" href="https://maisonvivat.com/chateau/faire-part.html">
 <meta property="og:title" content="Château · faire-part de mariage en 3D">
@@ -11,7 +11,7 @@
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#1c2233;touch-action:none}
 canvas{display:block;width:100%;height:100%}
-#vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 70% at 50% 48%,transparent 55%,rgba(2,18,32,.55) 100%)}
+#vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 70% at 50% 48%,transparent 60%,rgba(16,12,14,.34) 100%)}
 #consigne{position:fixed;left:0;right:0;bottom:11%;text-align:center;font:500 15px/1.4 'Karla',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#e8f6fb;
   text-shadow:0 2px 10px rgba(0,30,50,.7);opacity:0;transition:opacity .8s;pointer-events:none}
 #consigne.vue{opacity:1}
@@ -75,8 +75,7 @@ body.capture .mv-desc-btn{display:none}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/utils/BufferGeometryUtils.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/EffectComposer.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/RenderPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/UnrealBloomPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/OutputPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/BokehPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/ShaderPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/Pass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/MaskPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/shaders/OutputShader.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/shaders/CopyShader.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/shaders/BokehShader.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/shaders/LuminosityHighPassShader.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/geometries/ParametricGeometry.js">
 
-<!-- seo:debut --><meta name="description" content="Pour un mariage dans un château ou un domaine, et pour des invités qui aiment être surpris. Démonstration de la collection Château."><meta property="og:description" content="Pour un mariage dans un château ou un domaine, et pour des invités qui aiment être surpris. Démonstration de la collection Château."><!-- seo:fin -->
-</head><body>
+<link rel="preload" as="image" href="realisme/env.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/sol.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/gravier.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/herbe.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/terre.jpg" crossorigin="anonymous"></head><body>
 <div id="chargement"><span class="rai"></span><span class="rai"></span><span class="rai"></span>
 <span class="bul" style="left:22%;animation-duration:6s"></span><span class="bul" style="left:41%;animation-delay:-2s;width:5px;height:5px"></span><span class="bul" style="left:63%;animation-delay:-4s"></span><span class="bul" style="left:78%;animation-delay:-1s;width:6px;height:6px;animation-duration:7s"></span>
 <p>Les grilles du domaine s’ouvrent</p><div class="barre"><i></i></div></div>
@@ -198,7 +197,7 @@ const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffe
 renderer.setPixelRatio(CAPTURE ? 1 : Math.min(devicePixelRatio, 1.5));
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
 renderer.setSize(innerWidth, innerHeight);
-renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
 document.body.prepend(renderer.domElement);
 const scene = new THREE.Scene();
 const EAU = new THREE.Color('#9a8aa0');
@@ -220,7 +219,7 @@ const pellicule = new ShaderPass({ uniforms: { tDiffuse: { value: null }, uTemps
     float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)) + uTemps*7.0) * 43758.5453); }
     void main(){ vec2 d = vUv - .5; float r2 = dot(d,d); vec2 o = d * r2 * .012;
       vec3 c = vec3(texture2D(tDiffuse, vUv + o).r, texture2D(tDiffuse, vUv).g, texture2D(tDiffuse, vUv - o).b);
-      c *= 1.0 - r2 * .55; c += (h(vUv*vec2(731.0,1297.0)) - .5) * .035;
+      c *= 1.0 - r2 * 0.3; c = mix(vec3(dot(c, vec3(.3,.59,.11))), c, 1.08); c += (h(vUv*vec2(731.0,1297.0)) - .5) * .035;
       gl_FragColor = vec4(c, 1.0); }` });
 composer.addPass(pellicule);
 addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
@@ -271,8 +270,8 @@ function eclairer(mat, cle, force = .55, deformation = '', tri = 0, detail = 1) 
 // ---------- Lumières de fin de journée : soleil bas et chaud à l'ouest, ciel bleu ; la façade est éclairée par en dessous
 const ARRIVEES = [];
 const SOLEIL = new THREE.Vector3(.58, .2, .79).normalize();
-scene.add(new THREE.HemisphereLight('#a9b8e0', '#3a2a1c', .75));
-const soleil = new THREE.DirectionalLight('#ffb27a', 2.1); soleil.target.position.set(0, 0, -28); soleil.position.copy(SOLEIL).multiplyScalar(130).add(soleil.target.position);
+scene.add(new THREE.HemisphereLight('#d6d2d4', '#80664a', .5));
+const soleil = new THREE.DirectionalLight('#ffb87f', 3.4); soleil.target.position.set(0, 0, -28); soleil.position.copy(SOLEIL).multiplyScalar(130).add(soleil.target.position);
 soleil.castShadow = true; soleil.shadow.mapSize.set(2048, 2048); Object.assign(soleil.shadow.camera, { left: -75, right: 75, top: 75, bottom: -75, near: 10, far: 300 });
 soleil.shadow.bias = -.0004; soleil.shadow.normalBias = .06; scene.add(soleil, soleil.target);
 const lueur = new THREE.PointLight('#ffb040', 0, 9, 1.6); lueur.position.set(0, 1.1, 0); scene.add(lueur);
@@ -801,7 +800,7 @@ const geoPlaque = (() => { const s = new THREE.Shape(), r = .12, w = W_P / 2, h 
 const creerPlaque = () => { const c = () => { const e = document.createElement('canvas'); e.width = 1200; e.height = 1560; return e; };
   const g = { couleur: new THREE.CanvasTexture(c()), masque: new THREE.CanvasTexture(c()), relief: new THREE.CanvasTexture(c()) };
   g.couleur.colorSpace = THREE.SRGBColorSpace; for (const t of Object.values(g)) t.anisotropy = 8;
-  g.mat = new THREE.MeshStandardMaterial({ color: '#ffffff', map: g.couleur, bumpMap: g.relief, bumpScale: 2, emissive: '#ffcf96', emissiveMap: g.couleur, emissiveIntensity: .45, roughness: .85 });
+  g.mat = new THREE.MeshStandardMaterial({ envMapIntensity: .45, color: '#a89d8c', map: g.couleur, bumpMap: g.relief, bumpScale: 2, emissive: '#ffcf96', emissiveMap: g.couleur, emissiveIntensity: .45, roughness: .85 });
   return g; };
 const PLAQUES = [], CENTRES = [];
 STATIONS.forEach(([x, z], k) => {
@@ -866,6 +865,63 @@ const surprise = (() => {
   };
   return o;
 })();
+
+// ---------- Réalisme : lumière renvoyée, ombres de contact, grain des matières, usure (realisme.py)
+{ const RZ = {"images": ["env", "sol", "gravier", "herbe", "terre"], "oeil": [0, 2.4, 10], "zone": [-36, 36, -50, 50], "renvoi": 0.78}, CUIRE = CAPTURE && location.search.includes('cuire'), IMG = {};
+  await Promise.all(RZ.images.map(n => new Promise(fin => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => { IMG[n] = i; fin(); }; i.onerror = fin; i.src = 'realisme/' + n + '.jpg'; setTimeout(fin, 9000); })));
+  const texDe = {}, tex = n => texDe[n] || (texDe[n] = (() => { if (!IMG[n]) return null; const t = new THREE.Texture(IMG[n]); if (n !== 'sol') t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; t.needsUpdate = true; return t; })());
+  const [X0, X1, Z0, Z1] = RZ.zone || [0, 1, 0, 1];
+  const GLSL = `varying vec3 vRz; float rzh(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7))) * 43758.5453); }
+    float rzn(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(mix(rzh(i),rzh(i+vec3(1,0,0)),f.x),mix(rzh(i+vec3(0,1,0)),rzh(i+vec3(1,1,0)),f.x),f.y),mix(mix(rzh(i+vec3(0,0,1)),rzh(i+vec3(1,0,1)),f.x),mix(rzh(i+vec3(0,1,1)),rzh(i+vec3(1,1,1)),f.x),f.y),f.z); }
+    float rzDet;\n`;
+  // o : photo, ech (répétitions par mètre), force, relief (mètres), pied (usure en bas), ampl (variations), herbe (2e photo là où c'est vert), sol
+  const vivante = (mat, o) => { const d = tex(o.photo), h = o.herbe && tex(o.herbe), ao = o.sol && tex('sol'), avant = mat.onBeforeCompile, F = x => (+x).toFixed(4);
+    mat.customProgramCacheKey = () => 'rz' + mat.uuid;
+    mat.onBeforeCompile = (sh, r) => { avant.call(mat, sh, r); if (d) sh.uniforms.rzD = { value: d }; if (h) sh.uniforms.rzH = { value: h }; if (ao) sh.uniforms.rzS = { value: ao };
+      sh.vertexShader = 'varying vec3 vRz;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+        { vec4 q = vec4(transformed, 1.0);
+        #ifdef USE_INSTANCING
+          q = instanceMatrix * q;
+        #endif
+          vRz = (modelMatrix * q).xyz; }`);
+      sh.fragmentShader = (d ? 'uniform sampler2D rzD;\n' : '') + (h ? 'uniform sampler2D rzH;\n' : '') + (ao ? 'uniform sampler2D rzS;\n' : '') + GLSL + sh.fragmentShader
+        .replace('#include <color_fragment>', `#include <color_fragment>
+        { rzDet = 1.0; float loin = 1.0 - smoothstep(${F(o.loin * .35)}, ${F(o.loin)}, distance(vRz, cameraPosition));
+          ${d ? `vec3 a = abs(normalize(cross(dFdx(vRz), dFdy(vRz)))); vec2 q = (a.y > .6 ? vRz.xz : a.x > a.z ? vRz.zy : vRz.xy) * ${F(o.ech)};
+          float g = texture2D(rzD, q).r / max(textureLod(rzD, q, 9.0).r, .02);
+          ${h ? 'if (diffuseColor.g > diffuseColor.r) g = texture2D(rzH, q * 1.3).r / max(textureLod(rzH, q, 9.0).r, .02);' : ''}
+          rzDet = mix(1.0, g, ${F(o.force)} * loin); diffuseColor.rgb *= rzDet;` : ''}
+          diffuseColor.rgb *= 1.0 + (rzn(vRz * .4) * .6 + rzn(vRz * 1.6) * .4 - .5) * ${F(o.ampl * 2)};
+          ${o.pied ? `diffuseColor.rgb *= mix(vec3(${F(1 - o.pied)}, ${F(1 - o.pied * 1.06)}, ${F(1 - o.pied * 1.15)}), vec3(1.0), smoothstep(-.05, .7, vRz.y + rzn(vRz * 2.5) * .2));` : ''}
+          ${ao ? `vec2 s = vec2((vRz.x - ${F(X0)}) / ${F(X1 - X0)}, 1.0 - (vRz.z - ${F(Z0)}) / ${F(Z1 - Z0)}); if (s.x > 0.0 && s.x < 1.0 && s.y > 0.0 && s.y < 1.0) diffuseColor.rgb *= texture2D(rzS, s).r;` : ''} }`)
+        .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        ${d ? `{ vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float dt = dot(sx, r1);
+          vec3 gr = sign(dt) * (dFdx(rzDet) * r1 + dFdy(rzDet) * r2) * ${F(o.relief)}; normal = normalize(abs(dt) * normal - gr); }` : ''}`)
+        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = clamp(roughnessFactor + (rzn(vRz * 2.1) - .5) * .25, .05, 1.0);'); };
+    mat.needsUpdate = true; };
+  const DEF = { ech: .8, force: .5, relief: .004, pied: 0, ampl: .15, loin: 40 };
+  if (!CUIRE) for (const [mat, o] of [[sol.material, {"photo": "gravier", "herbe": "herbe", "ech": 0.55, "force": 0.85, "relief": 0.018, "sol": true}], [matBrique, {"photo": "gravier", "ech": 0.5, "force": 0.3, "pied": 0.3, "ampl": 0.25, "loin": 70}], [matPierre, {"photo": "gravier", "ech": 0.7, "force": 0.3, "pied": 0.3, "loin": 60}], [matArdoise, {"photo": "terre", "ech": 0.3, "force": 0.3, "ampl": 0.3, "loin": 80}]]) vivante(mat, { ...DEF, ...o });
+  if (CUIRE) window.cuire = () => { const S = {};
+    // panorama (valeurs / 4), pris au milieu du décor
+    const rt = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType }), cc = new THREE.CubeCamera(.3, 400, rt); cc.position.set(...RZ.oeil); scene.add(cc); cc.update(renderer, scene);
+    const lire = (W, H, dessine) => { const r2 = new THREE.WebGLRenderTarget(W, H), px = new Uint8Array(W * H * 4); renderer.setRenderTarget(r2); dessine(); renderer.readRenderTargetPixels(r2, 0, 0, W, H, px); renderer.setRenderTarget(null);
+      const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'), d = x.createImageData(W, H); for (let y = 0; y < H; y++) d.data.set(px.subarray((H - 1 - y) * W * 4, (H - y) * W * 4), y * W * 4); x.putImageData(d, 0, 0); return c; };
+    const sc = new THREE.Scene(); sc.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, uniforms: { c: { value: rt.texture } }, vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+      fragmentShader: 'uniform samplerCube c; varying vec2 v; void main(){ float a = (v.x - .5) * 6.2831853, b = (v.y - .5) * 3.14159265; vec3 k = min(textureCube(c, vec3(cos(b) * cos(a), sin(b), cos(b) * sin(a))).rgb / 4.0, 1.0); gl_FragColor = vec4(mix(k * 12.92, 1.055 * pow(k, vec3(1.0 / 2.4)) - .055, step(.0031308, k)), 1.0); }' })));
+    S.env = lire(512, 256, () => renderer.render(sc, new THREE.Camera())).toDataURL('image/jpeg', .93);
+    if (RZ.zone) { // le décor vu de dessous, sur 90 cm de haut : tout ce qui touche le sol, puis flouté
+      const W = 1024, H = Math.round(W * (Z1 - Z0) / (X1 - X0)), cam = new THREE.OrthographicCamera(X0, X1, Z1, Z0, .08, .95); cam.up.set(0, 0, 1); cam.lookAt(0, 1, 0);
+      const caches = []; scene.traverse(o => { if (o.visible && (o === sol || o.isPoints || o.isSprite || o.isLine || (o.material && (o.material.transparent || o.material.isShaderMaterial)))) { o.visible = false; caches.push(o); } });
+      const f = scene.fog, e = scene.environment, bg = scene.background; scene.fog = null; scene.background = new THREE.Color('#fff'); scene.overrideMaterial = new THREE.MeshBasicMaterial({ color: '#000', side: THREE.DoubleSide });
+      const brut = lire(W, H, () => { renderer.clear(); renderer.render(scene, cam); }); scene.overrideMaterial = null; scene.fog = f; scene.background = bg; caches.forEach(o => { o.visible = true; });
+      const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'), m = W / (X1 - X0); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'multiply';
+      // vue de dessous : le haut de l'image est +z, on le remet en bas (première ligne = Z0)
+      const poser = (flou, a) => { x.save(); x.filter = `blur(${flou * m}px)`; x.globalAlpha = a; x.translate(0, H); x.scale(1, -1); x.drawImage(brut, 0, 0); x.restore(); }; poser(.16, .5); poser(.6, .45); poser(1.6, .35);
+      S.sol = c.toDataURL('image/jpeg', .8); 
+      const px = (a, b) => x.getImageData(Math.round((a - X0) * m), Math.round((b - Z0) * m), 1, 1).data[0]; S.controle = STATIONS.map(p => px(p[0], p[1]) + '/' + px(p[0], -p[1])).join(' '); }
+    scene.remove(cc); return JSON.stringify(S); };
+  else if (IMG.env) { const t = new THREE.Texture(IMG.env); t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromEquirectangular(t).texture; scene.environmentIntensity = 4 * RZ.renvoi; t.dispose(); pm.dispose(); }
+}
 await etape(50);
 // ---------- L'invitation gravée en or sur le médaillon de laque bleu nuit (polices du faire-part)
 async function graver() {
@@ -1152,7 +1208,9 @@ function jouer() {
     const clic = async e => {
                 if (e.target.closest('[data-cam],[data-gal]') && !prenomOk()) return;   // le prénom d'abord : il s'écrit sur le cadre
         if (e.target.closest('[data-cam]')) {   // dans un cadre (aperçu, appli) ou sans caméra web : l'appareil photo du téléphone, tout de suite (sinon iPhone ignore le clic)
-          if (window.self !== window.top || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { camera.value = ''; camera.click(); return; }
+          if (window.self !== window.top || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { camera.value = ''; camera.click();
+            // cadre qui refuse aussi l'appareil du téléphone (aperçu de l'appli Claude) : ne jamais laisser un bouton muet
+            setTimeout(() => { if (!document.hidden && document.hasFocus() && fen.querySelector('[data-cam]') && !camera.files.length) { fen.innerHTML = '<p style="font-size:15px;color:#e8f6fb">L’appareil photo est bloqué dans cet aperçu.</p><p>Il s’ouvre sur la vraie page, dans le navigateur du téléphone.</p><div class="bt"><button class="plein" data-gal>Galerie</button><button data-f>Fermer</button></div>'; } }, 2500); return; }
           ouvrirCamera(); return; }
         if (e.target.closest('[data-cap]')) { camera.value = ''; camera.click(); return; }
         if (e.target.closest('[data-clic]') && fen.flux) { const v = fen.querySelector('video'), cv = document.createElement('canvas'); cv.width = v.videoWidth; cv.height = v.videoHeight;
@@ -1370,43 +1428,4 @@ function jouer() {
   }
   recommencer(); boucle();
 }
-</script><script src="/_commun/compteur.js" defer></script>
-<!-- desc:debut -->
-<style>
-html,body{overflow-x:clip}
-.mv-desc-btn{position:fixed;z-index:60;bottom:calc(14px + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;
- border:1px solid rgba(185,138,62,.7);background:rgba(255,252,246,.88);backdrop-filter:blur(4px);color:#7E5A1F;
- font:italic 600 20px/1 Georgia,serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18);
- opacity:0;animation:mvDescIn .6s 3s forwards}
-@keyframes mvDescIn{to{opacity:1}}
-.mv-desc{position:fixed;z-index:70;left:50%;bottom:calc(72px + env(safe-area-inset-bottom));transform:translateX(-50%);
- width:min(560px,calc(100vw - 28px));max-height:70vh;overflow:auto;background:#FFFBF3;color:#2B2620;border:1px solid rgba(185,138,62,.5);
- border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.28);padding:22px 22px 18px;font:15px/1.65 system-ui,sans-serif}
-.mv-desc[hidden]{display:none}
-.mv-desc h2{font:500 22px/1.25 Georgia,serif;margin:0 30px 10px 0}
-.mv-desc h3{font:600 12px/1 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8C6E36;margin:16px 0 6px}
-.mv-desc p{margin:0 0 10px}
-.mv-desc a{color:#7E5A1F}
-.mv-desc .mv-fermer{position:absolute;top:10px;right:12px;border:0;background:none;font-size:22px;cursor:pointer;color:#7E5A1F}
-</style>
-<button class="mv-desc-btn" type="button" aria-label="Description" aria-controls="mv-desc" aria-expanded="false" style="right:calc(14px + env(safe-area-inset-right))">i</button>
-<aside class="mv-desc" id="mv-desc" hidden aria-label="Description">
-  <button class="mv-fermer" type="button" aria-label="Fermer">×</button>
-  <h2>Château : faire-part de mariage en 3D au château</h2>
-  <p>Pour un mariage dans un château ou un domaine, et pour des invités qui aiment être surpris.</p><p>Un vrai petit monde en 3D : la grille s&#x27;ouvre, on trouve trois clés dorées dans les jardins, le coffret du bassin s&#x27;ouvre sur vos prénoms, puis le programme, le lieu et la tenue apparaissent dans des cadres dorés posés sur des chevalets.</p>
-  <h3>Ce que comprend l'invitation</h3>
-  <p>Le faire-part animé, qui s&#x27;ouvre en musique ; le save-the-date ; le site du mariage, avec le programme, le lieu, l&#x27;hébergement et les réponses ; le plan de table ; le mur photo et le livre d&#x27;or. Chaque invité reçoit son lien sur WhatsApp, ne voit que les cérémonies où il est attendu et répond dans sa langue. Vous ne payez qu&#x27;au moment d&#x27;envoyer le lien.</p>
-  <p><a href="index.html">La collection Château</a> · <a href="/faire-part-mariage-anime">Toutes nos invitations pour un faire-part de mariage animé</a> · <a href="/creer/?evt=mariage">Créer mon espace</a></p>
-  <p style="font-size:13px;color:#7A6A5C">Démonstration : couple, prénoms et lieux fictifs.</p>
-</aside>
-<script>
-  (() => { const b = document.querySelector(".mv-desc-btn"), p = document.getElementById("mv-desc");
-    // Vraie invitation d'un couple (?e=) : pas de description de démonstration
-    if (new URLSearchParams(location.search).has("e")) { b.remove(); p.remove(); return; }
-    const ouvrir = o => { p.hidden = !o; b.setAttribute("aria-expanded", o); };
-    b.addEventListener("click", () => ouvrir(p.hidden));
-    p.querySelector(".mv-fermer").addEventListener("click", () => ouvrir(false));
-    addEventListener("keydown", ev => { if (ev.key === "Escape") ouvrir(false); }); })();
-</script>
-<!-- desc:fin -->
-</body></html>
+</script></body></html>
