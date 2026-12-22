@@ -75,7 +75,7 @@ body.capture .mv-desc-btn{display:none}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/utils/BufferGeometryUtils.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/EffectComposer.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/RenderPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/UnrealBloomPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/OutputPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/BokehPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/ShaderPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/Pass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/MaskPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/shaders/OutputShader.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/shaders/CopyShader.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/shaders/BokehShader.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/shaders/LuminosityHighPassShader.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/geometries/ParametricGeometry.js">
 
-<link rel="preload" as="image" href="realisme/env.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/sol.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/gravier.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/herbe.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/terre.jpg" crossorigin="anonymous"><!-- seo:debut --><meta name="description" content="Pour un mariage dans un château ou un domaine, et pour des invités qui aiment être surpris. Démonstration de la collection Château."><meta property="og:description" content="Pour un mariage dans un château ou un domaine, et pour des invités qui aiment être surpris. Démonstration de la collection Château."><!-- seo:fin -->
+<link rel="preload" as="image" href="realisme/scans/ardoise_diff.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/scans/ardoise_nor.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/scans/gazon_diff.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/scans/gazon_nor.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/scans/v_brique_diff.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/scans/v_brique_nor.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/scans/v_gravier_diff.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/scans/v_gravier_nor.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/scans/v_pierre_diff.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/scans/v_pierre_nor.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/env.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/sol.jpg" crossorigin="anonymous"><!-- seo:debut --><meta name="description" content="Pour un mariage dans un château ou un domaine, et pour des invités qui aiment être surpris. Démonstration de la collection Château."><meta property="og:description" content="Pour un mariage dans un château ou un domaine, et pour des invités qui aiment être surpris. Démonstration de la collection Château."><!-- seo:fin -->
 </head><body>
 <div id="chargement"><span class="rai"></span><span class="rai"></span><span class="rai"></span>
 <span class="bul" style="left:22%;animation-duration:6s"></span><span class="bul" style="left:41%;animation-delay:-2s;width:5px;height:5px"></span><span class="bul" style="left:63%;animation-delay:-4s"></span><span class="bul" style="left:78%;animation-delay:-1s;width:6px;height:6px;animation-duration:7s"></span>
@@ -100,7 +100,7 @@ const defaut = { a: 'Éléonore', b: 'Baptiste', date: '12 · 06 · 2027', lieu:
   nuancier: [['Messieurs', ['#2B3340', '#5C6B7A', '#C9B48A']], ['Mesdames', ['#E8C9C0', '#A8B89A', '#F1E6D2']]],
   repondre: 'avant le 1er mai 2027', merci: "Merci de partager ce jour avec nous", photo: 'couple-web.jpg', cadrage: [.55, .66, .52],
   fonts: 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Pinyon+Script&family=Raleway:wght@400;500&display=swap',
-  C: { carte: '#FBF8F2', encre: '#2B3340', doux: '#66707E', or1: '#C9A45A', or2: '#EBD7A6', or3: '#8A6A2E' },
+  C: { carte: '#FBF8F2', encre: '#2B3340', doux: '#66707E', or1: '#C9A45A', or2: '#EBD7A6', or3: '#5F430F' },
   F: { titre: "'Cormorant Garamond',serif", script: "'Pinyon Script',cursive", texte: "'Raleway',system-ui,sans-serif" } };
 { const f = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (t, x, y, m) { return f.call(this, t, x, y, m ?? (this.canvas.width > 1500 ? 1300 : this.canvas.width - 190)); }; }
 let P = defaut;
@@ -274,11 +274,13 @@ function eclairer(mat, cle, force = .55, deformation = '', tri = 0, detail = 1) 
 
 // ---------- Lumières de fin de journée : soleil bas et chaud à l'ouest, ciel bleu ; la façade est éclairée par en dessous
 const ARRIVEES = [];
-const SOLEIL = new THREE.Vector3(.58, .2, .79).normalize();
-scene.add(new THREE.HemisphereLight('#d6d2d4', '#80664a', .5));
-const soleil = new THREE.DirectionalLight('#ffb87f', 3.4); soleil.target.position.set(0, 0, -28); soleil.position.copy(SOLEIL).multiplyScalar(130).add(soleil.target.position);
+const SOLEIL = new THREE.Vector3(.62, .27, .74).normalize();
+scene.add(new THREE.HemisphereLight('#d6d2d4', '#80664a', .34));
+const soleil = new THREE.DirectionalLight('#ffb479', 5.2); soleil.target.position.set(0, 0, -28); soleil.position.copy(SOLEIL).multiplyScalar(130).add(soleil.target.position);
 soleil.castShadow = true; soleil.shadow.mapSize.set(2048, 2048); Object.assign(soleil.shadow.camera, { left: -75, right: 75, top: 75, bottom: -75, near: 10, far: 300 });
 soleil.shadow.bias = -.0004; soleil.shadow.normalBias = .06; scene.add(soleil, soleil.target);
+// le soleil ne bouge pas : les ombres sont refaites une image sur cinq (le parc est lourd, l'œil ne voit pas la différence)
+if (!CAPTURE) { let n = 0; renderer.shadowMap.autoUpdate = false; const rendre = composer.render.bind(composer); composer.render = (...a) => { renderer.shadowMap.needsUpdate = n++ % 5 === 0; rendre(...a); }; }
 const lueur = new THREE.PointLight('#ffb040', 0, 9, 1.6); lueur.position.set(0, 1.1, 0); scene.add(lueur);
 const lampe = new THREE.PointLight('#ffd6a0', 0, 10, 1.4); scene.add(lampe);
 const Z_CH = -72;   // façade du château
@@ -288,6 +290,8 @@ for (const x of [-22, -8, 8, 22]) { const l = new THREE.PointLight('#ffc27a', 9,
 const GLSL_CIEL = `
 uniform float uTemps; uniform vec3 uLune;
 float h1(float n){ return fract(sin(n) * 43758.5453); }
+float nq(vec2 q){ vec2 i = floor(q), f = fract(q); f = f*f*(3.0-2.0*f); float a = dot(i, vec2(1.0, 57.0)); return mix(mix(h1(a), h1(a + 1.0), f.x), mix(h1(a + 57.0), h1(a + 58.0), f.x), f.y); }
+float nf(vec2 q){ return nq(q) * .5 + nq(q * 2.1 + 3.1) * .25 + nq(q * 4.3 + 7.7) * .14 + nq(q * 9.1 + 1.3) * .08 + nq(q * 19.0) * .03; }
 vec3 ciel(vec3 d, float etoiles){
   float e = d.y, a = atan(d.z, d.x);
   float w = max(dot(normalize(vec2(d.x, d.z) + 1e-4), normalize(uLune.xz)), 0.0);
@@ -297,10 +301,11 @@ vec3 ciel(vec3 d, float etoiles){
   c = mix(c, vec3(.07,.1,.26), smoothstep(.36, .95, e));
   float s = max(dot(d, uLune), 0.0);
   c += vec3(1.0,.62,.3) * pow(s, 12.0) * .6 + vec3(1.0,.8,.55) * pow(s, 300.0) * 2.0;
-  // fins nuages étirés, éclairés par en dessous
-  if (e > 0.0) { vec2 q = vec2(a * 3.0, e * 9.0); float n = h1(floor(q.x * 7.0) + floor(q.y * 2.0) * 57.0);
-    float bande = smoothstep(.55, 1.0, sin(e * 60.0 + sin(a * 5.0) * 2.0 + a * 3.0) * .5 + .5) * smoothstep(.02, .1, e) * smoothstep(.35, .12, e);
-    c = mix(c, mix(vec3(.85,.55,.6), vec3(1.2,.7,.45), pow(w, 2.0)), bande * .35 * (.6 + .4 * n)); }
+  // nuages du soir : voiles hauts et bancs plus épais, dorés du côté du soleil, mauves à l'ombre
+  if (e > 0.0) { vec2 q = d.xz / (e + .16); float n1 = nf(q * vec2(.9, 1.5) + uTemps * .004), n3 = nf(q * vec2(.9, 1.5) + normalize(uLune.xz) * .16 + uTemps * .004), v = nf(q * vec2(.35, 2.4) + 7.0);
+    float banc = smoothstep(.5, .78, n1), voile = smoothstep(.42, .85, v) * .45, m = max(banc, voile) * smoothstep(.0, .09, e) * (1.0 - smoothstep(.6, 1.0, e) * .6);
+    vec3 ombre = mix(vec3(.46,.4,.52), vec3(.6,.42,.42), w), clair = mix(vec3(.98,.76,.72), vec3(1.5,.95,.55), pow(w, 2.0));
+    c = mix(c, mix(ombre, clair, clamp(.5 + (n1 - n3) * 3.0 + voile * .5, 0.0, 1.0)), m * .82); }
   if (etoiles > 0.0 && e > .25) { vec2 g = vec2(a * 160.0, e * 260.0); vec2 i = floor(g); float s2 = h1(dot(i, vec2(12.9, 78.2)));
     float tw = .6 + .4 * sin(uTemps * (1.0 + s2 * 3.0) + s2 * 40.0);
     c += vec3(.9,.92,1.0) * step(.992, s2) * smoothstep(.45, .0, length(fract(g) - .5)) * tw * smoothstep(.4, .8, e) * etoiles * .7; }
@@ -312,8 +317,8 @@ const ciel = new THREE.Mesh(new THREE.SphereGeometry(300, 48, 24), new THREE.Sha
   fragmentShader: GLSL_CIEL + 'varying vec3 d; void main(){ vec3 c = ciel(normalize(d), 1.0); gl_FragColor = vec4(c, 1.0); }' }));
 ciel.renderOrder = -1; scene.add(ciel);
 { const env = new THREE.Scene(); env.add(ciel.clone()); const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(env, 0).texture; scene.environmentIntensity = .6; }
-const BRUME = new THREE.Color('#9a8aa0');
-scene.fog = new THREE.FogExp2(BRUME, .0045);
+const BRUME = new THREE.Color('#ab96a0');
+scene.fog = new THREE.FogExp2(BRUME, .0024);
 
 // ---------- Textures dessinées (brique rose, pierre calcaire, ardoise, buis) : 1 répétition = 1 mètre
 const toile = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; };
@@ -344,12 +349,18 @@ const matZinc = new THREE.MeshStandardMaterial({ color: '#8c949c', roughness: .3
 const matFer = new THREE.MeshStandardMaterial({ color: '#16181c', roughness: .45, metalness: .7 });
 const matDore = new THREE.MeshStandardMaterial({ color: '#d6ae5c', roughness: .28, metalness: 1 });
 const matBlanc = new THREE.MeshStandardMaterial({ color: '#f2efe8', roughness: .5 });
-const vitreAllumee = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.3, 1.45, .62) });
+const vitreAllumee = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.1, 1.2, .46) });
+// derrière les carreaux, la lumière n'est pas la même partout : lustres, rideaux, pièces plus sombres
+vitreAllumee.onBeforeCompile = sh => { sh.vertexShader = 'varying vec3 vW;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+  sh.fragmentShader = 'varying vec3 vW; float hv(vec2 p){ return fract(sin(dot(p, vec2(12.9, 78.2))) * 43758.5); } float nv(vec2 q){ vec2 i = floor(q), f = fract(q); f = f*f*(3.0-2.0*f); return mix(mix(hv(i), hv(i + vec2(1,0)), f.x), mix(hv(i + vec2(0,1)), hv(i + 1.0), f.x), f.y); }\n' + sh.fragmentShader.replace('#include <color_fragment>', '#include <color_fragment>\n { vec2 q = vec2(vW.x + vW.z, vW.y); diffuseColor.rgb *= mix(vec3(.34,.27,.22), vec3(1.15), smoothstep(.2, .8, nv(q * vec2(.42, .3) + 3.0) * .65 + nv(q * vec2(2.6, .8)) * .35)); }'); };
+const pierreDouble = matPierre.clone(); pierreDouble.side = THREE.DoubleSide;
+const aretes = g => { g = g.toNonIndexed(); g.computeVertexNormals(); const N = g.attributes.normal, P = g.attributes.position; for (let i = 0; i < P.count; i++) { const r = Math.hypot(N.getX(i), N.getZ(i)), a = Math.atan2(P.getX(i), P.getZ(i)), s = N.getX(i) * Math.sin(a) + N.getZ(i) * Math.cos(a) < 0 ? -r : r; N.setXYZ(i, Math.sin(a) * s, N.getY(i), Math.cos(a) * s); } return g; };   // moulures nettes en profil, rondes autour de l'axe
 const vitreSombre = new THREE.MeshStandardMaterial({ color: '#1b2230', roughness: .06, metalness: .9, envMapIntensity: 1.6 });
 
 // ---------- Outils de construction : chaque pièce est rangée par matériau, puis tout est fusionné (peu d'appels de dessin)
 const LOTS = new Map(), M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), V1 = new THREE.Vector3(), V2 = new THREE.Vector3(1, 1, 1);
 const poserGeo = (g, mat, x = 0, y = 0, z = 0, ry = 0) => {
+  if (g.type === 'LatheGeometry') { const p = g.parameters.points, uv = g.attributes.uv; let L = 0, R = 0; p.forEach((q, i) => { R = Math.max(R, q.x); if (i) L += q.distanceTo(p[i - 1]); }); for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 6.2832 * R / 1, uv.getY(i) * L / 1); }   // pièces tournées : matière à l'échelle
   if (g.index) g = g.toNonIndexed();
   for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k);
   M4.compose(V1.set(x, y, z), Q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), ry), V2); g.applyMatrix4(M4);
@@ -533,9 +544,8 @@ const lac = new THREE.Mesh(new THREE.CircleGeometry(3.3, 64).rotateX(-Math.PI / 
     }` }));
 lac.position.y = .08; scene.add(lac);
 // margelle en volume fermé (paroi intérieure, dessus arrondi, paroi extérieure, fond), visible de tous les côtés
-{ const prof = [[3.22, -.05], [3.3, .3], [3.36, .39], [3.45, .43], [3.8, .44], [3.88, .4], [3.92, .32], [3.92, -.05], [3.22, -.05]].map(([r, y]) => new THREE.Vector2(r, y));
-  const pierreDouble = matPierre.clone(); pierreDouble.side = THREE.DoubleSide;
-  const m = new THREE.Mesh(new THREE.LatheGeometry(prof, 96), pierreDouble); m.castShadow = m.receiveShadow = true; scene.add(m); }
+{ const prof = [[3.24, -.05], [3.24, .34], [3.2, .36], [3.2, .46], [3.23, .5], [3.83, .5], [3.88, .46], [3.88, .4], [3.82, .37], [3.76, .31], [3.72, .24], [3.72, .12], [3.8, .09], [3.86, .05], [3.86, -.05], [3.24, -.05]].map(([r, y]) => new THREE.Vector2(r, y));
+  const g = new THREE.LatheGeometry(prof, 96), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 24, uv.getY(i) * 2.6); const m = new THREE.Mesh(aretes(g), pierreDouble); m.castShadow = m.receiveShadow = true; scene.add(m); }
 lac.material.side = THREE.DoubleSide;
 
 // ---------- Reflets : seulement dans le bassin (une traînée de lumière dans l'eau sous le médaillon)
@@ -611,16 +621,40 @@ const bosseler = (g, amp, seed) => { g.deleteAttribute('uv'); g.deleteAttribute(
 const feuillage = (hex) => new THREE.MeshStandardMaterial({ color: hex, roughness: .95 });
 const geoIf = (() => { const c = new THREE.ConeGeometry(.5, 1.6, 18, 8); c.translate(0, .95, 0); const t = new THREE.CylinderGeometry(.06, .08, .2, 6); t.translate(0, .1, 0);
   return mergeGeometries([bosseler(c, .09, 1), bosseler(t, .02, 2)]); })();
+
 const geoFeuillu = (() => { const parts = [];
   for (const [x, y, z, r] of [[0, .62, 0, .34], [.22, .52, .08, .24], [-.2, .55, -.05, .26], [.05, .8, -.1, .24], [-.06, .48, .2, .22], [.15, .7, .18, .2], [-.18, .74, .12, .2]]) {
-    const b = new THREE.IcosahedronGeometry(r, 3); b.translate(x, y, z); parts.push(bosseler(b, .3, x * 9 + z)); }
+    const b = new THREE.IcosahedronGeometry(r, 1); b.translate(x, y, z); parts.push(bosseler(b, .16, x * 9 + z)); }
   const tronc = new THREE.CylinderGeometry(.03, .05, .45, 6); tronc.translate(0, .22, 0); parts.push(bosseler(tronc, .05, 3));
   return mergeGeometries(parts); })();
 const geoCedre = (() => { const parts = [];
   for (let i = 0; i < 6; i++) { const r = .55 - i * .07, c = new THREE.CylinderGeometry(r * .7, r, .1, 14, 1); c.translate(entre(-.05, .05), .25 + i * .14, entre(-.05, .05)); c.scale(1, 1, entre(.85, 1.1)); parts.push(bosseler(c, .3, i * 3)); }
   const tronc = new THREE.CylinderGeometry(.03, .06, 1, 6); tronc.translate(0, .45, 0); parts.push(bosseler(tronc, .05, 9));
   return mergeGeometries(parts); })();
+
+const texTouffeF = (() => { const N = 256, c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d'); x.fillStyle = '#b4b4b4'; x.fillRect(0, N - 22, 22, 22);   // coin plein : couleur du volume
+  for (let k = 0; k < 170; k++) { const a = entre(0, 6.28), r = Math.sqrt(alea()) * 92, cx = 142 + Math.cos(a) * r, cy = 114 + Math.sin(a) * r, L = entre(13, 23), l = L * entre(.3, .42), v = Math.round(90 + k * .7 + entre(-28, 28)); x.save(); x.translate(cx, cy); x.rotate(a + entre(-1, 1));
+    x.fillStyle = `rgb(${v + 8},${v + 8},${Math.round(v * .82)})`; x.beginPath(); x.moveTo(-L / 2, 0); x.quadraticCurveTo(0, -l, L / 2, 0); x.quadraticCurveTo(0, l, -L / 2, 0); x.fill(); x.strokeStyle = 'rgba(255,255,220,.25)'; x.lineWidth = .8; x.beginPath(); x.moveTo(-L / 2, 0); x.lineTo(L / 2, 0); x.stroke(); x.restore(); }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; })();
+const feuilles = hex => new THREE.MeshStandardMaterial({ color: new THREE.Color(hex).multiplyScalar(2.3), map: texTouffeF, alphaTest: .42, roughness: .75, vertexColors: true, side: THREE.DoubleSide });
+const feuiller = (g, n, taille, bois = true) => { const P = g.attributes.position, N = g.attributes.normal, I = g.index, T = I.count / 3, cum = new Float32Array(T); let A = 0; const a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3();
+  const lire = (v, k) => v.fromBufferAttribute(P, I.getX(k)), tronc = v => bois && Math.hypot(v.x, v.z) < .085 && v.y < .42;
+  for (let t = 0; t < T; t++) { lire(a, t * 3); lire(b, t * 3 + 1); lire(c, t * 3 + 2); if (!tronc(a)) A += b.sub(a).cross(c.sub(a)).length(); cum[t] = A; }
+  g.computeBoundingBox(); const y0 = g.boundingBox.min.y, y1 = g.boundingBox.max.y, pos = [], nor = [], uv = [], col = [], idx = [], p = new THREE.Vector3(), nn = new THREE.Vector3(), u = new THREE.Vector3(), w = new THREE.Vector3(), q = new THREE.Vector3(), f = new THREE.Vector3();
+  for (let k = 0; k < n; k++) { const v = alea() * A; let lo = 0, hi = T - 1; while (lo < hi) { const m = (lo + hi) >> 1; if (cum[m] < v) lo = m + 1; else hi = m; }
+    let r = alea(), s = alea(); if (r + s > 1) { r = 1 - r; s = 1 - s; } lire(a, lo * 3); lire(b, lo * 3 + 1); lire(c, lo * 3 + 2); p.copy(a).multiplyScalar(1 - r - s).addScaledVector(b, r).addScaledVector(c, s); nn.fromBufferAttribute(N, I.getX(lo * 3)).normalize();
+    f.set(entre(-1, 1), entre(-1, 1), entre(-1, 1)).multiplyScalar(.75).add(nn).normalize(); u.crossVectors(f, q.set(entre(-1, 1), entre(-1, 1), entre(-1, 1))).normalize(); w.crossVectors(f, u); const L = taille * entre(.75, 1.25) / 2, i = pos.length / 3, cl = (.62 + .5 * (p.y - y0) / (y1 - y0)) * entre(.8, 1.2); p.addScaledVector(nn, L * .15);
+    for (const [e, h] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { q.copy(p).addScaledVector(u, e * L).addScaledVector(w, h * L); pos.push(q.x, q.y, q.z); q.sub(p).multiplyScalar(.5 / L).add(nn).normalize(); nor.push(q.x, q.y, q.z); uv.push(e < 0 ? .16 : .96, h < 0 ? .16 : .96); col.push(cl, cl, cl * .92); }
+    idx.push(i, i + 1, i + 2, i, i + 2, i + 3); }
+  const base = g.clone(), nb = P.count; for (const k of Object.keys(base.attributes)) if (!['position', 'normal'].includes(k)) base.deleteAttribute(k);
+  const uB = new Float32Array(nb * 2).fill(.03), cB = new Float32Array(nb * 3); for (let k = 0; k < nb; k++) { a.fromBufferAttribute(P, k); const t = tronc(a); cB.set(t ? [.95, .62, .62] : [.13, .17, .09], k * 3); if (!t) { nn.fromBufferAttribute(N, k); base.attributes.position.setXYZ(k, a.x - nn.x * taille * .3, a.y - nn.y * taille * .3, a.z - nn.z * taille * .3); } }
+  base.setAttribute('uv', new THREE.BufferAttribute(uB, 2)); base.setAttribute('color', new THREE.BufferAttribute(cB, 3));
+  const t = new THREE.BufferGeometry(); for (const [m, d, z] of [['position', pos, 3], ['normal', nor, 3], ['uv', uv, 2], ['color', col, 3]]) t.setAttribute(m, new THREE.Float32BufferAttribute(d, z)); t.setIndex(idx); return mergeGeometries([base, t]); };
+
 const o3 = new THREE.Object3D();
+// par secteurs : on ne dessine que ce qui est dans le champ
+const parSecteurs = (geo, mat, liste, n, ombre = true) => { const S = Array.from({ length: n }, () => []); for (const a of liste) S[Math.floor(((Math.atan2(a[0], a[1] + 20) / 6.2832 + 1) % 1) * n)].push(a);
+  for (const l of S) if (l.length) { const im = planter(geo, mat, l); im.computeBoundingSphere(); im.castShadow = ombre; } };
 const planter = (geo, mat, liste, nom) => { const im = new THREE.InstancedMesh(geo, mat, liste.length);
   liste.forEach(([x, z, h, l, teinte], i) => { o3.position.set(x, 0, z); o3.rotation.set(entre(-.02, .02), entre(0, 6.28), entre(-.02, .02)); o3.scale.set(l, h, l * entre(.9, 1.1)); o3.updateMatrix(); im.setMatrixAt(i, o3.matrix);
     if (teinte) im.setColorAt(i, new THREE.Color(teinte).multiplyScalar(entre(.85, 1.12))); });
@@ -630,24 +664,27 @@ const planter = (geo, mat, liste, nom) => { const im = new THREE.InstancedMesh(g
   const ifs = [];
   for (let z = 40; z > Z_CH + 6; z -= 6) { if (Math.abs(z) < 9) continue; for (const sx of [-1, 1]) ifs.push([sx * 5.6, z, 2.4, 1.1]); }
   for (const sx of [-1, 1]) for (const [x, z] of [[11, -8], [29, -8], [11, -26], [29, -26], [11, -35], [29, -35], [11, -52], [29, -52], [11, 9], [29, 9], [11, 40], [29, 40]]) ifs.push([sx * x, z, 2.1, 1]);
-  planter(geoIf, feuillage('#22361f'), ifs, 'coraux');
+  planter(feuiller(geoIf, 380, .22), feuilles('#3a5a30'), ifs, 'coraux');
   // Bordures de buis : rectangles des parterres de part et d'autre de l'allée
   const buis = [], seg = (x0, z0, x1, z1) => { const n = Math.ceil(Math.hypot(x1 - x0, z1 - z0) / .7); for (let i = 0; i <= n; i++) buis.push([x0 + (x1 - x0) * i / n, z0 + (z1 - z0) * i / n]); };
   for (const sx of [-1, 1]) for (const [za, zb] of [[-9, -26], [-35, -52], [10, 40]]) {
     seg(sx * 10.5, za, sx * 29.5, za); seg(sx * 10.5, zb, sx * 29.5, zb); seg(sx * 10.5, za, sx * 10.5, zb); seg(sx * 29.5, za, sx * 29.5, zb);
     const cz = (za + zb) / 2; for (let a = 0; a < 6.28; a += .2) buis.push([sx * 20 + Math.cos(a) * 4, cz + Math.sin(a) * 2.6]); }
-  const geoBuis = bosseler(new THREE.SphereGeometry(.5, 10, 7), .25, 5); geoBuis.translate(0, .3, 0);
-  const im = new THREE.InstancedMesh(geoBuis, feuillage('#2d4a22'), buis.length);
-  buis.forEach(([x, z], i) => { o3.position.set(x, 0, z); o3.rotation.set(0, entre(0, 6.28), 0); o3.scale.set(entre(.85, 1.05), entre(.8, 1), entre(.85, 1.05)); o3.updateMatrix(); im.setMatrixAt(i, o3.matrix); });
-  im.name = 'rocs'; im.castShadow = im.receiveShadow = true; scene.add(im);
+  const geoBuis = bosseler(new THREE.SphereGeometry(.5, 8, 5), .2, 5); geoBuis.translate(0, .3, 0);
+  const gB = feuiller(geoBuis, 34, .52, false), mB = feuilles('#4a7034'), blocs = new Map();
+  for (const b of buis) { const c = (b[0] > 0 ? 1 : 0) + ':' + Math.floor(b[1] / 22); if (!blocs.has(c)) blocs.set(c, []); blocs.get(c).push(b); }
+  for (const l of blocs.values()) { const im = new THREE.InstancedMesh(gB, mB, l.length);
+    l.forEach(([x, z], i) => { o3.position.set(x, 0, z); o3.rotation.set(0, entre(0, 6.28), 0); o3.scale.set(entre(.85, 1.05), entre(.8, 1), entre(.85, 1.05)); o3.updateMatrix(); im.setMatrixAt(i, o3.matrix); });
+    im.name = 'rocs'; im.castShadow = im.receiveShadow = true; im.computeBoundingSphere(); scene.add(im); }
   // Rangées d'arbres le long du parc, forêt tout autour, deux grands cèdres près du château
   const arbres = [], TF = ['#35602a', '#3f6a28', '#31562e', '#4a6a2a', '#52602a'];
   for (let z = 52; z > Z_CH - 2; z -= 5.5) for (const sx of [-1, 1]) arbres.push([sx * 37, z + entre(-.5, .5), entre(13, 15), entre(10, 12), TF[Math.abs(z | 0) % 5]]);
   let k = 0; while (k < 360) { const a = entre(0, 6.28), r = entre(70, 170), x = Math.cos(a) * r, z = Math.sin(a) * r - 20;
     if (Math.abs(x) < 46 && z > Z_CH - 22) continue; if (z > 40 && Math.abs(x) < 30) continue;
     arbres.push([x, z, entre(11, 19), entre(11, 18), TF[k % 5]]); k++; }
-  planter(geoFeuillu, feuillage('#ffffff'), arbres);
-  planter(geoCedre, feuillage('#ffffff'), [[-42, Z_CH + 8, 22, 26, '#1f3326'], [44, Z_CH + 2, 20, 24, '#1d3024'], [-58, Z_CH - 18, 24, 28, '#22362a'], [60, Z_CH - 14, 22, 26, '#1f3326']]);
+  const dAlle = a => Math.hypot(a[0], a[1] + 20), vert = feuilles('#ffffff');   // trois distances : touffes fines tout près, larges et peu nombreuses au loin
+  parSecteurs(feuiller(geoFeuillu, 240, .32), vert, arbres.filter(a => dAlle(a) < 80), 10); parSecteurs(feuiller(geoFeuillu, 70, .46), vert, arbres.filter(a => dAlle(a) >= 80), 10, false);
+  planter(feuiller(geoCedre, 260, .2), feuilles('#ffffff'), [[-42, Z_CH + 8, 22, 26, '#1f3326'], [44, Z_CH + 2, 20, 24, '#1d3024'], [-58, Z_CH - 18, 24, 28, '#22362a'], [60, Z_CH - 14, 22, 26, '#1f3326']]);
 }
 
 // ---------- Vases Médicis sur piédestaux, photophores de fer le long de l'allée
@@ -741,19 +778,22 @@ const H_GRANDE = 1.9;
 // Coffret de laque bleu nuit cerclé d'or, posé sur le socle ; son couvercle s'ouvre
 const laque = new THREE.MeshStandardMaterial({ color: '#1e2a46', roughness: .25, metalness: .2, envMapIntensity: 1.4 });
 const couvercle = new THREE.Group();
+// caisse aux arêtes adoucies ; bombe > 0 : dessus arrondi comme un coffret à bijoux
+const caisse = (w, h, d, r = .03, bombe = 0) => { const f = new THREE.Shape(), x = d / 2 - r, y = h - r * 2; f.moveTo(-x, 0); f.lineTo(x, 0); f.lineTo(x, y); if (bombe) f.bezierCurveTo(x * .8, y + bombe, -x * .8, y + bombe, -x, y); else f.lineTo(-x, y); f.lineTo(-x, 0);
+  const g = new THREE.ExtrudeGeometry(f, { depth: w - r * 2, bevelEnabled: true, bevelThickness: r, bevelSize: r, bevelSegments: 4, curveSegments: 20 }); g.translate(0, r - h / 2, -w / 2 + r); g.rotateY(Math.PI / 2); return g; };
 {
   const c = new THREE.Group(); c.position.y = .17; coquille.add(c);
-  const corps = new THREE.Mesh(new THREE.BoxGeometry(1.3, .5, .8), laque); corps.position.y = .25; c.add(corps);
+  const corps = new THREE.Mesh(caisse(1.3, .5, .8), laque); corps.position.y = .25; c.add(corps);
   for (const y of [.03, .47]) { const b = new THREE.Mesh(new THREE.BoxGeometry(1.34, .05, .84), matDore); b.position.y = y; c.add(b); }
   for (const x of [-.45, .45]) { const b = new THREE.Mesh(new THREE.BoxGeometry(.06, .5, .845), matDore); b.position.set(x, .25, 0); c.add(b); }
   for (const [x, z] of [[-.6, -.35], [.6, -.35], [-.6, .35], [.6, .35]]) { const p = new THREE.Mesh(new THREE.SphereGeometry(.06, 12, 8), matDore); p.position.set(x, -.02, z); c.add(p); }
   const serrure = new THREE.Mesh(new THREE.CylinderGeometry(.07, .07, .02, 20), matDore); serrure.rotation.x = Math.PI / 2; serrure.position.set(0, .38, .41); c.add(serrure);
   couvercle.position.set(0, .5, -.4); c.add(couvercle);
-  const dessus = new THREE.Mesh(new THREE.BoxGeometry(1.34, .16, .84), laque); dessus.position.set(0, .08, .42); couvercle.add(dessus);
+  const dessus = new THREE.Mesh(caisse(1.34, .16, .84, .035, .22), laque); dessus.position.set(0, .08, .42); couvercle.add(dessus);
   // liseré doré tout autour du couvercle (un cadre, pas une plaque : couvercle ouvert, on voit la laque)
   for (const [w, d, x, z] of [[1.38, .04, 0, .02], [1.38, .04, 0, .82], [.04, .84, -.67, .42], [.04, .84, .67, .42]]) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, .05, d), matDore); b.position.set(x, .01, z); couvercle.add(b); }
   const doublure = new THREE.Mesh(new THREE.PlaneGeometry(1.26, .76).rotateX(Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#f3e6d0', roughness: .5 })); doublure.position.set(0, -.005, .42); couvercle.add(doublure);
-  const pomme = new THREE.Mesh(new THREE.SphereGeometry(.07, 14, 10), matDore); pomme.position.set(0, .2, .42); couvercle.add(pomme);
+  const pomme = new THREE.Mesh(new THREE.SphereGeometry(.07, 14, 10), matDore); pomme.position.set(0, .34, .42); couvercle.add(pomme);
   const satin = new THREE.Mesh(new THREE.PlaneGeometry(1.2, .7).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#f3e6d0', roughness: .5 })); satin.position.y = .44; c.add(satin);
 }
 // Le médaillon : ovale de laque bleu nuit dans un cadre doré à double moulure, couronné de feuillages dorés, sur une tige
@@ -805,7 +845,7 @@ const geoPlaque = (() => { const s = new THREE.Shape(), r = .12, w = W_P / 2, h 
 const creerPlaque = () => { const c = () => { const e = document.createElement('canvas'); e.width = 1200; e.height = 1560; return e; };
   const g = { couleur: new THREE.CanvasTexture(c()), masque: new THREE.CanvasTexture(c()), relief: new THREE.CanvasTexture(c()) };
   g.couleur.colorSpace = THREE.SRGBColorSpace; for (const t of Object.values(g)) t.anisotropy = 8;
-  g.mat = new THREE.MeshStandardMaterial({ envMapIntensity: .45, color: '#a89d8c', map: g.couleur, bumpMap: g.relief, bumpScale: 2, emissive: '#ffcf96', emissiveMap: g.couleur, emissiveIntensity: .45, roughness: .85 });
+  g.mat = new THREE.MeshStandardMaterial({ envMapIntensity: .45, color: '#978d7d', map: g.couleur, bumpMap: g.relief, bumpScale: 2, emissive: '#ffcf96', emissiveMap: g.couleur, emissiveIntensity: .45, roughness: .85 });
   return g; };
 const PLAQUES = [], CENTRES = [];
 STATIONS.forEach(([x, z], k) => {
@@ -849,7 +889,7 @@ const surprise = (() => {
     const [cx, cy, z] = P.cadrage || [.5, .5, 1], rx = (a > 1 ? 1 / a : 1) * z, ry = (a > 1 ? 1 : a) * z;
     t.repeat.set(rx, ry); t.offset.set(Math.min(1 - rx, Math.max(0, cx - rx / 2)), Math.min(1 - ry, Math.max(0, cy - ry / 2))); });
   tex.colorSpace = THREE.SRGBColorSpace;
-  const photo = new THREE.Mesh(new THREE.CircleGeometry(.8, 72), new THREE.MeshStandardMaterial({ map: tex, emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: .6, roughness: .45 }));
+  const photo = new THREE.Mesh(new THREE.CircleGeometry(.8, 72), new THREE.MeshStandardMaterial({ map: tex, emissive: '#ffffff', emissiveMap: tex, color: '#6a6a6a', emissiveIntensity: .42, envMapIntensity: .3, roughness: .7 }));
   const cadre = new THREE.Mesh(new THREE.TorusGeometry(.82, .05, 18, 120), nacreLisse);
   const medaillon = new THREE.Group(); medaillon.add(photo, cadre); medaillon.visible = false; grp.add(bulle, coeur, lum, medaillon);
   const n = 80, pos = new Float32Array(n * 3), dirs = [];
@@ -872,24 +912,30 @@ const surprise = (() => {
 })();
 
 // ---------- Réalisme : lumière renvoyée, ombres de contact, grain des matières, usure (realisme.py)
-{ const RZ = {"images": ["env", "sol", "gravier", "herbe", "terre"], "oeil": [0, 2.4, 10], "zone": [-36, 36, -50, 50], "renvoi": 0.78}, CUIRE = CAPTURE && location.search.includes('cuire'), IMG = {};
+{ const RZ = {"images": ["scans/ardoise_diff", "scans/ardoise_nor", "scans/gazon_diff", "scans/gazon_nor", "scans/v_brique_diff", "scans/v_brique_nor", "scans/v_gravier_diff", "scans/v_gravier_nor", "scans/v_pierre_diff", "scans/v_pierre_nor", "env", "sol"], "oeil": [0, 2.4, 10], "zone": [-36, 36, -50, 50], "renvoi": 0.8}, CUIRE = CAPTURE && location.search.includes('cuire'), IMG = {};
   await Promise.all(RZ.images.map(n => new Promise(fin => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => { IMG[n] = i; fin(); }; i.onerror = fin; i.src = 'realisme/' + n + '.jpg'; setTimeout(fin, 9000); })));
   const texDe = {}, tex = n => texDe[n] || (texDe[n] = (() => { if (!IMG[n]) return null; const t = new THREE.Texture(IMG[n]); if (n !== 'sol') t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; t.needsUpdate = true; return t; })());
   const [X0, X1, Z0, Z1] = RZ.zone || [0, 1, 0, 1];
   const GLSL = `varying vec3 vRz; float rzh(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7))) * 43758.5453); }
     float rzn(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(mix(rzh(i),rzh(i+vec3(1,0,0)),f.x),mix(rzh(i+vec3(0,1,0)),rzh(i+vec3(1,1,0)),f.x),f.y),mix(mix(rzh(i+vec3(0,0,1)),rzh(i+vec3(1,0,1)),f.x),mix(rzh(i+vec3(0,1,1)),rzh(i+vec3(1,1,1)),f.x),f.y),f.z); }
     float rzDet;\n`;
+  // Matières photographiées : t = mètres par unité de texture du décor, m = mètres couverts par la photo
+  const SCANS = {}, scan = (n, sorte) => SCANS[n + sorte] || (SCANS[n + sorte] = (() => { const t = new THREE.Texture(IMG['scans/' + n + sorte]); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; if (sorte === '_diff') t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; })());
+  for (const [mat, o] of [[matBrique, {"photo": "v_brique", "t": 1, "m": 2.4, "nor": 1.3}], [matPierre, {"photo": "v_pierre", "t": 1, "m": 2.6, "nor": 1}], [pierreDouble, {"photo": "v_pierre", "t": 1, "m": 2.6, "nor": 1}], [matArdoise, {"photo": "ardoise", "t": 1, "m": 2.7, "rug": 0.55, "nor": 1.5}]]) { if (!IMG['scans/' + o.photo + '_diff']) continue; const k = o.t / o.m, prep = s => { const t = scan(o.photo, s).clone(); t.repeat.set(k, k); t.needsUpdate = true; return t; };
+    mat.map = prep('_diff'); mat.bumpMap = null; if (IMG['scans/' + o.photo + '_nor']) { mat.normalMap = prep('_nor'); mat.normalScale.set(o.nor ?? 1.2, o.nor ?? 1.2); } mat.color.set(o.teinte || '#ffffff'); mat.roughness = o.rug ?? .92; if (o.metal !== undefined) mat.metalness = o.metal; mat.needsUpdate = true; }
   // o : photo, ech (répétitions par mètre), force, relief (mètres), pied (usure en bas), ampl (variations), herbe (2e photo là où c'est vert), sol
   const vivante = (mat, o) => { const d = tex(o.photo), h = o.herbe && tex(o.herbe), ao = o.sol && tex('sol'), avant = mat.onBeforeCompile, F = x => (+x).toFixed(4);
     mat.customProgramCacheKey = () => 'rz' + mat.uuid;
     mat.onBeforeCompile = (sh, r) => { avant.call(mat, sh, r); if (d) sh.uniforms.rzD = { value: d }; if (h) sh.uniforms.rzH = { value: h }; if (ao) sh.uniforms.rzS = { value: ao };
+      const sc = (o.scans || []).filter(n => IMG['scans/' + n + '_diff']), plein = sc.length && sc.length === o.scans.length; let decl = '';
+      if (plein) { sc.forEach((n, i) => { sh.uniforms['rzP' + i] = { value: scan(n, '_diff') }; sh.uniforms['rzN' + i] = { value: scan(n, '_nor') }; decl += `uniform sampler2D rzP${i}, rzN${i};\n`; }); decl += 'vec2 rzNo = vec2(0.0);\n'; for (const [a, b] of o.glsl) { if (!sh.fragmentShader.includes(a)) console.error('glsl absent : ' + a); sh.fragmentShader = sh.fragmentShader.replace(a, b); } }
       sh.vertexShader = 'varying vec3 vRz;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
         { vec4 q = vec4(transformed, 1.0);
         #ifdef USE_INSTANCING
           q = instanceMatrix * q;
         #endif
           vRz = (modelMatrix * q).xyz; }`);
-      sh.fragmentShader = (d ? 'uniform sampler2D rzD;\n' : '') + (h ? 'uniform sampler2D rzH;\n' : '') + (ao ? 'uniform sampler2D rzS;\n' : '') + GLSL + sh.fragmentShader
+      sh.fragmentShader = decl + (d ? 'uniform sampler2D rzD;\n' : '') + (h ? 'uniform sampler2D rzH;\n' : '') + (ao ? 'uniform sampler2D rzS;\n' : '') + GLSL + sh.fragmentShader
         .replace('#include <color_fragment>', `#include <color_fragment>
         { rzDet = 1.0; float loin = 1.0 - smoothstep(${F(o.loin * .35)}, ${F(o.loin)}, distance(vRz, cameraPosition));
           ${d ? `vec3 a = abs(normalize(cross(dFdx(vRz), dFdy(vRz)))); vec2 q = (a.y > .6 ? vRz.xz : a.x > a.z ? vRz.zy : vRz.xy) * ${F(o.ech)};
@@ -901,11 +947,12 @@ const surprise = (() => {
           ${ao ? `vec2 s = vec2((vRz.x - ${F(X0)}) / ${F(X1 - X0)}, 1.0 - (vRz.z - ${F(Z0)}) / ${F(Z1 - Z0)}); if (s.x > 0.0 && s.x < 1.0 && s.y > 0.0 && s.y < 1.0) diffuseColor.rgb *= texture2D(rzS, s).r;` : ''} }`)
         .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         ${d ? `{ vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float dt = dot(sx, r1);
-          vec3 gr = sign(dt) * (dFdx(rzDet) * r1 + dFdy(rzDet) * r2) * ${F(o.relief)}; normal = normalize(abs(dt) * normal - gr); }` : ''}`)
+          vec3 gr = sign(dt) * (dFdx(rzDet) * r1 + dFdy(rzDet) * r2) * ${F(o.relief)}; normal = normalize(abs(dt) * normal - gr); }` : ''}
+        ${plein ? `normal = normalize(normal + (viewMatrix * vec4(rzNo.x, 0.0, rzNo.y, 0.0)).xyz * ${F(o.norSol ?? 1.1)});` : ''}`)
         .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = clamp(roughnessFactor + (rzn(vRz * 2.1) - .5) * .25, .05, 1.0);'); };
     mat.needsUpdate = true; };
   const DEF = { ech: .8, force: .5, relief: .004, pied: 0, ampl: .15, loin: 40 };
-  if (!CUIRE) for (const [mat, o] of [[sol.material, {"photo": "gravier", "herbe": "herbe", "ech": 0.55, "force": 0.85, "relief": 0.018, "sol": true}], [matBrique, {"photo": "gravier", "ech": 0.5, "force": 0.3, "pied": 0.3, "ampl": 0.25, "loin": 70}], [matPierre, {"photo": "gravier", "ech": 0.7, "force": 0.3, "pied": 0.3, "loin": 60}], [matArdoise, {"photo": "terre", "ech": 0.3, "force": 0.3, "ampl": 0.3, "loin": 80}]]) vivante(mat, { ...DEF, ...o });
+  if (!CUIRE) for (const [mat, o] of [[sol.material, {"sol": true, "ampl": 0.18, "scans": ["v_gravier", "gazon"], "norSol": 1.2, "glsl": [["vec3 gravier = vec3(.56,.51,.43) * (.78 + .34 * vn(p * 22.0) * fin + .16 * fbm(p * 1.3));", "vec3 gravier = texture2D(rzP0, p / 1.7).rgb * (.86 + .25 * fbm(p * 1.3));"], ["gravier *= 1.0 - .35 * smoothstep(0.0, .3, vn(p * 80.0) - .5) * fin;", ""], ["vec3 pelouse = mix(vec3(.075,.15,.035), vec3(.11,.2,.05), raie) * (.8 + .4 * fbm(p * .6)) * (.85 + .3 * vn(p * 30.0) * fin);", "vec3 hG = texture2D(rzP1, p / 1.6).rgb; vec3 pelouse = mix(hG, dot(hG, vec3(.33)) * vec3(.75,1.45,.4), .65) * mix(.72, 1.0, raie) * (.8 + .4 * fbm(p * .6));"], ["vec3 c = parc < 0.0 ? pelouse : pre;", "pre = hG * (.5 + .6 * fbm(p * .15)); vec3 c = parc < 0.0 ? pelouse : pre;"], ["c = mix(c, gravier, 1.0 - smoothstep(-.04, .04, g));", "float hV = 1.0 - smoothstep(-.04, .04, g); c = mix(c, gravier, hV); rzNo = mix(texture2D(rzN1, p / 1.6).xy, texture2D(rzN0, p / 1.7).xy, hV) * 2.0 - 1.0;"]]}], [matBrique, {"pied": 0.35, "ampl": 0.28}], [matPierre, {"pied": 0.35, "ampl": 0.16}], [matArdoise, {"ampl": 0.3}]]) vivante(mat, { ...DEF, ...o });
   if (CUIRE) window.cuire = () => { const S = {};
     // panorama (valeurs / 4), pris au milieu du décor
     const rt = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType }), cc = new THREE.CubeCamera(.3, 400, rt); cc.position.set(...RZ.oeil); scene.add(cc); cc.update(renderer, scene);
