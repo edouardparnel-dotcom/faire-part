@@ -947,7 +947,15 @@ function jouer() {
         const chemin = `events/${E}/presences/${moi.uid}/${Date.now()}.jpg`, r = st.ref(storage, chemin);
         await st.uploadBytes(r, blob, { contentType: 'image/jpeg' });
         await fs.addDoc(fs.collection(db, `events/${E}/presences`), { token: G, auteur: nom.slice(0, 40), chemin, url: await st.getDownloadURL(r), creeLe: fs.serverTimestamp() });
-        return `Envoyée à ${P.a} & ${P.b} ✓`;
+        // La photo vaut réponse « je serai là » pour les moments où l'invité n'a pas encore répondu (jamais par-dessus un « non »)
+        try {
+          const iref = fs.doc(db, `events/${E}/invites/${G}`), inv = (await fs.getDoc(iref)).data() || {};
+          const cles = inv.ceremonies && inv.ceremonies.length ? inv.ceremonies : (((await fs.getDoc(fs.doc(db, 'events', E))).data() || {}).ceremonies || []).map(c => c.cle);
+          const reponses = { ...(inv.reponses || {}) }; let neuf = false;
+          cles.forEach(k => { if (!reponses[k]) { reponses[k] = 'oui'; neuf = true; } });
+          if (neuf) await fs.updateDoc(iref, { reponses, reponduLe: fs.serverTimestamp() });
+        } catch (err) { console.warn('Présence', err); }
+        return `Envoyée à ${P.a} & ${P.b} ✓ Votre présence est notée.`;
       } catch (err) { console.warn('Photo « j’y serai »', err); return 'L’envoi n’a pas abouti : enregistrez la photo et réessayez plus tard.'; }
     };
     const composer = async img => {
