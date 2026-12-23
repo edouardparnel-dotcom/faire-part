@@ -1,0 +1,1082 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Verrière en 3D : faire-part de mariage sous une verrière en 3D (démonstration) · Maison Vivat</title>
+<meta name="description" content="Verrière en 3D, le faire-part de mariage de Maison Vivat : une grande serre ancienne au clair de lune, éclairée aux bougies ; vos invités cueillent trois orchidées, de grandes feuilles s'écartent sur vos prénoms, puis l'invitation se découvre sur de vrais objets : vieux livres, bouteille de champagne, écrin, nénuphar, phonographe, machine à écrire.">
+<link rel="canonical" href="https://maisonvivat.com/verriere-3d/faire-part.html">
+<meta property="og:title" content="Verrière en 3D · faire-part de mariage en 3D">
+<meta property="og:description" content="Verrière en 3D, le faire-part de mariage de Maison Vivat : une grande serre ancienne au clair de lune, éclairée aux bougies ; vos invités cueillent trois orchidées, de grandes feuilles s'écartent sur vos prénoms, puis l'invitation se découvre sur de vrais objets : vieux livres, bouteille de champagne, écrin, nénuphar, phonographe, machine à écrire.">
+<meta property="og:image" content="https://maisonvivat.com/verriere-3d/photo.jpg">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#122a25;touch-action:none}
+canvas{display:block;width:100%;height:100%}
+#vignette{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse 80% 70% at 50% 48%,transparent 60%,rgba(16,12,14,.34) 100%)}
+#consigne{position:fixed;left:0;right:0;bottom:11%;text-align:center;font:500 15px/1.4 'Karla',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#e8f6fb;
+  text-shadow:0 2px 10px rgba(0,30,50,.7);opacity:0;transition:opacity .8s;pointer-events:none}
+#consigne.vue{opacity:1}
+#consigne{padding:0 24px}
+@keyframes souffle{50%{opacity:.55}}
+#rejouer{position:fixed;right:14px;top:14px;font:13px 'Karla',system-ui,sans-serif;color:#e8f6fb;background:rgba(14,34,30,.45);border:1px solid rgba(232,246,251,.4);
+  border-radius:20px;padding:7px 14px;display:none;cursor:pointer}
+body.capture #rejouer,body.capture #consigne,body.capture #hud,body.capture #fleche{display:none}
+#hud{position:fixed;top:16px;left:50%;transform:translateX(-50%);display:flex;gap:10px;padding:8px 14px;border-radius:20px;background:rgba(14,34,30,.38);opacity:0;transition:opacity .6s;pointer-events:none}
+#hud.vue{opacity:1}
+#hud i{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(232,246,251,.8);transition:all .5s}
+#hud i.pris{border-color:#ffe2b8;background:radial-gradient(circle at 35% 35%,#fffdf6,#e9dfc8 60%,#b98f9e);box-shadow:0 0 12px #ffb45e}
+#fleche{position:fixed;left:0;top:0;width:62px;height:62px;margin:-31px 0 0 -31px;display:none;cursor:pointer;color:#ffe08a;font:30px/58px system-ui,sans-serif;text-align:center;border-radius:50%;border:2px solid rgba(255,224,138,.85);background:radial-gradient(circle,rgba(255,200,60,.35),rgba(14,34,30,.35));text-shadow:0 0 10px rgba(255,200,60,.9);touch-action:none;-webkit-tap-highlight-color:transparent;animation:pouls 1.1s ease-in-out infinite,clignote 1.1s ease-in-out infinite}
+@keyframes clignote{50%{opacity:.25}}
+@keyframes pouls{50%{box-shadow:0 0 0 10px rgba(255,224,138,0)}0%{box-shadow:0 0 0 0 rgba(255,224,138,.5)}}
+#passer{position:fixed;left:14px;top:14px;font:13px 'Karla',system-ui,sans-serif;color:#e8f6fb;background:rgba(14,34,30,.45);border:1px solid rgba(232,246,251,.4);border-radius:20px;padding:7px 14px;display:none;cursor:pointer}
+body.capture #passer{display:none}
+#direct{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(22px + env(safe-area-inset-bottom));font:600 13px 'Karla',system-ui,sans-serif;letter-spacing:.04em;color:#1c2233;background:#f3d27a;border:0;border-radius:24px;padding:12px 22px;box-shadow:0 4px 18px rgba(0,0,0,.35);display:none;cursor:pointer;white-space:nowrap;z-index:5}
+body.capture #direct{display:none}
+#suite{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);display:none;gap:12px;align-items:center;z-index:5}
+#suite button{font:500 13px 'Karla',system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#122a25;background:#ffe08a;border:0;border-radius:26px;padding:13px 24px;box-shadow:0 6px 22px rgba(0,20,40,.35);cursor:pointer;white-space:nowrap}
+#suite{max-width:calc(100vw - 24px)}
+@media (max-width:440px){#suite{gap:8px}#suite button{letter-spacing:.1em;padding:13px 16px}#suite button.second{padding:12px 14px}}
+#suite button.second{padding:12px 20px;background:rgba(14,34,30,.55);color:#e8f6fb;border:1px solid rgba(232,246,251,.55)}
+#actions{position:fixed;left:0;right:0;bottom:calc(92px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0 18px;opacity:0;transition:opacity .7s;pointer-events:none;z-index:5}
+#actions.vue{opacity:1;pointer-events:auto}
+#actions a,#actions button{font:500 13px 'Karla',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:#e8f6fb;background:rgba(14,34,30,.6);border:1px solid rgba(232,246,251,.7);border-radius:24px;padding:11px 20px;cursor:pointer;backdrop-filter:blur(4px)}
+#actions .plein{background:#e8f6fb;color:#122a25;border-color:#e8f6fb}
+#points{position:fixed;right:12px;top:50%;transform:translateY(-50%);display:none;flex-direction:column;gap:11px;z-index:5}
+#points i{width:9px;height:9px;border-radius:50%;border:1.5px solid rgba(232,246,251,.8);cursor:pointer;transition:all .4s}
+#points i.ici{background:#ffe08a;border-color:#ffe08a;box-shadow:0 0 10px #ffe08a}
+body.capture #suite,body.capture #actions,body.capture #points{display:none}
+#chargement{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;
+  background:linear-gradient(#0c1830,#1c3a4c 50%,#1f4a3c 72%,#0f241d);transition:opacity 1.1s ease;color:#e8f6fb;font:500 12px 'Karla',system-ui,sans-serif;letter-spacing:.32em;text-transform:uppercase}
+#chargement.fini{opacity:0;pointer-events:none}
+#chargement .rai{position:absolute;top:-20%;width:18%;height:140%;background:linear-gradient(rgba(255,230,200,.12),rgba(255,230,200,0) 75%);transform-origin:top;filter:blur(8px);animation:rai 6s ease-in-out infinite alternate}
+#chargement .rai:nth-child(1){left:18%;transform:rotate(14deg)}#chargement .rai:nth-child(2){left:48%;width:10%;transform:rotate(8deg);animation-delay:-2s}#chargement .rai:nth-child(3){left:70%;width:14%;transform:rotate(3deg);animation-delay:-4s}
+@keyframes rai{from{opacity:.35;translate:-30px 0}to{opacity:1;translate:30px 0}}
+#chargement .bul{position:absolute;bottom:-20px;width:7px;height:9px;border-radius:2px;background:#ffe6b8;border-radius:50%;width:4px;height:4px;box-shadow:0 0 8px 3px rgba(255,220,160,.6);animation:bul 6s linear infinite}
+@keyframes bul{to{transform:translateY(-110vh)}}
+#chargement p{position:relative;margin:0 0 18px}
+#chargement .barre{position:relative;width:150px;height:2px;background:rgba(232,246,251,.25);border-radius:2px;overflow:hidden}
+#chargement .barre i{position:absolute;left:0;top:0;bottom:0;width:4%;background:#ffe08a;transition:width .5s ease}
+body.capture #chargement{display:none}
+#mv-collection{position:fixed;top:calc(60px + env(safe-area-inset-top));right:14px;z-index:6;font:500 11px 'Karla',system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#e8f6fb;text-decoration:none;padding:9px 14px;border:1px solid rgba(232,246,251,.45);border-radius:20px;background:rgba(6,40,63,.35)}
+body.capture #mv-collection{display:none}
+.mv-desc-btn{top:calc(60px + env(safe-area-inset-top));bottom:auto!important;left:14px;right:auto!important;width:38px!important;height:38px!important;font-size:17px!important}
+body.capture .mv-desc-btn{display:none}
+.mv-preciser{flex-basis:100%;text-align:center;font:500 11px 'Karla',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:inherit;opacity:.8;margin-top:4px}
+#selfie{position:fixed;inset:0;z-index:30;background:rgba(8,14,16,.92);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:18px}
+#selfie.vue{display:flex}
+#selfie img{max-width:100%;max-height:68vh;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#selfie .bt{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#selfie button,#selfie a{font:500 13px 'Karla',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:#e8f6fb;background:rgba(255,255,255,.08);border:1px solid rgba(232,246,251,.7);border-radius:24px;padding:11px 20px;cursor:pointer}
+#selfie .plein{background:#FFE08A;color:#2a2410;border-color:#FFE08A}
+#selfie input[type=text]{font:500 17px 'Karla',system-ui,sans-serif;padding:12px 16px;border-radius:24px;border:1px solid rgba(232,246,251,.7);background:rgba(255,255,255,.1);color:#fff;text-align:center;width:min(280px,80vw);outline:none}
+#selfie input.manque{border-color:#ff8a7a;box-shadow:0 0 0 3px rgba(255,138,122,.35)}
+#selfie p{margin:0;font:400 12px 'Karla',system-ui,sans-serif;color:rgba(232,246,251,.7);text-align:center}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/utils/BufferGeometryUtils.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/EffectComposer.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/RenderPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/UnrealBloomPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/OutputPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/BokehPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/ShaderPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/Pass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/MaskPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/shaders/OutputShader.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/shaders/CopyShader.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/shaders/BokehShader.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/shaders/LuminosityHighPassShader.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/geometries/ParametricGeometry.js">
+
+<link rel="preload" as="image" href="realisme/scans/l_tronc_diff.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/scans/l_tronc_nor.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/scans/v_brique_diff.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/scans/v_brique_nor.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/scans/v_pierre_diff.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/scans/v_pierre_nor.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/env.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/sol.jpg" crossorigin="anonymous"><!-- seo:debut --><meta name="description" content="Pour un mariage sous une verrière, dans une orangerie ou un jardin d&#x27;hiver, et pour des invités qui aiment les petits jeux. Démonstration de la collection Verrière en 3D."><meta property="og:description" content="Pour un mariage sous une verrière, dans une orangerie ou un jardin d&#x27;hiver, et pour des invités qui aiment les petits jeux. Démonstration de la collection Verrière en 3D."><!-- seo:fin -->
+</head><body>
+<div id="chargement"><span class="rai"></span><span class="rai"></span><span class="rai"></span>
+<span class="bul" style="left:22%;animation-duration:6s"></span><span class="bul" style="left:41%;animation-delay:-2s;width:5px;height:5px"></span><span class="bul" style="left:63%;animation-delay:-4s"></span><span class="bul" style="left:78%;animation-delay:-1s;width:6px;height:6px;animation-duration:7s"></span>
+<p>Les bougies s’allument</p><div class="barre"><i></i></div></div>
+<div id="vignette"></div><div id="hud"><i></i><i></i><i></i></div><div id="fleche">&#10148;</div><div id="consigne"></div><button id="rejouer">Rejouer</button><button id="passer">Passer</button><a id="mv-collection" href="index.html">Maison Vivat</a><button id="direct">Ouvrir directement l’invitation</button><div id="actions"></div><div id="points"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div id="suite"><button class="second" id="prec">Précédent</button><button id="suiv">Découvrir l’invitation</button></div>
+<script type="module">
+import * as THREE from 'three';
+import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { BokehPass } from 'three/addons/postprocessing/BokehPass.js';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+import { ParametricGeometry } from 'three/addons/geometries/ParametricGeometry.js';
+
+// ---------- Réglages : la collection arrive dans l'ancre (JSON), sinon démo Marine
+const defaut = { a: 'Solène', b: 'Isaac', date: '02 · 10 · 2027', lieu: 'La Grande Serre', ville: 'Val de Loire',
+  jour: 'Samedi 2 octobre 2027', iso: '2027-10-02T18:30:00+02:00', heure: '18 h 30',
+  prog: [['18 h 30', 'Cérémonie sous la verrière'], ['19 h 30', 'Cocktail parmi les palmiers'], ['20 h 30', 'Dîner aux chandelles'], ['22 h 30', 'Première danse'], ['23 h 30', 'Gâteau des mariés'], ['00 h 30', 'Bal sous les étoiles']],
+  tenue: ['Soirée au jardin', "Robes longues et beaux costumes, dans les tons de la nuit et des feuilles. Prévoyez une étole pour sortir voir la lune."],
+  nuancier: [['Messieurs', ['#1F5A42', '#2B3F73', '#8A5A22']], ['Mesdames', ['#8E2F4A', '#E2B24A', '#5E4A8C']]],
+  repondre: 'avant le 1er septembre 2027', merci: 'Merci de fleurir notre nuit', photo: 'couple-web.jpg', cadrage: [.5, .66, .8],
+  fonts: 'https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Petit+Formal+Script&family=Special+Elite&family=Karla:wght@400;500;600;700&display=swap',
+  C: { carte: '#FFFBF4', encre: '#1D3A2F', doux: '#4A5F50', or1: '#8D5F1C', or2: '#F0D28C', or3: '#7A2F3D' },
+  F: { titre: "'Playfair Display',serif", script: "'Petit Formal Script',cursive", texte: "'Karla',system-ui,sans-serif" } };
+{ const f = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (t, x, y, m) { return f.call(this, t, x, y, m ?? (this.canvas.width > 1500 ? 1300 : this.canvas.width - 190)); }; }
+let P = defaut;
+try { if (location.hash.length > 2) P = Object.assign({}, defaut, JSON.parse(decodeURIComponent(location.hash.slice(1)))); } catch {}
+
+// ---------- Personnalisation (?e=<événement>) : prénoms, date, lieu, programme, tenue, photo du couple, comme perso.js
+// Save-the-date (?f=std) : celui de Marine, aux mêmes couleurs, personnalisé par perso.js
+if (new URLSearchParams(location.search).get('f') === 'std') location.replace('../emeraude/faire-part.html' + location.search);
+const MV_E = new URLSearchParams(location.search).get('e');
+if (!MV_E) { P.photo = '../_commun/surprises/surprise-enfants.jpg'; P.cadrage = [.5, .5, 1]; }
+if (MV_E) { try { await Promise.race([persoFondMarin(MV_E), new Promise(fin => setTimeout(fin, 9000))]); } catch (err) { console.warn('Personnalisation', err); } }
+async function persoFondMarin(E) {
+  const q = new URLSearchParams(location.search), G = q.get('g');
+  const { db, auth, dateLongue, heure, majuscule } = await import('../app/commun.js?v=5');
+  const { doc, getDoc } = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js');
+  const { onAuthStateChanged } = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js');
+  await new Promise(fin => { const f = onAuthStateChanged(auth, () => { f(); fin(); }); });
+  const snap = await getDoc(doc(db, 'events', E)), u = auth.currentUser;
+  if (!snap.exists()) return;
+  const evt = snap.data(), orga = !!(u && !u.isAnonymous);
+  // Invitation pas encore publiée : seuls les organisateurs la voient à leurs prénoms (même règle que perso.js)
+  if (evt.formule === 'essai' && !orga) return;
+  if (evt.codeAcces && (evt.options || []).includes('code') && !G && !orga) await codeFondMarin(E, evt.codeAcces);
+  const X = evt.perso || {}, z = n => String(n).padStart(2, '0');
+  const [a, b] = (evt.titre || '').split(/\s+(?:&|et)\s+/i).map(x => x.trim());
+  const d = evt.date ? new Date(evt.date) : null, ok = d && !isNaN(d);
+  const [lieu, ...ville] = (evt.lieu || '').split(',').map(x => x.trim());
+  const N = { a: a || P.a, b: b || '' };
+  if (!b) { N.a = a || P.a; N.b = ''; }
+  if (ok) Object.assign(N, { date: `${z(d.getDate())} · ${z(d.getMonth() + 1)} · ${d.getFullYear()}`, jour: majuscule(dateLongue(evt.date)), iso: d.toISOString(), heure: heure(evt.date).replace(':', ' h ') });
+  if (lieu) Object.assign(N, { lieu, ville: ville.join(', ') });
+  const D = evt.deroulePublic || [], C = (evt.ceremonies || []).filter(c => c.date);
+  if (D.length) N.prog = D.map(x => [(x.heure || '').replace(':', ' h '), x.titre || '']);
+  else if (C.length) N.prog = C.map(c => [heure(c.date).replace(':', ' h '), c.nom || '']);
+  else if (ok) N.prog = [[N.heure, 'Cérémonie']];
+  N.tenue = [X.tenueTitre || P.tenue[0], X.tenue || P.tenue[1]];
+  const coul = (l, k) => l.map((c, i) => /^#[0-9a-f]{6}$/i.test(X.tenueCouleurs?.[k]?.[i] || '') ? X.tenueCouleurs[k][i] : c);
+  N.nuancier = [['Messieurs', coul(P.nuancier[0][1], 'h')], ['Mesdames', coul(P.nuancier[1][1], 'f')]];
+  const avant = X.reponse ? new Date(X.reponse + 'T12:00') : ok ? new Date(+d - 30 * 864e5) : null;
+  if (avant && !isNaN(avant)) N.repondre = 'avant le ' + avant.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+  if (X.merci) N.merci = X.merci;
+  // Jamais la photo d'un autre couple : la leur, sinon une photo du lieu
+  N.photo = X.photoSurprise || X.photo || 'lieu.webp';
+  N.cadrage = X.photoPos ? [+X.photoPos.x / 100, +X.photoPos.y / 100, .8] : [.5, .45, .8];
+  N.jeton = new URLSearchParams(location.search).get('g') || '';
+  N.repLien = N.jeton ? `../app/invite.html?e=${encodeURIComponent(E)}&g=${encodeURIComponent(N.jeton)}` : 'site.html' + location.search + '#reponse';
+  Object.assign(P, N);
+  document.title = `${evt.titre || 'Votre invitation'} · votre faire-part`;
+}
+async function codeFondMarin(E, attendu) {
+  try { if (localStorage.getItem('mv-code-' + E) === attendu) return; } catch {}
+  const voile = document.createElement('form');
+  voile.style.cssText = 'position:fixed;inset:0;z-index:10000;display:grid;place-items:center;text-align:center;padding:30px;background:#122a25;color:#e8f6fb;font-family:Georgia,serif';
+  voile.innerHTML = `<div style="max-width:340px"><p style="letter-spacing:.3em;text-transform:uppercase;font-size:12px;margin:0 0 14px">Invitation privée</p>
+    <p style="font-size:22px;margin:0 0 18px">Entrez le code reçu avec l'invitation</p>
+    <input name="c" autocomplete="off" autocapitalize="characters" required style="width:100%;box-sizing:border-box;padding:12px;font-size:18px;text-align:center;border:1px solid #9cc3d6;border-radius:6px;background:#fff;color:#06283f">
+    <button style="margin-top:14px;width:100%;padding:12px;font-size:16px;border:0;border-radius:6px;background:#ffe08a;color:#06283f;cursor:pointer">Ouvrir</button>
+    <p id="m-code" style="min-height:1.4em;margin-top:12px;color:#ffb4a8"></p></div>`;
+  document.body.appendChild(voile);
+  await new Promise(fini => voile.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const o = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(E + ':' + voile.c.value.trim().toUpperCase()));
+    const h = [...new Uint8Array(o)].map(x => x.toString(16).padStart(2, '0')).join('');
+    if (h !== attendu) { voile.querySelector('#m-code').textContent = 'Ce code ne correspond pas.'; return; }
+    try { localStorage.setItem('mv-code-' + E, h); } catch {}
+    voile.remove(); fini();
+  }));
+}
+const CAPTURE = new URLSearchParams(location.search).has('capture');
+if (CAPTURE) document.body.classList.add('capture');
+if (MV_E) { document.getElementById('mv-collection').remove(); document.querySelectorAll('.mv-desc-btn,#mv-desc').forEach(x => x.remove()); }
+const lien = document.createElement('link'); lien.rel = 'stylesheet'; lien.href = P.fonts; document.head.appendChild(lien);
+const policesPretes = new Promise(r => { lien.onload = r; lien.onerror = r; setTimeout(r, 6000); });
+
+// Barre de chargement : chaque étape laisse le navigateur respirer (l'écran de plongée reste fluide)
+const etape = p => { const b = document.querySelector('#chargement i'); if (b) b.style.width = p + '%'; return new Promise(fin => setTimeout(fin, 0)); };
+const finChargement = () => { const c = document.getElementById('chargement'); if (!c) return; c.querySelector('i').style.width = '100%'; requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('fini'))); setTimeout(() => c.remove(), 1400); };
+// ---------- Hasard reproductible et bruit
+let graine = 20271007;
+const alea = () => { graine |= 0; graine = graine + 0x6D2B79F5 | 0; let t = Math.imul(graine ^ graine >>> 15, 1 | graine); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const entre = (a, b) => a + (b - a) * alea();
+const h3 = (x, y, z) => { const s = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453; return s - Math.floor(s); };
+const lisse = t => t * t * (3 - 2 * t);
+function bruit(x, y, z = 0) {
+  const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z), xf = lisse(x - xi), yf = lisse(y - yi), zf = lisse(z - zi);
+  const l = (a, b, t) => a + (b - a) * t, c = (i, j, k) => h3(xi + i, yi + j, zi + k);
+  return l(l(l(c(0,0,0), c(1,0,0), xf), l(c(0,1,0), c(1,1,0), xf), yf), l(l(c(0,0,1), c(1,0,1), xf), l(c(0,1,1), c(1,1,1), xf), yf), zf) * 2 - 1;
+}
+const fbm = (x, y, z = 0) => bruit(x, y, z) * .55 + bruit(x * 2.1, y * 2.1, z * 2.1) * .28 + bruit(x * 4.3, y * 4.3, z * 4.3) * .17;
+const pas = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const doux = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+// ---------- Rendu
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: CAPTURE });
+renderer.setPixelRatio(CAPTURE ? 1 : Math.min(devicePixelRatio, 1.5));
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap;
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+document.body.prepend(renderer.domElement);
+const scene = new THREE.Scene();
+const EAU = new THREE.Color('#1d2f3a');
+const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, .15, 400);
+const U = { uTemps: { value: 0 } };
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+// Profondeur de champ : la mise au point suit le coquillage, le fond se brouille comme dans un vrai objectif
+// Image plus fine à l'arrêt : on mesure 40 images, on monte à 2 si l'appareil tient, on redescend pour de bon s'il peine
+const plusFin = (() => { let avant = 0, somme = 0, n = 0, etat = devicePixelRatio > 1.5 ? 0 : 2; const regler = v => { renderer.setPixelRatio(v); composer.setPixelRatio(v); };
+  return (arret, now) => { const d = now - avant; avant = now; if (etat === 2) return; if (!arret || d > 400) { somme = n = 0; return; } somme += d; if (++n < 40) return; const m = somme / n; somme = n = 0;
+    if (etat === 0 && m < 24) { regler(Math.min(devicePixelRatio, 2)); etat = 1; } else if (etat === 1 && m > 34) { regler(1.5); etat = 2; } else if (etat === 0) etat = 2; }; })();
+const bokeh = new BokehPass(scene, camera, { focus: 6, aperture: .0022, maxblur: .0035 }); composer.addPass(bokeh);
+{ const rendre = bokeh.render.bind(bokeh), caches = [];
+  bokeh.render = (...a) => { scene.traverse(o => { if (o.visible && (o.isSprite || o.isPoints || (o.material && !Array.isArray(o.material) && (o.material.blending === THREE.AdditiveBlending || (o.material.transparent && !o.material.depthWrite))))) { o.visible = false; caches.push(o); } });
+    rendre(...a); for (const o of caches) o.visible = true; caches.length = 0; }; }
+const bloom = new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), .22, .5, 1.0); composer.addPass(bloom);
+composer.addPass(new OutputPass());
+// Grain de pellicule, légère aberration des couleurs sur les bords, vignettage : ce qui fait « filmé » plutôt que « calculé »
+const pellicule = new ShaderPass({ uniforms: { tDiffuse: { value: null }, uTemps: U.uTemps },
+  vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float uTemps; varying vec2 vUv;
+    float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)) + uTemps*7.0) * 43758.5453); }
+    void main(){ vec2 d = vUv - .5; float r2 = dot(d,d); vec2 o = d * r2 * .012;
+      vec3 c = vec3(texture2D(tDiffuse, vUv + o).r, texture2D(tDiffuse, vUv).g, texture2D(tDiffuse, vUv - o).b);
+      c *= 1.0 - r2 * 0.3; c = mix(vec3(dot(c, vec3(.3,.59,.11))), c, 1.08); c += (h(vUv*vec2(731.0,1297.0)) - .5) * .035;
+      gl_FragColor = vec4(c, 1.0); }` });
+composer.addPass(pellicule);
+addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); composer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
+
+const SURFACE = 16;
+
+// Caustiques : motif de lumière dansante sur tout ce qui regarde vers le haut
+const GLSL_CAUSTIQUE = `
+uniform float uTemps; varying vec3 vMonde;
+float caustique(vec2 q, float t){
+  vec2 p = mod(q*6.28318, 6.28318) - 250.0; vec2 i = p; float c = 1.0; float inten = .005;
+  for (int n=0;n<4;n++){ float tt = t*(1.0-(3.5/float(n+1)));
+    i = p + vec2(cos(tt-i.x)+sin(tt+i.y), sin(tt-i.y)+cos(tt+i.x));
+    c += 1.0/length(vec2(p.x/(sin(i.x+tt)/inten), p.y/(cos(i.y+tt)/inten))); }
+  c /= 4.0; c = 1.17-pow(c,1.4); return pow(abs(c),8.0);
+}`;
+function eclairer(mat, cle, force = .55, deformation = '', tri = 0, detail = 1) {
+  mat.customProgramCacheKey = () => cle;
+  mat.onBeforeCompile = sh => {
+    sh.uniforms.uTemps = U.uTemps;
+    sh.vertexShader = 'uniform float uTemps; varying vec3 vMonde;\n' + (deformation.includes('aileron') ? 'attribute float aileron;\n' : '') + sh.vertexShader
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\n' + deformation)
+      .replace('#include <project_vertex>', `#include <project_vertex>
+        vec4 mp = vec4(transformed,1.0);
+        #ifdef USE_INSTANCING
+          mp = instanceMatrix * mp;
+        #endif
+        vMonde = (modelMatrix * mp).xyz;`);
+    if (tri) sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', `
+      #ifdef USE_MAP
+        vec3 nT = normalize(inverseTransformDirection(normalize(vNormal), viewMatrix));
+        vec3 wT = pow(abs(nT), vec3(4.0)); wT /= (wT.x + wT.y + wT.z);
+        vec3 pT = vMonde * ${tri.toFixed(2)};
+        vec4 tT = texture2D(map, pT.zy) * wT.x + texture2D(map, pT.xz) * wT.y + texture2D(map, pT.xy) * wT.z;
+        diffuseColor.rgb *= ${detail < 1 ? `mix(vec3(1.0), tT.rgb * 1.75, ${detail.toFixed(2)})` : 'tT.rgb'};
+      #endif`);
+    sh.fragmentShader = GLSL_CAUSTIQUE + '\n' + sh.fragmentShader.replace('#include <tonemapping_fragment>', `
+      vec3 nM = inverseTransformDirection(normal, viewMatrix);
+      float haut = clamp(nM.y, 0.0, 1.0);
+      float cs = caustique(vMonde.xz*.11 + vec2(.0,.03)*uTemps, uTemps*.55) + .6*caustique(vMonde.xz*.07+3.1, uTemps*.4);
+      float prof = clamp(1.0 - (${SURFACE.toFixed(1)} - vMonde.y)/40.0, .25, 1.0);
+      gl_FragColor.rgb += vec3(.55,.85,.95) * cs * haut * prof * ${force.toFixed(2)};
+      #include <tonemapping_fragment>`);
+  };
+  return mat;
+}
+
+// ---------- Verrière : une grande serre ancienne, la nuit ; lune à travers les vitres, bougies le long de l'allée, palmiers, bananiers et fougères
+const ARRIVEES = [];
+const LUNE = new THREE.Vector3(-.135, .37, -.9).normalize();
+scene.add(new THREE.HemisphereLight('#7391bd', '#4c4a36', 1.35));
+const soleil = new THREE.DirectionalLight('#a9c4f4', 1.25); soleil.target.position.set(0, 0, -6); soleil.position.set(-26, 60, 6).add(soleil.target.position);
+soleil.castShadow = true; soleil.shadow.mapSize.set(2048, 2048); Object.assign(soleil.shadow.camera, { left: -48, right: 48, top: 26, bottom: -26, near: 10, far: 110 }); soleil.shadow.bias = -.0004; soleil.shadow.normalBias = .05; soleil.shadow.radius = 4; scene.add(soleil, soleil.target);
+const lueur = new THREE.PointLight('#ffd08c', 0, 9, 1.6); lueur.position.set(0, 3, 2.6); scene.add(lueur);
+const lampe = new THREE.PointLight('#ffe0b8', 0, 10, 1.4); scene.add(lampe);
+const FEUX = []; for (const [x, y, z, f, d] of [[0, 2.7, 23, 13, 17], [0, 2.8, 4.6, 17, 15], [0, 2.8, -20, 15, 18], [0, 2.8, -38, 15, 18]]) { const l = new THREE.PointLight('#ffb263', f, d, 1.4); l.position.set(x, y, z); scene.add(l); FEUX.push({ l, f, ph: x + z }); }
+const tache = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'); const g = x.createRadialGradient(64, 64, 0, 64, 64, 64);
+  g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(.25, 'rgba(255,236,200,.6)'); g.addColorStop(1, 'rgba(255,220,170,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); return new THREE.CanvasTexture(c); })();
+const GLSL_BRUIT = `
+float hn(vec2 q){ q = fract(q * vec2(.1031, .1030)); q += dot(q, q.yx + 33.33); return fract((q.x + q.y) * q.y * 17.13); }
+float vn(vec2 q){ vec2 i = floor(q), f = fract(q); f = f*f*(3.0-2.0*f); return mix(mix(hn(i), hn(i + vec2(1.0, 0.0)), f.x), mix(hn(i + vec2(0.0, 1.0)), hn(i + vec2(1.0, 1.0)), f.x), f.y); }
+float fb(vec2 q){ mat2 m = mat2(1.6, 1.2, -1.2, 1.6); float s = 0.0, a = .5; for (int i = 0; i < 5; i++) { s += a * vn(q); q = m * q; a *= .5; } return s; }
+`;
+const GLSL_CIEL = `
+uniform float uTemps; uniform vec3 uSoleil;
+vec3 ciel(vec3 d){ float e = d.y, m = max(dot(d, uSoleil), 0.0);
+  vec3 c = mix(vec3(.105,.165,.27), vec3(.035,.06,.14), smoothstep(.0, .55, e)); c += vec3(.20,.27,.38) * pow(m, 12.0) * .22;
+  float n = fb(vec2(d.x, d.z) / (abs(e) + .25) * 1.6 + uTemps * .004); c = mix(c, c * 1.5 + vec3(.05,.07,.10) * pow(m, 3.0), smoothstep(.45, .85, n) * .6);
+  vec2 g = vec2(atan(d.z, d.x) * 60.0, e * 78.0), i = floor(g); float s = hn(i + 3.1), gr = pow(hn(i + 41.0), 4.0); vec2 o = vec2(hn(i + 7.7), hn(i + 19.3)) * .7 + .15; c += vec3(.85,.9,1.0) * step(.70, s) * smoothstep(.06 + gr * .06, .0, length(fract(g) - o)) * (.25 + gr * 1.4) * smoothstep(.12, .3, e);
+  float a = acos(clamp(dot(d, uSoleil), -1.0, 1.0)); vec2 q = d.xy * 40.0; float dis = smoothstep(.0285, .0265, a); c = mix(c, vec3(1.02,1.0,.90) * (.72 + .36 * fb(q * 2.4)), dis); c += vec3(.55,.62,.72) * exp(-a * 20.0) * .30;
+  float t = atan(d.z, d.x) * 9.0, h = .10 + .11 * fb(vec2(t, 2.0)) + .035 * fb(vec2(t * 7.0, 5.0)); c = mix(c, vec3(.010,.020,.024), smoothstep(h + .008, h - .008, e)); return c; }`;
+const uCiel = { uTemps: U.uTemps, uSoleil: { value: LUNE } };
+const ciel = new THREE.Mesh(new THREE.SphereGeometry(340, 48, 24), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false, uniforms: uCiel, vertexShader: 'varying vec3 d; void main(){ d = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }', fragmentShader: GLSL_BRUIT + GLSL_CIEL + 'varying vec3 d; void main(){ gl_FragColor = vec4(ciel(normalize(d)), 1.0); }' }));
+ciel.renderOrder = -2; scene.add(ciel);
+{ const env = new THREE.Scene(); env.add(ciel.clone()); const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(env, 0).texture; scene.environmentIntensity = .8; }
+scene.fog = new THREE.FogExp2(new THREE.Color('#1d2f3a'), .011);
+
+const toile = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; };
+const varie = (hex, k) => { const c = new THREE.Color(hex); c.offsetHSL(entre(-.012, .012), entre(-.05, .05), entre(-k, k)); return '#' + c.getHexString(); };
+const coul = t => { t.colorSpace = THREE.SRGBColorSpace; return t; };
+const grain = (x, W, H, n, f = .06, t = 3) => { for (let i = 0; i < n; i++) { x.fillStyle = `rgba(${alea() < .5 ? '60,40,25' : '255,250,240'},${entre(.01, f)})`; x.fillRect(entre(0, W), entre(0, H), entre(1, t), entre(1, t)); } };
+const M_ = (color, roughness = .9, o = {}) => new THREE.MeshStandardMaterial({ color, roughness, ...o });
+const mesh = (g, m, x = 0, y = 0, z = 0, par = scene) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; par.add(o); return o; };
+const matFer = M_('#2c4a3f', .55, { metalness: .35 }), matFerN = M_('#20251f', .55, { metalness: .5 }), matBrique = M_('#8a5a48'), matPierre = M_('#a39c8c'), matDore = M_('#c9a055', .35, { metalness: .9 }), matTerre = M_('#7a4a34', .95), matMarbre = M_('#d8d3c8', .45), matCire = M_('#f3e4c4', .6, { emissive: '#ffb765', emissiveIntensity: .35 }), matFlamme = new THREE.MeshBasicMaterial({ color: new THREE.Color(2.4, 1.45, .62) }), matEcorce = M_('#6e5c48');
+const o3 = new THREE.Object3D();
+const LOTS = new Map(), poserG = (g, mat, x = 0, y = 0, z = 0, ry = 0) => { if (g.index) g = g.toNonIndexed(); for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k); if (ry) g.rotateY(ry); g.translate(x, y, z); if (!LOTS.has(mat)) LOTS.set(mat, []); LOTS.get(mat).push(g); };
+const boiteU = (w, h, d, t = 1) => { const g = new THREE.BoxGeometry(w, h, d), uv = g.attributes.uv, T = [[d, h], [d, h], [w, d], [w, d], [w, h], [w, h]]; for (let f = 0; f < 6; f++) for (let i = 0; i < 4; i++) { const j = f * 4 + i, a = uv.getX(j) * T[f][0] / t, b = uv.getY(j) * T[f][1] / t; T[f][0] >= T[f][1] ? uv.setXY(j, a, b) : uv.setXY(j, b, a); } return g; };   // veines dans la longueur
+const rondin = (r, l, n = 12) => { const g = new THREE.CylinderGeometry(r, r * 1.04, l, n), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getY(i) * l, uv.getX(i) * r * 6.3); return g; };
+await etape(10);
+
+// ---------- Le sol : carreaux de ciment, deux tons usés ; plates-bandes surélevées, une rotonde au milieu
+const STATIONS = [[-1.55, -13.5], [1.55, -19], [-1.55, -24.5], [1.55, -30], [-1.55, -35.5], [1.55, -41]];
+const LARG = 8.6, bord = z => 2.75 + 3.4 * pas(9.5, 6.5, Math.abs(z)) + 1.6 * pas(-44.5, -46.5, z);
+const hauteur = (x, z) => .34 * pas(bord(z) + .12, bord(z) + .2, Math.abs(x)) * (Math.abs(x) < LARG + .1 ? 1 : 0) + (Math.abs(x) > bord(z) + .3 ? .06 * bruit(x * 1.4, z * 1.4, 3) : 0);
+const matSol = new THREE.MeshStandardMaterial({ roughness: .5, envMapIntensity: .8 });
+matSol.onBeforeCompile = sh => { sh.vertexShader = 'varying vec3 vS;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vS = position;');
+  sh.fragmentShader = 'varying vec3 vS; float gRid, gRug;\n' + GLSL_BRUIT + sh.fragmentShader.replace('#include <map_fragment>', `
+    { vec2 p = vS.xz, q = vec2(p.x + p.y, p.x - p.y) / .72, i = floor(q), f = fract(q) - .5; float pair = mod(i.x + i.y, 2.0), h = hn(i), g = fb(p * 5.0), pres = 1.0 - smoothstep(10.0, 34.0, distance(vS, cameraPosition));
+      float m = max(abs(f.x), abs(f.y)), joint = smoothstep(.484, .497, m) * (.35 + .65 * pres);
+      vec3 clair = vec3(.60,.55,.45), fonce = vec3(.085,.155,.125); float r = length(f); float motif = smoothstep(.20, .19, abs(f.x) + abs(f.y)) - smoothstep(.12, .11, r); 
+      vec3 c = mix(clair, fonce, pair); c = mix(c, mix(vec3(.46,.24,.16), vec3(.52,.44,.30), pair), max(0.0, motif) * .85 * (.4 + .6 * pres));
+      c *= (.80 + .3 * h) * (.78 + .42 * g); c = mix(c, vec3(.16,.14,.11), joint * .8);
+      float terre = step(.2, vS.y); c = mix(c, vec3(.075,.055,.038) * (.6 + .9 * fb(p * 9.0)), terre); diffuseColor.rgb = c; gRug = mix(.34 + .4 * g + joint * .3, 1.0, terre); gRid = (-joint * .012 + h * .003 * (1.0 - joint)) * pres + terre * fb(p * 14.0) * .05; }`)
+    .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = gRug;')
+    .replace('#include <normal_fragment_maps>', `{ vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float dt = dot(sx, r1); vec3 gr = sign(dt) * (dFdx(gRid) * r1 + dFdy(gRid) * r2); normal = normalize(abs(dt) * normal - gr); }`); };
+const nappe3 = (nx, nz, fx, fz, h) => { const p = new Float32Array((nx + 1) * (nz + 1) * 3), ix = []; let q = 0; for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) { const x = fx(i / nx, j / nz), z = fz(i / nx, j / nz); p[q++] = x; p[q++] = h(x, z); p[q++] = z; } for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const k = j * (nx + 1) + i; ix.push(k, k + nx + 1, k + 1, k + 1, k + nx + 1, k + nx + 2); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setIndex(ix); g.computeVertexNormals(); return g; };
+const sol = new THREE.Mesh(nappe3(230, 420, u => (u - .5) * 2 * (LARG + 1.4), (u, v) => -54 + 104 * v, hauteur), matSol); sol.name = 'sable'; sol.receiveShadow = true; scene.add(sol);
+// bordures : rang de briques et couvertine de pierre, qui suivent l'allée
+for (const s of [-1, 1]) for (let z = 49.5; z > -52; z -= .5) { const a = bord(z + .25), b = bord(z - .25), L = Math.hypot(.5, b - a) + .02, ry = Math.atan2((a - b) * s, .5), x = s * (a + b) / 2; poserG(boiteU(.2, .4, L, 1).translate(0, .2, 0), matBrique, x, -.02, z, ry); poserG(boiteU(.28, .06, L, 1).translate(0, .4, 0), matPierre, x, 0, z, ry); }
+await etape(18);
+
+// ---------- La serre : grands arceaux de fonte, fines nervures, pannes, verre
+const EGOUT = 4.1, FAITE = 9.6, Z1 = 49, Z0 = -53, profil = (n = 34) => { const p = []; for (let i = 0; i <= 6; i++) p.push([-LARG, i / 6 * EGOUT]); for (let i = 1; i < n; i++) { const a = Math.PI * (1 - i / n); p.push([Math.cos(a) * LARG, EGOUT + Math.sin(a) * (FAITE - EGOUT)]); } for (let i = 6; i >= 0; i--) p.push([LARG, i / 6 * EGOUT]); return p; };
+{ const crb = new THREE.CatmullRomCurve3(profil().map(([x, y]) => new THREE.Vector3(x, y, 0)), false, 'centripetal'), pose = (g, zs, o = true) => { const im = new THREE.InstancedMesh(g, matFer, zs.length); zs.forEach((z, i) => { o3.position.set(0, 0, z); o3.rotation.set(0, 0, 0); o3.scale.setScalar(1); o3.updateMatrix(); im.setMatrixAt(i, o3.matrix); }); im.castShadow = o; scene.add(im); }, G = [], F = []; for (let z = Z1; z >= Z0 - .1; z -= 3.4) G.push(z); for (let z = Z1; z >= Z0; z -= .85) if (!G.some(q => Math.abs(q - z) < .1)) F.push(z);
+  // arceau : membrure, contre-membrure et cercles de fonte dans les angles
+  const L = [new THREE.TubeGeometry(crb, 90, .062, 8)]; const int = new THREE.CatmullRomCurve3(profil().filter(([, y]) => y > EGOUT - .01).map(([x, y]) => new THREE.Vector3(x * .945, EGOUT + (y - EGOUT) * .93, 0)), false, 'centripetal'); L.push(new THREE.TubeGeometry(int, 70, .03, 6)); for (let i = 1; i < 34; i++) { const a = Math.PI * i / 34, k = .972; L.push(new THREE.TorusGeometry(.125, .014, 6, 16).translate(Math.cos(a) * LARG * k, EGOUT + Math.sin(a) * (FAITE - EGOUT) * .965, 0)); } for (const s of [-1, 1]) { for (const [r, dx, dy] of [[.42, .5, .5], [.24, 1.05, .2], [.2, .24, 1.1]]) L.push(new THREE.TorusGeometry(r, .02, 7, 30).translate(s * (LARG - dx), EGOUT - dy, 0)); L.push(new THREE.CylinderGeometry(.085, .1, EGOUT, 12).translate(s * LARG * .985, EGOUT / 2, 0), new THREE.CylinderGeometry(.14, .11, .18, 12).translate(s * LARG * .985, EGOUT, 0)); }
+  pose(mergeGeometries(L.map(g => g.index ? g.toNonIndexed() : g)), G); pose(new THREE.TubeGeometry(crb, 60, .017, 5), F, false);
+  for (const [x, y, e] of [...profil(14).filter((_, i) => i % 2 === 0 || i < 3).map(([x, y]) => [x, y, .035]), [0, FAITE, .08], [-LARG, 1.1, .05], [LARG, 1.1, .05]]) poserG(boiteU(e, e, Z1 - Z0), matFer, x, y, (Z1 + Z0) / 2);
+  for (const s of [-1, 1]) poserG(boiteU(.3, .75, Z1 - Z0, 1), matBrique, s * (LARG + .02), .37, (Z1 + Z0) / 2);
+  // pignons : barreaux, cintre, porte à deux battants au fond
+  for (const z of [Z0, Z1]) { for (let x = -LARG + .85; x < LARG; x += .85) { const h = EGOUT + Math.sqrt(Math.max(0, 1 - x * x / LARG / LARG)) * (FAITE - EGOUT); poserG(new THREE.CylinderGeometry(.02, .02, h, 6), matFer, x, h / 2, z); } for (const y of [1.1, 2.9, EGOUT, 5.9, 7.6]) { const w = y <= EGOUT ? LARG : LARG * Math.sqrt(1 - Math.pow((y - EGOUT) / (FAITE - EGOUT), 2)); poserG(boiteU(w * 2, .06, .06), matFer, 0, y, z); } for (const r of [1.5, 2.6]) poserG(new THREE.TorusGeometry(r, .04, 8, 60, Math.PI), matFer, 0, EGOUT, z + .03); for (const x of [-1.1, 0, 1.1]) poserG(boiteU(.1, 2.9, .1), matFer, x, 1.45, z + .04); for (const s of [-1, 1]) poserG(new THREE.TorusGeometry(.34, .022, 8, 30), matFer, s * .55, 2.25, z + .06); }
+  // verre : à peine visible, il accroche la lune et les bougies
+  const mv = new THREE.MeshStandardMaterial({ color: '#a9cbd8', roughness: .08, metalness: .1, transparent: true, opacity: .075, side: THREE.DoubleSide, depthWrite: false, envMapIntensity: 1.4 }), P0 = profil(), p = [], ix = []; P0.forEach(([x, y]) => p.push(x, y, Z1, x, y, Z0)); for (let i = 0; i < P0.length - 1; i++) { const a = i * 2; ix.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setIndex(ix); g.computeVertexNormals(); const v = new THREE.Mesh(g, mv); v.renderOrder = 4; scene.add(v); }
+await etape(26);
+
+// ---------- Les plantes : feuilles peintes nervure par nervure, sur des lames qui retombent
+const VERTS = ['#1f4a2c', '#2b5c36', '#386b3c', '#173a24', '#487a44'];
+const vegetal = (W, H, f) => { const t = coul(toile(W, H, (x, w, h) => { x.clearRect(0, 0, w, h); x.lineCap = 'round'; x.lineJoin = 'round'; f(x, w, h); })); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; return t; };
+const TEX = {
+  fougere: vegetal(256, 768, (x, W, H) => { x.strokeStyle = '#4b5a2c'; x.lineWidth = 6; x.beginPath(); x.moveTo(W / 2, H); x.lineTo(W / 2, 14); x.stroke(); for (let k = 0; k < 44; k++) for (const s of [-1, 1]) { const u = k / 44, Y = H - 60 - u * (H - 84), L = W * .47 * Math.pow(Math.sin(Math.PI * (.16 + .82 * (1 - u))), .8), a = .42 + u * .25; x.save(); x.translate(W / 2, Y); x.rotate(s > 0 ? -a : Math.PI + a); x.fillStyle = varie(VERTS[k % 3 + (s > 0 ? 0 : 1)], .04); x.beginPath(); x.moveTo(0, 0); for (let i = 0; i <= 12; i++) { const v = i / 12; x.lineTo(v * L, -(7.5 * (1 - v) + 1) * (i % 2 ? 1.25 : .6)); } for (let i = 12; i >= 0; i--) { const v = i / 12; x.lineTo(v * L, (7.5 * (1 - v) + 1) * (i % 2 ? 1.25 : .6)); } x.fill(); x.strokeStyle = 'rgba(170,200,120,.35)'; x.lineWidth = 1.2; x.beginPath(); x.moveTo(0, 0); x.lineTo(L * .9, 0); x.stroke(); x.restore(); } }),
+  palme: vegetal(384, 1024, (x, W, H) => { x.strokeStyle = '#6a6a34'; x.lineWidth = 9; x.beginPath(); x.moveTo(W / 2, H); x.lineTo(W / 2, 20); x.stroke(); for (let k = 0; k < 58; k++) for (const s of [-1, 1]) { const u = k / 58, Y = H - 150 - u * (H - 190), L = W * .56 * Math.pow(Math.sin(Math.PI * (.18 + .76 * (1 - u))), .7), a = .75 + u * .35 + entre(-.05, .05); x.save(); x.translate(W / 2, Y); x.rotate(s > 0 ? -a : Math.PI + a); x.fillStyle = varie(VERTS[Math.floor(alea() * 4)], .04); x.beginPath(); x.moveTo(0, -4); x.quadraticCurveTo(L * .5, -9, L, 0); x.quadraticCurveTo(L * .5, 7, 0, 4); x.fill(); x.strokeStyle = 'rgba(180,205,130,.3)'; x.lineWidth = 1.4; x.beginPath(); x.moveTo(0, 0); x.lineTo(L * .95, 0); x.stroke(); x.restore(); } }),
+  bananier: vegetal(384, 1024, (x, W, H) => { x.strokeStyle = '#7d8a4a'; x.lineWidth = 16; x.beginPath(); x.moveTo(W / 2, H); x.lineTo(W / 2, H - 210); x.stroke(); const larg = u => W * .46 * Math.pow(Math.sin(Math.PI * Math.min(1, .07 + u * .93)), .55); x.beginPath(); x.moveTo(W / 2, 14); for (let i = 0; i <= 60; i++) { const u = i / 60; x.lineTo(W / 2 + larg(u), 14 + u * (H - 214)); } for (let i = 60; i >= 0; i--) { const u = i / 60; x.lineTo(W / 2 - larg(u), 14 + u * (H - 214)); } x.closePath(); const g = x.createLinearGradient(0, 0, W, 0); g.addColorStop(0, '#1d4a2b'); g.addColorStop(.48, '#4a8248'); g.addColorStop(.52, '#2f6538'); g.addColorStop(1, '#1b4428'); x.fillStyle = g; x.fill(); x.save(); x.clip(); for (let k = 0; k < 150; k++) for (const s of [-1, 1]) { const Y = 30 + k * 6; x.strokeStyle = `rgba(${k % 3 ? '12,38,20' : '150,190,110'},${entre(.1, .32)})`; x.lineWidth = entre(1, 2.4); x.beginPath(); x.moveTo(W / 2, Y + 24); x.quadraticCurveTo(W / 2 + s * W * .25, Y + 6, W / 2 + s * W * .5, Y - 16); x.stroke(); } x.restore(); x.globalCompositeOperation = 'destination-out'; for (let k = 0; k < 9; k++) { const s = k % 2 ? 1 : -1, Y = entre(150, H - 320), p = entre(.35, .75), X = W / 2 + s * W * .5; x.beginPath(); x.moveTo(X, Y - 24); x.lineTo(W / 2 + s * W * .5 * (1 - p), Y + 14); x.lineTo(X, Y + entre(-14, 2)); x.fill(); } x.globalCompositeOperation = 'source-over'; x.strokeStyle = '#a9bb70'; x.lineWidth = 9; x.beginPath(); x.moveTo(W / 2, H - 200); x.lineTo(W / 2, 30); x.stroke(); }),
+  monstera: vegetal(512, 1024, (x, W, H) => { x.strokeStyle = '#3d6a3c'; x.lineWidth = 13; x.beginPath(); x.moveTo(W / 2, H); x.lineTo(W / 2, 470); x.stroke(); const cx = W / 2, y0 = 470; x.beginPath(); x.moveTo(cx, y0); x.bezierCurveTo(cx + 110, y0 + 95, cx + 262, y0 + 10, cx + 238, y0 - 170); x.bezierCurveTo(cx + 215, y0 - 320, cx + 90, y0 - 400, cx, y0 - 455); x.bezierCurveTo(cx - 90, y0 - 400, cx - 215, y0 - 320, cx - 238, y0 - 170); x.bezierCurveTo(cx - 262, y0 + 10, cx - 110, y0 + 95, cx, y0); const g = x.createRadialGradient(cx, y0 - 170, 20, cx, y0 - 170, 330); g.addColorStop(0, '#3f7a45'); g.addColorStop(.6, '#235033'); g.addColorStop(1, '#17392a'); x.fillStyle = g; x.fill(); x.globalCompositeOperation = 'destination-out'; for (const s of [-1, 1]) for (let k = 0; k < 6; k++) { const Y = y0 - 10 - k * 66, a = -.12 - k * .13; x.save(); x.translate(cx + s * 78, Y - 22); x.scale(s, 1); x.rotate(a); x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(120, -24, 230, -14); x.lineTo(230, 16); x.quadraticCurveTo(110, 16, 0, 0); x.fill(); x.restore(); if (k < 5) { x.save(); x.translate(cx + s * 40, Y - 40); x.rotate(s * a); x.beginPath(); x.ellipse(0, 0, 17, 7, 0, 0, 7); x.fill(); x.restore(); } } x.globalCompositeOperation = 'source-atop'; for (const s of [-1, 1]) for (let k = 0; k < 7; k++) { const Y = y0 - 5 - k * 64; x.strokeStyle = 'rgba(165,200,130,.55)'; x.lineWidth = 4; x.beginPath(); x.moveTo(cx, Y); x.quadraticCurveTo(cx + s * 110, Y - 40, cx + s * 235, Y - 50 - k * 12); x.stroke(); } x.strokeStyle = 'rgba(180,212,140,.8)'; x.lineWidth = 7; x.beginPath(); x.moveTo(cx, y0); x.lineTo(cx, 40); x.stroke(); x.globalCompositeOperation = 'source-over'; }),
+  fleurB: vegetal(256, 768, (x, W, H) => { x.strokeStyle = '#4f7a45'; x.lineWidth = 8; x.beginPath(); x.moveTo(W / 2, H); x.lineTo(W / 2, 250); x.stroke(); const g = x.createLinearGradient(40, 0, 216, 0); g.addColorStop(0, '#dfe6d8'); g.addColorStop(.5, '#fffdf4'); g.addColorStop(1, '#d6dfd0'); x.fillStyle = g; x.beginPath(); x.moveTo(W / 2, 12); x.bezierCurveTo(W + 20, 130, W * .9, 270, W / 2, 292); x.bezierCurveTo(W * .1, 270, -20, 130, W / 2, 12); x.fill(); x.strokeStyle = 'rgba(150,170,130,.45)'; x.lineWidth = 2; for (const s of [-1, 1]) for (let k = 1; k < 4; k++) { x.beginPath(); x.moveTo(W / 2, 288); x.quadraticCurveTo(W / 2 + s * k * 32, 170, W / 2 + s * k * 6, 40); x.stroke(); } x.strokeStyle = '#e9cf7c'; x.lineWidth = 17; x.beginPath(); x.moveTo(W / 2, 285); x.lineTo(W / 2, 165); x.stroke(); }) };
+await etape(32);
+const matP = {}; for (const [k, t] of Object.entries(TEX)) matP[k] = new THREE.MeshStandardMaterial({ map: t, alphaTest: .4, side: THREE.DoubleSide, roughness: .62, envMapIntensity: .7, vertexColors: true });
+// une lame : part du coeur avec l'inclinaison e0, retombe jusqu'à e1
+const lame = (L, w, a, e0, e1, seg = 9, creux = .28, c0 = .35) => { const g = new THREE.PlaneGeometry(1, 1, 2, seg), p = g.attributes.position, n = g.attributes.normal, c = []; let r = 0, y = 0; const R = [[0, 0, e0]]; for (let j = 1; j <= seg; j++) { const e = e0 + (e1 - e0) * Math.pow(j / seg, 1.25); r += Math.cos(e) * L / seg; y += Math.sin(e) * L / seg; R.push([r, y, e]); } for (let i = 0; i < p.count; i++) { const t = p.getY(i) + .5, X = p.getX(i) * w, [rr, yy, e] = R[Math.round(t * seg)], h = -Math.abs(X) * -creux; p.setXYZ(i, X, yy + h * Math.cos(e), rr - h * Math.sin(e)); n.setXYZ(i, X / w * .5, .85, .5); const k = c0 + (1.05 - c0) * Math.pow(t, .7); c.push(k, k, k); } g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); g.rotateY(a); return g; };
+const touffe = (n, L, w, e0, e1, o = {}) => mergeGeometries(Array.from({ length: n }, (_, i) => { const k = entre(.78, 1.12), dr = (i % 3) / 3; return lame(L * k, w * k, i * 2.4 + entre(-.2, .2), e0 + dr * (o.leve ?? .35) + entre(-.1, .1), e1 + dr * .3 + entre(-.15, .15), o.seg || 9, o.creux ?? .28, o.c0 ?? .35).translate(0, entre(0, o.haut || .04), 0); }));
+const ESP = { fougere: [touffe(17, 1.0, .27, .95, -.75), touffe(14, .85, .24, .8, -.9)], monstera: [touffe(13, 1.5, .72, 1.15, .0, { leve: .3, creux: .1, haut: .25 }), touffe(10, 1.25, .62, 1.0, -.2, { creux: .1, haut: .2 })], bananier: [touffe(9, 2.9, .82, 1.2, -.35, { seg: 12, leve: .28, haut: .3, creux: .2 }), touffe(7, 2.4, .72, 1.25, -.1, { seg: 12, creux: .2 })], palme: [touffe(17, 2.5, .92, .95, -.95, { seg: 12, leve: .5, creux: .35 }), touffe(14, 2.1, .8, .8, -1.0, { seg: 12, leve: .5, creux: .35 })], fleurB: [touffe(6, .95, .2, 1.3, .95, { creux: .5, c0: .7 })] };
+const PL2 = {}, planter = (e, x, y, z, s, ry) => { const v = Math.floor(alea() * ESP[e].length); (PL2[e + v] ||= { e, v, L: [] }).L.push([x, y, z, s, ry]); };
+for (const s of [-1, 1]) { for (let z = 47; z > -50; z -= entre(.55, .8)) { const b = bord(z), X = b + entre(.42, .7); planter('fougere', s * X, .3, z, entre(.62, .95), entre(0, 6)); if (alea() < .36) planter('fleurB', s * (b + entre(.55, 1)), .34, z + .2, entre(.8, 1.15), entre(0, 6)); }
+  for (let z = 46; z > -50; z -= entre(1.1, 1.6)) planter('monstera', s * (bord(z) + entre(1.1, 1.8)), .3, z, entre(.8, 1.1), entre(0, 6));
+  for (let z = 45; z > -50; z -= entre(2.6, 3.6)) { const b = bord(z), x = Math.min(LARG - .9, b + entre(2.3, 3.4)); alea() < .5 ? planter('bananier', s * x, .5, z, entre(.85, 1.1), entre(0, 6)) : (() => { const h = entre(2.2, 4.3), g = new THREE.CylinderGeometry(.085, .15, h, 12, 14), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const k = 1 + .09 * Math.abs(Math.sin(p.getY(i) * 11)); p.setX(i, p.getX(i) * k); p.setZ(i, p.getZ(i) * k); } poserG(g, matEcorce, s * x, .3 + h / 2, z); planter('palme', s * x, .25 + h, z, entre(.85, 1.1), entre(0, 6)); })(); } }
+// corbeilles suspendues aux arceaux
+const CORB = []; for (let k = 1; k < 29; k += 2) { const z = Z1 - k * 3.4; if (Math.abs(z) < 6) continue; for (const s of [-1, 1]) { const x = s * 3.5, y = entre(4.1, 4.9); CORB.push([x, y, z]); planter('fougere', x, y, z, 1.0, entre(0, 6)); planter('fougere', x, y - .05, z, .8, entre(0, 6)); poserG(new THREE.SphereGeometry(.24, 16, 8, 0, 6.2832, Math.PI / 2, Math.PI / 2), matTerre, x, y + .06, z); const h = EGOUT + Math.sqrt(1 - x * x / LARG / LARG) * (FAITE - EGOUT) - y; poserG(new THREE.CylinderGeometry(.007, .007, h, 5), matFerN, x, y + h / 2, z); } }
+for (const { e, v, L } of Object.values(PL2)) { const im = new THREE.InstancedMesh(ESP[e][v], matP[e], L.length); L.forEach(([x, y, z, s, r], i) => { o3.position.set(x, y, z); o3.rotation.set(0, r, 0); o3.scale.setScalar(s); o3.updateMatrix(); im.setMatrixAt(i, o3.matrix); im.setColorAt(i, new THREE.Color().setHSL(.3 + entre(-.03, .03), e === 'fleurB' ? 0 : .12, entre(.82, 1)).multiplyScalar(e === 'fleurB' ? 1 : 1.9)); }); im.castShadow = im.receiveShadow = true; scene.add(im); }
+await etape(38);
+
+// ---------- Les bougies : par grappes sur les bordures, dans des verres ; guirlandes d'ampoules sous les arceaux
+const FLAM = [], bougie = (x, y, z, h = .16, r = .034) => { poserG(new THREE.CylinderGeometry(r, r * 1.04, h, 14), matCire, x, y + h / 2, z); FLAM.push([x, y + h + .035, z, 1]); };
+for (const s of [-1, 1]) for (let z = 45; z > -47; z -= entre(1.5, 2.1)) { const n = 1 + Math.floor(alea() * 3); for (let i = 0; i < n; i++) { const zz = z + i * .13; bougie(s * (bord(zz) + entre(-.05, .05)), .43, zz, entre(.09, .27)); } }
+{ const am = []; for (let k = 1; k < 30; k++) { const z = Z1 - k * 3.4; for (const s of [-1, 1]) for (let i = 1; i < 14; i++) { const u = i / 14; am.push([s * (LARG * .93) * (1 - u), EGOUT + .55 + 3.1 * Math.pow(Math.sin(u * 1.5708), .9) - Math.sin(Math.PI * u) * .75, z]); } } const im = new THREE.InstancedMesh(new THREE.SphereGeometry(.032, 8, 6), matFlamme, am.length); am.forEach(([x, y, z], i) => { o3.position.set(x, y, z); o3.rotation.set(0, 0, 0); o3.scale.setScalar(1); o3.updateMatrix(); im.setMatrixAt(i, o3.matrix); }); scene.add(im); }
+// guéridon de fonte
+const selle = (x, z, h) => { poserG(new THREE.CylinderGeometry(.21, .21, .03, 30), matMarbre, x, h - .015, z); poserG(new THREE.CylinderGeometry(.022, .03, h - .1, 12), matFerN, x, h / 2, z); for (let i = 0; i < 3; i++) { const a = i * 2.094 + .5, t = new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[0, .3, 0], [.12, .2, 0], [.16, .08, 0], [.25, .015, 0]].map(q => new THREE.Vector3(...q))), 14, .015, 6).rotateY(a); poserG(t, matFerN, x, 0, z); } return h; };
+const PERLES_POS = [[1.75, 27], [-1.75, 17.5], [2.3, 9]], DEPART = [0, 37], ROCS = [];
+const HAUTEURS = [selle(1.75, 27, .82), selle(-1.75, 17.5, .95), selle(2.3, 9, .86)].map(h => h + .1);
+// au fond : fontaine de pierre
+{ const L = pts => new THREE.LatheGeometry(pts.map(([a, b]) => new THREE.Vector2(a, b)), 50); poserG(L([[1.5, 0], [1.6, .12], [1.45, .2], [1.45, .5], [1.62, .58], [1.6, .66], [1.4, .66], [1.36, .4], [0, .38]]), matPierre, 0, 0, -48.6); poserG(L([[.24, .3], [.16, .6], [.13, 1.1], [.2, 1.25], [.75, 1.42], [.8, 1.5], [.7, 1.5], [.1, 1.4], [.1, 1.8], [.3, 1.95], [.32, 2.0], [0, 1.98]]), matPierre, 0, 0, -48.6); for (let i = 0; i < 9; i++) { const a = i / 9 * 6.2832; bougie(Math.cos(a) * 1.5, .66, -48.6 + Math.sin(a) * 1.5, entre(.1, .22)); } }
+
+// ---------- Les trois orchidées blanches
+const orchideeG = (() => { const L = [], T = (g, r, v, b) => { if (g.index) g = g.toNonIndexed(); g.deleteAttribute('uv'); const n = g.attributes.position.count, c = new Float32Array(n * 3); for (let i = 0; i < n; i++) { c[i * 3] = r; c[i * 3 + 1] = v; c[i * 3 + 2] = b; } g.setAttribute('color', new THREE.BufferAttribute(c, 3)); L.push(g); return g; };
+  const C = new THREE.CatmullRomCurve3([[0, -.02, 0], [-.02, .2, 0], [.01, .38, .02], [.1, .46, .05], [.2, .44, .08]].map(q => new THREE.Vector3(...q))); T(new THREE.TubeGeometry(C, 30, .006, 6), .22, .36, .16); T(new THREE.CylinderGeometry(.075, .055, .11, 24).translate(0, -.045, 0), .78, .72, .62); for (let i = 0; i < 5; i++) { const g = lame(.2, .07, i * 1.26, .7, -.5, 6, .2); g.deleteAttribute('color'); T(g, .12, .26, .13); }
+  const fleur = (p, s, ry) => { const M2 = new THREE.Matrix4().compose(p, new THREE.Quaternion().setFromEuler(new THREE.Euler(.12, ry, 0)), new THREE.Vector3(s, s, s)); const pet = (a, l, w, r, v, b) => T(new THREE.SphereGeometry(1, 12, 8).scale(w, l, .004).translate(0, l * .85, 0).rotateX(.18).rotateZ(a).applyMatrix4(M2), r, v, b); for (const a of [0, 2.1, -2.1]) pet(a, .032, .018, .93, .92, .86); for (const a of [1.2, -1.2]) pet(a, .034, .032, 1, .99, .95); T(new THREE.SphereGeometry(.011, 10, 8).scale(1, 1.3, 1).translate(0, -.008, .012).applyMatrix4(M2), .72, .18, .36); T(new THREE.SphereGeometry(.006, 8, 6).translate(0, .003, .016).applyMatrix4(M2), .95, .75, .2); };
+  [[.34, 1.0, -.35], [.52, 1.12, .25], [.68, 1.12, -.1], [.83, 1.0, .3], [.97, .85, 0]].forEach(([u, s, r]) => fleur(C.getPointAt(u).add(new THREE.Vector3(0, -.012, .022)), s * 1.35, r)); const g = mergeGeometries(L); return g; })();
+function cle() { const g = new THREE.Group(), mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .6, side: THREE.DoubleSide, emissive: '#fff2d8', emissiveIntensity: .1 }), m = new THREE.Mesh(orchideeG, mat); m.castShadow = true; m.scale.setScalar(1.25); m.position.y = .025; g.add(m); g.userData.mat = mat; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tache, color: '#ffdca4', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .2 })); s.position.y = .4; s.scale.setScalar(1.2); g.add(s); g.userData.lueur = s; allumer(g, 0); return g; }
+function allumer(p, v) { if (p.userData.mat) p.userData.mat.emissiveIntensity = .1 + v * .06; const s = p.userData.lueur; if (s) { s.material.opacity = .18 + v * .12; s.scale.setScalar(1.2 + v * .6); } }
+
+// ---------- Le papillon de lune, vert pâle
+const luciole = (() => { const g = new THREE.Group(), aileT = vegetal(256, 384, (x, W, H) => { const f = (d, a, b) => { x.beginPath(); d(); const q = x.createLinearGradient(0, 0, W, H); q.addColorStop(0, a); q.addColorStop(1, b); x.fillStyle = q; x.fill(); }; f(() => { x.moveTo(6, 170); x.bezierCurveTo(30, 60, 140, 6, 246, 16); x.bezierCurveTo(236, 90, 190, 170, 110, 204); x.bezierCurveTo(60, 214, 20, 200, 6, 170); }, '#e6f7cf', '#a9dcae'); f(() => { x.moveTo(8, 180); x.bezierCurveTo(70, 186, 150, 210, 146, 262); x.bezierCurveTo(142, 300, 110, 300, 104, 330); x.bezierCurveTo(100, 356, 116, 372, 100, 380); x.bezierCurveTo(76, 366, 78, 330, 66, 300); x.bezierCurveTo(40, 270, 12, 230, 8, 180); }, '#d8f2c4', '#9fd3a6'); x.strokeStyle = '#8c4f63'; x.lineWidth = 7; x.beginPath(); x.moveTo(6, 168); x.bezierCurveTo(30, 60, 140, 8, 246, 16); x.stroke(); for (const [X, Y] of [[140, 96], [92, 246]]) { x.fillStyle = '#f7e7a0'; x.beginPath(); x.arc(X, Y, 13, 0, 7); x.fill(); x.fillStyle = '#6b3b52'; x.beginPath(); x.arc(X, Y, 6, 0, 7); x.fill(); } x.strokeStyle = 'rgba(90,140,100,.4)'; x.lineWidth = 2; for (let k = 0; k < 7; k++) { x.beginPath(); x.moveTo(8, 172); x.lineTo(230 - k * 24, 40 + k * 26); x.stroke(); } }), mA = new THREE.MeshStandardMaterial({ map: aileT, alphaTest: .4, side: THREE.DoubleSide, roughness: .8, emissive: '#cfeec0', emissiveMap: aileT, emissiveIntensity: .32 }); g.userData.ailes = [-1, 1].map(s => { const G = new THREE.Group(), q = new THREE.PlaneGeometry(.12, .18).rotateX(-Math.PI / 2).translate(.062, 0, .015); if (s < 0) q.scale(-1, 1, 1); G.add(new THREE.Mesh(q, mA)); g.add(G); return G; }); const c = new THREE.Mesh(new THREE.SphereGeometry(.011, 12, 10).scale(1, 1, 3.2), M_('#efe9d2', .95)); g.add(c); for (const s of [-1, 1]) g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[s * .004, .004, -.03], [s * .018, .012, -.05], [s * .034, .012, -.062]].map(q => new THREE.Vector3(...q))), 8, .0016, 5), M_('#b98a5a'))); g.scale.setScalar(1.7); scene.add(g); return g; })();
+const battre = (g, ta) => g.userData.ailes.forEach((A, i) => { A.rotation.z = (i ? 1 : -1) * (.35 + Math.sin(ta * 13) * .75); });
+
+// ---------- La planche de botanique : cadre de fonte et de laiton ; de grandes feuilles la cachent, puis s'écartent
+const coquille = new THREE.Group(); scene.add(coquille);
+const texteGrande = coul(toile(1200, 1380, (x, W, H) => { x.fillStyle = '#f4ecd8'; x.fillRect(0, 0, W, H); })); texteGrande.wrapS = texteGrande.wrapT = THREE.ClampToEdgeWrapping;
+const L_G = 2.66, H_G = L_G * 1380 / 1200, Y_G = 2.42;
+{ const F = [], O = [], T = (a, g) => a.push(g.index ? g.toNonIndexed() : g), tub = (p, r, n = 40) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p.map(q => new THREE.Vector3(...q))), n, r, 9), yh = Y_G + H_G / 2 + .1, xb = L_G / 2 + .16;
+  for (const s of [-1, 1]) { T(F, new THREE.CylinderGeometry(.055, .07, yh, 16).translate(s * xb, yh / 2, -.05)); T(F, new THREE.CylinderGeometry(.13, .16, .16, 20).translate(s * xb, .08, -.05)); T(O, new THREE.SphereGeometry(.085, 20, 16).translate(s * xb, yh + .02, -.05)); T(O, new THREE.TorusGeometry(.066, .018, 8, 24).rotateX(1.5708).translate(s * xb, .82, -.05));
+    const vol = (cx, cy, r, k) => { const p = []; for (let i = 0; i <= 26; i++) { const a = i / 26 * 8.6, q = r * (1 - i / 30); p.push([cx + s * k * Math.cos(a) * q, cy + Math.sin(a) * q, -.05]); } return p; }; T(F, tub(vol(s * (xb - .5), yh + .22, .3, 1), .022, 90)); T(F, tub(vol(s * (xb + .3), yh - .55, .24, -1), .02, 80)); T(F, tub(vol(s * (xb + .26), 1.2, .2, -1), .018, 80)); }
+  T(F, tub(Array.from({ length: 25 }, (_, i) => { const a = Math.PI * i / 24; return [-Math.cos(a) * xb, yh + Math.sin(a) * .82, -.05]; }), .042, 80)); T(F, boiteU(xb * 2, .07, .07).translate(0, yh, -.05)); T(F, boiteU(xb * 2, .07, .07).translate(0, Y_G - H_G / 2 - .1, -.05)); T(O, new THREE.TorusGeometry(.17, .024, 10, 40).translate(0, yh + .52, -.05)); T(O, new THREE.SphereGeometry(.06, 16, 12).translate(0, yh + .52, -.05));
+  mesh(mergeGeometries(F), matFerN, 0, 0, 0, coquille); mesh(mergeGeometries(O), matDore, 0, 0, 0, coquille); mesh(boiteU(L_G + .1, H_G + .1, .05), matFerN, 0, Y_G, -.05, coquille); for (const s of [-1, 1]) { mesh(boiteU(.05, H_G + .1, .06), matDore, s * (L_G / 2 + .025), Y_G, -.01, coquille); mesh(boiteU(L_G + .1, .05, .06), matDore, 0, Y_G + s * (H_G / 2 + .025), -.01, coquille); }
+  // jarres de fougères au pied, bougies
+  for (const s of [-1, 1]) { mesh(new THREE.LatheGeometry([[0, 0], [.2, 0], [.24, .06], [.33, .3], [.34, .5], [.29, .6], [.33, .66], [.3, .67], [.26, .58], [0, .56]].map(q => new THREE.Vector2(...q)), 40), matTerre, s * 2.15, 0, .1, coquille); for (const [e, k, y] of [['monstera', .8, .5], ['fougere', 1, .55]]) { const m = mesh(ESP[e][0], matP[e], s * 2.15, y, .1, coquille); m.scale.setScalar(k); m.rotation.y = s; } for (let i = 0; i < 5; i++) bougie(s * (1.0 + i * .19), 0, .75 + (i % 2) * .2, .12 + ((i * 7) % 5) * .05, .042); } }
+const panneau = mesh(new THREE.PlaneGeometry(L_G, H_G), new THREE.MeshStandardMaterial({ map: texteGrande, color: '#cfc6b6', roughness: 1, envMapIntensity: .25, emissive: '#ffe4bd', emissiveMap: texteGrande, emissiveIntensity: .34 }), 0, Y_G, .0, coquille); panneau.castShadow = false;
+// les grandes feuilles : attachées aux montants, elles pivotent comme des portes, l'une après l'autre
+const matGF = new THREE.MeshStandardMaterial({ map: TEX.bananier.clone(), alphaTest: .4, side: THREE.DoubleSide, roughness: .6, envMapIntensity: .9, color: new THREE.Color(1.5, 1.5, 1.5) }); matGF.map.repeat.set(1, .83); matGF.map.offset.set(0, .17); matGF.map.needsUpdate = true;
+const grandeG = (() => { const g = new THREE.PlaneGeometry(1, 1, 8, 26), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const X = p.getX(i), t = p.getY(i) + .5; p.setXYZ(i, t, X - .18 * t * t, .10 * Math.sin(t * 2.7) - Math.abs(X) * .16 + .012 * Math.sin(t * 40) * Math.abs(X) * 2); } g.computeVertexNormals(); return g; })();
+const GF = []; for (const s of [-1, 1]) for (let k = 0; k < 9; k++) { const y = Y_G + H_G / 2 + .1 - k * .385, G = new THREE.Group(); G.position.set(s * (L_G / 2 + .16), y, .06 + (k % 3) * .035 + (s > 0 ? .05 : 0)); const m = new THREE.Mesh(grandeG, matGF); m.scale.set(entre(1.75, 1.95), entre(1.0, 1.15), 1); m.castShadow = m.receiveShadow = true; if (s > 0) m.rotation.y = Math.PI, m.scale.z = -1; G.add(m); coquille.add(G); GF.push({ G, s, d: .1 + (8 - k) * .16 + (s > 0 ? .12 : 0) + entre(0, .1), a: entre(1.9, 2.35), b: entre(-.5, -.2), r: entre(-.1, .1), f: entre(0, 6) }); }
+function poserFeuilles(e, ta = 0) { for (const { G, s, d, a, b, r, f } of GF) { const k = doux(Math.min(1, Math.max(0, (e - d) / 1.7))), v = Math.sin(ta * 1.1 + f) * .02; G.rotation.set(0, 0, 0); G.rotation.order = 'YZX'; G.rotation.y = s * (k * a + v) ; G.rotation.z = -s * (r + k * b * -1 + v); } }
+const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: tache, color: '#ffd79a', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0, fog: false })); halo.position.set(0, 2.6, -.8); halo.scale.set(5, 5.4, 1); coquille.add(halo);
+const perle = new THREE.Mesh(new THREE.SphereGeometry(.07, 8, 6), matDore);
+const points = (n, t, o) => { const g = new THREE.BufferGeometry(), p = new Float32Array(n * 3); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); const m = new THREE.Points(g, new THREE.PointsMaterial({ map: tache, color: '#eef4ff', size: t, transparent: true, opacity: o, depthWrite: false })); m.frustumCulled = false; scene.add(m); return m; };
+const poudre = points(220, .075, .9), PO = Array.from({ length: 220 }, () => [entre(-1.5, 1.5), entre(.6, 4), entre(.1, .9), entre(.15, .6), entre(0, 1.4), entre(0, 6.28)]); poudre.material.color.set('#ffd98a'); poudre.material.blending = THREE.AdditiveBlending; poudre.visible = false;
+const flocons = points(260, .035, .55), FL = Array.from({ length: 260 }, () => [entre(-7, 7), entre(0, 6), entre(-9, 9), entre(.03, .1), entre(0, 6.28)]); flocons.material.color.set('#ffe2ae'); flocons.material.blending = THREE.AdditiveBlending;
+poserFeuilles(0);
+// flammes : une seule passe pour les flammes, une pour les halos
+const flammes = new THREE.InstancedMesh(new THREE.SphereGeometry(.0165, 8, 8).scale(1, 2.2, 1), matFlamme, FLAM.length); FLAM.forEach(([x, y, z], i) => { o3.position.set(x, y, z); o3.rotation.set(0, 0, 0); o3.scale.setScalar(1); o3.updateMatrix(); flammes.setMatrixAt(i, o3.matrix); }); flammes.frustumCulled = false; scene.add(flammes);
+{ const h = points(FLAM.length, .62, .42); h.material.color.set('#ff9d45'); h.material.blending = THREE.AdditiveBlending; h.material.sizeAttenuation = true; FLAM.forEach(([x, y, z], i) => h.geometry.attributes.position.setXYZ(i, x, y, z)); }
+for (const [mat, geos] of LOTS) { const m = new THREE.Mesh(mergeGeometries(geos), mat); m.castShadow = m.receiveShadow = !mat.isMeshBasicMaterial; scene.add(m); } LOTS.clear();
+
+
+let nOmbre = 0; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
+function vivre(ta) { if (nOmbre++ % 6 === 0 || CAPTURE) renderer.shadowMap.needsUpdate = true; for (const f of FEUX) f.l.intensity = f.f * (.95 + Math.sin(ta * 5 + f.ph) * .03 + Math.sin(ta * 11 + f.ph) * .025);
+  const c = camera.position, p = flocons.geometry.attributes.position, m = (v, t) => ((v % t) + t) % t; for (let i = 0; i < FL.length; i++) { const [x, y, z, v, f] = FL[i], X = x + Math.sin(ta * .3 + f) * .4, Z = z + Math.cos(ta * .25 + f) * .4; p.setXYZ(i, c.x - 7 + m(X - c.x, 14), .2 + m(y + ta * v, 6), c.z - 9 + m(Z - c.z, 18)); } p.needsUpdate = true; }
+await etape(44);
+
+const LUM = { portee: 13, teinte: '#ffe9cc', texte: .36, papier: '#d6cdbd', phare: '#ffdba8', force: [13, 12, 12, 12, 11, 12], de: new THREE.Vector3(-1, 2, 1.7) };
+// ---------- Le déroulé : chaque partie de l'invitation est un objet vrai, à sa taille, filmé de près (outils communs)
+const PLAQUES = [], CENTRES = [], VUES = [], ANIMS = [];
+let eclairerObjet = () => {}, SURPRISE = null;
+{
+let gr = 77123; const hasard = () => { gr = (gr * 16807) % 2147483647; return gr / 2147483647; }, entre = (a, b) => a + (b - a) * hasard();
+const std = o => new THREE.MeshStandardMaterial(o);
+const maille = (g, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); return o; };
+const ombrer = g => { g.traverse(o => { if (o.isMesh && !o.material.transparent) o.castShadow = o.receiveShadow = true; }); return g; };
+const toile = (W, H) => { const c = document.createElement('canvas'); c.width = W; c.height = H; const t = new THREE.CanvasTexture(c); t.anisotropy = 8; return t; };
+const toileC = (W, H) => { const t = toile(W, H); t.colorSpace = THREE.SRGBColorSpace; return t; };
+const motif = (n, f, coul = '#808080', srgb) => { const t = srgb ? toileC(n, n) : toile(n, n), x = t.image.getContext('2d'); x.fillStyle = coul; x.fillRect(0, 0, n, n); f(x, n); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
+const repete = (t, a, b) => { const u = t.clone(); u.repeat.set(a, b); u.needsUpdate = true; return u; };
+const TISSE = motif(256, (x, n) => { for (let i = 0; i < n; i += 4) for (const v of [0, 1]) { x.fillStyle = `rgba(${hasard() < .5 ? '0,0,0' : '255,255,255'},${entre(.08, .3)})`; v ? x.fillRect(i, 0, 3, n) : x.fillRect(0, i, n, 3); } });
+const CUIR = motif(256, (x, n) => { for (let i = 0; i < 2600; i++) { x.fillStyle = `rgba(${hasard() < .5 ? '0,0,0' : '255,255,255'},.13)`; x.beginPath(); x.ellipse(hasard() * n, hasard() * n, entre(2, 6), entre(2, 5), entre(0, 3), 0, 7); x.fill(); } });
+const VEINE = motif(512, (x, n) => { for (let i = 0; i < 130; i++) { x.strokeStyle = `rgba(${hasard() < .6 ? '40,22,10' : '220,180,140'},${entre(.05, .3)})`; x.lineWidth = entre(.6, 4); const y = entre(0, n), a = entre(2, 10), p = Math.round(entre(1, 3)), f = entre(0, 6); x.beginPath(); for (let u = 0; u <= n; u += 16) x.lineTo(u, y + Math.sin(u / n * 6.2832 * p + f) * a); x.stroke(); } }, '#b99a78', true);
+const matOrB = std({ color: '#d9b26a', metalness: 1, roughness: .3, envMapIntensity: 1.6 }), matVerre = std({ color: '#e6eeee', roughness: .04, transparent: true, opacity: .22, side: THREE.DoubleSide, envMapIntensity: 1.8, depthWrite: false });
+// boîte aux arêtes adoucies, posée sur y = 0 (l en x, h en y, p en z)
+const rond = (l, h, p, r = .01) => { const s = new THREE.Shape(), a = l / 2 - r, b = p / 2 - r; s.absarc(a, b, r, 0, Math.PI / 2); s.absarc(-a, b, r, Math.PI / 2, Math.PI); s.absarc(-a, -b, r, Math.PI, Math.PI * 1.5); s.absarc(a, -b, r, Math.PI * 1.5, Math.PI * 2); const e = Math.min(r * .6, h * .3), g = new THREE.ExtrudeGeometry(s, { depth: h - 2 * e, bevelEnabled: true, bevelThickness: e, bevelSize: e * .8, bevelSegments: 3, curveSegments: 8 }); g.rotateX(-Math.PI / 2); g.translate(0, e, 0); return g; };
+const tour = (pts, n = 64) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), n);
+const tube = (pts, r, n = 40, m = 8) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p))), n, r, m);
+const feuilleP = (w, h, mat, leve = .004) => { const g = new THREE.PlaneGeometry(w, h, 24, 30).rotateX(-Math.PI / 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const u = Math.abs(p.getX(i)) / w * 2, v = Math.abs(p.getZ(i)) / h * 2; p.setY(i, leve * Math.pow(u * u * .6 + v * v * .6, 3) + Math.sin(p.getX(i) / w * 5 + p.getZ(i) / h * 3) * leve * .12); } g.computeVertexNormals(); return new THREE.Mesh(g, mat); };
+// papier mat : jamais de reflet sur un texte
+const matEcrit = (W, H, o = {}) => { const c = toileC(W, H); return std({ map: c, emissive: LUM.teinte, emissiveMap: c, emissiveIntensity: LUM.texte, color: LUM.papier, roughness: 1, envMapIntensity: .3, side: THREE.DoubleSide, ...o }); };
+const enMonde = (g, x, y, z) => { g.updateWorldMatrix(true, false); return new THREE.Vector3(x, y, z).applyMatrix4(g.matrixWorld); };
+const SOCLES = [], socle = (k, y = 0) => { const g = new THREE.Group(); g.position.set(STATIONS[k][0], y, STATIONS[k][1]); scene.add(g); SOCLES[k] = g; return g; };
+// une animation qui avance quand on arrive devant l'objet (u de 0 à 1) et se remet en place quand on repart
+const eclot = (k, f, duree = 1.6) => { let u = 0, der = -1; f(0); return (ta, i, dt) => { u = Math.min(1, Math.max(0, u + (i === k ? dt / duree : -dt * 2))); if (u !== der) { der = u; f(u * u * (3 - 2 * u)); } }; };
+// ---------- Verrière : 0 pile de vieux livres · 1 bouteille de champagne · 2 écrin à bijoux · 3 nénuphar géant (surprise) · 4 phonographe · 5 machine à écrire
+const boisO = std({ map: VEINE, color: '#8a5f42', roughness: .6 }), noirO = std({ color: '#1d2321', roughness: .42, metalness: .35 }), marbreO = std({ color: '#d9d4c8', roughness: .4 }), papierO = std({ color: '#efe4cb', roughness: 1 });
+const poserP = k => socle(k, 0);
+const facade = (R, h, arc, mat) => { const g = new THREE.CylinderGeometry(R, R, h, 60, 1, true, -arc, arc * 2), p = g.attributes.position, u = g.attributes.uv, w = 2 * R * Math.sin(arc); for (let i = 0; i < p.count; i++) u.setXY(i, p.getX(i) / w + .5, p.getY(i) / h + .5); return new THREE.Mesh(g, mat); };
+// guéridon de fonte à plateau de marbre
+const gueridon = (g, H, R) => { g.add(new THREE.Mesh(tour([[0, H - .035], [R - .02, H - .035], [R, H - .026], [R, H - .008], [R - .01, H], [0, H]], 80), marbreO), maille(new THREE.TorusGeometry(R - .03, .012, 8, 70).rotateX(Math.PI / 2), noirO, 0, H - .045, 0), new THREE.Mesh(tour([[.03, .2], [.045, .26], [.026, .34], [.024, H * .6], [.05, H * .68], [.028, H * .76], [.04, H - .1], [.14, H - .04]], 28), noirO)); for (let i = 0; i < 3; i++) { const a = i * 2.094 + .52, c = Math.cos(a), s = Math.sin(a); g.add(new THREE.Mesh(tube([[0, .3, 0], [c * .16, .27, s * .16], [c * .2, .12, s * .2], [c * .32, .018, s * .32], [c * .37, .04, s * .37]], .019, 36, 9), noirO), new THREE.Mesh(tube([[c * .03, H * .8, s * .03], [c * .16, H * .74, s * .16], [c * .24, H * .86, s * .24], [c * .2, H - .06, s * .2]], .012, 30, 8), noirO)); } };
+const chandelle = (g, x, y, z, h) => { g.add(maille(new THREE.CylinderGeometry(.024, .026, h, 20), matCire, x, y + h / 2, z), maille(new THREE.CylinderGeometry(.05, .055, .012, 28), matOrB, x, y + .006, z)); const f = maille(new THREE.SphereGeometry(.011, 10, 10).scale(1, 2.3, 1), matFlamme, x, y + h + .026, z), s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tache, color: '#ff9d45', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .3 })); s.position.set(x, y + h + .03, z); s.scale.setScalar(.3); g.add(f, s); };
+const branche = (g, x, y, z, ry, s, e = 'fougere') => { const m = new THREE.Mesh(ESP[e][0], matP[e]); m.position.set(x, y, z); m.rotation.y = ry; m.scale.setScalar(s); g.add(m); };
+
+// 0 · Le programme : une pile de vieux livres reliés, un dos par moment de la fête
+{ const g = poserP(0), H = .62, n = Math.min(6, P.prog.length), hl = .128; gueridon(g, H, .52); PLAQUES[0] = { mats: [] }; const cou = ['#1f4636', '#6e2733', '#27395a', '#7a5524', '#3d5a3a', '#4c2c4a', '#1f4636'];
+  let y = H; for (let i = n - 1; i >= -1; i--) { const tete = i < 0, h = tete ? .172 : hl, w = .84 + (tete ? -.02 : [0, .02, -.015, .012, -.01, .022][i]), d = .5, G = new THREE.Group(), c = cou[i + 1], cuir = std({ color: c, roughness: .8, bumpMap: repete(CUIR, 2, 1), bumpScale: .5 }); G.position.set([.0, -.012, .01, -.006, .014, -.01, .004][i + 1], y, 0); G.rotation.y = [.012, -.03, .022, -.015, .03, -.022, .01][i + 1]; g.add(G);
+    G.add(maille(rond(w, .012, d, .006), cuir), maille(rond(w, .012, d, .006), cuir, 0, h - .013, 0), maille(rond(w - .03, h - .02, d - .03, .004), papierO, 0, .01, -.005)); { const dos = new THREE.CylinderGeometry(h / 2, h / 2, w, 24, 1, false, 0, Math.PI).rotateZ(Math.PI / 2); dos.rotateX(0).scale(1, .985, .34); const m = new THREE.Mesh(dos, cuir); m.position.set(0, h / 2, d / 2 - .012); m.rotation.x = 0; const p = dos.attributes.position; let zM = -9, zm = 9; for (let k = 0; k < p.count; k++) { zM = Math.max(zM, p.getZ(k)); zm = Math.min(zm, p.getZ(k)); } if (zM < .001) dos.scale(1, 1, -1); G.add(m); }
+    for (const s of [-1, 1]) for (const u of [.93, .87]) { const t = new THREE.TorusGeometry(h / 2 + .001, .0028, 6, 24, Math.PI).rotateZ(-Math.PI / 2).rotateY(-Math.PI / 2 + Math.PI).scale(1, .985, .34); const q = t.attributes.position; let z2 = -9; for (let k = 0; k < q.count; k++) z2 = Math.max(z2, q.getZ(k)); if (z2 < .01) t.scale(1, 1, -1); G.add(maille(t, matOrB, s * w / 2 * u, h / 2, d / 2 - .011)); }
+    const hw = w * .85, hh = h * .92, mat = matEcrit(1200, Math.round(1200 * hh / hw), {}), q = new THREE.PlaneGeometry(hw, hh, 1, 16), p = q.attributes.position; for (let k = 0; k < p.count; k++) { const v = p.getY(k) / (h / 2); p.setZ(k, Math.sqrt(Math.max(0, 1 - v * v)) * h / 2 * .34 + .0035); } q.computeVertexNormals(); G.add(maille(q, mat, 0, h / 2, d / 2 - .012)); PLAQUES[0].mats.push([mat, i, c]); y += h + .002; }
+  chandelle(g, .2, y, -.05, .15); { const b = new THREE.Mesh(orchideeG, std({ vertexColors: true, roughness: .6, side: THREE.DoubleSide })); b.position.set(-.2, y + .1, -.02); b.scale.setScalar(.8); g.add(b); }
+  ombrer(g); VUES[0] = { c: enMonde(g, 0, H + .53, .25), haut: 3, w: 1.02, h: 1.36 }; }
+
+// 1 · Le lieu : une bouteille de champagne et deux coupes, sur le guéridon ; l'étiquette porte l'adresse
+{ const g = poserP(1), H = .66, R = .185; gueridon(g, H, .5); const B = new THREE.Group(); B.position.set(-.02, H, 0); g.add(B); const verre = std({ color: '#17351f', roughness: .16, metalness: .1, envMapIntensity: 1.6 }), feuil = std({ color: '#c79c4c', roughness: .42, metalness: .75 });
+  B.add(new THREE.Mesh(tour([[0, .01], [R - .03, 0], [R, .025], [R, .56], [R - .012, .64], [R - .06, .75], [.075, .86], [.06, .96], [.056, 1.08]], 90), verre), new THREE.Mesh(tour([[.082, .845], [.066, .95], [.061, 1.07], [.07, 1.08], [.07, 1.11], [.06, 1.12], [.058, 1.17], [.04, 1.2], [0, 1.205]], 60), feuil)); for (let i = 0; i < 4; i++) { const a = i * 1.571 + .4; B.add(new THREE.Mesh(tube([[Math.cos(a) * .07, 1.09, Math.sin(a) * .07], [Math.cos(a) * .064, 1.16, Math.sin(a) * .064], [0, 1.212, 0]], .003, 12, 5), matOrB)); }
+  const mat = matEcrit(1200, 1560); { const m = facade(R + .0025, .43, 1.12, mat); m.position.y = .30; B.add(m); } { const m = facade(R + .0015, .452, 1.18, matOrB); m.position.y = .30; B.add(m); }
+  // coupes : verre fin, vin doré et bulles
+  const vin = std({ color: '#e8b95a', roughness: .15, transparent: true, opacity: .8, emissive: '#c98a2a', emissiveIntensity: .3 }); for (const [x, z] of [[.33, .12], [-.35, .16]]) { const C = new THREE.Group(); C.position.set(x, H, z); C.add(new THREE.Mesh(tour([[0, .004], [.06, .004], [.062, .008], [.012, .016], [.006, .03], [.005, .15], [.012, .165], [.06, .19], [.088, .225], [.092, .262]], 50), matVerre), new THREE.Mesh(tour([[0, .172], [.055, .192], [.082, .225], [.084, .24], [0, .24]], 50), vin)); g.add(C); }
+  branche(g, -.36, H, -.2, .5, .32); chandelle(g, .33, H, -.2, .3); ombrer(g); PLAQUES[1] = { mat }; VUES[1] = { c: enMonde(g, 0, H + .4, .15), haut: 5, w: .8, h: 1.06 }; }
+
+// 2 · La tenue : un écrin de velours s'ouvre ; le satin du couvercle porte le texte, une pierre taillée par couleur du nuancier
+{ const g = poserP(2), H = .74, w = .94, d = .5; gueridon(g, H, .56); const E = new THREE.Group(); E.position.set(0, H, .06); g.add(E); const cuir = std({ color: '#5a1f2c', roughness: .7, bumpMap: repete(CUIR, 3, 2), bumpScale: .5 }), velours = std({ color: '#16382c', roughness: 1 });
+  E.add(maille(rond(w, .12, d, .03), cuir), maille(rond(w - .05, .03, d - .05, .02), velours, 0, .102, 0)); { const b = std({ color: '#c9a055', metalness: .9, roughness: .35 }); E.add(maille(rond(w + .006, .008, d + .006, .03), b, 0, .112, 0), maille(rond(.09, .04, .012, .004), b, 0, .07, d / 2 + .004)); }
+  const L = new THREE.Group(); L.position.set(0, .125, -d / 2 + .015); E.add(L); const hc = .74; L.add(maille(rond(w, .06, hc, .03).translate(0, 0, hc / 2), cuir), maille(rond(w - .006, .008, hc - .006, .03).translate(0, -.004, hc / 2), std({ color: '#a57c3a', roughness: .75, metalness: .4 }))); const mat = matEcrit(1400, 1080, { bumpMap: repete(TISSE, 5, 4), bumpScale: .25 }); { const q = new THREE.PlaneGeometry(w - .07, hc - .07, 24, 20), p = q.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, .012 * (1 - Math.pow(p.getX(i) / w * 2, 6)) * (1 - Math.pow(p.getY(i) / hc * 2, 6))); q.computeVertexNormals(); q.rotateX(Math.PI / 2); L.add(maille(q, mat, 0, -.007, hc / 2)); }
+  // charnière : u = 0 fermé (couvercle à plat), u = 1 ouvert, un peu couché en arrière
+  const ouvrir = u => { L.rotation.x = -u * (Math.PI / 2 + .3); };
+  // pierres taillées dans leur griffe, inclinées vers nous
+  const gemme = (x, z, c) => { const G = new THREE.Group(); G.position.set(x, .137, z); G.rotation.x = .85; G.scale.setScalar(1.12); const t = new THREE.CylinderGeometry(.03, .05, .02, 8).translate(0, .014, 0).toNonIndexed(), b = new THREE.CylinderGeometry(.05, .008, .035, 8).translate(0, -.0135, 0).toNonIndexed(); t.computeVertexNormals(); b.computeVertexNormals(); const m = std({ color: c, roughness: .12, metalness: .15, envMapIntensity: 2.6, flatShading: true, emissive: c, emissiveIntensity: .22 }); G.add(new THREE.Mesh(t, m), new THREE.Mesh(b, m), maille(new THREE.TorusGeometry(.052, .006, 10, 40).rotateX(Math.PI / 2), matOrB)); for (let i = 0; i < 24; i++) { const a = i / 24 * 6.2832; G.add(maille(new THREE.SphereGeometry(.0052, 8, 6), matOrB, Math.cos(a) * .062, 0, Math.sin(a) * .062)); } E.add(G); };
+  P.nuancier.slice(0, 2).forEach(([nom, cs], j) => { const x0 = (j ? 1 : -1) * .225; cs.slice(0, 3).forEach((c, i) => gemme(x0 + (i - 1) * .138, -.03, c)); const m = matEcrit(700, 170), G = new THREE.Group(); G.position.set(x0, .158, .16); G.rotation.x = -.6; G.add(maille(rond(.3, .008, .075, .004).rotateX(Math.PI / 2).translate(0, 0, -.004), matOrB), maille(new THREE.PlaneGeometry(.288, .066), m, 0, 0, .0085)); E.add(G); (PLAQUES.etiq ||= []).push([m, nom]); });
+  chandelle(g, -.47, H, -.12, .2); ombrer(g); PLAQUES[2] = { mat, vivre: eclot(2, ouvrir, 2.2) }; VUES[2] = { c: enMonde(g, 0, H + .42, .02), haut: 27, w: 1.06, h: 1.2 }; }
+
+// 3 · La surprise : un nénuphar géant dans son bassin ; la fleur s'ouvre, la photo est au coeur
+{ const g = poserP(3), H = .5, R = .62; g.add(new THREE.Mesh(tour([[.5, 0], [.54, .05], [.46, .12], [.48, .3], [.6, .42], [R + .03, .46], [R + .03, H], [R - .05, H], [R - .06, .4], [0, .38]], 90), std({ color: '#a79f8d', roughness: .95, bumpMap: repete(CUIR, 5, 2), bumpScale: 1 }))); g.add(maille(new THREE.CircleGeometry(R - .05, 70).rotateX(-Math.PI / 2), std({ color: '#0e2a2a', roughness: .06, metalness: .35, envMapIntensity: 2.2 }), 0, H - .05, 0));
+  const pad = toileC(512, 512); { const x = pad.image.getContext('2d'), c = 256; const q = x.createRadialGradient(c, c, 10, c, c, 256); q.addColorStop(0, '#6f9a55'); q.addColorStop(.75, '#33683f'); q.addColorStop(.93, '#28553a'); q.addColorStop(1, '#7a4a45'); x.fillStyle = q; x.fillRect(0, 0, 512, 512); x.strokeStyle = 'rgba(190,215,140,.5)'; for (let i = 0; i < 22; i++) { const a = i / 22 * 6.2832; x.lineWidth = 4; x.beginPath(); x.moveTo(c, c); x.lineTo(c + Math.cos(a) * 246, c + Math.sin(a) * 246); x.stroke(); x.lineWidth = 2; for (const s of [-1, 1]) { x.beginPath(); x.moveTo(c + Math.cos(a) * 120, c + Math.sin(a) * 120); x.lineTo(c + Math.cos(a + s * .12) * 246, c + Math.sin(a + s * .12) * 246); x.stroke(); } } }
+  const mPad = std({ map: pad, roughness: .55, side: THREE.DoubleSide }), feuille = (x, z, r, a) => { const q = new THREE.CircleGeometry(r, 60, .16, 5.96), p = q.attributes.position; for (let i = 0; i < p.count; i++) { const k = Math.hypot(p.getX(i), p.getY(i)) / r; p.setZ(i, k > .9 ? .03 : 0); } q.computeVertexNormals(); q.rotateX(-Math.PI / 2).rotateY(a); g.add(maille(q, mPad, x, H - .042, z)); g.add((() => { const t = new THREE.Mesh(new THREE.TorusGeometry(r, .006, 6, 60, 5.96), std({ color: '#7d9a5a', roughness: .7 })); t.geometry.rotateZ(.16).rotateX(-Math.PI / 2).rotateY(a); t.position.set(x, H - .014, z); return t; })()); }; feuille(-.3, .22, .22, 1.2); feuille(.31, .2, .21, 4.2); feuille(.02, -.33, .2, 2.6);
+  // pétales : creusés, pointus, ivoire bordé de rose ; chaque rang s'incline autour de sa base
+  const petG = (() => { const q = new THREE.PlaneGeometry(1, 1, 10, 16), p = q.attributes.position, c = []; for (let i = 0; i < p.count; i++) { const t = p.getY(i) + .5, X = p.getX(i) * 2, w = .5 * Math.pow(Math.sin(Math.PI * (.10 + .90 * t)), .75) * (t > .985 ? .15 : 1); p.setXYZ(i, X * w * .52, t, X * X * w * .16 + .16 * t * t); const k = Math.pow(t, 2.2) * .8 + Math.abs(X) * .12; c.push(1 - .04 * k, .97 - .36 * k, .90 - .18 * k); } q.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); q.computeVertexNormals(); return q; })(), mPet = std({ vertexColors: true, roughness: .55, side: THREE.DoubleSide, emissive: '#ffd9c4', emissiveIntensity: .12 });
+  const F = new THREE.Group(); F.position.set(0, H - .02, .02); g.add(F); const PETS = []; [[14, .42, 1.42, .06], [12, .37, 1.12, .045], [10, .31, .82, .03]].forEach(([n, L, fin, r0], k) => { for (let i = 0; i < n; i++) { const A = new THREE.Group(), m = new THREE.Mesh(petG, mPet), T = new THREE.Group(); A.rotation.y = (i + k * .5) / n * 6.2832; T.position.z = r0; m.scale.setScalar(L * entre(.95, 1.05)); m.rotation.y = Math.PI; T.add(m); A.add(T); F.add(A); PETS.push([T, fin, k]); } }); g.add(maille(new THREE.SphereGeometry(.07, 24, 16).scale(1, .6, 1), std({ color: '#e0b045', roughness: .8 }), 0, H, .02));
+  for (const [a, h] of [[2.5, .16], [.6, .13], [3.6, .1]]) chandelle(g, Math.cos(a) * .6, H, -Math.sin(a) * .6, h);
+  ombrer(g); SURPRISE = { s: g, H, F, PETS, or: matOrB }; VUES[3] = { c: enMonde(g, 0, H + .22, .1), haut: 24, w: 1.12, h: 1.06 }; CENTRES[3] = VUES[3].c.clone(); PLAQUES[3] = null; }
+
+// 4 · Le compte à rebours : un phonographe ; l'étiquette du disque porte le temps qui reste
+{ const g = poserP(4), H = .6; gueridon(g, H, .54); const B = new THREE.Group(); B.position.set(0, H, .02); g.add(B); B.add(maille(rond(.74, .03, .74, .02), boisO), maille(rond(.68, .16, .68, .015), boisO, 0, .03, 0), maille(rond(.73, .022, .73, .02), boisO, 0, .188, 0)); for (const x of [-.24, 0, .24]) B.add(maille(new THREE.TorusGeometry(.05, .006, 8, 30), matOrB, x, .11, .342)); B.add(maille(new THREE.CylinderGeometry(.318, .318, .014, 80), matOrB, 0, .216, 0));
+  const sill = toileC(1024, 1024); { const x = sill.image.getContext('2d'); x.fillStyle = '#121315'; x.fillRect(0, 0, 1024, 1024); for (let r = 300; r < 508; r += 3) { x.strokeStyle = `rgba(210,215,225,${r % 51 < 3 ? .02 : entre(.05, .2)})`; x.lineWidth = 1.2; x.beginPath(); x.arc(512, 512, r, 0, 7); x.stroke(); } const q = x.createConicGradient(0, 512, 512); for (let i = 0; i <= 8; i++) q.addColorStop(i / 8, i % 4 === 1 ? 'rgba(255,225,170,.22)' : 'rgba(255,225,170,0)'); x.fillStyle = q; x.beginPath(); x.arc(512, 512, 508, 0, 7); x.fill(); }
+  const D = new THREE.Group(); D.position.y = .226; B.add(D); D.add(maille(new THREE.CylinderGeometry(.308, .308, .006, 90), std({ color: '#121315', roughness: .4 }))); const dis = maille(new THREE.CircleGeometry(.306, 90).rotateX(-Math.PI / 2), std({ map: sill, roughness: .42, envMapIntensity: .6 }), 0, .0036, 0); D.add(dis); const mat = matEcrit(1200, 1200); const et = maille(new THREE.CircleGeometry(.212, 90).rotateX(-Math.PI / 2), mat, 0, .0062, 0); D.add(et, maille(new THREE.TorusGeometry(.212, .002, 6, 90).rotateX(Math.PI / 2), matOrB, 0, .006, 0));
+  // pavillon de laiton cannelé, bras et tête de lecture
+  { const n = 12, seg = 96, haut = 26, p = [], ix = []; for (let j = 0; j <= haut; j++) { const v = j / haut, r = .022 + .36 * Math.pow(v, 2.6); for (let i = 0; i <= seg; i++) { const a = i / seg * 6.2832, k = 1 + .07 * v * v * Math.abs(Math.cos(a * n / 2)); p.push(Math.cos(a) * r * k, v * .62, Math.sin(a) * r * k); if (j < haut && i < seg) { const q = j * (seg + 1) + i; ix.push(q, q + seg + 1, q + 1, q + 1, q + seg + 1, q + seg + 2); } } } const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); q.setIndex(ix); q.computeVertexNormals(); const m = new THREE.Mesh(q, std({ color: '#c99a45', metalness: .85, roughness: .34, side: THREE.DoubleSide, envMapIntensity: 1.5 })); m.position.set(-.24, .4, -.5); m.scale.setScalar(.86); m.rotation.set(.5, 0, .3); B.add(m); B.add(new THREE.Mesh(tube([[.27, .21, -.3], [.27, .34, -.33], [.1, .4, -.4], [-.12, .35, -.5], [-.24, .41, -.5]], .02, 50, 12), matOrB), new THREE.Mesh(tube([[.27, .3, -.31], [.335, .3, -.12], [.3, .275, .1], [.232, .262, .125]], .011, 40, 10), matOrB), maille(new THREE.CylinderGeometry(.034, .034, .02, 30).rotateZ(1.35), matOrB, .226, .262, .125)); }
+  g.add(new THREE.Mesh(tube([[.36, H + .11, .1], [.46, H + .11, .1], [.47, H + .02, .1]], .01, 20, 8), noirO)); ombrer(g); PLAQUES[4] = { mat, vivre: (ta, i) => { if (i === 4) dis.rotation.y = -ta * 1.6; et.rotation.y = Math.sin(ta * .7) * .035; } }; VUES[4] = { c: enMonde(g, 0, H + .22, .02), haut: 58, w: .74, h: .9 }; }
+
+// 5 · La réponse : une machine à écrire ; la feuille monte sur le rouleau
+{ const g = poserP(5), H = .66; gueridon(g, H, .54); const M2 = new THREE.Group(); M2.position.set(0, H, .06); g.add(M2); const lq = std({ color: '#1f4a3a', roughness: .38, metalness: .25, envMapIntensity: 1.2 });
+  M2.add(maille(rond(.66, .05, .56, .05), noirO), maille(rond(.6, .12, .3, .05), lq, 0, .05, -.12), maille(rond(.5, .06, .2, .04), lq, 0, .165, -.14)); { const m = maille(rond(.6, .03, .26, .03), lq, 0, .055, .13); m.rotation.x = .16; M2.add(m); }
+  const cl = new THREE.InstancedMesh(new THREE.CylinderGeometry(.0185, .0175, .009, 20), std({ color: '#f1e8d3', roughness: .6 }), 40), an = new THREE.InstancedMesh(new THREE.TorusGeometry(.0185, .0028, 6, 20).rotateX(Math.PI / 2), matOrB, 40), ti = new THREE.InstancedMesh(new THREE.CylinderGeometry(.003, .003, .05, 6), noirO, 40), o = new THREE.Object3D(); for (let j = 0; j < 4; j++) for (let i = 0; i < 10; i++) { const k = j * 10 + i; o.position.set((i - 4.5) * .053 + (j % 2 ? .014 : -.008), .118 + (3 - j) * .021, .235 - (3 - j) * .052); o.updateMatrix(); cl.setMatrixAt(k, o.matrix); an.setMatrixAt(k, o.matrix); o.position.y -= .028; o.updateMatrix(); ti.setMatrixAt(k, o.matrix); } M2.add(cl, an, ti, maille(rond(.3, .012, .03, .006), std({ color: '#f1e8d3', roughness: .6 }), 0, .098, .262));
+  // rouleau, boutons, levier, guide-papier
+  M2.add(maille(new THREE.CylinderGeometry(.038, .038, .62, 40).rotateZ(Math.PI / 2), std({ color: '#26292a', roughness: .75 }), 0, .27, -.16)); for (const s of [-1, 1]) M2.add(maille(new THREE.CylinderGeometry(.034, .034, .03, 30).rotateZ(Math.PI / 2), noirO, s * .335, .27, -.16), maille(new THREE.CylinderGeometry(.036, .036, .006, 30).rotateZ(Math.PI / 2), matOrB, s * .315, .27, -.16), maille(rond(.018, .1, .09, .006), noirO, s * .295, .2, -.16)); M2.add(new THREE.Mesh(tube([[-.3, .27, -.12], [-.37, .32, -.08], [-.4, .34, .02]], .006, 16, 8), matOrB), maille(new THREE.CylinderGeometry(.005, .005, .56, 10).rotateZ(Math.PI / 2), matOrB, 0, .315, -.122)); for (const s of [-1, 1]) M2.add(maille(new THREE.CylinderGeometry(.013, .013, .03, 16).rotateZ(Math.PI / 2), noirO, s * .15, .315, -.122));
+  const mat = matEcrit(1200, 1440), Pp = new THREE.Group(); Pp.position.set(0, .275, -.19); Pp.rotation.x = -.13; M2.add(Pp); const q = new THREE.PlaneGeometry(.56, .672, 20, 20), p = q.attributes.position; for (let i = 0; i < p.count; i++) { const v = p.getY(i) / .672 + .5; p.setZ(i, -.03 * Math.pow(v, 3)); } q.computeVertexNormals(); const f = maille(q, mat, 0, .33, 0); Pp.add(f); const monter = u => { f.position.y = .33 - (1 - u) * .3; };
+  branche(g, .43, H, -.2, 1.4, .3); chandelle(g, -.42, H, -.16, .24); ombrer(g); PLAQUES[5] = { mat, vivre: eclot(5, monter, 2.6) }; VUES[5] = { c: enMonde(g, 0, H + .52, -.05), haut: 6, w: .8, h: 1.02 }; }
+for (const k of [0, 1, 2, 4, 5]) CENTRES[k] = VUES[k].c.clone();
+// Une seule lampe à ombres douces, posée sur l'objet que l'on regarde
+const phare = new THREE.SpotLight(LUM.phare, 0, 8, .5, .95, 1.6); phare.castShadow = true; phare.shadow.mapSize.set(1024, 1024); Object.assign(phare.shadow.camera, { near: .4, far: 6 }); phare.shadow.bias = -.0004; phare.shadow.normalBias = .004; phare.shadow.radius = 5; phare.shadow.autoUpdate = false; scene.add(phare, phare.target);
+let avant = 0, tours = 0; eclairerObjet = (i, ta, arrive) => { const dt = Math.min(.05, Math.max(0, ta - avant)); avant = ta; for (const pl of PLAQUES) pl?.vivre?.(ta, arrive, dt);
+  if (LUM.portee) SOCLES.forEach((g, k) => { g.visible = k === i || camera.position.distanceTo(g.position) < LUM.portee; });
+  const f = LUM.force[i] || 0; if (f && !phare.target.position.equals(CENTRES[i])) { phare.target.position.copy(CENTRES[i]); phare.position.copy(CENTRES[i]).add(LUM.de); } phare.intensity += (f - phare.intensity) * .12; if (f && tours++ % 4 === 0) phare.shadow.needsUpdate = true; };   // ombres de l'objet refaites une image sur quatre, et jamais pendant le jeu
+// les objets lointains, noyés dans la brume, ne sont pas dessinés pendant le jeu
+if (LUM.portee && !CAPTURE) { const cacher = () => window.__vu ? SOCLES.forEach(g => { g.visible = false; }) : setTimeout(cacher, 200); cacher(); }
+}
+// ---------- La surprise : le nénuphar s'ouvre rang après rang, la photo se lève du coeur, un pollen doré s'envole
+const surprise = (() => {
+  const { s: grp, H, F, PETS, or: cadreOr } = SURPRISE, R = .2;
+  const tex = new THREE.TextureLoader().load(P.photoSurprise || P.photo, t => { const a = t.image.width / t.image.height, [cx, cy, z] = (P.photoSurprise ? null : P.cadrage) || [.5, .5, 1], rx = (a > 1 ? 1 / a : 1) * z, ry = (a > 1 ? 1 : a) * z; t.repeat.set(rx, ry); t.offset.set(Math.min(1 - rx, Math.max(0, cx - rx / 2)), Math.min(1 - ry, Math.max(0, cy - ry / 2))); }); tex.colorSpace = THREE.SRGBColorSpace;
+  const medaillon = new THREE.Group(); grp.add(medaillon); const laiton = new THREE.MeshStandardMaterial({ color: '#b98a3e', roughness: .45, metalness: .7 }); medaillon.add(new THREE.Mesh(new THREE.CircleGeometry(R, 72), new THREE.MeshStandardMaterial({ map: tex, color: '#8d8a85', emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: .36, roughness: 1, envMapIntensity: .2 })), new THREE.Mesh(new THREE.TorusGeometry(R + .006, .011, 16, 110), laiton), new THREE.Mesh(new THREE.TorusGeometry(R + .019, .003, 10, 110), cadreOr)); { const q = new THREE.Mesh(new THREE.CircleGeometry(R + .004, 60).rotateY(Math.PI), laiton); q.position.z = -.004; medaillon.add(q); }
+  const n = 60, eclats = new THREE.InstancedMesh(new THREE.SphereGeometry(.0045, 8, 6), new THREE.MeshBasicMaterial({ color: new THREE.Color(1.7, 1.25, .6) }), n), dirs = Array.from({ length: n }, (_, i) => [Math.sin(i * 2.4) * (.1 + (i % 7) * .05), .28 + (i % 5) * .08, Math.cos(i * 2.4) * (.08 + (i % 6) * .04), i]), ob = new THREE.Object3D(); eclats.frustumCulled = false; grp.add(eclats);
+  const o = { grp, bulle: F, coeur: F, medaillon, eclats, eclate: null };
+  const poser = (k, v = 0) => { for (const [T, fin, r] of PETS) { const u = doux(pas(r === 0 ? 0 : r * .1, .62 + r * .14, k)); T.rotation.x = -.20 - .05 * (2 - r) + u * (fin + .15) + v; } const m = doux(pas(.4, 1, k)); medaillon.visible = k > .3; medaillon.position.set(0, H + .02 + m * .24, .03 + .06 * m); medaillon.rotation.x = -.35 * m - (1 - m) * .9; medaillon.scale.setScalar(.35 + .65 * m); };
+  o.remettre = () => { o.eclate = null; poser(0); eclats.visible = false; }; o.remettre();
+  o.animer = (ta, now) => { if (!o.eclate) { poser(0, .04 + Math.sin(ta * 1.4) * .04); return; } const k = (now - o.eclate) / 1000; poser(Math.min(1, k / 2.8)); medaillon.rotation.y = Math.sin(ta * .6) * .08; eclats.visible = k > .6 && k < 6; if (eclats.visible) { const t = k - .6; dirs.forEach(([x, v, z, r], i) => { ob.position.set(x * (1 + t * .35) + Math.sin(t * 1.5 + r) * .03, H + .1 + v * t * .6, z * (1 + t * .35)); ob.scale.setScalar(Math.min(1, Math.max(0, 5.2 - t)) * (i % 3 ? 1 : 1.6)); ob.updateMatrix(); eclats.setMatrixAt(i, ob.matrix); }); eclats.instanceMatrix.needsUpdate = true; } };
+  return o; })();
+
+const reflet = () => ({}); function majReflets() {} const bulleTex = tache;
+const geoPoisson = () => new THREE.SphereGeometry(.0001, 4, 3), matPoisson = matDore;
+const OBSTACLES = [[0, 0, 2.6]];
+function cheminRiviere(de, p, marge) { return [{ x: p.x, z: p.z, marge }]; }
+function murs(p) { const b = bord(p.z) - .75; p.x = Math.max(-b, Math.min(b, p.x)); p.z = Math.max(-6, Math.min(39, p.z)); }
+
+// ---------- Réalisme : lumière renvoyée, ombres de contact, grain des matières, usure (realisme.py)
+{ const RZ = {"images": ["scans/l_tronc_diff", "scans/l_tronc_nor", "scans/v_brique_diff", "scans/v_brique_nor", "scans/v_pierre_diff", "scans/v_pierre_nor", "env", "sol"], "oeil": [-1, 2.2, 8], "zone": [-10, 10, -52, 48], "renvoi": 0.8}, CUIRE = CAPTURE && location.search.includes('cuire'), IMG = {};
+  await Promise.all(RZ.images.map(n => new Promise(fin => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => { IMG[n] = i; fin(); }; i.onerror = fin; i.src = 'realisme/' + n + '.jpg'; setTimeout(fin, 9000); })));
+  const texDe = {}, tex = n => texDe[n] || (texDe[n] = (() => { if (!IMG[n]) return null; const t = new THREE.Texture(IMG[n]); if (n !== 'sol') t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; t.needsUpdate = true; return t; })());
+  const [X0, X1, Z0, Z1] = RZ.zone || [0, 1, 0, 1];
+  const GLSL = `varying vec3 vRz; float rzh(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7))) * 43758.5453); }
+    float rzn(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(mix(rzh(i),rzh(i+vec3(1,0,0)),f.x),mix(rzh(i+vec3(0,1,0)),rzh(i+vec3(1,1,0)),f.x),f.y),mix(mix(rzh(i+vec3(0,0,1)),rzh(i+vec3(1,0,1)),f.x),mix(rzh(i+vec3(0,1,1)),rzh(i+vec3(1,1,1)),f.x),f.y),f.z); }
+    float rzDet;\n`;
+  // Matières photographiées : t = mètres par unité de texture du décor, m = mètres couverts par la photo
+  const SCANS = {}, scan = (n, sorte) => SCANS[n + sorte] || (SCANS[n + sorte] = (() => { const t = new THREE.Texture(IMG['scans/' + n + sorte]); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; if (sorte === '_diff') t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; })());
+  for (const [mat, o] of [[matBrique, {"photo": "v_brique", "t": 1, "m": 1.1, "nor": 1.2}], [matPierre, {"photo": "v_pierre", "t": 1, "m": 1.4, "nor": 0.9, "teinte": "#c9c2b2"}], [matEcorce, {"photo": "l_tronc", "t": 1, "m": 1.0, "nor": 1.3}]]) { if (!IMG['scans/' + o.photo + '_diff']) continue; const k = o.t / o.m, prep = s => { const t = scan(o.photo, s).clone(); t.repeat.set(k, k); t.needsUpdate = true; return t; };
+    mat.map = prep('_diff'); mat.bumpMap = null; if (IMG['scans/' + o.photo + '_nor']) { mat.normalMap = prep('_nor'); mat.normalScale.set(o.nor ?? 1.2, o.nor ?? 1.2); } mat.color.set(o.teinte || '#ffffff'); mat.roughness = o.rug ?? .92; if (o.metal !== undefined) mat.metalness = o.metal; mat.needsUpdate = true; }
+  // o : photo, ech (répétitions par mètre), force, relief (mètres), pied (usure en bas), ampl (variations), herbe (2e photo là où c'est vert), sol
+  const vivante = (mat, o) => { const d = tex(o.photo), h = o.herbe && tex(o.herbe), ao = o.sol && tex('sol'), avant = mat.onBeforeCompile, F = x => (+x).toFixed(4);
+    mat.customProgramCacheKey = () => 'rz' + mat.uuid;
+    mat.onBeforeCompile = (sh, r) => { avant.call(mat, sh, r); if (d) sh.uniforms.rzD = { value: d }; if (h) sh.uniforms.rzH = { value: h }; if (ao) sh.uniforms.rzS = { value: ao };
+      const sc = (o.scans || []).filter(n => IMG['scans/' + n + '_diff']), plein = sc.length && sc.length === o.scans.length; let decl = '';
+      if (plein) { sc.forEach((n, i) => { sh.uniforms['rzP' + i] = { value: scan(n, '_diff') }; sh.uniforms['rzN' + i] = { value: scan(n, '_nor') }; decl += `uniform sampler2D rzP${i}, rzN${i};\n`; }); decl += 'vec2 rzNo = vec2(0.0);\n'; for (const [a, b] of o.glsl) { if (!sh.fragmentShader.includes(a)) console.error('glsl absent : ' + a); sh.fragmentShader = sh.fragmentShader.replace(a, b); } }
+      sh.vertexShader = 'varying vec3 vRz;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+        { vec4 q = vec4(transformed, 1.0);
+        #ifdef USE_INSTANCING
+          q = instanceMatrix * q;
+        #endif
+          vRz = (modelMatrix * q).xyz; }`);
+      sh.fragmentShader = decl + (d ? 'uniform sampler2D rzD;\n' : '') + (h ? 'uniform sampler2D rzH;\n' : '') + (ao ? 'uniform sampler2D rzS;\n' : '') + GLSL + sh.fragmentShader
+        .replace('#include <color_fragment>', `#include <color_fragment>
+        { rzDet = 1.0; float loin = 1.0 - smoothstep(${F(o.loin * .35)}, ${F(o.loin)}, distance(vRz, cameraPosition));
+          ${d ? `vec3 a = abs(normalize(cross(dFdx(vRz), dFdy(vRz)))); vec2 q = (a.y > .6 ? vRz.xz : a.x > a.z ? vRz.zy : vRz.xy) * ${F(o.ech)};
+          float g = texture2D(rzD, q).r / max(textureLod(rzD, q, 9.0).r, .02);
+          ${h ? 'if (diffuseColor.g > diffuseColor.r) g = texture2D(rzH, q * 1.3).r / max(textureLod(rzH, q, 9.0).r, .02);' : ''}
+          rzDet = mix(1.0, g, ${F(o.force)} * loin); diffuseColor.rgb *= rzDet;` : ''}
+          diffuseColor.rgb *= 1.0 + (rzn(vRz * .4) * .6 + rzn(vRz * 1.6) * .4 - .5) * ${F(o.ampl * 2)};
+          ${o.pied ? `diffuseColor.rgb *= mix(vec3(${F(1 - o.pied)}, ${F(1 - o.pied * 1.06)}, ${F(1 - o.pied * 1.15)}), vec3(1.0), smoothstep(-.05, .7, vRz.y + rzn(vRz * 2.5) * .2));` : ''}
+          ${ao ? `vec2 s = vec2((vRz.x - ${F(X0)}) / ${F(X1 - X0)}, 1.0 - (vRz.z - ${F(Z0)}) / ${F(Z1 - Z0)}); if (s.x > 0.0 && s.x < 1.0 && s.y > 0.0 && s.y < 1.0) diffuseColor.rgb *= texture2D(rzS, s).r;` : ''} }`)
+        .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+        ${d ? `{ vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float dt = dot(sx, r1);
+          vec3 gr = sign(dt) * (dFdx(rzDet) * r1 + dFdy(rzDet) * r2) * ${F(o.relief)}; normal = normalize(abs(dt) * normal - gr); }` : ''}
+        ${plein ? `normal = normalize(normal + (viewMatrix * vec4(rzNo.x, 0.0, rzNo.y, 0.0)).xyz * ${F(o.norSol ?? 1.1)});` : ''}`)
+        .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = clamp(roughnessFactor + (rzn(vRz * 2.1) - .5) * .25, .05, 1.0);'); };
+    mat.needsUpdate = true; };
+  const DEF = { ech: .8, force: .5, relief: .004, pied: 0, ampl: .15, loin: 40 };
+  if (!CUIRE) for (const [mat, o] of [[sol.material, {"sol": true, "ampl": 0.06}], [matBrique, {"ampl": 0.25}], [matPierre, {"ampl": 0.2}], [matTerre, {"ampl": 0.25}], [matEcorce, {"ampl": 0.2}]]) vivante(mat, { ...DEF, ...o });
+  if (CUIRE) window.cuire = () => { const S = {};
+    // panorama (valeurs / 4), pris au milieu du décor
+    const rt = new THREE.WebGLCubeRenderTarget(256, { type: THREE.HalfFloatType }), cc = new THREE.CubeCamera(.3, 400, rt); cc.position.set(...RZ.oeil); scene.add(cc); cc.update(renderer, scene);
+    const lire = (W, H, dessine) => { const r2 = new THREE.WebGLRenderTarget(W, H), px = new Uint8Array(W * H * 4); renderer.setRenderTarget(r2); dessine(); renderer.readRenderTargetPixels(r2, 0, 0, W, H, px); renderer.setRenderTarget(null);
+      const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'), d = x.createImageData(W, H); for (let y = 0; y < H; y++) d.data.set(px.subarray((H - 1 - y) * W * 4, (H - y) * W * 4), y * W * 4); x.putImageData(d, 0, 0); return c; };
+    const sc = new THREE.Scene(); sc.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ depthTest: false, uniforms: { c: { value: rt.texture } }, vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+      fragmentShader: 'uniform samplerCube c; varying vec2 v; void main(){ float a = (v.x - .5) * 6.2831853, b = (v.y - .5) * 3.14159265; vec3 k = min(textureCube(c, vec3(cos(b) * cos(a), sin(b), cos(b) * sin(a))).rgb / 4.0, 1.0); gl_FragColor = vec4(mix(k * 12.92, 1.055 * pow(k, vec3(1.0 / 2.4)) - .055, step(.0031308, k)), 1.0); }' })));
+    S.env = lire(512, 256, () => renderer.render(sc, new THREE.Camera())).toDataURL('image/jpeg', .93);
+    if (RZ.zone) { // le décor vu de dessous, sur 90 cm de haut : tout ce qui touche le sol, puis flouté
+      const W = 1024, H = Math.round(W * (Z1 - Z0) / (X1 - X0)), cam = new THREE.OrthographicCamera(X0, X1, Z1, Z0, .08, .95); cam.up.set(0, 0, 1); cam.lookAt(0, 1, 0);
+      const caches = []; scene.traverse(o => { if (o.visible && (o === sol || o.isPoints || o.isSprite || o.isLine || (o.material && (o.material.transparent || o.material.isShaderMaterial)))) { o.visible = false; caches.push(o); } });
+      const f = scene.fog, e = scene.environment, bg = scene.background; scene.fog = null; scene.background = new THREE.Color('#fff'); scene.overrideMaterial = new THREE.MeshBasicMaterial({ color: '#000', side: THREE.DoubleSide });
+      const brut = lire(W, H, () => { renderer.clear(); renderer.render(scene, cam); }); scene.overrideMaterial = null; scene.fog = f; scene.background = bg; caches.forEach(o => { o.visible = true; });
+      const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d'), m = W / (X1 - X0); x.fillStyle = '#fff'; x.fillRect(0, 0, W, H); x.globalCompositeOperation = 'multiply';
+      // vue de dessous : le haut de l'image est +z, on le remet en bas (première ligne = Z0)
+      const poser = (flou, a) => { x.save(); x.filter = `blur(${flou * m}px)`; x.globalAlpha = a; x.translate(0, H); x.scale(1, -1); x.drawImage(brut, 0, 0); x.restore(); }; poser(.16, .5); poser(.6, .45); poser(1.6, .35);
+      S.sol = c.toDataURL('image/jpeg', .8); 
+      const px = (a, b) => x.getImageData(Math.round((a - X0) * m), Math.round((b - Z0) * m), 1, 1).data[0]; S.controle = STATIONS.map(p => px(p[0], p[1]) + '/' + px(p[0], -p[1])).join(' '); }
+    scene.remove(cc); return JSON.stringify(S); };
+  else if (IMG.env) { const t = new THREE.Texture(IMG.env); t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromEquirectangular(t).texture; scene.environmentIntensity = 4 * RZ.renvoi; t.dispose(); pm.dispose(); }
+}
+await etape(50);
+// ---------- La gravure : les prénoms sur la planche de botanique, sous une orchidée
+async function graver() {
+  await policesPretes;
+  await Promise.all([`200px ${P.F.script}`, `80px ${P.F.titre}`, `30px ${P.F.texte}`].map(f => document.fonts.load(f, P.a + P.b + 'MARIAGE&·0123456789').catch(() => null)));
+  await document.fonts.ready;
+  const cv = texteGrande.image, x = cv.getContext('2d'), W = cv.width, H = cv.height, C = P.C;
+  // vieux papier de botaniste, filets, fougères dessinées dans les angles
+  x.fillStyle = '#f4ecd8'; x.fillRect(0, 0, W, H); for (let i = 0; i < 46; i++) { const X = entre(0, W), Y = entre(0, H), r = entre(80, 300), q = x.createRadialGradient(X, Y, 0, X, Y, r); q.addColorStop(0, `rgba(${alea() < .6 ? '176,136,78' : '255,252,240'},.09)`); q.addColorStop(1, 'rgba(176,136,78,0)'); x.fillStyle = q; x.fillRect(X - r, Y - r, 2 * r, 2 * r); }
+  x.strokeStyle = '#a8762a'; x.lineWidth = 6; x.strokeRect(38, 38, W - 76, H - 76); x.lineWidth = 2; x.strokeRect(54, 54, W - 108, H - 108);
+  const fronde = (X, Y, a, L, c) => { x.save(); x.translate(X, Y); x.rotate(a); x.strokeStyle = x.fillStyle = c; x.lineCap = 'round'; const P3 = u => [L * u, -L * .16 * u * u]; x.lineWidth = 4; x.beginPath(); for (let i = 0; i <= 20; i++) x.lineTo(...P3(i / 20)); x.stroke(); for (let i = 2; i < 24; i++) for (const s of [-1, 1]) { const u = i / 24, [px, py] = P3(u), l = L * .27 * Math.pow(Math.sin(Math.PI * (.12 + .86 * (1 - u))), .8); x.save(); x.translate(px, py); x.rotate(-.3 * u + s * (1.05 - u * .3)); x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(l * .5, -l * .13, l, 0); x.quadraticCurveTo(l * .5, l * .13, 0, 0); x.fill(); x.restore(); } x.restore(); };
+  for (const [X, Y, r] of [[66, 66, 0], [W - 66, 66, Math.PI / 2], [W - 66, H - 66, Math.PI], [66, H - 66, -Math.PI / 2]]) { fronde(X, Y, r + .28, 250, '#5f8a62'); fronde(X, Y, r + 1.42, 235, '#3f6d4a'); fronde(X, Y, r + .86, 180, '#2c5540'); }
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  const ajuste = (s, taille) => { let k = taille; do { x.font = `${k}px ${P.F.script}`; k -= 5; } while (x.measureText(s).width > W - 290 && k > 70); };
+  const caps = (s, y, t, esp, max = W - 240) => { let k = t; do { x.font = `600 ${k}px ${P.F.texte}`; x.letterSpacing = Math.round(k * esp) + 'px'; k -= 2; } while (x.measureText(s).width > max && k > 26); x.fillText(s, W / 2 + k * esp / 2, y); x.letterSpacing = '0px'; };
+  // une orchidée, au trait
+  { const X = W / 2, Y = 205, pet = (a, l, w) => { x.save(); x.translate(X, Y); x.rotate(a); x.beginPath(); x.moveTo(0, 0); x.bezierCurveTo(-w, -l * .45, -w * .8, -l, 0, -l); x.bezierCurveTo(w * .8, -l, w, -l * .45, 0, 0); x.fillStyle = '#fffaf0'; x.fill(); x.strokeStyle = C.encre; x.lineWidth = 4.5; x.stroke(); x.lineWidth = 1.8; x.beginPath(); x.moveTo(0, -8); x.lineTo(0, -l * .7); x.stroke(); x.restore(); }; for (const a of [0, 2.15, -2.15]) pet(a, 82, 34); for (const a of [1.2, -1.2]) pet(a, 88, 62); x.fillStyle = C.or1; x.beginPath(); x.ellipse(X, Y + 12, 15, 22, 0, 0, 7); x.fill(); x.stroke(); }
+  const graveB = (t, y) => { x.fillStyle = 'rgba(255,255,250,.9)'; x.fillText(t, W / 2 + 3, y + 5); x.fillStyle = C.encre; x.fillText(t, W / 2, y); x.strokeStyle = C.encre; x.lineWidth = 5; x.strokeText(t, W / 2, y); };
+  x.fillStyle = C.doux; caps('MARIAGE', 392, 46, .42); x.fillStyle = C.encre;
+  ajuste(P.a, 270); graveB(P.a, 575); if (P.b) { x.fillStyle = C.or1; x.font = `120px ${P.F.titre}`; x.fillText('&', W / 2, 745); x.fillStyle = C.encre; ajuste(P.b, 270); graveB(P.b, 905); }
+  x.fillStyle = C.encre; x.font = `600 92px ${P.F.titre}`; x.letterSpacing = '4px'; x.fillText(P.date, W / 2, 1090); x.letterSpacing = '0px'; x.fillStyle = C.doux; caps(P.lieu.toUpperCase(), 1195, 52, .14); caps((P.ville || '').toUpperCase(), 1274, 44, .28, 700);
+  texteGrande.needsUpdate = true;
+  if (CAPTURE) graverPlaques(); else (window.requestIdleCallback || (f => setTimeout(f, 2500)))(graverPlaques, { timeout: 9000 });
+}
+
+// ---------- Ce qui est écrit sur les objets du déroulé (1200 px de large)
+const papierFond = (x, W, H, c = '#fbf5ea', t = '150,110,60') => { x.setTransform(1, 0, 0, 1, 0, 0); x.shadowBlur = 0; x.letterSpacing = '0px'; x.setLineDash([]); x.fillStyle = c; x.fillRect(0, 0, W, H); for (let i = 0; i < 26; i++) { const X = Math.random() * W, Y = Math.random() * H, g = x.createRadialGradient(X, Y, 0, X, Y, 260); g.addColorStop(0, `rgba(${t},.06)`); g.addColorStop(1, `rgba(${t},0)`); x.fillStyle = g; x.fillRect(X - 260, Y - 260, 520, 520); } x.textAlign = 'center'; x.textBaseline = 'middle'; };
+const vagueP = (x, y, n = 3) => { x.lineWidth = 5; x.beginPath(); for (let k = -n; k <= n; k++) { const cx = 600 + k * 46; x.moveTo(cx - 23, y); x.quadraticCurveTo(cx - 11.5, y - 17, cx, y); x.quadraticCurveTo(cx + 11.5, y + 17, cx + 23, y); } x.stroke(); };
+const titreP = (x, t, y, max = 940, taille = 180) => { let s = taille; do { x.font = `${s}px ${P.F.script}`; s -= 6; } while (x.measureText(t).width > max && s > 50); x.fillText(t, 600, y); };
+const capsP = (x, t, y, taille = 40, esp = 12, max = 1040) => { do { x.font = `600 ${taille}px ${P.F.texte}`; x.letterSpacing = esp + 'px'; taille -= 2; } while (x.measureText(t.toUpperCase()).width > max && taille > 20); x.fillText(t.toUpperCase(), 600 + esp / 2, y); x.letterSpacing = '0px'; };
+const ligneP = (x, t, y, taille, police, max = 1040) => { do { x.font = `600 ${taille}px ${police}`; taille -= 2; } while (x.measureText(t).width > max && taille > 28); x.fillText(t, 600, y); };
+const lignesP = (x, t, max) => { const r = []; let l = ''; for (const w of t.split(' ')) { const e = l ? l + ' ' + w : w; if (x.measureText(e).width > max && l) { r.push(l); l = w; } else l = e; } r.push(l); return r; };
+// un paragraphe qui remplit sa place : la plus grande taille qui tient en hauteur
+const paveP = (x, t, y, haut, max, taille) => { let L; do { x.font = `500 ${taille}px ${P.F.texte}`; L = lignesP(x, t, max); taille -= 2; } while (L.length * (taille + 2) * 1.4 > haut && taille > 28); const p = (taille + 2) * 1.4; L.forEach((l, i) => x.fillText(l, 600, y + (haut - L.length * p) / 2 + (i + .5) * p)); };
+const resteP = () => { const ms = Math.max(0, new Date(P.iso) - Date.now()); return [Math.floor(ms / 864e5), Math.floor(ms / 36e5) % 24, Math.floor(ms / 6e4) % 60]; };
+const ecrireSur = (mat, f) => { const c = mat.map.image; f(c.getContext('2d'), c.width, c.height); mat.map.needsUpdate = true; if (mat.emissiveMap && mat.emissiveMap !== mat.map) mat.emissiveMap.needsUpdate = true; };
+const compteP = (x, y, taille, pas3, mots) => resteP().forEach((v, i) => { const cx = 600 + (i - 1) * pas3; x.font = `600 ${taille}px ${P.F.titre}`; x.fillText(String(v), cx, y); x.font = `600 ${mots}px ${P.F.texte}`; x.letterSpacing = '4px'; x.fillText(['JOURS', 'HEURES', 'MINUTES'][i], cx + 2, y + taille * .5 + mots * .9); x.letterSpacing = '0px'; });
+const ENCRE = '#1d3a2f', OR = '#8d5f1c', BORD = '#5c1424';
+const titreV = (x, t, y, max = 940, taille = 180) => { titreP(x, t, y, max, taille); x.strokeStyle = x.fillStyle; x.lineJoin = 'round'; x.lineWidth = parseFloat(x.font.match(/([\d.]+)px/)[1]) * .034; x.strokeText(t, 600, y); };
+const separe = (x, y, c = OR) => { x.strokeStyle = x.fillStyle = c; x.lineWidth = 4; for (const s of [-1, 1]) { x.beginPath(); x.moveTo(600 + s * 40, y); x.lineTo(600 + s * 190, y); x.stroke(); x.save(); x.translate(600, y); x.rotate(s * .9 - (s > 0 ? 0 : 0)); x.beginPath(); x.moveTo(0, 0); x.quadraticCurveTo(10, -16, 0, -32); x.quadraticCurveTo(-10, -16, 0, 0); x.fill(); x.restore(); } x.beginPath(); x.arc(600, y + 3, 5, 0, 7); x.fill(); };
+function dessinerCompte() { ecrireSur(PLAQUES[4].mat, (x, W, H) => { papierFond(x, W, H, '#f3e6c8'); x.strokeStyle = OR; x.lineWidth = 7; x.beginPath(); x.arc(600, 600, 575, 0, 7); x.stroke(); x.lineWidth = 3; x.beginPath(); x.arc(600, 600, 556, 0, 7); x.stroke(); x.fillStyle = BORD; titreV(x, 'Il reste', 265, 620, 190); x.fillStyle = ENCRE; resteP().forEach((v, i) => { const cx = 600 + (i - 1) * 345; x.font = `700 178px ${P.F.titre}`; x.fillText(String(v), cx, 520); x.font = `700 58px ${P.F.texte}`; x.letterSpacing = '3px'; x.fillText(['JOURS', 'HEURES', 'MIN'][i], cx + 2, 672); x.letterSpacing = '0px'; }); separe(x, 800); x.fillStyle = BORD; ligneP(x, 'avant le', 885, 76, P.F.titre, 600); ligneP(x, P.date, 985, 88, P.F.titre, 640); }); }
+function graverPlaques() {
+  // dos de livres : cuir teinté, filets et titres dorés
+  for (const [m, i, c] of PLAQUES[0].mats) ecrireSur(m, (x, W, H) => { papierFond(x, W, H, c, '0,0,0'); const or = '#fbe6b4'; x.strokeStyle = 'rgba(240,205,130,.75)'; x.lineWidth = 3; for (const y of [H * .06, H * .94]) { x.beginPath(); x.moveTo(20, y); x.lineTo(W - 20, y); x.stroke(); } x.fillStyle = or; if (i < 0) { titreV(x, 'Le programme', H * .40, 1080, 156); capsP(x, P.jour, H * .79, 54, 7, 1040); return; } const [h, t] = P.prog[i]; ligneP(x, h, H * .31, 82, P.F.titre, 900); ligneP(x, t, H * .69, 76, P.F.texte, 1120); });
+  ecrireSur(PLAQUES[1].mat, (x, W, H) => { papierFond(x, W, H, '#f8efda'); x.strokeStyle = OR; x.lineWidth = 8; x.strokeRect(34, 34, W - 68, H - 68); x.lineWidth = 3; x.strokeRect(54, 54, W - 108, H - 108); // la serre, gravée
+    x.strokeStyle = ENCRE; x.lineCap = 'round'; const X0 = 600, B = 520; x.lineWidth = 7; for (const r of [270, 180, 90]) { x.beginPath(); x.moveTo(X0 - r, B); x.lineTo(X0 - r, B - 110); x.bezierCurveTo(X0 - r, B - 110 - 250 * (.4 + r / 450), X0 + r, B - 110 - 250 * (.4 + r / 450), X0 + r, B - 110); x.lineTo(X0 + r, B); x.stroke(); } x.lineWidth = 5; for (const y of [B, B - 110]) { x.beginPath(); x.moveTo(X0 - 300, y); x.lineTo(X0 + 300, y); x.stroke(); } x.beginPath(); x.moveTo(X0, B); x.lineTo(X0, B - 292); x.stroke(); x.lineWidth = 4; for (const s of [-1, 1]) for (let k = 0; k < 6; k++) { const a = -1.57 + s * (.25 + k * .28); x.beginPath(); x.moveTo(X0 + s * 385, B); x.quadraticCurveTo(X0 + s * 385 + Math.cos(a) * 60, B - 100, X0 + s * 385 + Math.cos(a) * 95, B - 100 + k * 18 + 20); x.stroke(); }
+    x.fillStyle = BORD; titreV(x, 'Le lieu', 690, 900, 200); x.fillStyle = ENCRE; ligneP(x, P.lieu, 880, 132, P.F.titre, 1040); if (P.ville) capsP(x, P.ville, 1005, 66, 10, 980); separe(x, 1100); x.fillStyle = ENCRE; ligneP(x, P.jour, 1220, 100, P.F.titre, 1040); ligneP(x, P.heure, 1370, 116, P.F.titre); });
+  ecrireSur(PLAQUES[2].mat, (x, W, H) => { papierFond(x, W, H, '#f4e8d2'); x.strokeStyle = OR; x.lineWidth = 5; x.strokeRect(40, 40, W - 80, H - 80); x.save(); x.translate(100, 0); x.fillStyle = BORD; titreV(x, 'La tenue', 200, 1000, 210); x.fillStyle = ENCRE; capsP(x, P.tenue[0], 365, 64, 8, 1180); separe(x, 465); x.fillStyle = ENCRE; paveP(x, P.tenue[1], 515, 470, 1180, 86); x.restore(); });
+  for (const [m, nom] of PLAQUES.etiq || []) ecrireSur(m, (x, W, H) => { papierFond(x, W, H, '#f4e8d2'); x.fillStyle = ENCRE; x.font = `700 84px ${P.F.texte}`; x.letterSpacing = '7px'; x.fillText(nom.toUpperCase(), W / 2 + 4, H / 2 + 5); x.letterSpacing = '0px'; });
+  dessinerCompte(); setInterval(dessinerCompte, 30000);
+  // la feuille : frappe à la machine, signature à l'encre
+  ecrireSur(PLAQUES[5].mat, (x, W, H) => { papierFond(x, W, H, '#fbf5e6'); x.fillStyle = BORD; titreV(x, 'Votre réponse', 220, 1000, 180); x.fillStyle = ENCRE; const m = "'Special Elite','Courier New',monospace"; ligneP(x, 'Merci de répondre', 440, 96, m, 1020); ligneP(x, P.repondre, 575, 96, m, 1130); separe(x, 700); x.fillStyle = BORD; titreV(x, `${P.a}${P.b ? ' & ' + P.b : ''}`, 865, 1020, 180); x.fillStyle = ENCRE; ligneP(x, P.merci, 1040, 76, m, 1130); });
+}
+
+// ---------- Trajet de la caméra (film) : l'allée de la serre, la planche de botanique, les prénoms
+const OUVRE = 6.6, FIN = 11.5, MONTEE = 0;
+const posFin = new THREE.Vector3(0, 2.6, 7.7), viseFin = new THREE.Vector3(0, 2.38, 0);
+const trajet = new THREE.CatmullRomCurve3([[0, 3.0, 43], [0, 2.4, 34], [.2, 2.2, 24], [.2, 2.2, 15], [0, 2.4, 8.2]].map(p => new THREE.Vector3(...p)));
+function poserCamera(t, ta) { const u = doux(Math.min(1, t / OUVRE)), pos = trajet.getPointAt(u), vise = new THREE.Vector3(0, 2.6, 0).lerp(viseFin, pas(.55, .95, u)); pos.lerp(posFin, pas(OUVRE, OUVRE + 2.5, t)); pos.y += Math.sin(ta * .6) * .03; camera.position.copy(pos); camera.lookAt(vise); }
+function animer(t, ta, jeu) {
+  U.uTemps.value = ta; vivre(ta);
+  { const u = luciole.userData, p = luciole.position; battre(luciole, ta);
+    if (u.px !== undefined) { const dx = p.x - u.px, dz = p.z - u.pz; if (dx * dx + dz * dz > 1e-6) { const c = Math.atan2(-dx, -dz); let d = c - (u.cap ?? c); d = Math.atan2(Math.sin(d), Math.cos(d)); u.cap = (u.cap ?? c) + d * .1; u.roulis = (u.roulis || 0) * .92 + d * .07; } } u.px = p.x; u.pz = p.z; luciole.rotation.set(.08, u.cap ?? 0, u.roulis || 0); }
+  // les grandes feuilles s'écartent l'une après l'autre, un pollen doré s'élève
+  const e = Math.max(0, t - OUVRE - .2), l = pas(OUVRE + 1, OUVRE + 3.2, t); poserFeuilles(e, ta);
+  poudre.visible = e > .2 && e < 7; if (poudre.visible) { const p = poudre.geometry.attributes.position; PO.forEach(([x, y, z, v, d, f], i) => { const k = Math.max(0, e - d); p.setXYZ(i, x * (1 + k * .12) + Math.sin(k * 1.5 + f) * .15, k > 0 ? y + k * v * .5 : -5, z + Math.cos(k + f) * .15); }); p.needsUpdate = true; poudre.material.opacity = .9 * pas(.2, 1, e) * (1 - pas(3.5, 7, e)); }
+  if (t >= OUVRE) { halo.material.opacity = Math.sin(Math.min(1, l) * Math.PI) * .22; lueur.intensity = l * .5; }
+}
+function image(t, ta) { luciole.visible = false; poserCamera(t, ta); animer(t, ta, false); bokeh.uniforms.focus.value = camera.position.distanceTo(viseFin); bokeh.uniforms.aperture.value = .0008; composer.render(); }
+
+// ---------- Pilotage : capture image par image (vidéo), ou le jeu
+await etape(52);
+await graver();
+await etape(58);
+await Promise.all(ARRIVEES);
+{ const b = document.querySelector('#chargement i'); if (b) { b.style.transition = 'width 5s cubic-bezier(.2,.6,.3,1)'; b.style.width = '94%'; } }
+if (renderer.compileAsync) { const rt0 = renderer.getRenderTarget(); renderer.setRenderTarget(composer.readBuffer); try { await renderer.compileAsync(scene, camera); } catch {} renderer.setRenderTarget(rt0); }
+if (CAPTURE) {
+  window.rendre = t => new Promise(r => { image(t, t); requestAnimationFrame(() => requestAnimationFrame(r)); });
+  window.pret = true;
+} else jouer();
+
+// ---------- Le jeu : on nage librement, le poisson doré mène aux 3 perles, puis le coquillage s'ouvre
+function jouer() {
+  const $ = id => document.getElementById(id), consigne = $('consigne'), rejouer = $('rejouer'), hud = $('hud'), fleche = $('fleche');
+  const borne = (v, a, b) => Math.max(a, Math.min(b, v)), ecartAngle = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
+  const cibles = [scene.getObjectByName('sable'), scene.getObjectByName('rocs'), scene.getObjectByName('coraux'), coquille];
+  // Les perles lumineuses
+  const perles = PERLES_POS.map(([x, z], i) => {
+    const m = cle();
+    const h = new THREE.Sprite(new THREE.SpriteMaterial({ map: tache, color: '#fffafa', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, opacity: .05 }));
+    h.scale.setScalar(1.5); m.add(h); Object.assign(m.userData, { i, y: HAUTEURS[i] }); m.position.set(x, m.userData.y, z); scene.add(m); return m; });
+  cibles.push(...perles);
+  // Le poisson doré qui montre le chemin
+  const guide = new THREE.InstancedMesh(geoPoisson(), matPoisson, 1); guide.setColorAt(0, new THREE.Color('#ffffff')); guide.frustumCulled = false; scene.add(guide);
+  const gPos = new THREE.Vector3(), gAvant = new THREE.Vector3(), fant = new THREE.Object3D();
+  const J = { pos: new THREE.Vector3(), yaw: 0, pitch: -.1, cible: null };
+  const orbite = { yaw: 0, pitch: 0, y: 0, p: 0 };
+  const touches = {};
+  let t0, avant, ouvertA, depart, prises, bouge, jeton = 0, appui = null, conseil = 0;
+  // Déroulé : i = -1 (coquillage), 0 à 5 (stations)
+  const D = { actif: false, i: -1, vu: false, arrive: false, de: null, t0: 0, dur: 2.4, arc: .6, roue: 0, astuce: false };
+  const suiteEl = $('suite'), suivEl = $('suiv'), precEl = $('prec'), actionsEl = $('actions'), pointsEl = $('points'), points = [...pointsEl.children];
+  // ---------- Selfie « j'y serai » : cadre aux prénoms ; la photo reste sur le téléphone
+  { const entree = Object.assign(document.createElement('input'), { type: 'file', accept: 'image/*' }); entree.style.display = 'none'; document.body.appendChild(entree);
+    const camera = Object.assign(document.createElement('input'), { type: 'file', accept: 'image/*' }); camera.setAttribute('capture', 'user'); camera.style.display = 'none'; document.body.appendChild(camera);   // l'appareil photo avant, directement
+    const fen = document.createElement('div'); fen.id = 'selfie'; document.body.appendChild(fen);
+    
+    let nom = '';
+    const prenomOk = () => { const c = document.getElementById('selfie-nom'); if (c) nom = c.value.trim(); if (nom) return true; if (c) { c.classList.add('manque'); c.focus(); } return false; };
+    const proposer = () => { fen.innerHTML = '<p style="font-size:15px;color:#e8f6fb">Votre photo souvenir, dans le cadre du mariage</p><input id="selfie-nom" type="text" placeholder="Votre prénom" maxlength="22" autocomplete="given-name" value="' + nom.replace(/"/g, '') + '"><div class="bt"><button class="plein" data-cam>📸 Prendre une photo</button><button class="plein" data-gal>Galerie</button><button data-f>Non merci</button></div><p>Votre photo et votre prénom sont envoyés aux mariés.</p>'; fen.classList.add('vue'); };
+    actionsEl.addEventListener('click', e => { if (!P.jeton && e.target.closest('[data-r="1"]')) setTimeout(proposer, 1600); });
+    // l'appareil photo, directement dans la page (vue en miroir, bouton pour déclencher) ; sinon le sélecteur du téléphone
+    const arreter = () => { if (fen.flux) { fen.flux.getTracks().forEach(t => t.stop()); fen.flux = null; } };
+    const ouvrirCamera = async () => {
+      try { fen.flux = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 1280 } }, audio: false }); }
+      catch { fen.flux = null; fen.innerHTML = '<p style="font-size:15px;color:#e8f6fb">L’appareil photo n’est pas autorisé pour cette page.</p><div class="bt"><button class="plein" data-cap>📸 Appareil photo du téléphone</button><button class="plein" data-gal>Galerie</button><button data-f>Annuler</button></div><p>Pour l’autoriser : touchez l’icône à gauche de l’adresse (cadenas ou réglages), puis « Autorisations » et « Appareil photo ».</p>'; return; }
+      fen.innerHTML = '<video autoplay playsinline muted style="max-width:100%;max-height:62vh;border-radius:6px;transform:scaleX(-1)"></video><div class="bt"><button class="plein" data-clic>📸 Déclencher</button><button data-gal>Galerie</button><button data-f>Annuler</button></div>';
+      fen.querySelector('video').srcObject = fen.flux; };
+    const charger = async src => {
+      const f = src.files[0]; if (!f) { return; }
+      const img = await createImageBitmap(f, { imageOrientation: 'from-image' }).catch(() => null); if (img) composer(img); };
+    // Envoi aux mariés : l'invité est reconnu par son lien personnel (?g=), comme sur sa page de réponse
+    // L'invité est reconnu par son lien personnel (?g=), comme sur sa page de réponse
+    const connexion = async () => {
+      const q = new URLSearchParams(location.search), E = q.get('e'), G = q.get('g');
+      const { db, auth, storage } = await import('../app/commun.js?v=5');
+      const fs = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js');
+      const fa = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js');
+      await new Promise(ok => { const f = fa.onAuthStateChanged(auth, () => { f(); ok(); }); });
+      let moi = auth.currentUser;
+      if (moi && !moi.isAnonymous) return { orga: true };
+      moi = moi || (await fa.signInAnonymously(auth)).user;
+      let m = await fs.getDoc(fs.doc(db, `events/${E}/membres/${moi.uid}`));
+      if (m.exists() && m.data().token !== G) { await fa.signOut(auth); moi = (await fa.signInAnonymously(auth)).user; m = await fs.getDoc(fs.doc(db, `events/${E}/membres/${moi.uid}`)); }
+      if (!m.exists()) await fs.setDoc(fs.doc(db, `events/${E}/membres/${moi.uid}`), { token: G });
+      return { db, storage, fs, moi, E, G };
+    };
+    // Réponse dans la scène : « présent » ou « pas présent » pour tous ses moments ; le détail reste sur sa page (« Préciser ma réponse »)
+    window.mvRepondre = async oui => {
+      dire('Un instant…');
+      try {
+        const c = await connexion();
+        if (c.orga) { dire('Aperçu des mariés : la réponse n’est pas enregistrée', 4500); if (oui) setTimeout(proposer, 1200); return; }
+        const iref = c.fs.doc(c.db, `events/${c.E}/invites/${c.G}`), inv = (await c.fs.getDoc(iref)).data() || {};
+        const cles = inv.ceremonies && inv.ceremonies.length ? inv.ceremonies : (((await c.fs.getDoc(c.fs.doc(c.db, 'events', c.E))).data() || {}).ceremonies || []).map(x => x.cle);
+        const reponses = { ...(inv.reponses || {}) }; cles.forEach(k => { reponses[k] = oui ? 'oui' : 'non'; });
+        await c.fs.updateDoc(iref, { reponses, reponduLe: c.fs.serverTimestamp() });
+        if (!nom && inv.nom) nom = inv.nom.split(' ')[0].slice(0, 22);
+        dire(oui ? 'Merci ! Votre présence est notée' : 'Merci, votre réponse est notée. Vous nous manquerez', 4500);
+        if (oui) setTimeout(proposer, 1400);
+      } catch (err) { console.warn('Réponse', err); dire('La réponse n’a pas abouti : touchez « Préciser ma réponse »', 6000); }
+    };
+    const envoyer = async blob => {
+      const q = new URLSearchParams(location.search), E = q.get('e'), G = q.get('g');
+      if (!E) return 'Démonstration : la photo serait envoyée aux mariés.';
+      if (!G) return 'Pour l’envoyer aux mariés, ouvrez l’invitation depuis votre lien personnel.';
+      try {
+        const c = await connexion();
+        if (c.orga) return 'Vous êtes connecté comme organisateur : la photo n’est pas envoyée.';
+        const { db, storage, fs, moi } = c, st = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js');
+        const chemin = `events/${E}/presences/${moi.uid}/${Date.now()}.jpg`, r = st.ref(storage, chemin);
+        await st.uploadBytes(r, blob, { contentType: 'image/jpeg' });
+        await fs.addDoc(fs.collection(db, `events/${E}/presences`), { token: G, auteur: nom.slice(0, 40), chemin, url: await st.getDownloadURL(r), creeLe: fs.serverTimestamp() });
+        // La photo vaut réponse « je serai là » pour les moments où l'invité n'a pas encore répondu (jamais par-dessus un « non »)
+        try {
+          const iref = fs.doc(db, `events/${E}/invites/${G}`), inv = (await fs.getDoc(iref)).data() || {};
+          const cles = inv.ceremonies && inv.ceremonies.length ? inv.ceremonies : (((await fs.getDoc(fs.doc(db, 'events', E))).data() || {}).ceremonies || []).map(c => c.cle);
+          const reponses = { ...(inv.reponses || {}) }; let neuf = false;
+          cles.forEach(k => { if (!reponses[k]) { reponses[k] = 'oui'; neuf = true; } });
+          if (neuf) await fs.updateDoc(iref, { reponses, reponduLe: fs.serverTimestamp() });
+        } catch (err) { console.warn('Présence', err); }
+        return `Envoyée à ${P.a} & ${P.b} ✓ Votre présence est notée.`;
+      } catch (err) { console.warn('Photo « j’y serai »', err); return 'L’envoi n’a pas abouti : enregistrez la photo et réessayez plus tard.'; }
+    };
+    const composer = async img => {
+      const C = P.C, F = P.F, W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+      x.fillStyle = C.carte; x.fillRect(0, 0, W, H);
+      const fx = 64, fy = 64, fw = W - 128, fh = H - 470, k = Math.max(fw / img.width, fh / img.height);
+      x.save(); x.beginPath(); x.rect(fx, fy, fw, fh); x.clip(); x.drawImage(img, fx + (fw - img.width * k) / 2, fy + (fh - img.height * k) / 2, img.width * k, img.height * k); x.restore();
+      x.strokeStyle = C.or1; x.lineWidth = 3; x.strokeRect(fx - 16, fy - 16, fw + 32, fh + 32);
+      x.strokeStyle = C.encre; x.lineWidth = 1.2; x.strokeRect(fx - 26, fy - 26, fw + 52, fh + 52);
+      x.textAlign = 'center'; x.textBaseline = 'middle';
+      const pastille = (nom ? nom + ' y sera' : 'J’y serai').toUpperCase(); x.font = `600 32px ${F.texte}`; x.letterSpacing = '6px';
+      const pw = x.measureText(pastille).width + 84, py = fy + fh - 54;
+      x.fillStyle = C.or1; x.beginPath(); x.roundRect(W / 2 - pw / 2, py - 34, pw, 68, 34); x.fill();
+      x.fillStyle = '#fff'; x.fillText(pastille, W / 2 + 3, py + 2, pw);
+      const y0 = fy + fh + 26;
+      x.fillStyle = C.doux; x.font = `500 28px ${F.texte}`; x.letterSpacing = '14px'; x.fillText('MARIAGE DE', W / 2 + 7, y0 + 50, W - 140);
+      x.letterSpacing = '0px'; x.fillStyle = C.encre; x.font = `104px ${F.script}`; x.fillText(`${P.a} & ${P.b}`, W / 2, y0 + 145, W - 140);
+      x.fillStyle = C.or3; x.font = `600 44px ${F.titre}`; x.letterSpacing = '8px'; x.fillText(P.date, W / 2 + 4, y0 + 245, W - 140);
+      x.fillStyle = C.doux; x.font = `500 26px ${F.texte}`; x.letterSpacing = '8px'; x.fillText([P.lieu, P.ville].filter(Boolean).join(' · ').toUpperCase(), W / 2 + 4, y0 + 305, W - 140); x.letterSpacing = '0px';
+      const blob = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .9)), url = URL.createObjectURL(blob);
+      const fichier = new File([blob], 'selfie-mariage.jpg', { type: 'image/jpeg' }), partage = navigator.canShare && navigator.canShare({ files: [fichier] });
+      fen.innerHTML = `<img src="${url}" alt="Votre selfie"><div class="bt">${partage ? '<button class="plein" data-p>Partager</button>' : ''}<a ${partage ? '' : 'class="plein"'} href="${url}" download="selfie-mariage.jpg">Enregistrer</a><button data-r2>Autre photo</button><button data-f>Fermer</button></div><p id="selfie-envoi">Envoi aux mariés…</p>`;
+      fen.fichier = fichier; fen.url = url; fen.classList.add('vue');
+      envoyer(blob).then(m => { const e = document.getElementById('selfie-envoi'); if (e) e.textContent = m; });
+      fen.onclick = clic;
+    };
+    entree.onchange = () => charger(entree); camera.onchange = () => charger(camera);
+    const clic = async e => {
+                if (e.target.closest('[data-cam],[data-gal]') && !prenomOk()) return;   // le prénom d'abord : il s'écrit sur le cadre
+        if (e.target.closest('[data-cam]')) {   // dans un cadre (aperçu, appli) ou sans caméra web : l'appareil photo du téléphone, tout de suite (sinon iPhone ignore le clic)
+          if (window.self !== window.top || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { camera.value = ''; camera.click();
+            // cadre qui refuse aussi l'appareil du téléphone (aperçu de l'appli Claude) : ne jamais laisser un bouton muet
+            setTimeout(() => { if (!document.hidden && document.hasFocus() && fen.querySelector('[data-cam]') && !camera.files.length) { fen.innerHTML = '<p style="font-size:15px;color:#e8f6fb">L’appareil photo est bloqué dans cet aperçu.</p><p>Il s’ouvre sur la vraie page, dans le navigateur du téléphone.</p><div class="bt"><button class="plein" data-gal>Galerie</button><button data-f>Fermer</button></div>'; } }, 2500); return; }
+          ouvrirCamera(); return; }
+        if (e.target.closest('[data-cap]')) { camera.value = ''; camera.click(); return; }
+        if (e.target.closest('[data-clic]') && fen.flux) { const v = fen.querySelector('video'), cv = document.createElement('canvas'); cv.width = v.videoWidth; cv.height = v.videoHeight;
+          const cx = cv.getContext('2d'); cx.translate(cv.width, 0); cx.scale(-1, 1); cx.drawImage(v, 0, 0); arreter(); composer(await createImageBitmap(cv)); return; }
+        if (e.target.closest('[data-gal]')) { arreter(); entree.value = ''; entree.click(); return; }
+        if (e.target.closest('[data-p]') && fen.fichier) { try { await navigator.share({ files: [fen.fichier], text: `Je serai au mariage de ${P.a} & ${P.b} !` }); } catch {} }
+        else if (e.target.closest('[data-r2]')) { proposer(); }
+        else if (e.target.closest('[data-f]')) { arreter(); fen.classList.remove('vue'); if (fen.url) URL.revokeObjectURL(fen.url); }
+    };
+    fen.onclick = clic;
+  }
+  const debutISO = new Date(P.iso), finISO = new Date(debutISO.getTime() + 8 * 36e5), compact = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+  const ACTIONS = {
+    1: `<a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(P.lieu + ' ' + P.ville)}" target="_blank" rel="noopener">Voir le plan</a>`,
+    4: `<a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent('Mariage ' + P.a + ' & ' + P.b)}&dates=${compact(debutISO)}/${compact(finISO)}&location=${encodeURIComponent(P.lieu + ', ' + P.ville)}" target="_blank" rel="noopener">Ajouter à mon agenda</a>`,
+    5: P.jeton ? `<button class="plein" data-r="1">Je serai présent·e</button><button data-r="0">Je ne pourrai pas venir</button><a class="mv-preciser" href="${P.repLien}">Préciser ma réponse</a>` : P.repLien ? `<a class="plein" href="${P.repLien}">Répondre à l’invitation</a>` : `<button class="plein" data-r="1">Je serai présent·e</button><button data-r="0">Je ne pourrai pas venir</button>` };
+  const distFit = (w, h) => { const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)); return Math.max(h / (2 * t * .62), w / (2 * t * camera.aspect * .86)); };
+  const vueStation = k => {
+    if (k < 0) return { pos: posFin.clone(), vise: viseFin.clone() };
+    if (VUES[k]) { const v = VUES[k], a = THREE.MathUtils.degToRad(v.haut), n = new THREE.Vector3(0, Math.sin(a), Math.cos(a)), h = new THREE.Vector3(0, Math.cos(a), -Math.sin(a)), D2 = distFit(v.w, v.h), bas = -D2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * .16;
+      const vise = v.c.clone().addScaledVector(h, bas); return { pos: vise.clone().addScaledVector(n, D2), vise }; }
+    const c = CENTRES[k], d = distFit(2.3, 2.3), a = 0;
+    const vise = c.clone(); vise.y -= k === 3 ? .15 : .32;
+    return { pos: c.clone().add(new THREE.Vector3(0, Math.sin(a) * d, Math.cos(a) * d)), vise };
+  };
+  const majSuite = () => {
+    suiteEl.style.display = pointsEl.style.display = 'flex';
+    precEl.style.display = D.i >= 0 ? '' : 'none';
+    suivEl.textContent = D.i < 0 ? 'Découvrir l’invitation' : D.i < 5 ? 'Suivant' : 'Revoir la planche';
+    points.forEach((p, j) => p.classList.toggle('ici', j - 1 === D.i));
+  };
+  function aller(k) {
+    if (!ouvertA || (performance.now() - ouvertA) < 3000 || k < -1 || k > 5) return;
+    const loin = D.i === -1 || k === -1;
+    D.de = { pos: camera.position.clone(), quat: camera.quaternion.clone() }; D.arc = loin ? 1.6 : 1.5; D.dur = loin ? 4.4 : 3;
+    D.i = k; D.t0 = performance.now(); D.actif = true; D.arrive = false;
+    actionsEl.classList.remove('vue'); dire(''); rejouer.style.display = 'none'; majSuite();
+  }
+  function arriver() {
+    D.arrive = true;
+    if (D.i === -1) { D.actif = false; orbite.yaw = orbite.pitch = orbite.y = orbite.p = 0; depart = { pos: camera.position.clone(), quat: camera.quaternion.clone() }; ouvertA = performance.now() - 6000; rejouer.style.display = 'block'; return; }
+    actionsEl.innerHTML = ACTIONS[D.i] || ''; actionsEl.classList.toggle('vue', !!ACTIONS[D.i]);
+    actionsEl.querySelectorAll('[data-r]').forEach(b => b.onclick = () => P.jeton && window.mvRepondre ? window.mvRepondre(b.dataset.r === '1') : dire('Démonstration : la réponse arrive directement dans l’espace des mariés', 4500));
+    if (D.i === 3 && !surprise.eclate) setTimeout(() => { if (D.i === 3 && D.arrive && !surprise.eclate) { surprise.eclate = performance.now(); dire(''); } }, 600);
+    if (D.i === 0 && !D.astuce) { D.astuce = true; dire('Touchez « Suivant »', 3500); }
+  }
+  const suivant = () => { if (!ouvertA) return; aller(D.i < 5 ? D.i + 1 : -1); };
+  const precedent = () => { if (D.actif && D.i >= 0) aller(D.i - 1); };
+  const clic = (el, f) => { el.addEventListener('click', e => { e.stopPropagation(); f(); }); };
+  clic(suivEl, suivant); clic(precEl, precedent); points.forEach((p, j) => clic(p, () => aller(j - 1)));
+  addEventListener('wheel', e => { const n = performance.now(); if (!ouvertA || n - D.roue < 900 || Math.abs(e.deltaY) < 25) return; D.roue = n; if (e.deltaY > 0) suivant(); else precedent(); }, { passive: true });
+  addEventListener('keydown', e => { if (!ouvertA) return; if (['ArrowDown', 'PageDown', ' '].includes(e.key)) suivant(); if (['ArrowUp', 'PageUp'].includes(e.key)) precedent(); });
+  camera.rotation.order = 'YXZ';
+  const dire = (txt, ms) => { const n = ++jeton; consigne.textContent = txt; consigne.classList.toggle('vue', !!txt); if (ms) setTimeout(() => { if (n === jeton) consigne.classList.remove('vue'); }, ms); };
+  const majHud = () => hud.querySelectorAll('i').forEach((e, i) => e.classList.toggle('pris', i < prises));
+  function recommencer() {
+    t0 = avant = performance.now(); ouvertA = null; depart = null; prises = 0; bouge = false;
+    J.pos.set(DEPART[0], hauteur(DEPART[0], DEPART[1]) + 2.2, DEPART[1]); J.yaw = 0; J.pitch = -.1; J.cible = null;
+    gPos.set(DEPART[0] - 1.2, J.pos.y + .2, DEPART[1] - 4); orbite.yaw = orbite.pitch = orbite.y = orbite.p = 0;
+    perles.forEach(p => { p.userData.prise = null; p.visible = true; p.scale.setScalar(1); allumer(p, 0); p.position.set(PERLES_POS[p.userData.i][0], p.userData.y, PERLES_POS[p.userData.i][1]); });
+    majHud(); hud.classList.remove('vue'); rejouer.style.display = 'none'; $('passer').style.display = 'none'; J.ouvrirEnArrivant = false; conseil = 0; dire('');
+    Object.assign(D, { actif: false, i: -1, vu: false, arrive: false, astuce: false }); suiteEl.style.display = pointsEl.style.display = 'none'; actionsEl.classList.remove('vue'); surprise.remettre(); lampe.intensity = 0; halo.material.opacity = 0; lueur.intensity = 0;
+  }
+  const objectif = () => { let m = null, dm = 1e9; for (const p of perles) if (!p.userData.prise) { const d = Math.hypot(p.position.x - J.pos.x, p.position.z - J.pos.z); if (d < dm) { dm = d; m = p; } } return m ? m.position : new THREE.Vector3(0, 1.2, 7.4); };
+  const allerVers = (p, marge) => { if (J.cible && J.but && Math.hypot(J.but.x - p.x, J.but.z - p.z) < .5) return; J.but = { x: p.x, z: p.z }; J.etapes = cheminRiviere(J.pos, p, marge); J.cible = J.etapes.shift(); };   // par le pont si la cible est de l'autre côté de la rivière
+  function prendre(p) {
+    if (p.userData.prise) return; p.userData.prise = performance.now(); prises++; majHud();
+    dire(prises < 3 ? `Orchidée ${prises} sur 3 ✓` : 'Touchez la flèche', prises < 3 ? 3200 : 0);
+  }
+  function ouvrir() { $('passer').style.display = 'none'; $('direct').style.display = 'none'; try { localStorage.setItem(CLE_VU, '1'); } catch (e) {} J.ouvrirEnArrivant = false; ouvertA = performance.now(); depart = { pos: camera.position.clone(), quat: camera.quaternion.clone() }; dire(''); fleche.style.display = 'none'; hud.classList.remove('vue'); }
+  function toucher(x, y) {
+    const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1), camera);
+    if (ouvertA) { if (D.actif && D.i === 3 && D.arrive && !surprise.eclate) { surprise.eclate = performance.now(); dire(MV_E ? '' : 'Exemple de surprise : vos photos d’enfance', 6000); } return; }
+    // Une perle touchée à moins de 70 px à l'écran compte, même si le doigt n'est pas pile dessus
+    for (const p of perles) { if (p.userData.prise) continue; const v = p.position.clone().project(camera);
+      if (v.z < 1 && Math.hypot((v.x + 1) / 2 * innerWidth - x, (1 - v.y) / 2 * innerHeight - y) < 70) { if (Math.hypot(p.position.x - J.pos.x, p.position.z - J.pos.z) < 6) prendre(p); else allerVers(p.position, 2.3); return; } }
+    { const v = new THREE.Vector3(0, .8, 0).project(camera);
+      if (v.z < 1 && Math.hypot((v.x + 1) / 2 * innerWidth - x, (1 - v.y) / 2 * innerHeight - y) < innerWidth * .28) {
+        if (prises < 3) { const n = 3 - prises; dire(`Encore ${n} · Touchez la flèche`, 3000); }
+        else if (Math.hypot(J.pos.x, J.pos.z) < 9) ouvrir(); else allerVers(coquille.position, 5.5);
+        return; } }
+    const h = ray.intersectObjects(cibles, true)[0]; if (!h) return;
+    let o = h.object; while (o && !perles.includes(o) && o !== coquille) o = o.parent;
+    const dist = Math.hypot(J.pos.x, J.pos.z);
+    if (o && perles.includes(o)) { if (o.position.distanceTo(J.pos) < 8) prendre(o); else allerVers(o.position, 2.3); return; }
+    if (o === coquille) {
+      if (prises < 3) { const n = 3 - prises; dire(`Encore ${n} · Touchez la flèche`, 3000); }
+      else if (dist < 9) ouvrir(); else allerVers(coquille.position, 5);
+      return;
+    }
+    allerVers(h.point, 0);
+  }
+  const ecran = renderer.domElement, enIntro = () => (performance.now() - t0) / 1000 < 3.2;
+  const debut = (x, y) => { appui = { x, y, x0: x, y0: y, t: performance.now(), glisse: false }; };
+  const glisse = (x, y, k) => {
+    if (!appui || enIntro()) return;
+    const dx = x - appui.x, dy = y - appui.y; appui.x = x; appui.y = y;
+    if (Math.hypot(x - appui.x0, y - appui.y0) > 9) appui.glisse = true;
+    if (!appui.glisse) return;
+    // On attrape le décor : le doigt vers la droite tourne la vue vers la gauche
+    if (ouvertA && D.actif) return;
+    if (ouvertA) { orbite.yaw = borne(orbite.yaw - dx * .003 * k, -.38, .38); orbite.pitch = borne(orbite.pitch + dy * .002 * k, -.12, .2); }
+    else { J.yaw += dx * .0045 * k; J.pitch = borne(J.pitch + dy * .003 * k, -.9, .55); bouge = true; }
+  };
+  const fin = (x, y) => {
+    if (appui && appui.glisse && ouvertA) { const dx = x - appui.x0, dy = y - appui.y0; if (Math.abs(dy) > 45 && Math.abs(dy) > Math.abs(dx) * 1.2) { if (dy < 0) suivant(); else precedent(); } }
+    else if (appui && !appui.glisse && !enIntro() && performance.now() - appui.t < 600) toucher(x, y);
+    appui = null; };
+  ecran.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') debut(e.clientX, e.clientY); });
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse') glisse(e.clientX, e.clientY, 1); });
+  addEventListener('pointerup', e => { if (e.pointerType === 'mouse' && appui) fin(e.clientX, e.clientY); });
+  ecran.addEventListener('touchstart', e => { e.preventDefault(); const t = e.changedTouches[0]; debut(t.clientX, t.clientY); }, { passive: false });
+  ecran.addEventListener('touchmove', e => { e.preventDefault(); const t = e.changedTouches[0]; glisse(t.clientX, t.clientY, 1.3); }, { passive: false });
+  ecran.addEventListener('touchend', e => { e.preventDefault(); const t = e.changedTouches[0]; fin(t.clientX, t.clientY); }, { passive: false });
+  ecran.addEventListener('touchcancel', () => { appui = null; });
+  // La flèche dorée est un bouton : on nage tout seul vers la prochaine perle (ou le coquillage)
+  const suivre = e => { e.preventDefault(); e.stopPropagation(); if (ouvertA || enIntro()) return; dire(''); const o = objectif();
+    if (prises === 3) { if (!J.cible && Math.hypot(J.pos.x, J.pos.z) < 9) ouvrir(); else allerVers(o, 0); } else allerVers(o, 2.3); };
+  fleche.addEventListener('click', suivre); fleche.addEventListener('touchend', suivre, { passive: false });
+  const passer = $('passer'), sauter = e => { e.preventDefault(); e.stopPropagation(); if (!ouvertA && !enIntro()) ouvrir(); };
+  passer.addEventListener('click', sauter); passer.addEventListener('touchend', sauter, { passive: false });
+  const CLE_VU = 'vivat-vu:' + location.pathname + location.search.replace(/[?&]capture\b/, ''), direct = $('direct'); let dejaVu = false; try { dejaVu = !!localStorage.getItem(CLE_VU); } catch (e) {}
+  direct.addEventListener('click', sauter); direct.addEventListener('touchend', sauter, { passive: false });
+  addEventListener('keydown', e => { touches[e.key.toLowerCase()] = true; }); addEventListener('keyup', e => { touches[e.key.toLowerCase()] = false; });
+  rejouer.onclick = e => { e.stopPropagation(); recommencer(); };
+
+  const qFin = new THREE.Quaternion(), mFin = new THREE.Matrix4(), Y = new THREE.Vector3(0, 1, 0), introPos = new THREE.Vector3(DEPART[0], 4.2, DEPART[1] + 7);
+  function boucle() {
+    const now = performance.now(), dt = Math.min(.05, (now - avant) / 1000), ta = (now - t0) / 1000; avant = now;
+    let t = OUVRE - .001;
+    if (!ouvertA) {
+      // Clavier (ordinateur)
+      if (touches['arrowleft'] || touches['q'] || touches['a']) J.yaw += 1.6 * dt;
+      if (touches['arrowright'] || touches['d']) J.yaw -= 1.6 * dt;
+      if (touches['arrowup'] || touches['z'] || touches['w']) { J.cible = null; J.pos.x -= Math.sin(J.yaw) * 3 * dt; J.pos.z -= Math.cos(J.yaw) * 3 * dt; bouge = true; }
+      if (touches['arrowdown'] || touches['s']) { J.cible = null; J.pos.x += Math.sin(J.yaw) * 2 * dt; J.pos.z += Math.cos(J.yaw) * 2 * dt; }
+      // Nage vers le point touché, la vue se tourne doucement dans le sens de la nage
+      if (J.cible) {
+        const dx = J.cible.x - J.pos.x, dz = J.cible.z - J.pos.z, l = Math.hypot(dx, dz), d = l - J.cible.marge;
+        if (d < .25 && J.etapes && J.etapes.length) { J.cible = J.etapes.shift(); } else if (d < .25) { J.cible = null;  }
+        else { const v = Math.min(3.6, d * 1.4 + .5) * dt; J.pos.x += dx / l * v; J.pos.z += dz / l * v; bouge = true;
+          if (!(appui && appui.glisse)) J.yaw += ecartAngle(Math.atan2(-dx, -dz), J.yaw) * Math.min(1, dt * 2.2); }
+      }
+      if (prises === 3 && !J.cible && Math.hypot(J.pos.x, J.pos.z) < 9 && !(appui && appui.glisse)) { J.yaw += ecartAngle(Math.atan2(J.pos.x, J.pos.z), J.yaw) * Math.min(1, dt * 2.5); J.pitch += (-.12 - J.pitch) * Math.min(1, dt * 2.5); }
+      // Rochers et coquillage : on les contourne ; bords du monde
+      let haut = hauteur(J.pos.x, J.pos.z) + 2.1;
+      // Les rochers : on nage par-dessus (jamais bloqué)
+      for (const [rx, rz, rr, top] of ROCS) { const d = Math.hypot(J.pos.x - rx, J.pos.z - rz); if (d < rr + 3) haut = Math.max(haut, top + 1.3 - Math.max(0, d - rr) * .25); }
+      { let pousse = false; for (const [ox, oz, orr] of OBSTACLES) { const dx = J.pos.x - ox, dz = J.pos.z - oz, d = Math.hypot(dx, dz), m = orr + 1.1; if (d < m) { pousse = true; J.pos.x = ox + dx / (d || 1) * m; J.pos.z = oz + dz / (d || 1) * m;
+          if (J.cible) { const tx = -dz / (d || 1), tz = dx / (d || 1), sg = Math.sign(tx * (J.cible.x - J.pos.x) + tz * (J.cible.z - J.pos.z)) || 1; J.pos.x += tx * sg * 2.6 * dt; J.pos.z += tz * sg * 2.6 * dt; } } }   // on contourne troncs, table, case
+        if (pousse && J.cible) { J.bloque = (J.bloque || 0) + dt; if (J.bloque > 2.5) { J.bloque = 0; J.cible = J.etapes && J.etapes.length ? J.etapes.shift() : null; } } else J.bloque = 0; }
+      { const d = Math.hypot(J.pos.x, J.pos.z); if (d < 3.2) { J.pos.x *= 3.2 / (d || 1); J.pos.z *= 3.2 / (d || 1); } }
+      murs(J.pos);
+      J.pos.y += (haut - J.pos.y) * Math.min(1, dt * (haut > J.pos.y ? 4 : 1.5));
+      // Arrivée en plongée, puis la main
+      if (ta < 3.2) { const u = doux(ta / 3.2); camera.position.lerpVectors(introPos, J.pos, u); camera.rotation.set(THREE.MathUtils.lerp(-.02, J.pitch, u), J.yaw, 0); }
+      else {
+        camera.position.copy(J.pos); camera.position.y += Math.sin(ta * .7) * .05; camera.rotation.set(J.pitch, J.yaw, 0);
+        hud.classList.add('vue'); $('passer').style.display = 'block'; if (dejaVu && !ouvertA) direct.style.display = 'block';
+        if (conseil === 0 && prises === 0) { conseil = 1; dire('Touchez la flèche pour avancer'); }
+        if (conseil >= 1 && !J.cible && !consigne.classList.contains('vue')) dire('Touchez la flèche pour avancer');
+      }
+      // Perles : on les ramasse en passant tout près
+      for (const p of perles) {
+        const u = p.userData;
+        if (!u.prise) { p.position.y = u.y + Math.sin(ta * 1.6 + u.i) * .02; p.rotation.y = Math.atan2(camera.position.x - p.position.x, camera.position.z - p.position.z) + Math.sin(ta * 1.3 + u.i) * .5; if (Math.hypot(p.position.x - J.pos.x, p.position.z - J.pos.z) < 3.4 && ta > 3.2) prendre(p); }
+        else { const k = (now - u.prise) / 1000; allumer(p, Math.min(1, k * 2)); p.position.y = u.y + Math.min(k, 1) * .9; p.rotation.y = ta * 5; p.scale.setScalar(Math.max(.001, 1 - Math.max(0, k - .9) * 2)); if (k > 1.5) p.visible = false; }
+      }
+      // Le coquillage s'éclaire quand les 3 perles sont trouvées
+      animer(t, ta, true);
+      if (prises === 3) { halo.material.opacity = .16 + Math.sin(ta * 2.4) * .07; lueur.intensity = .5 + Math.sin(ta * 2.4) * .2; }
+      // Flèche au bord de l'écran quand l'objectif est hors champ
+      const obj = prises === 3 ? new THREE.Vector3(0, 2.4, 0) : objectif(), v = obj.clone().project(camera);
+      if (ta <= 3.2) fleche.style.display = 'none';
+      else if (v.z > 1 || Math.abs(v.x) > .8 || Math.abs(v.y) > .8) {
+        let x = v.x, y = v.y; if (v.z > 1) { x = -x; y = -y; } const a = Math.atan2(y, x);
+        fleche.style.display = 'block';
+        fleche.style.transform = `translate(${innerWidth / 2 + Math.cos(a) * (innerWidth / 2 - 44)}px,${innerHeight / 2 - Math.sin(a) * (innerHeight / 2 - 90)}px) rotate(${-a}rad)`;
+      } else { fleche.style.display = 'block'; fleche.style.transform = `translate(${(v.x + 1) / 2 * innerWidth}px,${(1 - v.y) / 2 * innerHeight - 70}px) rotate(90deg)`; }
+      const fv = Math.max(2.5, Math.min(9, camera.position.distanceTo(gPos))); bokeh.uniforms.focus.value += (fv - bokeh.uniforms.focus.value) * .08;
+      bokeh.uniforms.aperture.value = .0008;
+    } else {
+      // Ouverture : la caméra vient se placer face au coquillage, puis on peut tourner autour
+      const e = (now - ouvertA) / 1000; t = OUVRE + e;
+      surprise.animer(ta, now);
+      eclairerObjet(D.actif ? D.i : -1, ta, D.actif && (D.arrive || now - D.t0 > D.dur * 620) ? D.i : -1);
+      if (D.actif) {
+        const k = Math.min(1, (now - D.t0) / 1000 / D.dur), u = doux(k), c = vueStation(D.i);
+        mFin.lookAt(c.pos, c.vise, Y); qFin.setFromRotationMatrix(mFin);
+        camera.position.lerpVectors(D.de.pos, c.pos, u); { const av = D.i < 0 ? c.pos : D.de.pos, ar = D.i < 0 ? D.de.pos : c.pos; if (av.z > 3 && ar.z < -4) { const pts = [av, new THREE.Vector3(-3.6, 2.7, 4.2), new THREE.Vector3(-5, 2.9, -.6), new THREE.Vector3(-3.4, 2.5, -6), ar].map(p => p.clone()); if (D.i < 0) pts.reverse(); camera.position.copy(new THREE.CatmullRomCurve3(pts, false, 'centripetal').getPointAt(u)); } else camera.position.y += Math.sin(Math.PI * u) * D.arc; camera.position.y += Math.sin(ta * .7) * .025 * u; }
+        mFin.lookAt(camera.position, c.vise, Y); qFin.setFromRotationMatrix(mFin); camera.quaternion.slerpQuaternions(D.de.quat, qFin, doux(Math.min(1, k * 1.7)));
+        if (D.i >= 0) lampe.position.copy(CENTRES[D.i]).add(new THREE.Vector3(-2.6, 3.2, 2)); lampe.intensity += ((D.i === 3 && !VUES[3] ? 2.4 : 0) - lampe.intensity) * .05;
+        animer(t, ta, true);
+        bokeh.uniforms.focus.value = camera.position.distanceTo(c.vise); bokeh.uniforms.aperture.value = .0014 * (1 - u); plusFin(u >= 1, now);
+        if (k >= 1 && !D.arrive) arriver();
+      } else {
+      if (!appui) { orbite.yaw *= .94; orbite.pitch *= .94; } // on lâche : la vue revient de face
+      orbite.y += (orbite.yaw - orbite.y) * .1; orbite.p += (orbite.pitch - orbite.p) * .1;
+      const off = posFin.clone().sub(viseFin).applyAxisAngle(Y, orbite.y); off.y *= 1 + orbite.p;
+      const posF = viseFin.clone().add(off); mFin.lookAt(posF, viseFin, Y); qFin.setFromRotationMatrix(mFin);
+      const u = doux(Math.min(1, e / 3));
+      camera.position.lerpVectors(depart.pos, posF, u); camera.quaternion.slerpQuaternions(depart.quat, qFin, u);
+      animer(t, ta, true);
+      bokeh.uniforms.focus.value = camera.position.distanceTo(viseFin); bokeh.uniforms.aperture.value = .0018 * (1 - u); plusFin(u >= 1, now);
+      if (e > 4.5 && e < 4.6) dire('');
+      if (e > 5) rejouer.style.display = 'block';
+      if (e > 5.4 && !D.vu) { D.vu = true; majSuite(); }
+      }
+    }
+    // Le poisson doré nage un peu devant nous, vers l'objectif ; il tourne autour quand on arrive
+    {
+      const obj = D.actif && D.i >= 0 ? CENTRES[D.i].clone().add(new THREE.Vector3(0, 1.9, -.9)) : ouvertA ? new THREE.Vector3(0, 3.4, -1.5) : objectif(), vers = obj.clone().sub(J.pos); vers.y = 0; const d = vers.length(); vers.normalize();
+      const but = d < 3.5 || ouvertA ? obj.clone().add(new THREE.Vector3(Math.cos(ta * 1.3) * (ouvertA ? 3 : 1.4), .4 + Math.sin(ta * 2) * .2, Math.sin(ta * 1.3) * 1.4))
+        : J.pos.clone().addScaledVector(vers, Math.min(4, d - 1.5)).add(new THREE.Vector3(Math.sin(ta * 1.7) * .4, -.15 + Math.sin(ta * 2.3) * .2, 0));
+      gAvant.copy(gPos); gPos.lerp(but, Math.min(1, dt * 1.4)); const vx = gPos.x - gAvant.x, vz = gPos.z - gAvant.z;
+      if (Math.hypot(vx, vz) > 1e-4) fant.rotation.set(0, Math.atan2(-vz, vx), 0);
+      fant.position.copy(gPos); luciole.position.copy(gPos); fant.scale.setScalar(1); fant.updateMatrix(); guide.setMatrixAt(0, fant.matrix); guide.instanceMatrix.needsUpdate = true;
+    }
+    composer.render(); if (!window.__vu) { window.__vu = true; finChargement(); } requestAnimationFrame(boucle);
+  }
+  recommencer(); boucle();
+}
+</script><script src="/_commun/compteur.js" defer></script>
+<!-- desc:debut -->
+<style>
+html,body{overflow-x:clip}
+.mv-desc-btn{position:fixed;z-index:60;bottom:calc(14px + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;
+ border:1px solid rgba(185,138,62,.7);background:rgba(255,252,246,.88);backdrop-filter:blur(4px);color:#7E5A1F;
+ font:italic 600 20px/1 Georgia,serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18);
+ opacity:0;animation:mvDescIn .6s 3s forwards}
+@keyframes mvDescIn{to{opacity:1}}
+.mv-desc{position:fixed;z-index:70;left:50%;bottom:calc(72px + env(safe-area-inset-bottom));transform:translateX(-50%);
+ width:min(560px,calc(100vw - 28px));max-height:70vh;overflow:auto;background:#FFFBF3;color:#2B2620;border:1px solid rgba(185,138,62,.5);
+ border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.28);padding:22px 22px 18px;font:15px/1.65 system-ui,sans-serif}
+.mv-desc[hidden]{display:none}
+.mv-desc h2{font:500 22px/1.25 Georgia,serif;margin:0 30px 10px 0}
+.mv-desc h3{font:600 12px/1 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8C6E36;margin:16px 0 6px}
+.mv-desc p{margin:0 0 10px}
+.mv-desc a{color:#7E5A1F}
+.mv-desc .mv-fermer{position:absolute;top:10px;right:12px;border:0;background:none;font-size:22px;cursor:pointer;color:#7E5A1F}
+</style>
+<button class="mv-desc-btn" type="button" aria-label="Description" aria-controls="mv-desc" aria-expanded="false" style="right:calc(14px + env(safe-area-inset-right))">i</button>
+<aside class="mv-desc" id="mv-desc" hidden aria-label="Description">
+  <button class="mv-fermer" type="button" aria-label="Fermer">×</button>
+  <h2>Verrière en 3D : faire-part de mariage sous une verrière en 3D</h2>
+  <p>Pour un mariage sous une verrière, dans une orangerie ou un jardin d&#x27;hiver, et pour des invités qui aiment les petits jeux.</p><p>Un vrai petit monde en 3D : on marche la nuit entre les palmiers et les bougies, un papillon guide vers trois orchidées, de grandes feuilles s&#x27;écartent sur vos prénoms, puis l&#x27;invitation se lit sur de vrais objets : une pile de vieux livres, une bouteille de champagne, un écrin à bijoux, un nénuphar, un phonographe et une machine à écrire.</p>
+  <h3>Ce que comprend l'invitation</h3>
+  <p>Le faire-part animé, qui s&#x27;ouvre en musique ; le save-the-date ; le site du mariage, avec le programme, le lieu, l&#x27;hébergement et les réponses ; le plan de table ; le mur photo et le livre d&#x27;or. Chaque invité reçoit son lien sur WhatsApp, ne voit que les cérémonies où il est attendu et répond dans sa langue. Vous ne payez qu&#x27;au moment d&#x27;envoyer le lien.</p>
+  <p><a href="index.html">La collection Verrière en 3D</a> · <a href="/faire-part-mariage-anime">Toutes nos invitations pour un faire-part de mariage animé</a> · <a href="/creer/?evt=mariage">Créer mon espace</a></p>
+  <p style="font-size:13px;color:#7A6A5C">Démonstration : couple, prénoms et lieux fictifs.</p>
+</aside>
+<script>
+  (() => { const b = document.querySelector(".mv-desc-btn"), p = document.getElementById("mv-desc");
+    // Vraie invitation d'un couple (?e=) : pas de description de démonstration
+    if (new URLSearchParams(location.search).has("e")) { b.remove(); p.remove(); return; }
+    const ouvrir = o => { p.hidden = !o; b.setAttribute("aria-expanded", o); };
+    b.addEventListener("click", () => ouvrir(p.hidden));
+    p.querySelector(".mv-fermer").addEventListener("click", () => ouvrir(false));
+    addEventListener("keydown", ev => { if (ev.key === "Escape") ouvrir(false); }); })();
+</script>
+<!-- desc:fin -->
+</body></html>

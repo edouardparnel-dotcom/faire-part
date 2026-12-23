@@ -276,6 +276,12 @@
   "img": "../monogramme/apercus/vignette.webp"
  },
  {
+  "slug": "verriere-3d",
+  "nom": "Verrière en 3D",
+  "culture": "Jardin de nuit · en 3D",
+  "img": "../verriere-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "chalet-3d",
   "nom": "Chalet en 3D",
   "culture": "Hiver · en 3D",
