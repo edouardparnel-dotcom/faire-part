@@ -570,6 +570,21 @@
 "nom": "Keswa"
 },
 {
+"src": "../provence-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "Provence en 3D"
+},
+{
+"src": "../provence-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "Provence en 3D"
+},
+{
+"src": "../provence-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "Provence en 3D"
+},
+{
 "src": "../riad-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "Riad en 3D"
