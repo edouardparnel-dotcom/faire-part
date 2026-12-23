@@ -276,6 +276,12 @@
   "img": "../monogramme/apercus/vignette.webp"
  },
  {
+  "slug": "plage-3d",
+  "nom": "Plage en 3D",
+  "culture": "Bord de mer · en 3D",
+  "img": "../plage-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "provence-3d",
   "nom": "Provence en 3D",
   "culture": "Champêtre · en 3D",
