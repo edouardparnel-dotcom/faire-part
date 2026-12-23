@@ -2,10 +2,10 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Château : faire-part de mariage en 3D au château (démonstration) · Maison Vivat</title>
-<meta name="description" content="Château, le faire-part de mariage en 3D de Maison Vivat : dans le parc d'un château au coucher du soleil, vos invités cherchent trois clés dorées, le coffret du bassin s'ouvre sur vos prénoms, puis l'invitation se lit dans des cadres dorés.">
+<meta name="description" content="Château, le faire-part de mariage en 3D de Maison Vivat : dans le parc d'un château au coucher du soleil, vos invités cherchent trois clés dorées, le coffret du bassin s'ouvre sur vos prénoms, puis l'invitation se découvre sur de vrais objets : carnet de bal, livre animé, éventail, pendule, lettre à la plume.">
 <link rel="canonical" href="https://maisonvivat.com/chateau/faire-part.html">
 <meta property="og:title" content="Château · faire-part de mariage en 3D">
-<meta property="og:description" content="Château, le faire-part de mariage en 3D de Maison Vivat : dans le parc d'un château au coucher du soleil, vos invités cherchent trois clés dorées, le coffret du bassin s'ouvre sur vos prénoms, puis l'invitation se lit dans des cadres dorés.">
+<meta property="og:description" content="Château, le faire-part de mariage en 3D de Maison Vivat : dans le parc d'un château au coucher du soleil, vos invités cherchent trois clés dorées, le coffret du bassin s'ouvre sur vos prénoms, puis l'invitation se découvre sur de vrais objets : carnet de bal, livre animé, éventail, pendule, lettre à la plume.">
 <meta property="og:image" content="https://maisonvivat.com/chateau/photo.jpg">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <style>
@@ -833,83 +833,157 @@ const perle = new THREE.Mesh(new THREE.SphereGeometry(.07, 16, 10), new THREE.Me
 const nacreLisse = matDore;
 const noyer = new THREE.MeshStandardMaterial({ color: '#4a2e1c', roughness: .55 });
 
-// ---------- Le déroulé : cartes dans des cadres dorés posés sur des chevalets, le long de l'allée
 const STATIONS = [[-3, -10], [3.2, -15.5], [-3, -21], [3, -26.5], [-3.2, -32], [0, -37.5]];
-const W_P = 2, H_P = 2.6, INCL = .04;
-const geoPlaque = (() => { const s = new THREE.Shape(), r = .12, w = W_P / 2, h = H_P / 2;
-  s.moveTo(-w + r, -h); s.lineTo(w - r, -h); s.quadraticCurveTo(w, -h, w, -h + r); s.lineTo(w, h - r); s.quadraticCurveTo(w, h, w - r, h);
-  s.lineTo(-w + r, h); s.quadraticCurveTo(-w, h, -w, h - r); s.lineTo(-w, -h + r); s.quadraticCurveTo(-w, -h, -w + r, -h);
-  const g = new THREE.ExtrudeGeometry(s, { depth: .04, bevelEnabled: true, bevelThickness: .015, bevelSize: .015, bevelSegments: 3, curveSegments: 10 });
-  const p = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, (p.getX(i) + w) / W_P, (p.getY(i) + h) / H_P);
-  g.translate(0, 0, -.02); return g; })();
-const creerPlaque = () => { const c = () => { const e = document.createElement('canvas'); e.width = 1200; e.height = 1560; return e; };
-  const g = { couleur: new THREE.CanvasTexture(c()), masque: new THREE.CanvasTexture(c()), relief: new THREE.CanvasTexture(c()) };
-  g.couleur.colorSpace = THREE.SRGBColorSpace; for (const t of Object.values(g)) t.anisotropy = 8;
-  g.mat = new THREE.MeshStandardMaterial({ envMapIntensity: .45, color: '#978d7d', map: g.couleur, bumpMap: g.relief, bumpScale: 2, emissive: '#ffcf96', emissiveMap: g.couleur, emissiveIntensity: .45, roughness: .85 });
-  return g; };
-const PLAQUES = [], CENTRES = [];
-STATIONS.forEach(([x, z], k) => {
-  const yc = 2.25;
-  if (k === 3) { CENTRES.push(new THREE.Vector3(x, yc - .15, z)); return; }
-  const pl = creerPlaque(), m = new THREE.Mesh(geoPlaque, [pl.mat, matDore]);
-  m.position.set(x, yc, z); pl.y0 = yc; pl.k = k; m.rotation.x = -INCL; scene.add(m);
-  // cadre doré à moulures, rosaces aux angles
-  for (const [w, h, px, py] of [[W_P + .3, .13, 0, H_P / 2 + .08], [W_P + .3, .13, 0, -H_P / 2 - .08], [.13, H_P + .3, W_P / 2 + .08, 0], [.13, H_P + .3, -W_P / 2 - .08, 0]]) {
-    const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, .08), matDore); b.position.set(px, py, .01); m.add(b);
-    const fi = new THREE.Mesh(new THREE.BoxGeometry(w > h ? w - .08 : .03, w > h ? .03 : h - .08, .1), matDore); fi.position.set(px * (w > h ? 1 : .94), py * (w > h ? .965 : 1), .02); m.add(fi); }
-  for (const [sx, sy] of [[1, 1], [-1, 1], [1, -1], [-1, -1]]) { const ro = new THREE.Mesh(new THREE.SphereGeometry(.09, 14, 8), matDore); ro.scale.z = .5; ro.position.set(sx * (W_P / 2 + .08), sy * (H_P / 2 + .08), .05); m.add(ro); }
-  { const cr = new THREE.Mesh(new THREE.SphereGeometry(.12, 14, 8), matDore); cr.scale.set(2.2, .8, .4); cr.position.set(0, H_P / 2 + .2, .03); m.add(cr); }
-  // chevalet de noyer : deux pieds devant, un derrière, une tablette
-  const pied = (a, b) => { const d = new THREE.Vector3().subVectors(b, a), c = new THREE.Mesh(new THREE.CylinderGeometry(.035, .045, d.length(), 8), noyer);
-    c.position.copy(a).add(b).multiplyScalar(.5); c.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); c.castShadow = true; scene.add(c); };
-  pied(new THREE.Vector3(x - .8, 0, z - .05), new THREE.Vector3(x - .5, yc + H_P / 2 + .3, z - .22));
-  pied(new THREE.Vector3(x + .8, 0, z - .05), new THREE.Vector3(x + .5, yc + H_P / 2 + .3, z - .22));
-  pied(new THREE.Vector3(x, 0, z - 1.2), new THREE.Vector3(x, yc + H_P / 2 + .15, z - .26));
-  { const t = new THREE.Mesh(new THREE.BoxGeometry(W_P + .5, .07, .22), noyer); t.position.set(x, yc - H_P / 2 - .16, z + .1); t.castShadow = true; scene.add(t); }
-  m.castShadow = true;
-  pl.mesh = m; PLAQUES[k] = pl; CENTRES.push(m.position.clone());
-});
+const LUM = { teinte: '#ffe9cf', texte: .2, papier: '#cfc8bc', phare: '#ffdcae', force: [9, 9, 9, 9, 7, 9], de: new THREE.Vector3(-1.1, 2, .9) };
+// ---------- Le déroulé : chaque partie de l'invitation est un objet vrai, à sa taille, filmé de près (outils communs)
+const PLAQUES = [], CENTRES = [], VUES = [], ANIMS = [];
+let eclairerObjet = () => {}, SURPRISE = null;
+{
+let gr = 77123; const hasard = () => { gr = (gr * 16807) % 2147483647; return gr / 2147483647; }, entre = (a, b) => a + (b - a) * hasard();
+const std = o => new THREE.MeshStandardMaterial(o);
+const maille = (g, m, x = 0, y = 0, z = 0) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); return o; };
+const ombrer = g => { g.traverse(o => { if (o.isMesh && !o.material.transparent) o.castShadow = o.receiveShadow = true; }); return g; };
+const toile = (W, H) => { const c = document.createElement('canvas'); c.width = W; c.height = H; const t = new THREE.CanvasTexture(c); t.anisotropy = 8; return t; };
+const toileC = (W, H) => { const t = toile(W, H); t.colorSpace = THREE.SRGBColorSpace; return t; };
+const motif = (n, f, coul = '#808080', srgb) => { const t = srgb ? toileC(n, n) : toile(n, n), x = t.image.getContext('2d'); x.fillStyle = coul; x.fillRect(0, 0, n, n); f(x, n); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
+const repete = (t, a, b) => { const u = t.clone(); u.repeat.set(a, b); u.needsUpdate = true; return u; };
+const TISSE = motif(256, (x, n) => { for (let i = 0; i < n; i += 4) for (const v of [0, 1]) { x.fillStyle = `rgba(${hasard() < .5 ? '0,0,0' : '255,255,255'},${entre(.08, .3)})`; v ? x.fillRect(i, 0, 3, n) : x.fillRect(0, i, n, 3); } });
+const CUIR = motif(256, (x, n) => { for (let i = 0; i < 2600; i++) { x.fillStyle = `rgba(${hasard() < .5 ? '0,0,0' : '255,255,255'},.13)`; x.beginPath(); x.ellipse(hasard() * n, hasard() * n, entre(2, 6), entre(2, 5), entre(0, 3), 0, 7); x.fill(); } });
+const VEINE = motif(512, (x, n) => { for (let i = 0; i < 130; i++) { x.strokeStyle = `rgba(${hasard() < .6 ? '40,22,10' : '220,180,140'},${entre(.05, .3)})`; x.lineWidth = entre(.6, 4); const y = entre(0, n), a = entre(2, 10), p = Math.round(entre(1, 3)), f = entre(0, 6); x.beginPath(); for (let u = 0; u <= n; u += 16) x.lineTo(u, y + Math.sin(u / n * 6.2832 * p + f) * a); x.stroke(); } }, '#b99a78', true);
+const matOrB = std({ color: '#d9b26a', metalness: 1, roughness: .3, envMapIntensity: 1.6 }), matVerre = std({ color: '#e6eeee', roughness: .04, transparent: true, opacity: .22, side: THREE.DoubleSide, envMapIntensity: 1.8, depthWrite: false });
+// boîte aux arêtes adoucies, posée sur y = 0 (l en x, h en y, p en z)
+const rond = (l, h, p, r = .01) => { const s = new THREE.Shape(), a = l / 2 - r, b = p / 2 - r; s.absarc(a, b, r, 0, Math.PI / 2); s.absarc(-a, b, r, Math.PI / 2, Math.PI); s.absarc(-a, -b, r, Math.PI, Math.PI * 1.5); s.absarc(a, -b, r, Math.PI * 1.5, Math.PI * 2); const e = Math.min(r * .6, h * .3), g = new THREE.ExtrudeGeometry(s, { depth: h - 2 * e, bevelEnabled: true, bevelThickness: e, bevelSize: e * .8, bevelSegments: 3, curveSegments: 8 }); g.rotateX(-Math.PI / 2); g.translate(0, e, 0); return g; };
+const tour = (pts, n = 64) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), n);
+const tube = (pts, r, n = 40, m = 8) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p))), n, r, m);
+const feuilleP = (w, h, mat, leve = .004) => { const g = new THREE.PlaneGeometry(w, h, 24, 30).rotateX(-Math.PI / 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const u = Math.abs(p.getX(i)) / w * 2, v = Math.abs(p.getZ(i)) / h * 2; p.setY(i, leve * Math.pow(u * u * .6 + v * v * .6, 3) + Math.sin(p.getX(i) / w * 5 + p.getZ(i) / h * 3) * leve * .12); } g.computeVertexNormals(); return new THREE.Mesh(g, mat); };
+// papier mat : jamais de reflet sur un texte
+const matEcrit = (W, H, o = {}) => { const c = toileC(W, H); return std({ map: c, emissive: LUM.teinte, emissiveMap: c, emissiveIntensity: LUM.texte, color: LUM.papier, roughness: 1, envMapIntensity: .3, side: THREE.DoubleSide, ...o }); };
+const enMonde = (g, x, y, z) => { g.updateWorldMatrix(true, false); return new THREE.Vector3(x, y, z).applyMatrix4(g.matrixWorld); };
+const SOCLES = [], socle = (k, y = 0) => { const g = new THREE.Group(); g.position.set(STATIONS[k][0], y, STATIONS[k][1]); scene.add(g); SOCLES[k] = g; return g; };
+// une animation qui avance quand on arrive devant l'objet (u de 0 à 1) et se remet en place quand on repart
+const eclot = (k, f, duree = 1.6) => { let u = 0, der = -1; f(0); return (ta, i, dt) => { u = Math.min(1, Math.max(0, u + (i === k ? dt / duree : -dt * 2))); if (u !== der) { der = u; f(u * u * (3 - 2 * u)); } }; };
+// ---------- Château : 0 carnet de bal · 1 livre animé (le château se dresse) · 2 éventail et rubans · 3 cloche d'argent (surprise) · 4 pendule à colonnes · 5 lettre écrite à la plume
+const MARBRE = motif(512, (x, n) => { for (let i = 0; i < 30; i++) { x.strokeStyle = `rgba(110,104,112,${entre(.05, .3)})`; x.lineWidth = entre(.8, 5); x.beginPath(); let X = entre(0, n), Y = entre(0, n); x.moveTo(X, Y); for (let k = 0; k < 9; k++) { X += entre(-20, 75); Y += entre(-35, 60); x.lineTo(X, Y); } x.stroke(); } }, '#f0ebe4', true);
+const matMarbre = std({ map: MARBRE, color: '#d8d2c8', roughness: .5, envMapIntensity: .5 }), matOrP = std({ color: '#c89f55', metalness: .85, roughness: .42, envMapIntensity: 1.2 }), matArgent = std({ color: '#e9ebee', metalness: 1, roughness: .13, envMapIntensity: 1.6 });
+const matSoie = c => std({ color: c, roughness: .5, side: THREE.DoubleSide, bumpMap: repete(TISSE, 3, 10), bumpScale: .3 }), velours = c => std({ color: c, roughness: 1, bumpMap: repete(TISSE, 14, 14), bumpScale: .5, side: THREE.DoubleSide });
+// guéridon : plateau de marbre cerclé d'or, fût tourné, trois pieds courbes
+const gueridon = (g, r, h, m = matMarbre) => { const pl = new THREE.CylinderGeometry(r, r, .024, 96), uv = pl.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * r * 4.6, uv.getY(i) * r * 4.6); g.add(maille(pl, m, 0, h - .012, 0), maille(new THREE.TorusGeometry(r, .013, 12, 96).rotateX(Math.PI / 2), matOrP, 0, h - .014, 0), maille(tour(new THREE.SplineCurve([[0, .14], [.05, .15], [.03, .2], [.045, .27], [.022, .36], [.03, .5], [.05, .6], [.028, .66], [.06, h - .06], [.12, h - .025]].map(p => new THREE.Vector2(...p))).getPoints(60).map(p => [Math.max(0, p.x), p.y]), 40), matOrP)); for (let i = 0; i < 3; i++) { const a = i * 2.094 + .5; g.add(new THREE.Mesh(tube([[0, .24, 0], [Math.sin(a) * .1, .22, Math.cos(a) * .1], [Math.sin(a) * .2, .07, Math.cos(a) * .2], [Math.sin(a) * .28, .012, Math.cos(a) * .28]], .016), matOrP)); } };
+const nappe = (g, l, p, h, tomb, m) => { const plan = new THREE.PlaneGeometry(l + 2 * tomb, p + 2 * tomb, 110, 90).rotateX(-Math.PI / 2), q = plan.attributes.position; for (let i = 0; i < q.count; i++) { const x = q.getX(i), z = q.getZ(i), ex = Math.max(0, Math.abs(x) - l / 2), ez = Math.max(0, Math.abs(z) - p / 2), e = Math.max(ex, ez), pli = Math.sin(x * 17 + z * 21) * .5 + Math.sin(x * 31 - z * 27) * .3, k = Math.min(1, e / tomb); q.setXYZ(i, Math.sign(x) * (Math.min(Math.abs(x), l / 2) + (ex ? .012 + k * .035 * (1 + pli) : 0)), h - (e ? Math.min(e, tomb) - .004 : 0), Math.sign(z) * (Math.min(Math.abs(z), p / 2) + (ez ? .012 + k * .035 * (1 + pli) : 0))); } plan.computeVertexNormals(); g.add(new THREE.Mesh(plan, m)); };
+// roses de jardin aux vrais pétales
+const petale = (() => { const g = new THREE.PlaneGeometry(1, 1, 6, 6), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i) + .5, l = Math.sin(Math.min(1, y * .92 + .12) * Math.PI * .72) * .95; p.setXYZ(i, x * l, y * .95, -Math.pow(Math.abs(x * l), 2) * 1.1 + (y > .8 ? (y - .8) * -.9 : 0)); } g.computeVertexNormals(); return g; })();
+const roseG = (() => { const L = [], o = new THREE.Object3D(); for (const [n, r, inc, s] of [[4, .06, .06, .5], [5, .13, .22, .62], [6, .2, .5, .72], [7, .25, .85, .8]]) for (let i = 0; i < n; i++) { const a = i / n * 6.283 + r * 21; o.position.set(Math.sin(a) * r, 0, Math.cos(a) * r); o.rotation.set(inc, a, 0, 'YXZ'); o.scale.set(s * .95, s, s); o.updateMatrix(); const g = petale.clone().applyMatrix4(o.matrix), c = []; for (let k = 0; k < g.attributes.position.count; k++) { const y = petale.attributes.position.getY(k), v = .6 + y * .45; c.push(v, v * (.88 + y * .1), v * (.82 + y * .14)); } g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); L.push(g); } return mergeGeometries(L); })();
+const ROSES = ['#f6e3d8', '#efc3bd', '#f7efe2'].map(c => std({ color: c, vertexColors: true, roughness: .85, side: THREE.DoubleSide })), matFeu = std({ color: '#5f7a52', roughness: .75, side: THREE.DoubleSide });
+const feuG = (() => { const L = []; for (let i = 0; i < 9; i++) for (const s of [-1, 1]) { const y = i / 9, k = .17 * (1.1 - y * .6), f = new THREE.PlaneGeometry(1, 1, 4, 6), p = f.attributes.position; for (let j = 0; j < p.count; j++) { const v = p.getY(j) + .5, u = p.getX(j) * Math.sin(Math.pow(v, .7) * Math.PI) * .62; p.setXYZ(j, u, v, Math.abs(u) * .35 - v * v * .15); } f.computeVertexNormals(); f.scale(k, k, k).rotateX(-1.25).rotateY(s * -1.05).translate(0, Math.sin(y * 2) * .13, -y); L.push(f.toNonIndexed()); } L.push(tube([[0, 0, 0], [0, .1, -.4], [0, .12, -.95]], .009, 12, 5).toNonIndexed()); return mergeGeometries(L); })();
+const bouquet = (g, x, y, z, roses, feuilles) => { roses.forEach(([dx, dy, dz, r], i) => { const m = maille(roseG, ROSES[i % 3], x + dx, y + dy, z + dz); m.scale.setScalar(r); m.rotation.set(entre(-.35, .45), entre(0, 6), entre(-.35, .35)); g.add(m); }); for (const [dx, dz, a, l] of feuilles) { const m = maille(feuG, matFeu, x + dx, y + .004, z + dz); m.rotation.y = a; m.scale.setScalar(l); g.add(m); } };
+const flamme = (g, x, y, z) => { const f = new THREE.Sprite(new THREE.SpriteMaterial({ map: tache, color: '#ffc877', transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: .9 })); f.scale.set(.026, .05, 1); f.position.set(x, y, z); g.add(f); };
+const bougeoir = (g, x, z, H, h = .2) => { g.add(maille(tour([[0, 0], [.05, 0], [.052, .006], [.02, .016], [.009, .03], [.014, .05], [.008, .07], [.008, h * .8], [.016, h * .88], [.02, h], [0, h]], 32), matOrP, x, H, z), maille(new THREE.CylinderGeometry(.0095, .0105, .14, 16), std({ color: '#f3ead8', roughness: .6, emissive: '#ffb469', emissiveIntensity: .12 }), x, H + h + .065, z)); flamme(g, x, H + h + .155, z); };
+const coupe = (g, x, z, H) => g.add(maille(tour([[0, .001], [.034, .001], [.032, .004], [.005, .008], [.0035, .02], [.0035, .1], [.012, .108], [.046, .128], [.052, .15], [.051, .15], [.045, .13], [.01, .112], [0, .111]], 48), matVerre, x, H, z), maille(new THREE.CylinderGeometry(.0465, .03, .014, 40), std({ color: '#f0d49a', roughness: .1, transparent: true, opacity: .6 }), x, H + .13, z));
 
+const pompon = (g, x, y, z, a, c) => { const p = new THREE.Group(); p.position.set(x, y, z); p.rotation.y = a; p.add(maille(new THREE.SphereGeometry(.0048, 16, 12), c), maille(new THREE.TorusGeometry(.0042, .0011, 6, 20), matOrB, 0, 0, .0052)); for (let i = 0; i < 16; i++) { const u = (i - 7.5) / 7.5; p.add(new THREE.Mesh(tube([[u * .003, .001, .005], [u * .006, .001 - (i % 3) * .001, .02], [u * .0075 + entre(-.001, .001), -.003, .034 + entre(0, .003)]], .0008, 8, 4), c)); } g.add(p); };
+
+// 0 · Le programme : un carnet de bal, comme aux grandes soirées ; il s'ouvre et l'on y lit l'ordre de la fête
+{ const g = socle(0), H = .74; gueridon(g, .36, H); const c = new THREE.Group(); c.position.set(.0, H, .06); g.add(c); const w = .15, d = .222, bleu = std({ color: '#50607a', roughness: .55, bumpMap: repete(TISSE, 4, 6), bumpScale: .7 });
+  c.add(maille(rond(w + .008, .003, d + .008, .004), bleu)); for (let i = 0; i < 4; i++) c.add(maille(rond(w - .001, .0012, d - .001 * i, .001), std({ color: '#ece2d0', roughness: 1 }), 0, .003 + i * .0014, 0));
+  const mat = matEcrit(1200, 1776), page = feuilleP(w, d, mat, .0015); page.position.y = .0095; c.add(page);
+  const pl = new THREE.Group(); pl.position.set(-w / 2 - .004, .011, 0); c.add(pl); const dos = new THREE.Group(); dos.position.x = w / 2 + .004; pl.add(dos); dos.add(maille(rond(w + .008, .003, d + .008, .004), bleu)); { const t = maille(new THREE.PlaneGeometry(w - .002, d - .002).rotateX(Math.PI / 2), std({ color: '#efe5d3', roughness: 1 }), 0, -.0003, 0); dos.add(t); }
+  { const t = toileC(512, 760), q = t.image.getContext('2d'); q.strokeStyle = q.fillStyle = '#d9b26a'; q.lineWidth = 5; q.strokeRect(22, 22, 468, 716); q.lineWidth = 2; q.strokeRect(36, 36, 440, 688); q.beginPath(); q.ellipse(256, 380, 130, 160, 0, 0, 7); q.stroke(); q.textAlign = 'center'; q.textBaseline = 'middle'; document.fonts.load(`150px ${P.F.script}`, P.a[0] + P.b[0]).catch(() => 0).then(() => { q.font = `150px ${P.F.script}`; q.fillText(P.a[0] + (P.b[0] || ''), 256, 390); t.needsUpdate = true; }); const m = maille(new THREE.PlaneGeometry(w, d).rotateX(-Math.PI / 2), std({ map: t, transparent: true, metalness: .5, roughness: .4 }), 0, .0034, 0); dos.add(m); }
+  for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) dos.add(maille(rond(.02, .005, .02, .003), matOrB, sx * (w / 2 - .004), -.001, sz * (d / 2 - .004)));
+  // le petit crayon doré et son cordon à pompon
+  { const k = maille(new THREE.CylinderGeometry(.003, .003, .1, 12).rotateX(Math.PI / 2), matOrB, .108, H + .003, .075), pt = maille(new THREE.ConeGeometry(.003, .012, 12).rotateX(-Math.PI / 2), std({ color: '#2a2420', roughness: .7 }), .108, H + .003, .019), cor = std({ color: '#c9a45a', roughness: .8 }); g.add(k, pt, new THREE.Mesh(tube([[.108, H + .003, .126], [.13, H + .003, .16], [.1, H + .003, .19], [.03, H + .003, .185], [-.03, H + .003, .21]], .0013, 50), cor)); pompon(g, -.033, H + .006, .211, -1.2, cor); }
+  coupe(g, -.13, -.17, H); coupe(g, -.05, -.22, H); bouquet(g, .17, H, -.13, [[0, .03, 0, .1], [-.075, .025, -.05, .085], [.05, .02, -.08, .09]], [[-.05, .03, 1.2, .2], [.03, .05, -.4, .16], [.02, -.06, -2, .18]]); bougeoir(g, .28, .06, H, .14);
+  ombrer(g); PLAQUES[0] = { mat, vivre: eclot(0, u => { pl.rotation.z = u * 3.1; pl.position.y = .011 - u * .007; }, 1.5) }; VUES[0] = { c: enMonde(c, -.002, .01, .0), haut: 64, w: .172, h: .24 }; }
+
+// 1 · Le lieu : un livre animé ; le château de papier se dresse derrière la page
+{ const g = socle(1), H = .74, W = .34, D = .285, DT = .21; nappe(g, .9, .74, H, .36, velours('#7d2f36')); const li = new THREE.Group(); li.position.set(0, H + .004, .05); g.add(li); const cuir = std({ color: '#5a2620', roughness: .6, bumpMap: repete(CUIR, 3, 2), bumpScale: 1 }), tranche = std({ color: '#e6d9bf', roughness: 1 });
+  li.add(maille(rond(W + .016, .004, D + .01, .004), cuir, 0, 0, D / 2), maille(rond(W, .012, D, .002), tranche, 0, .004, D / 2)); const mat = matEcrit(1200, 741), page = feuilleP(W, DT, mat, .0008); page.position.set(0, .0172, D - DT / 2); li.add(page, maille(new THREE.PlaneGeometry(W, D - DT).rotateX(-Math.PI / 2), std({ color: '#8ba06d', roughness: 1 }), 0, .0168, (D - DT) / 2), maille(new THREE.PlaneGeometry(.066, D - DT).rotateX(-Math.PI / 2), std({ color: '#e9dabd', roughness: 1 }), 0, .0171, (D - DT) / 2));
+  const haut = new THREE.Group(); haut.position.set(0, .006, 0); li.add(haut); haut.add(maille(rond(W + .016, .004, D + .01, .004), cuir, 0, -.006, -D / 2), maille(rond(W, .009, D, .002), tranche, 0, -.002, -D / 2));
+  const decoupe = (WW, HH, f) => { const t = toileC(WW, HH), q = t.image.getContext('2d'); q.lineJoin = 'round'; f(q, WW, HH); return std({ map: t, alphaTest: .5, roughness: 1, side: THREE.DoubleSide, envMapIntensity: .3, emissive: LUM.teinte, emissiveMap: t, emissiveIntensity: .12, color: '#ddd5c8' }); };
+  { const t = decoupe(1200, 1006, (q, A, B) => { const d = q.createLinearGradient(0, 0, 0, B); d.addColorStop(0, '#7f98bd'); d.addColorStop(.55, '#e9c9b4'); d.addColorStop(1, '#f3dfc2'); q.fillStyle = d; q.fillRect(0, 0, A, B); q.fillStyle = 'rgba(255,246,232,.65)'; for (const [X, Y, r] of [[240, 170, 60], [310, 150, 78], [390, 180, 58], [860, 250, 52], [930, 230, 70], [1010, 256, 50]]) { q.beginPath(); q.arc(X, Y, r, Math.PI, 0); q.fill(); } q.fillStyle = '#f7e2b0'; q.beginPath(); q.arc(930, 420, 46, 0, 7); q.fill(); q.fillStyle = '#8fa088'; q.beginPath(); q.moveTo(0, B); q.lineTo(0, 560); q.quadraticCurveTo(260, 470, 560, 560); q.quadraticCurveTo(900, 640, 1200, 520); q.lineTo(1200, B); q.fill(); });
+    haut.add(maille(new THREE.PlaneGeometry(W - .002, D - .002).rotateX(-Math.PI / 2), t, 0, .0075, -D / 2)); }
+  const arbre = (q, X, Y, r, c) => { q.fillStyle = c; q.beginPath(); for (let i = 0; i <= 40; i++) { const a = i / 40 * 6.2832, R = r * (1 + .1 * Math.sin(a * 9) + .06 * Math.sin(a * 5 + X)); q.lineTo(X + Math.cos(a) * R * .8, Y - r + Math.sin(a) * R); } q.fill(); q.fillRect(X - r * .08, Y - r * .3, r * .16, r); }, if_ = (q, X, Y, l, h, c) => { q.fillStyle = c; q.beginPath(); q.moveTo(X, Y - h); q.quadraticCurveTo(X + l * .7, Y - h * .3, X + l, Y); q.lineTo(X - l, Y); q.quadraticCurveTo(X - l * .7, Y - h * .3, X, Y - h); q.fill(); };
+  const couches = [
+    // château : corps, pavillons, toits d'ardoise, lucarnes
+    [.315, .163, .014, decoupe(1200, 620, (q, A, B) => { const brique = '#c98a70', pierre = '#f2e7d2', ard = '#54607a'; for (const [X, l, h] of [[190, 250, 330], [1010, 250, 330], [600, 620, 270]]) { q.fillStyle = brique; q.fillRect(X - l / 2, B - h, l, h); q.fillStyle = pierre; for (const s of [-1, 1]) q.fillRect(X + s * l / 2 - (s > 0 ? 22 : 0), B - h, 22, h); q.fillRect(X - l / 2 - 8, B - h - 14, l + 16, 20); q.fillRect(X - l / 2, B - h * .5 - 6, l, 12); }
+      q.fillStyle = ard; for (const [X, l, h, b, k] of [[190, 270, 330, 200, .28], [1010, 270, 330, 200, .28], [600, 640, 270, 130, .82]]) { q.beginPath(); q.moveTo(X - l / 2, B - h - 12); q.lineTo(X - l / 2 * k, B - h - b); q.lineTo(X + l / 2 * k, B - h - b); q.lineTo(X + l / 2, B - h - 12); q.fill(); } q.fillStyle = brique; for (const X of [380, 820, 190, 1010]) q.fillRect(X - 16, B - (X === 190 || X === 1010 ? 580 : 455), 32, 90);
+      q.fillStyle = pierre; q.fillRect(500, B - 285, 200, 285); q.beginPath(); q.moveTo(484, B - 285); q.lineTo(600, B - 375); q.lineTo(716, B - 285); q.fill(); q.fillStyle = ard; q.beginPath(); q.moveTo(560, B - 398); q.lineTo(600, B - 545); q.lineTo(640, B - 398); q.fill();
+      const fen = (X, Y, l, h) => { q.fillStyle = pierre; q.fillRect(X - l / 2 - 7, Y - 7, l + 14, h + 14); q.fillStyle = '#f9d486'; q.fillRect(X - l / 2, Y, l, h); q.strokeStyle = '#fff6e4'; q.lineWidth = 3; q.beginPath(); q.moveTo(X, Y); q.lineTo(X, Y + h); q.moveTo(X - l / 2, Y + h * .4); q.lineTo(X + l / 2, Y + h * .4); q.stroke(); }; for (const X of [345, 435, 765, 855]) { fen(X, B - 245, 38, 82); fen(X, B - 112, 38, 92); } for (const X of [135, 245, 955, 1065]) { fen(X, B - 295, 38, 92); fen(X, B - 130, 38, 100); } fen(600, B - 250, 46, 88); q.fillStyle = '#5b3a28'; q.beginPath(); q.moveTo(562, B); q.lineTo(562, B - 100); q.arc(600, B - 100, 38, Math.PI, 0); q.lineTo(638, B); q.fill(); })],
+    // jardins : grands arbres et ifs taillés
+    [.33, .088, .04, decoupe(1200, 319, (q, A, B) => { for (const [X, r] of [[60, 118], [165, 84], [1140, 122], [1030, 86]]) arbre(q, X, B - 20, r, '#5f7a4e'); for (const [X, l, h] of [[290, 34, 170], [400, 28, 140], [800, 28, 140], [910, 34, 170]]) if_(q, X, B, l, h, '#41603f'); q.fillStyle = '#7f9a62'; q.fillRect(0, B - 42, 505, 42); q.fillRect(695, B - 42, 505, 42); q.fillStyle = '#efc3bd'; for (let i = 0; i < 26; i++) { const X = i < 13 ? i * 39 + 12 : 700 + (i - 13) * 39; q.beginPath(); q.arc(X, B - 42 + (i % 2) * 14, 11, 0, 7); q.fill(); } })],
+    // grille d'honneur dorée
+    [.33, .06, .066, decoupe(1200, 218, (q, A, B) => { q.strokeStyle = q.fillStyle = '#b58a3e'; q.lineWidth = 7; for (let X = 24; X < A; X += 32) { if (Math.abs(X - 600) < 96) continue; q.beginPath(); q.moveTo(X, B); q.lineTo(X, 62); q.stroke(); q.beginPath(); q.moveTo(X - 11, 66); q.lineTo(X, 34); q.lineTo(X + 11, 66); q.fill(); } q.lineWidth = 9; for (const Y of [88, B - 22]) { q.beginPath(); q.moveTo(0, Y); q.lineTo(500, Y); q.moveTo(700, Y); q.lineTo(A, Y); q.stroke(); } q.fillStyle = '#eadfc9'; for (const X of [486, 714]) { q.fillRect(X - 26, 46, 52, B - 46); q.fillRect(X - 34, 34, 68, 16); q.beginPath(); q.arc(X, 18, 18, 0, 7); q.fill(); } })]].map(([l, h, z, m]) => { const p = new THREE.Group(); p.position.set(0, .008, z); p.add(maille(new THREE.PlaneGeometry(l, h).translate(0, h / 2, 0), m)); li.add(p); return p; });
+  bouquet(g, -.31, H, .02, [[0, .03, 0, .1], [.02, .025, .085, .085]], [[.02, .08, 2.6, .17], [0, -.05, .2, .18]]); bougeoir(g, .3, -.1, H, .17); bougeoir(g, -.3, -.22, H, .2); { const ru = matSoie('#d8b26a'); g.add(new THREE.Mesh(tube([[.02, H + .02, .28], [.03, H + .012, .3], [.035, H + .004, .34], [.02, H + .004, .39]], .003, 30, 6), ru)); }
+  ombrer(g); PLAQUES[1] = { mat, vivre: eclot(1, u => { haut.rotation.x = u * 1.42; couches.forEach((p, i) => { const v = Math.min(1, Math.max(0, u * 1.35 - (2 - i) * .16)); p.rotation.x = -(1 - v) * 1.5; p.position.y = .008 + (1 - v) * .006 * (3 - i) + .009; }); }, 2.2) }; VUES[1] = { c: enMonde(li, 0, .06, .09), haut: 44, w: .365, h: .44 }; }
+
+// 2 · La tenue : un éventail se déplie, les rubans de soie portent les couleurs du nuancier
+{ const g = socle(2), H = .74; nappe(g, .74, .74, H, .36, velours('#46566a')); const e = new THREE.Group(); e.position.set(0, H + .004, .0); g.add(e); const R1 = .118, R2 = .3, A = 1.02, N = 18, mat = matEcrit(1200, 760);
+  const X1 = R2 * Math.sin(A) + .004, geo = new THREE.BufferGeometry(), nR = 6, nA = N * 2, pos = new Float32Array((nA + 1) * (nR + 1) * 3), uv = new Float32Array((nA + 1) * (nR + 1) * 2), idx = []; for (let i = 0; i <= nA; i++) for (let j = 0; j <= nR; j++) { const a = (i / nA * 2 - 1) * A, r = R1 + (R2 - R1) * j / nR, k = i * (nR + 1) + j; uv[k * 2] = (Math.sin(a) * r + X1) / (2 * X1); uv[k * 2 + 1] = (Math.cos(a) * r - .055) / (R2 - .055); if (i < nA && j < nR) idx.push(k, k + 1, k + nR + 1, k + nR + 1, k + 1, k + nR + 2); }
+  geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); geo.setIndex(idx); const feu = new THREE.Mesh(geo, mat); feu.frustumCulled = false; e.add(feu); const ivoire = std({ color: '#eadcc0', roughness: .5 }), brins = [];
+  for (let i = 0; i <= N; i++) { const maitre = i === 0 || i === N, s = new THREE.Shape(), l = maitre ? R2 + .004 : R1 + .02, a = maitre ? .0075 : .0052; s.moveTo(-.004, -.012); s.lineTo(.004, -.012); s.quadraticCurveTo(a * 1.5, l * .4, a, l); s.lineTo(-a, l); s.quadraticCurveTo(-a * 1.5, l * .4, -.004, -.012); if (!maitre) for (let k = 0; k < 4; k++) { const t = new THREE.Path(); t.absellipse(0, .035 + k * .021, .0022, .007, 0, 6.283); s.holes.push(t); } const m = maille(new THREE.ExtrudeGeometry(s, { depth: .0012, bevelEnabled: false, curveSegments: 6 }).rotateX(-Math.PI / 2), maitre ? matOrP : ivoire); brins.push(m); e.add(m); } e.add(maille(new THREE.CylinderGeometry(.0065, .0065, .016, 20), matOrB, 0, .008, 0));
+  const ouvrir = u => { const k = .05 + .95 * u; for (let i = 0; i <= nA; i++) { const a = (i / nA * 2 - 1) * A * k, y = (i % 2 ? .0075 : 0) * (1.6 - .6 * u); for (let j = 0; j <= nR; j++) { const r = R1 + (R2 - R1) * j / nR, q = (i * (nR + 1) + j) * 3; pos[q] = Math.sin(a) * r; pos[q + 1] = .005 + y * (r / R2) + (1 - u) * i * .0004; pos[q + 2] = -Math.cos(a) * r; } } geo.attributes.position.needsUpdate = true; geo.computeVertexNormals(); brins.forEach((b, i) => { b.rotation.y = -(i / N * 2 - 1) * A * k; b.position.y = .001 + i * .0002; }); };
+  { const c = std({ color: '#c9a45a', roughness: .8 }); g.add(new THREE.Mesh(tube([[0, H + .008, .012], [.05, H + .006, .03], [.13, H + .005, .02], [.2, H + .005, -.02]], .0016, 40), c)); pompon(g, .203, H + .006, -.022, 2.1, c); }
+  // rubans enroulés, une couleur par rouleau
+  P.nuancier.slice(0, 2).forEach(([nom, cs], j) => { cs.slice(0, 3).forEach((c, i) => { const m = matSoie(c), x = (j ? 1 : -1) * .1 + (i - 1) * .058, r = new THREE.Group(); r.position.set(x, H + .004, .072); for (let k = 0; k < 5; k++) r.add(maille(new THREE.CylinderGeometry(.0245 - k * .0036, .0245 - k * .0036, .024 + k * .0011, 40, 1), m, 0, .012 + k * .0006, 0)); r.add(new THREE.Mesh(tube([[.0245, .012, 0], [.0235, .012, .014], [.016, .012, .026], [.02, .01, .038]], .001, 12, 4).scale(1, 1, 1), m)); const bout = maille(new THREE.PlaneGeometry(.022, .034, 4, 8).rotateX(-Math.PI / 2), m, .004, .002, .034); { const p = bout.geometry.attributes.position; for (let k = 0; k < p.count; k++) p.setY(k, .003 * Math.sin(p.getZ(k) * 190) + .003); bout.geometry.computeVertexNormals(); } r.add(bout); r.rotation.y = entre(-.35, .35); g.add(r); });
+    const t = matEcrit(600, 130), et = feuilleP(.15, .0325, t, .001); et.position.set((j ? 1 : -1) * .1, H + .006, .145); g.add(et); (PLAQUES.etiq ||= []).push([t, nom]); });
+  const mot = matEcrit(1200, 460), carte = feuilleP(.36, .138, mot, .002); carte.position.set(0, H + .0075, .237); g.add(carte, maille(rond(.36, .0016, .138, .001), std({ color: '#e6dac4', roughness: 1 }), 0, H + .005, .237));
+  bouquet(g, .3, H, -.29, [[0, .03, 0, .09], [-.07, .02, -.03, .08]], [[-.02, .04, 2.2, .16]]); bouquet(g, -.31, H, -.29, [[0, .03, 0, .085]], [[.02, .03, -2.4, .16]]);
+  ombrer(g); PLAQUES[2] = { mat, mot, vivre: eclot(2, ouvrir, 1.5) }; VUES[2] = { c: enMonde(g, 0, H + .01, .005), haut: 66, w: .47, h: .56 }; }
+
+// 4 · Le compte à rebours : une pendule à colonnes ; les aiguilles donnent l'heure vraie, le socle porte le temps qui reste
+{ const g = socle(4), H = .92, matBl = std({ map: MARBRE, color: '#cfc8bd', roughness: .55, envMapIntensity: .4 }); { g.add(maille(rond(1.05, .035, .42, .02), matMarbre, 0, H - .035, 0), maille(new THREE.BoxGeometry(.94, .09, .34), matOrP, 0, H - .08, 0)); for (const s of [-1, 1]) for (const t of [-1, 1]) g.add(maille(new THREE.CylinderGeometry(.022, .012, H - .12, 16), matOrP, s * .43, (H - .12) / 2, t * .13)); }
+  const m = new THREE.Group(); m.position.set(0, H, 0); g.add(m); const b = (w, h, d, y, mt, r = .004) => m.add(maille(rond(w, h, d, r), mt, 0, y, 0)); b(.36, .016, .15, 0, matOrP); b(.34, .17, .13, .016, matBl); b(.35, .012, .14, .186, matOrP); b(.31, .018, .115, .404, matOrP); b(.33, .022, .13, .422, matBl); b(.34, .008, .138, .444, matOrP); for (const s of [-1, 1]) m.add(maille(tour([[0, 0], [.014, 0], [.014, .005], [.007, .01], [.015, .024], [.012, .036], [.004, .046], [0, .05]], 28), matOrP, s * .145, .452, .03)); for (let i = -4; i <= 4; i++) m.add(maille(new THREE.SphereGeometry(.0045, 14, 10), matOrB, i * .034, .433, .067));
+  const mat = matEcrit(1200, 600), pq = maille(new THREE.PlaneGeometry(.31, .155), mat, 0, .101, .0702); m.add(pq); for (const [w, h, x, y] of [[.318, .005, 0, .023], [.318, .005, 0, .179], [.005, .16, .157, .101], [.005, .16, -.157, .101]]) m.add(maille(new THREE.BoxGeometry(w, h, .006), matOrP, x, y, .0705));
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) m.add(maille(tour([[.0165, 0], [.0165, .006], [.012, .012], [.0105, .09], [.0098, .19], [.013, .195], [.016, .202], [.016, .207], [0, .207]], 28), matBl, sx * .125, .198, sz * .038), maille(new THREE.TorusGeometry(.0125, .0025, 8, 28).rotateX(Math.PI / 2), matOrB, sx * .125, .21, sz * .038));
+  // cadran suspendu au fronton, balancier soleil dessous
+  const R = .07, yc = .324, ca = toileC(1024, 1024), q = ca.image.getContext('2d'); { q.fillStyle = '#fbf6ea'; q.fillRect(0, 0, 1024, 1024); q.translate(512, 512); q.fillStyle = '#26304a'; for (let i = 0; i < 60; i++) { q.save(); q.rotate(i * .10472); q.fillRect(-(i % 5 ? 2 : 5), -492, i % 5 ? 4 : 10, i % 5 ? 20 : 30); q.restore(); } q.textAlign = 'center'; q.textBaseline = 'middle'; q.font = '600 104px Georgia,serif'; ['XII', 'I', 'II', 'III', 'IIII', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI'].forEach((t, i) => { q.save(); q.rotate(i * .5236); q.translate(0, -396); q.scale(.8, 1); q.fillText(t, 0, 0); q.restore(); }); q.strokeStyle = '#c39a4c'; q.lineWidth = 4; q.beginPath(); q.arc(0, 0, 318, 0, 7); q.stroke(); }
+  const cad = new THREE.Group(); cad.position.set(0, yc, .012); m.add(cad); cad.add(maille(new THREE.CylinderGeometry(R + .006, R + .006, .05, 64).rotateX(Math.PI / 2), matOrP, 0, 0, 0), maille(new THREE.TorusGeometry(R + .003, .0055, 14, 80), matOrB, 0, 0, .026), maille(new THREE.CircleGeometry(R, 80), std({ map: ca, roughness: .85, envMapIntensity: .3, color: LUM.papier, emissive: LUM.teinte, emissiveMap: ca, emissiveIntensity: .18 }), 0, 0, .0262));
+  const noir = std({ color: '#1f2230', roughness: .5 }), aig = (l, w, z) => { const s = new THREE.Shape(); s.moveTo(-w * .5, -l * .18); s.lineTo(w * .5, -l * .18); s.lineTo(w * .35, l * .5); s.quadraticCurveTo(w * 1.7, l * .68, 0, l); s.quadraticCurveTo(-w * 1.7, l * .68, -w * .35, l * .5); const a = maille(new THREE.ExtrudeGeometry(s, { depth: .0006, bevelEnabled: false }), noir, 0, 0, z); cad.add(a); return a; }, aH = aig(R * .52, .0036, .0275), aM = aig(R * .8, .003, .0287); cad.add(maille(new THREE.CylinderGeometry(.0035, .0035, .004, 16).rotateX(Math.PI / 2), matOrB, 0, 0, .0295));
+  const bal = new THREE.Group(); bal.position.set(0, .312, -.018); m.add(bal); bal.add(maille(new THREE.CylinderGeometry(.0018, .0018, .08, 8), matOrB, 0, -.04, 0), maille(new THREE.CylinderGeometry(.018, .018, .007, 32).rotateX(Math.PI / 2), matOrB, 0, -.078, 0)); for (let i = 0; i < 12; i++) { const r = maille(new THREE.ConeGeometry(.003, .011, 6).translate(0, .0235, 0), matOrB, 0, -.078, 0); r.rotation.z = i / 12 * 6.283; bal.add(r); }
+  // urne et guirlande au sommet
+  m.add(maille(tour([[0, 0], [.022, 0], [.022, .006], [.008, .012], [.008, .02], [.026, .034], [.032, .052], [.022, .064], [.028, .07], [.028, .073], [0, .073]], 36), matOrP, 0, .452, 0));
+  for (const s of [-1, 1]) { g.add(maille(tour([[0, 0], [.05, 0], [.05, .012], [.02, .025], [.03, .05], [.066, .1], [.07, .135], [.05, .155], [.058, .165], [.05, .165], [0, .15]], 40), matMarbre, s * .34, H, -.03)); bouquet(g, s * .34, H + .16, -.03, [[0, .05, 0, .11], [.06, .02, .03, .09], [-.06, .02, .03, .095], [0, .015, .07, .09], [.02, .03, -.06, .09]], [[.03, .02, -1.9, .14], [-.03, .02, 1.9, .14], [0, .05, 3.1, .13]]); }
+  ombrer(g); PLAQUES[4] = { mat, vivre: ta => { const d = new Date(), mn = d.getMinutes() + d.getSeconds() / 60; aM.rotation.z = -mn / 60 * 6.2832; aH.rotation.z = -((d.getHours() % 12) + mn / 60) / 12 * 6.2832; bal.rotation.z = Math.sin(ta * 3.1416) * .16; } }; VUES[4] = { c: enMonde(m, 0, .25, .06), haut: 7, w: .38, h: .53 }; }
+
+// 5 · La réponse : la lettre s'écrit à la plume
+{ const g = socle(5), H = .76, noyer = std({ map: repete(VEINE, 3.2, 5), color: '#6b452f', roughness: .6 }); g.add(maille(rond(.96, .032, .74, .025), noyer, 0, H - .032, 0), maille(rond(.9, .1, .66, .02), noyer, 0, H - .13, 0)); for (const s of [-1, 1]) for (const t of [-1, 1]) g.add(maille(tour([[.012, 0], [.02, .03], [.014, .08], [.026, .45], [.034, H - .13]], 20), noyer, s * .41, 0, t * .29)); for (const s of [-1, 1]) g.add(maille(new THREE.SphereGeometry(.012, 16, 12), matOrB, s * .2, H - .08, .34));
+  g.add(maille(rond(.52, .003, .42, .012), std({ color: '#5a2a2a', bumpMap: repete(CUIR, 4, 4), bumpScale: 1, roughness: .7 }), 0, H, .03)); const mat = matEcrit(1200, 1450), W = .26, D = .314, uE = { value: 1 }, NL = 8;
+  // l'encre apparaît ligne après ligne, sous la plume
+  mat.onBeforeCompile = sh => { sh.uniforms.uE = uE; const f = c => `{ float rg = floor((1.0 - vMapUv.y) * ${NL}.0), av = (rg + vMapUv.x) / ${NL}.0; ${c} }`; sh.fragmentShader = 'uniform float uE;\n' + sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n' + f('if (av > uE && vMapUv.x > .055 && vMapUv.x < .945 && vMapUv.y > .045 && vMapUv.y < .955) diffuseColor.rgb = diffuse * texture2D(map, vec2(.062, vMapUv.y)).rgb;')).replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n' + f('if (av > uE && vMapUv.x > .055 && vMapUv.x < .945 && vMapUv.y > .045 && vMapUv.y < .955) totalEmissiveRadiance = emissive * texture2D(emissiveMap, vec2(.062, vMapUv.y)).rgb;')); }; mat.customProgramCacheKey = () => 'lettre';
+  const l = feuilleP(W, D, mat, .003); l.position.set(0, H + .0065, .03); g.add(l);
+  // plume d'oie : hampe et barbes
+  const pl = new THREE.Group(); { const axe = u => new THREE.Vector3(u * .1 + u * u * .05, u * .21, -u * .04), h = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3([0, .2, .4, .6, .8, 1].map(axe)), 30, .0019, 8), std({ color: '#efe6d2', roughness: .5 })); pl.add(h, maille(new THREE.ConeGeometry(.0019, .012, 8).rotateX(Math.PI), matOrB, 0, -.004, 0)); const p = [], c = [], ix = [], n = 46; for (let i = 0; i <= n; i++) { const u = .3 + i / n * .72, a = axe(u), l2 = .026 * Math.pow(Math.sin(Math.min(1, (u - .28) / .74) * Math.PI), .55) * (1 - (i % 9 === 4 ? .22 : 0)); for (const [s, k] of [[-1, 1.15], [0, 0], [1, .75]]) { p.push(a.x + s * l2 * k * .85, a.y - Math.abs(s) * l2 * .5 + .0, a.z + Math.abs(s) * .005); const v = .93 - Math.abs(s) * .1 + (i % 3) * .02; c.push(v, v, v * .97); } if (i < n) for (const o of [0, 1]) { const k = i * 3 + o; ix.push(k, k + 1, k + 3, k + 3, k + 1, k + 4); } } const b = new THREE.BufferGeometry(); b.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); b.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); b.setIndex(ix); b.computeVertexNormals(); pl.add(new THREE.Mesh(b, std({ color: '#f6f1e6', vertexColors: true, roughness: .9, side: THREE.DoubleSide }))); } g.add(pl);
+  // encrier de cristal, cire, sceau
+  g.add(maille(rond(.13, .012, .09, .012), matOrP, .1, H, -.185), maille(rond(.056, .042, .056, .008), std({ color: '#c9d4dc', roughness: .08, transparent: true, opacity: .42, envMapIntensity: 1.6 }), .1, H + .012, -.185), maille(rond(.044, .024, .044, .006), std({ color: '#10131f', roughness: .3 }), .1, H + .015, -.185), maille(tour([[.012, 0], [.017, .001], [.017, .012], [.013, .013], [.012, .006]], 28), matOrB, .1, H + .053, -.185));
+  { const cire = maille(new THREE.CylinderGeometry(.006, .006, .09, 16).rotateZ(Math.PI / 2).rotateY(.5), std({ color: '#8e2a2c', roughness: .4 }), -.245, H + .007, -.13), sc = maille(tour([[0, 0], [.011, 0], [.012, .006], [.006, .014], [.009, .03], [.011, .05], [.006, .062], [0, .064]], 28), matOrB, -.26, H, -.07); g.add(cire, sc); }
+  bouquet(g, -.27, H, -.24, [[0, .03, 0, .1], [.08, .025, -.02, .09]], [[.03, .04, -2.2, .17], [-.02, .02, 1.6, .16]]); bougeoir(g, .36, -.22, H, .16);
+  const plume = u => { uE.value = u >= 1 ? 1.01 : u; const r = Math.min(NL - 1, Math.floor(u * NL)), x = u * NL - r, fini = Math.min(1, Math.max(0, (u - .97) / .03)); pl.position.set((x - .5) * W * .92, H + .013 + Math.abs(Math.sin(u * 190)) * .0015, .03 - D / 2 + (r + .62) / NL * D).lerp(new THREE.Vector3(.1, H + .04, -.185), fini); pl.rotation.z = Math.sin(u * 190) * .035 * (1 - fini); };
+  { let e = 0, der = -1; ombrer(g); PLAQUES[5] = { mat, vivre: (ta, i, dt) => { e = i === 5 ? Math.min(1, e + dt / 2.5) : Math.max(0, e - dt); if (e !== der) { der = e; plume(e); } } }; plume(0); } VUES[5] = { c: enMonde(g, 0, H + .007, .03), haut: 60, w: .3, h: .345 }; }
+
+// 3 · La surprise : une cloche d'argent sur un plateau ; elle se soulève et la photo apparaît
+const s3 = socle(3), H3 = .86; gueridon(s3, .3, H3); s3.add(maille(tour([[0, .002], [.16, .002], [.2, .012], [.235, .016], [.24, .013], [.2, .008], [.16, 0], [0, 0]].reverse(), 96), matArgent, 0, H3 + .002, 0), maille(new THREE.TorusGeometry(.237, .004, 10, 96).rotateX(Math.PI / 2), matArgent, 0, H3 + .016, 0));
+bouquet(s3, 0, H3 + .012, 0, Array.from({ length: 11 }, (_, i) => { const a = i / 11 * 6.283; return [Math.cos(a) * .212, .012, Math.sin(a) * .212, .062]; }), []); ombrer(s3); VUES[3] = { c: enMonde(s3, 0, H3 + .19, 0), haut: 9, w: .5, h: .5 }; CENTRES[3] = VUES[3].c.clone();
+const cloche3 = new THREE.Group(); { cloche3.add(maille(tour([[.172, 0], [.176, .003], [.172, .008], [.165, .012], [.163, .05], [.15, .1], [.118, .142], [.07, .168], [.02, .178], [.012, .184], [.01, .196], [.018, .204], [.022, .216], [.016, .228], [0, .232]], 96), std({ color: '#e9ebee', metalness: 1, roughness: .13, envMapIntensity: 1.6, side: THREE.DoubleSide }))); for (const [r, y] of [[.1655, .02], [.152, .097]]) cloche3.add(maille(new THREE.TorusGeometry(r, .0022, 8, 96).rotateX(Math.PI / 2), matOrB, 0, y, 0)); ombrer(cloche3); cloche3.position.y = H3 + .014; s3.add(cloche3); }
+SURPRISE = { s: s3, H: H3, cloche: cloche3, or: matOrP, petale: roseG, roses: ROSES };
+for (const k of [0, 1, 2, 4, 5]) CENTRES[k] = VUES[k].c.clone();
+// Une seule lampe à ombres douces, posée sur l'objet que l'on regarde
+const phare = new THREE.SpotLight(LUM.phare, 0, 8, .5, .95, 1.6); phare.castShadow = true; phare.shadow.mapSize.set(1024, 1024); Object.assign(phare.shadow.camera, { near: .4, far: 6 }); phare.shadow.bias = -.0004; phare.shadow.normalBias = .004; phare.shadow.radius = 5; phare.shadow.autoUpdate = false; scene.add(phare, phare.target);
+let avant = 0, tours = 0; eclairerObjet = (i, ta, arrive) => { const dt = Math.min(.05, Math.max(0, ta - avant)); avant = ta; for (const pl of PLAQUES) pl?.vivre?.(ta, arrive, dt);
+  if (LUM.portee) SOCLES.forEach((g, k) => { g.visible = k === i || camera.position.distanceTo(g.position) < LUM.portee; });
+  const f = LUM.force[i] || 0; if (f && !phare.target.position.equals(CENTRES[i])) { phare.target.position.copy(CENTRES[i]); phare.position.copy(CENTRES[i]).add(LUM.de); } phare.intensity += (f - phare.intensity) * .12; if (f && tours++ % 4 === 0) phare.shadow.needsUpdate = true; };   // ombres de l'objet refaites une image sur quatre, et jamais pendant le jeu
+// les objets lointains, noyés dans la brume, ne sont pas dessinés pendant le jeu
+if (LUM.portee && !CAPTURE) { const cacher = () => window.__vu ? SOCLES.forEach(g => { g.visible = false; }) : setTimeout(cacher, 200); cacher(); }
+}
 await etape(44);
-// ---------- La surprise : un bouquet de roses en boule ; on le touche, il s'ouvre en pétales et révèle la photo du couple
+// ---------- La surprise : la cloche d'argent se soulève, la photo monte du plateau, des pétales s'envolent
 const surprise = (() => {
-  const grp = new THREE.Group(); grp.position.copy(CENTRES[3]); scene.add(grp);
-  const bulle = new THREE.Mesh(bosseler(new THREE.SphereGeometry(.9, 32, 20), .12, 4), new THREE.MeshStandardMaterial({ color: '#3f5a2e', roughness: .9, emissive: '#ffd8c8', emissiveIntensity: .05 })); bulle.scale.y = .88;
-  { const n = 140, roses = new THREE.InstancedMesh(bosseler(new THREE.IcosahedronGeometry(.13, 2), .35, 7), new THREE.MeshStandardMaterial({ roughness: .75 }), n), o = new THREE.Object3D(), TR = ['#f6efe6', '#f1d6d4', '#e9b7b8', '#fbf4ea', '#e6c4a8'];
-    for (let i = 0; i < n; i++) { const y = 1 - 2 * (i + .5) / n, rr = Math.sqrt(1 - y * y), a = i * 2.39996; o.position.set(Math.cos(a) * rr * .93, y * .93, Math.sin(a) * rr * .93); o.lookAt(0, 0, 0); o.scale.setScalar(entre(.8, 1.25)); o.updateMatrix(); roses.setMatrixAt(i, o.matrix); roses.setColorAt(i, new THREE.Color(TR[i % 5])); }
-    bulle.add(roses); }
-  { const tige = new THREE.Mesh(new THREE.CylinderGeometry(.05, .06, 1.1, 8), noyer); tige.position.y = -1.3; bulle.add(tige);
-    const ruban = new THREE.Mesh(new THREE.TorusGeometry(.08, .025, 8, 20), new THREE.MeshStandardMaterial({ color: '#f1e4cc', roughness: .6 })); ruban.rotation.x = Math.PI / 2; ruban.position.y = -.95; bulle.add(ruban); }
-  { const v = new THREE.Mesh(new THREE.LatheGeometry([[0, 0], [.34, 0], [.34, .1], [.22, .16], [.16, .3], [.24, .42], [.44, .58], [.5, .78], [.54, .86], [.46, .9], [0, .9]].map(([r, y]) => new THREE.Vector2(r, y)), 28), matPierre);
-    v.position.y = -grp.position.y; v.castShadow = true; grp.add(v); }
-  bulle.material.transparent = true;
-  const coeur = perle.clone(); coeur.scale.setScalar(3); coeur.position.set(0, 0, 0);
-  const lum = new THREE.Sprite(halo.material.clone()); lum.material.opacity = .12; lum.scale.setScalar(2.2);
-  const tex = new THREE.TextureLoader().load(P.photo, t => { const a = t.image.width / t.image.height;
-    const [cx, cy, z] = P.cadrage || [.5, .5, 1], rx = (a > 1 ? 1 / a : 1) * z, ry = (a > 1 ? 1 : a) * z;
-    t.repeat.set(rx, ry); t.offset.set(Math.min(1 - rx, Math.max(0, cx - rx / 2)), Math.min(1 - ry, Math.max(0, cy - ry / 2))); });
-  tex.colorSpace = THREE.SRGBColorSpace;
-  const photo = new THREE.Mesh(new THREE.CircleGeometry(.8, 72), new THREE.MeshStandardMaterial({ map: tex, emissive: '#ffffff', emissiveMap: tex, color: '#6a6a6a', emissiveIntensity: .42, envMapIntensity: .3, roughness: .7 }));
-  const cadre = new THREE.Mesh(new THREE.TorusGeometry(.82, .05, 18, 120), nacreLisse);
-  const medaillon = new THREE.Group(); medaillon.add(photo, cadre); medaillon.visible = false; grp.add(bulle, coeur, lum, medaillon);
-  const n = 80, pos = new Float32Array(n * 3), dirs = [];
-  for (let i = 0; i < n; i++) dirs.push(new THREE.Vector3(entre(-1, 1), entre(-1, 1), entre(-1, 1)).normalize().multiplyScalar(entre(.7, 1.7)));
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
-  const eclats = new THREE.Points(g, new THREE.PointsMaterial({ map: bulleTex, size: .12, transparent: true, depthWrite: false, opacity: 0, color: '#f4c4c4' })); eclats.material.size = .16; grp.add(eclats);
-  const o = { grp, bulle, coeur, lum, medaillon, eclats, dirs, eclate: null };
-  o.remettre = () => { o.eclate = null; bulle.visible = coeur.visible = lum.visible = true; bulle.material.opacity = 1; bulle.scale.set(1, .88, 1); medaillon.visible = false; eclats.material.opacity = 0; };
-  o.animer = (ta, now) => {
-    coeur.position.y = Math.sin(ta * 1.5) * .06; lum.material.opacity = .12 + Math.sin(ta * 2.2) * .03;
-    if (!o.eclate) { bulle.rotation.y = Math.sin(ta * .5) * .2; return; }
-    const k = (now - o.eclate) / 1000;
-    bulle.scale.set(1 + k * 1.2, (1 + k * 1.2) * .88, 1 + k * 1.2); bulle.material.opacity = Math.max(0, 1 - k / .35); bulle.visible = k < .35; coeur.visible = lum.visible = k < .15;
-    medaillon.visible = true; medaillon.scale.setScalar(Math.max(.001, doux(Math.min(1, k / .7)) * (1 + Math.sin(k * 11) * Math.exp(-k * 4) * .12)));
-    medaillon.rotation.y = Math.sin(ta * .6) * .1;
-    const p = eclats.geometry.attributes.position; dirs.forEach((d, i) => p.setXYZ(i, d.x * (.9 + k * 1.3), d.y * (.9 + k * 1.3) + k * k * .6, d.z * (.9 + k * 1.3))); p.needsUpdate = true;
-    eclats.material.opacity = Math.max(0, 1 - k / 1.6);
-  };
-  return o;
-})();
+  const { s: grp, H, cloche, or: cadreOr } = SURPRISE, R = .145;
+  const tex = new THREE.TextureLoader().load(P.photo, t => { const a = t.image.width / t.image.height, [cx, cy, z] = P.cadrage || [.5, .5, 1], rx = (a > 1 ? 1 / a : 1) * z, ry = (a > 1 ? 1 : a) * z; t.repeat.set(rx, ry); t.offset.set(Math.min(1 - rx, Math.max(0, cx - rx / 2)), Math.min(1 - ry, Math.max(0, cy - ry / 2))); }); tex.colorSpace = THREE.SRGBColorSpace;
+  const medaillon = new THREE.Group(); grp.add(medaillon); const ph = new THREE.Mesh(new THREE.CircleGeometry(R, 72), new THREE.MeshStandardMaterial({ map: tex, color: '#8d8a85', emissive: '#ffffff', emissiveMap: tex, emissiveIntensity: .36, roughness: 1, envMapIntensity: .2 })); medaillon.add(ph, new THREE.Mesh(new THREE.TorusGeometry(R + .004, .009, 16, 110), cadreOr), new THREE.Mesh(new THREE.TorusGeometry(R + .014, .003, 10, 110), cadreOr)); { const d = new THREE.Mesh(new THREE.CircleGeometry(R + .004, 60).rotateY(Math.PI), cadreOr); d.position.z = -.004; medaillon.add(d); }
+  const n = 46, g = new THREE.PlaneGeometry(.018, .02, 3, 3); { const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, p.getX(i) * p.getX(i) * 40); g.computeVertexNormals(); } const eclats = new THREE.InstancedMesh(g, new THREE.MeshStandardMaterial({ color: '#f3cfc6', roughness: .9, side: THREE.DoubleSide }), n), dirs = Array.from({ length: n }, (_, i) => [Math.sin(i * 2.4) * (.1 + (i % 7) * .035), .5 + (i % 5) * .11, Math.cos(i * 2.4) * (.08 + (i % 6) * .03), i]), o3 = new THREE.Object3D(); eclats.frustumCulled = false; grp.add(eclats);
+  const o = { grp, bulle: cloche, coeur: cloche, medaillon, eclats, eclate: null };
+  const poser = k => { const a = doux(pas(0, .55, k)), m = doux(pas(.25, 1, k)); cloche.position.set(a * .1, H + .014 + a * .44, -a * .34); cloche.rotation.set(-a * .5, 0, -a * .35); medaillon.visible = k > .12; medaillon.position.set(0, H + .03 + m * .165, .05 * m); medaillon.scale.setScalar(.35 + .65 * m); medaillon.rotation.x = -(1 - m) * 1.3; };
+  o.remettre = () => { o.eclate = null; poser(0); eclats.visible = false; }; o.remettre();
+  o.animer = (ta, now) => { if (!o.eclate) return; const k = (now - o.eclate) / 1000; poser(Math.min(1, k / 2.4)); medaillon.rotation.y = Math.sin(ta * .6) * .08; eclats.visible = k > .3 && k < 5; if (eclats.visible) { const t = k - .3; dirs.forEach(([x, v, z, r], i) => { o3.position.set(x * (1 + t * .5) + Math.sin(t * 2 + r) * .02, Math.max(H + .02, H + .04 + v * t - t * t * .32), z * (1 + t * .5)); o3.rotation.set(t * 2 + r, t + r, r); o3.updateMatrix(); eclats.setMatrixAt(i, o3.matrix); }); eclats.instanceMatrix.needsUpdate = true; } };
+  return o; })();
 
 // ---------- Réalisme : lumière renvoyée, ombres de contact, grain des matières, usure (realisme.py)
 { const RZ = {"images": ["scans/ardoise_diff", "scans/ardoise_nor", "scans/gazon_diff", "scans/gazon_nor", "scans/v_brique_diff", "scans/v_brique_nor", "scans/v_gravier_diff", "scans/v_gravier_nor", "scans/v_pierre_diff", "scans/v_pierre_nor", "env", "sol"], "oeil": [0, 2.4, 10], "zone": [-36, 36, -50, 50], "renvoi": 0.8}, CUIRE = CAPTURE && location.search.includes('cuire'), IMG = {};
@@ -999,75 +1073,34 @@ async function graver() {
   if (CAPTURE) graverPlaques(); else (window.requestIdleCallback || (f => setTimeout(f, 2500)))(graverPlaques, { timeout: 9000 });
 }
 
-// ---------- Les plaques du déroulé (1200 × 1740 px ; le bas, enfoncé dans le sable, reste vide)
-function ecrirePlaque(g, dessin) {
-  const fond = { couleur: '#f6eee8', masque: '#000', relief: '#fff' }, encre = { couleur: P.C.or3, masque: '#fff', relief: '#000' };
-  for (const k of ['couleur', 'masque', 'relief']) {
-    const cv = g[k].image, x = cv.getContext('2d'), W = cv.width, H = cv.height;
-    x.setTransform(1, 0, 0, 1, 0, 0); x.shadowBlur = 0; x.letterSpacing = '0px'; x.fillStyle = fond[k]; x.fillRect(0, 0, W, H);
-    if (k === 'couleur') { for (let i = 0; i < 18; i++) { x.fillStyle = `hsla(${[35, 28, 45, 22][i % 4]},60%,78%,.07)`; x.beginPath(); x.ellipse(Math.random() * W, Math.random() * H, 260, 110, Math.random() * 3, 0, 7); x.fill(); } }
-    x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = x.strokeStyle = encre[k];
-    if (k === 'relief') { x.shadowColor = '#000'; x.shadowBlur = 5; }
-    x.lineWidth = 4; x.beginPath(); x.roundRect(46, 46, W - 92, H - 92, 34); x.stroke();
-    x.lineWidth = 1.5; x.beginPath(); x.roundRect(62, 62, W - 124, H - 124, 26); x.stroke();
-    vagueP(x, H - 120, 2);
-    dessin(x, k, W, H, encre[k]); g[k].needsUpdate = true;
-  }
-}
+// ---------- Ce qui est écrit sur les objets du déroulé (1200 px de large)
+const papierFond = (x, W, H, c = '#fbf5ea', t = '150,110,60') => { x.setTransform(1, 0, 0, 1, 0, 0); x.shadowBlur = 0; x.letterSpacing = '0px'; x.setLineDash([]); x.fillStyle = c; x.fillRect(0, 0, W, H); for (let i = 0; i < 26; i++) { const X = Math.random() * W, Y = Math.random() * H, g = x.createRadialGradient(X, Y, 0, X, Y, 260); g.addColorStop(0, `rgba(${t},.06)`); g.addColorStop(1, `rgba(${t},0)`); x.fillStyle = g; x.fillRect(X - 260, Y - 260, 520, 520); } x.textAlign = 'center'; x.textBaseline = 'middle'; };
 const vagueP = (x, y, n = 3) => { x.lineWidth = 5; x.beginPath(); for (let k = -n; k <= n; k++) { const cx = 600 + k * 46; x.moveTo(cx - 23, y); x.quadraticCurveTo(cx - 11.5, y - 17, cx, y); x.quadraticCurveTo(cx + 11.5, y + 17, cx + 23, y); } x.stroke(); };
-const titreP = (x, t, y) => { let s = 170; do { x.font = `${s}px ${P.F.script}`; s -= 6; } while (x.measureText(t).width > 940 && s > 70); x.fillText(t, 600, y); };
-const capsP = (x, t, y, taille = 40, esp = 12) => { x.font = `500 ${taille}px ${P.F.texte}`; x.letterSpacing = esp + 'px'; x.fillText(t.toUpperCase(), 600 + esp / 2, y); x.letterSpacing = '0px'; };
+const titreP = (x, t, y, max = 940, taille = 180) => { let s = taille; do { x.font = `${s}px ${P.F.script}`; s -= 6; } while (x.measureText(t).width > max && s > 50); x.fillText(t, 600, y); };
+const capsP = (x, t, y, taille = 40, esp = 12, max = 1040) => { do { x.font = `600 ${taille}px ${P.F.texte}`; x.letterSpacing = esp + 'px'; taille -= 2; } while (x.measureText(t.toUpperCase()).width > max && taille > 20); x.fillText(t.toUpperCase(), 600 + esp / 2, y); x.letterSpacing = '0px'; };
+const ligneP = (x, t, y, taille, police, max = 1040) => { do { x.font = `600 ${taille}px ${police}`; taille -= 2; } while (x.measureText(t).width > max && taille > 28); x.fillText(t, 600, y); };
 const lignesP = (x, t, max) => { const r = []; let l = ''; for (const w of t.split(' ')) { const e = l ? l + ' ' + w : w; if (x.measureText(e).width > max && l) { r.push(l); l = w; } else l = e; } r.push(l); return r; };
+// un paragraphe qui remplit sa place : la plus grande taille qui tient en hauteur
+const paveP = (x, t, y, haut, max, taille) => { let L; do { x.font = `500 ${taille}px ${P.F.texte}`; L = lignesP(x, t, max); taille -= 2; } while (L.length * (taille + 2) * 1.4 > haut && taille > 28); const p = (taille + 2) * 1.4; L.forEach((l, i) => x.fillText(l, 600, y + (haut - L.length * p) / 2 + (i + .5) * p)); };
 const resteP = () => { const ms = Math.max(0, new Date(P.iso) - Date.now()); return [Math.floor(ms / 864e5), Math.floor(ms / 36e5) % 24, Math.floor(ms / 6e4) % 60]; };
-function dessinerCompte() {
-  ecrirePlaque(PLAQUES[4], x => {
-    titreP(x, 'Il reste', 230); vagueP(x, 360);
-    resteP().forEach((v, i) => { const cx = 600 + (i - 1) * 330; x.font = `150px ${P.F.titre}`; x.fillText(String(v), cx, 620);
-      x.font = `500 38px ${P.F.texte}`; x.letterSpacing = '10px'; x.fillText(['JOURS', 'HEURES', 'MINUTES'][i], cx + 5, 740); x.letterSpacing = '0px'; });
-    x.fillRect(520, 860, 160, 4);
-    x.font = `italic 50px ${P.F.titre}`; x.fillText('avant le grand jour', 600, 960);
-    x.font = `84px ${P.F.titre}`; x.letterSpacing = '8px'; x.fillText(P.date, 604, 1110); x.letterSpacing = '0px';
-    capsP(x, P.lieu, 1230, 40, 12);
-  });
-}
+const ecrireSur = (mat, f) => { const c = mat.map.image; f(c.getContext('2d'), c.width, c.height); mat.map.needsUpdate = true; if (mat.emissiveMap && mat.emissiveMap !== mat.map) mat.emissiveMap.needsUpdate = true; };
+const compteP = (x, y, taille, pas3, mots) => resteP().forEach((v, i) => { const cx = 600 + (i - 1) * pas3; x.font = `600 ${taille}px ${P.F.titre}`; x.fillText(String(v), cx, y); x.font = `600 ${mots}px ${P.F.texte}`; x.letterSpacing = '4px'; x.fillText(['JOURS', 'HEURES', 'MINUTES'][i], cx + 2, y + taille * .5 + mots * .9); x.letterSpacing = '0px'; });
+const OR_F = '#7a5620', ENCRE = '#2b3340';
+const filet = (x, W, H, m = 40) => { x.strokeStyle = '#b98f45'; x.lineWidth = 5; x.beginPath(); x.roundRect(m, m, W - 2 * m, H - 2 * m, 16); x.stroke(); x.lineWidth = 2; x.beginPath(); x.roundRect(m + 14, m + 14, W - 2 * m - 28, H - 2 * m - 28, 10); x.stroke(); };
+function dessinerCompte() { ecrireSur(PLAQUES[4].mat, (x, W, H) => { papierFond(x, W, H, '#f6eedd'); x.fillStyle = x.strokeStyle = '#5a3a10'; x.lineWidth = 3; titreP(x, 'Il reste', 82, 700, 140); x.strokeText('Il reste', 600, 82); x.fillStyle = ENCRE; compteP(x, 255, 210, 370, 48); x.fillStyle = OR_F; ligneP(x, 'avant le ' + P.date, 520, 82, P.F.titre); }); }
 function graverPlaques() {
-  ecrirePlaque(PLAQUES[0], x => {
-    titreP(x, 'Le programme', 220); capsP(x, P.jour, 350, 36, 9); vagueP(x, 430);
-    P.prog.slice(0, 6).forEach(([h, t], i) => { const y = 520 + i * 150; x.font = `66px ${P.F.titre}`; x.fillText(h, 600, y); x.font = `46px ${P.F.texte}`; x.fillText(t, 600, y + 62); });
-  });
-  ecrirePlaque(PLAQUES[1], (x, k, W, H, encre) => {
-    titreP(x, 'Le lieu', 220); vagueP(x, 350);
-    // Château gravé au trait : corps central, deux pavillons aux toits pentus, grille
-    x.save(); x.translate(600, 0); x.lineWidth = 6; x.lineJoin = 'round';
-    x.strokeRect(-170, 640, 340, 200); for (const sx of [-1, 1]) { x.strokeRect(sx > 0 ? 170 : -270, 610, 100, 230); x.beginPath(); x.moveTo(sx > 0 ? 165 : -275, 610); x.lineTo(sx * 220, 470); x.lineTo(sx > 0 ? 275 : -165, 610); x.stroke(); }
-    x.beginPath(); x.moveTo(-175, 640); x.lineTo(-140, 560); x.lineTo(140, 560); x.lineTo(175, 640); x.stroke();
-    x.beginPath(); x.moveTo(-50, 640); x.lineTo(0, 600); x.lineTo(50, 640); x.stroke();
-    x.lineWidth = 4; for (let i = -2; i <= 2; i++) for (const y of [670, 750]) x.strokeRect(i * 62 - 14, y, 28, 52);
-    x.lineWidth = 3; for (let i = -12; i <= 12; i++) { x.beginPath(); x.moveTo(i * 24, 940); x.lineTo(i * 24, 880); x.stroke(); x.beginPath(); x.moveTo(i * 24 - 6, 884); x.lineTo(i * 24, 870); x.lineTo(i * 24 + 6, 884); x.stroke(); }
-    x.restore();
-    x.font = `88px ${P.F.titre}`; x.fillText(P.lieu, 600, 1060); capsP(x, P.ville, 1160, 40, 10);
-    x.fillRect(520, 1240, 160, 4); x.font = `italic 50px ${P.F.titre}`; x.fillText(`${P.jour} · ${P.heure}`, 600, 1330);
-  });
-  ecrirePlaque(PLAQUES[2], (x, k) => {
-    titreP(x, 'La tenue', 220); capsP(x, P.tenue[0], 350, 40, 11); vagueP(x, 430);
-    x.font = `46px ${P.F.texte}`; lignesP(x, P.tenue[1], 900).forEach((l, i) => x.fillText(l, 600, 540 + i * 68));
-    P.nuancier.forEach(([nom, couleurs], j) => { const cx = 600 + (j ? 250 : -250);
-      capsP(x, '', 0); x.font = `500 36px ${P.F.texte}`; x.letterSpacing = '9px'; x.fillText(nom.toUpperCase(), cx + 4, 1010); x.letterSpacing = '0px';
-      couleurs.forEach((c, i) => { const px = cx + (i - 1) * 118, py = 1130; x.save();
-        if (k === 'couleur') { x.fillStyle = c; x.beginPath(); x.arc(px, py, 48, 0, 7); x.fill(); }
-        if (k === 'relief') { x.fillStyle = '#fff'; x.beginPath(); x.arc(px, py, 48, 0, 7); x.fill(); }
-        if (k === 'masque') { x.fillStyle = '#000'; x.beginPath(); x.arc(px, py, 48, 0, 7); x.fill(); }
-        x.restore(); x.lineWidth = 4; x.beginPath(); x.arc(px, py, 52, 0, 7); x.stroke(); });
-    });
-  });
+  ecrireSur(PLAQUES[0].mat, (x, W, H) => { papierFond(x, W, H); filet(x, W, H); x.fillStyle = OR_F; titreP(x, 'Le programme', 215); x.fillStyle = '#4c5464'; capsP(x, P.jour, 355, 54, 7); vagueP(x, 440); P.prog.slice(0, 6).forEach(([h, t], i) => { const y = 545 + i * 192; x.fillStyle = OR_F; ligneP(x, h, y, 86, P.F.titre); x.fillStyle = ENCRE; ligneP(x, t, y + 82, 60, P.F.texte, 1030); }); });
+  ecrireSur(PLAQUES[1].mat, (x, W, H) => { papierFond(x, W, H, '#f8efdc'); filet(x, W, H, 34); x.fillStyle = OR_F; titreP(x, 'Le lieu', 150, 900, 180); x.fillStyle = ENCRE; ligneP(x, P.lieu, 335, 136, P.F.titre); if (P.ville) capsP(x, P.ville, 460, 62, 10); x.fillStyle = OR_F; x.fillRect(500, 535, 200, 4); x.fillStyle = ENCRE; ligneP(x, `${P.jour} · ${P.heure}`, 620, 76, P.F.titre); });
+  ecrireSur(PLAQUES[2].mat, (x, W, H) => { papierFond(x, W, H, '#f8efe0'); // feuille d'éventail peinte : guirlande de roses au bord, deux branches
+    const px = (a, r) => { const X1 = .3 * Math.sin(1.02) + .004; return [(Math.sin(a) * r + X1) / (2 * X1) * W, H - (Math.cos(a) * r - .055) / .245 * H]; }; x.lineWidth = 9; x.strokeStyle = '#c39a4c'; for (const r of [.295, .123]) { x.beginPath(); for (let i = 0; i <= 60; i++) x.lineTo(...px((i / 30 - 1) * 1.02, r)); x.stroke(); }
+    const fleur = (X, Y, r, c) => { for (let k = 0; k < 5; k++) { x.fillStyle = c; x.globalAlpha = .75; x.beginPath(); x.arc(X + Math.cos(k * 1.257) * r * .5, Y + Math.sin(k * 1.257) * r * .5, r * .6, 0, 7); x.fill(); } x.globalAlpha = 1; x.fillStyle = '#b9606a'; x.beginPath(); x.arc(X, Y, r * .28, 0, 7); x.fill(); };
+    for (let i = -10; i <= 10; i++) { const [X, Y] = px(i * .098, .276), l = Math.abs(i) % 2; x.fillStyle = '#7f9670'; for (const s of [-1, 1]) { x.save(); x.translate(X, Y); x.rotate(i * .098 + s * 1.1); x.beginPath(); x.ellipse(24, 0, 24, 9, 0, 0, 7); x.fill(); x.restore(); } if (!l) fleur(X, Y, 23, ['#e8b4b0', '#efcdbf', '#e2a7a7'][(i + 10) % 3]); }
+    for (const s of [-1, 1]) for (const [a, r, t] of [[.72, .235, 30], [.86, .2, 34], [.8, .165, 26], [.93, .25, 26]]) fleur(...px(s * a, r), t, s > 0 ? '#efcdbf' : '#e8b4b0');
+    x.fillStyle = x.strokeStyle = '#5a3a10'; x.lineWidth = 5; titreP(x, 'La tenue', 260, 640, 200); x.strokeText('La tenue', 600, 260); x.fillStyle = ENCRE; capsP(x, P.tenue[0], 425, 56, 6, 600); });
+  ecrireSur(PLAQUES[2].mot, (x, W, H) => { papierFond(x, W, H); x.strokeStyle = '#b98f45'; x.lineWidth = 4; x.strokeRect(18, 18, W - 36, H - 36); x.fillStyle = ENCRE; paveP(x, P.tenue[1], 45, H - 90, 1090, 74); });
+  for (const [m, nom] of PLAQUES.etiq || []) ecrireSur(m, (x, W, H) => { papierFond(x, W, H); x.fillStyle = ENCRE; x.font = `600 68px ${P.F.texte}`; x.letterSpacing = '7px'; x.fillText(nom.toUpperCase(), W / 2 + 4, H / 2 + 4); x.letterSpacing = '0px'; });
   dessinerCompte(); setInterval(dessinerCompte, 30000);
-  ecrirePlaque(PLAQUES[5], x => {
-    titreP(x, 'Votre réponse', 230); vagueP(x, 360);
-    x.font = `54px ${P.F.titre}`; x.fillText('Merci de nous répondre', 600, 500); x.fillText(P.repondre, 600, 572);
-    x.fillRect(520, 680, 160, 4);
-    let s = 150; do { x.font = `${s}px ${P.F.script}`; s -= 6; } while (x.measureText(`${P.a} & ${P.b}`).width > 960 && s > 70); x.fillText(`${P.a} & ${P.b}`, 600, 880);
-    x.font = `500 32px ${P.F.texte}`; x.letterSpacing = '6px'; lignesP(x, P.merci.toUpperCase(), 900).forEach((l, i) => x.fillText(l, 603, 1060 + i * 56)); x.letterSpacing = '0px';
-  });
+  ecrireSur(PLAQUES[5].mat, (x, W, H) => { papierFond(x, W, H, '#f7ead3'); filet(x, W, H, 34); x.fillStyle = OR_F; titreP(x, 'Votre réponse', 235, 960, 200); x.fillStyle = ENCRE; ligneP(x, 'Merci de nous répondre', 450, 92, P.F.titre); ligneP(x, P.repondre, 575, 92, P.F.titre); vagueP(x, 690, 2); x.fillStyle = OR_F; titreP(x, `${P.a}${P.b ? ' & ' + P.b : ''}`, 900, 1020, 190); x.fillStyle = ENCRE; paveP(x, P.merci, 1080, 230, 1040, 54); });
 }
 
 // ---------- Trajet de la caméra (film) : devant la grille, elle s'ouvre, on remonte l'allée jusqu'au coffret du bassin
@@ -1282,7 +1315,9 @@ function jouer() {
   const distFit = (w, h) => { const t = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)); return Math.max(h / (2 * t * .62), w / (2 * t * camera.aspect * .86)); };
   const vueStation = k => {
     if (k < 0) return { pos: posFin.clone(), vise: viseFin.clone() };
-    const c = CENTRES[k], d = k === 3 ? distFit(2.3, 2.3) : distFit(W_P, H_P), a = k === 3 ? 0 : INCL;
+    if (VUES[k]) { const v = VUES[k], a = THREE.MathUtils.degToRad(v.haut), n = new THREE.Vector3(0, Math.sin(a), Math.cos(a)), h = new THREE.Vector3(0, Math.cos(a), -Math.sin(a)), D2 = distFit(v.w, v.h), bas = -D2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * .16;
+      const vise = v.c.clone().addScaledVector(h, bas); return { pos: vise.clone().addScaledVector(n, D2), vise }; }
+    const c = CENTRES[k], d = distFit(2.3, 2.3), a = 0;
     const vise = c.clone(); vise.y -= k === 3 ? .15 : .32;
     return { pos: c.clone().add(new THREE.Vector3(0, Math.sin(a) * d, Math.cos(a) * d)), vise };
   };
@@ -1295,7 +1330,7 @@ function jouer() {
   function aller(k) {
     if (!ouvertA || (performance.now() - ouvertA) < 3000 || k < -1 || k > 5) return;
     const loin = D.i === -1 || k === -1;
-    D.de = { pos: camera.position.clone(), quat: camera.quaternion.clone() }; D.arc = loin ? 1.3 : .55; D.dur = loin ? 3 : 2.3;
+    D.de = { pos: camera.position.clone(), quat: camera.quaternion.clone() }; D.arc = loin ? 1.6 : 1.5; D.dur = loin ? 3.4 : 3;
     D.i = k; D.t0 = performance.now(); D.actif = true; D.arrive = false;
     actionsEl.classList.remove('vue'); dire(''); rejouer.style.display = 'none'; majSuite();
   }
@@ -1443,13 +1478,13 @@ function jouer() {
       // Ouverture : la caméra vient se placer face au coquillage, puis on peut tourner autour
       const e = (now - ouvertA) / 1000; t = OUVRE + e;
       surprise.animer(ta, now);
-      for (const pl of PLAQUES) if (pl) { pl.mesh.position.y = pl.y0 + Math.sin(ta * .8 + pl.k * 1.7) * .06; pl.mesh.rotation.z = Math.sin(ta * .6 + pl.k) * .012; }
+      eclairerObjet(D.actif ? D.i : -1, ta, D.actif && (D.arrive || now - D.t0 > D.dur * 620) ? D.i : -1);
       if (D.actif) {
         const k = Math.min(1, (now - D.t0) / 1000 / D.dur), u = doux(k), c = vueStation(D.i);
         mFin.lookAt(c.pos, c.vise, Y); qFin.setFromRotationMatrix(mFin);
         camera.position.lerpVectors(D.de.pos, c.pos, u); camera.position.y += Math.sin(Math.PI * u) * D.arc + Math.sin(ta * .7) * .025 * u;
-        camera.quaternion.slerpQuaternions(D.de.quat, qFin, u);
-        if (D.i >= 0) lampe.position.copy(CENTRES[D.i]).add(new THREE.Vector3(-2.6, 3.2, 2)); lampe.intensity += ((D.i >= 0 ? 2.4 : 0) - lampe.intensity) * .05;
+        mFin.lookAt(camera.position, c.vise, Y); qFin.setFromRotationMatrix(mFin); camera.quaternion.slerpQuaternions(D.de.quat, qFin, doux(Math.min(1, k * 1.7)));
+        if (D.i >= 0) lampe.position.copy(CENTRES[D.i]).add(new THREE.Vector3(-2.6, 3.2, 2)); lampe.intensity += ((D.i === 3 && !VUES[3] ? 2.4 : 0) - lampe.intensity) * .05;
         animer(t, ta, true);
         bokeh.uniforms.focus.value = camera.position.distanceTo(c.vise); bokeh.uniforms.aperture.value = .0014 * (1 - u); plusFin(u >= 1, now);
         if (k >= 1 && !D.arrive) arriver();
@@ -1503,7 +1538,7 @@ html,body{overflow-x:clip}
 <aside class="mv-desc" id="mv-desc" hidden aria-label="Description">
   <button class="mv-fermer" type="button" aria-label="Fermer">×</button>
   <h2>Château : faire-part de mariage en 3D au château</h2>
-  <p>Pour un mariage dans un château ou un domaine, et pour des invités qui aiment être surpris.</p><p>Un vrai petit monde en 3D : la grille s&#x27;ouvre, on trouve trois clés dorées dans les jardins, le coffret du bassin s&#x27;ouvre sur vos prénoms, puis le programme, le lieu et la tenue apparaissent dans des cadres dorés posés sur des chevalets.</p>
+  <p>Pour un mariage dans un château ou un domaine, et pour des invités qui aiment être surpris.</p><p>Un vrai petit monde en 3D : la grille s&#x27;ouvre, on trouve trois clés dorées dans les jardins, le coffret du bassin s&#x27;ouvre sur vos prénoms, puis chaque partie de l&#x27;invitation est un objet : un carnet de bal, un livre animé, un éventail, une pendule, une lettre écrite à la plume.</p>
   <h3>Ce que comprend l'invitation</h3>
   <p>Le faire-part animé, qui s&#x27;ouvre en musique ; le save-the-date ; le site du mariage, avec le programme, le lieu, l&#x27;hébergement et les réponses ; le plan de table ; le mur photo et le livre d&#x27;or. Chaque invité reçoit son lien sur WhatsApp, ne voit que les cérémonies où il est attendu et répond dans sa langue. Vous ne payez qu&#x27;au moment d&#x27;envoyer le lien.</p>
   <p><a href="index.html">La collection Château</a> · <a href="/faire-part-mariage-anime">Toutes nos invitations pour un faire-part de mariage animé</a> · <a href="/creer/?evt=mariage">Créer mon espace</a></p>
