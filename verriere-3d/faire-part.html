@@ -1079,8 +1079,8 @@ function jouer() {
       else {
         camera.position.copy(J.pos); camera.position.y += Math.sin(ta * .7) * .05; camera.rotation.set(J.pitch, J.yaw, 0);
         hud.classList.add('vue'); $('passer').style.display = 'block'; if (dejaVu && !ouvertA) direct.style.display = 'block';
-        if (conseil === 0 && prises === 0) { conseil = 1; dire('Touchez la flèche pour avancer'); }
-        if (conseil >= 1 && !J.cible && !consigne.classList.contains('vue')) dire('Touchez la flèche pour avancer');
+        if (conseil === 0 && prises === 0) { conseil = 1; dire('Touchez la flèche'); }
+        if (conseil >= 1 && !J.cible && !consigne.classList.contains('vue')) dire('Touchez la flèche');
       }
       // Perles : on les ramasse en passant tout près
       regarder(now, dt);
