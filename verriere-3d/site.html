@@ -56,7 +56,7 @@ document.querySelectorAll('.apparait').forEach(el => { io.observe(el); if (el.ge
 if (window.j) { const cible = new Date(document.body.dataset.date); const tic = () => { const r = Math.max(0, new Date(document.body.dataset.date) - Date.now()); j.textContent = Math.floor(r / 864e5); h.textContent = Math.floor(r / 36e5) % 24; m.textContent = Math.floor(r / 6e4) % 60; }; tic(); setInterval(tic, 30000);
   const z = x => x.toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z'; agenda.href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(document.body.dataset.evenement) + '&dates=' + z(cible) + '/' + z(new Date(+cible + 432e5)); agenda.target = '_blank'; }
 </script>
-<script type="module" src="../_commun/perso.js?v=21"></script>
+<script type="module" src="../_commun/perso.js?v=22"></script>
 <script src="/_commun/compteur.js" defer></script>
 <!-- desc:debut -->
 <style>
@@ -80,7 +80,7 @@ html,body{overflow-x:clip}
 <aside class="mv-desc" id="mv-desc" hidden aria-label="Description">
   <button class="mv-fermer" type="button" aria-label="Fermer">×</button>
   <h2>Verrière en 3D : site de mariage sous une verrière en 3D</h2>
-  <p>Pour un mariage sous une verrière, dans une orangerie ou un jardin d&#x27;hiver, et pour des invités qui aiment les petits jeux.</p><p>Un vrai petit monde en 3D : on marche la nuit entre les palmiers et les bougies, un papillon guide vers trois orchidées, de grandes feuilles s&#x27;écartent sur vos prénoms, puis l&#x27;invitation se lit sur de vrais objets : une pile de vieux livres, une bouteille de champagne, un écrin à bijoux, un nénuphar, un phonographe et une machine à écrire.</p>
+  <p>Pour un mariage sous une verrière, dans une orangerie ou un jardin d&#x27;hiver, et pour des invités qui aiment les petits jeux.</p><p>Un vrai petit monde en 3D : on marche la nuit entre les palmiers et les bougies, un papillon guide vers une bougie, un arrosoir et une orchidée, de grandes feuilles s&#x27;écartent sur vos prénoms, puis l&#x27;invitation se lit sur de vrais objets : une pile de vieux livres, une bouteille de champagne, un écrin à bijoux, un nénuphar, un phonographe et une machine à écrire.</p>
   <h3>Ce que comprend l'invitation</h3>
   <p>Le faire-part animé, qui s&#x27;ouvre en musique ; le save-the-date ; le site du mariage, avec le programme, le lieu, l&#x27;hébergement et les réponses ; le plan de table ; le mur photo et le livre d&#x27;or. Chaque invité reçoit son lien sur WhatsApp, ne voit que les cérémonies où il est attendu et répond dans sa langue. Vous ne payez qu&#x27;au moment d&#x27;envoyer le lien.</p>
   <p><a href="index.html">La collection Verrière en 3D</a> · <a href="/faire-part-mariage-anime">Toutes nos invitations pour un faire-part de mariage animé</a> · <a href="/creer/?evt=mariage">Créer mon espace</a></p>
