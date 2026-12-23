@@ -11,6 +11,8 @@ import { STYLES, appliquerRetouche } from './retouche.js?v=2';
 import { lireCSV, invitesDepuisCSV, telephone, telechargerCSV, personnes, declineTout, prenom, MESSAGES, remplir, planningType, POSTES, METIERS, STATUTS, euros, LIENS, DISTANCE, infractions, MESSAGES_LANGUES, proposerPlacement } from './espace.js?v=4';
 
 // Idées de surprise : les couples ne savent pas quelle image choisir ; des exemples concrets pour se projeter (Parnel, 21/12)
+// Collections avec une scène 3D
+const SCENES_3D = ['segou-3d', 'paris-3d', 'verriere-3d', 'chalet-3d', 'plage-3d', 'provence-3d', 'riad-3d', 'lakou-3d', 'fond-marin', 'chateau', 'citadelle-3d', 'lanternes-celestes'];
 const IDEES_SURPRISE = `<details class="idees-surprise"><summary>Des idées de surprise</summary><ul>${[
   ['enfants', 'Vous deux enfants', 'Deux photos d’enfance côte à côte : vos invités cherchent qui est qui.'],
   ['premiere-photo', 'Votre toute première photo ensemble', 'Même floue, même ancienne : c’est elle qui fait sourire.'],
@@ -180,8 +182,11 @@ function rendre() {
     if (nouveau && nouveau.getAttribute('src') === ancien.getAttribute('src')) { nouveau.parentNode.moveBefore(ancien, nouveau); nouveau.remove(); }
     garde.remove();
   }
+  if (onglet === 'fairepart' && SCENES_3D.includes(evt.modele)) { const cle = JSON.stringify([evt.perso?.photoInvitation, evt.perso?.photoInvitationStyle, evt.perso?.photoInvitationPos]); if (photo3D !== null && photo3D !== cle) apercuPhoto3D(); photo3D = cle; }
   appliquerRecherche(); scrollTo(0, y);
 }
+
+let photo3D = null;   // dernière photo d'invitation montrée dans l'aperçu 3D
 
 // Navigation en rubriques : on ne montre que la rubrique ouverte et ses pages (les informations arrivent quand on en a besoin).
 const RUBRIQUES = [['accueil', 'Accueil', ['accueil']], ['fairepart', 'Mon faire-part', ['fairepart']], ['invites', 'Invités', ['invites', 'envois', 'table']], ['jour', 'Le jour J', ['ceremonies', 'souvenirs', 'jeux', 'direct']],
@@ -334,7 +339,7 @@ const VUES = {
       taches.length && `<div class="app-stat"><b>${taches.length - restantes.length}/${taches.length}</b><span>Tâches faites${retard.length ? ` · ${retard.length} en retard` : ''}</span>${barre(taches.length - restantes.length, taches.length)}</div>`,
       places && `<div class="app-stat"><b>${places}/${nbAttendus}</b><span>Personnes placées</span>${barre(places, nbAttendus)}</div>`,
       // Raccourci vers les photos « J'y serai » (faire-part 3D) : un clic ouvre la rubrique
-      (presences.length || ['segou-3d', 'paris-3d', 'verriere-3d', 'chalet-3d', 'plage-3d', 'provence-3d', 'riad-3d', 'lakou-3d', 'fond-marin', 'chateau', 'citadelle-3d', 'lanternes-celestes'].includes(evt.modele)) && `<button type="button" class="app-stat" data-onglet="souvenirs" data-vers="presences" style="text-align:left;cursor:pointer;font:inherit;color:inherit;width:100%"><b>${presences.length}</b><span>Photo${presences.length > 1 ? 's' : ''} « J’y serai » · voir →</span>${presences.length ? `<span style="display:flex;gap:4px;margin-top:10px">${presences.slice(0, 4).map(p => `<img src="${esc(p.url)}" alt="" style="width:34px;height:42px;object-fit:cover;border:1px solid var(--filet)">`).join('')}</span>` : ''}</button>`,
+      (presences.length || SCENES_3D.includes(evt.modele)) && `<button type="button" class="app-stat" data-onglet="souvenirs" data-vers="presences" style="text-align:left;cursor:pointer;font:inherit;color:inherit;width:100%"><b>${presences.length}</b><span>Photo${presences.length > 1 ? 's' : ''} « J’y serai » · voir →</span>${presences.length ? `<span style="display:flex;gap:4px;margin-top:10px">${presences.slice(0, 4).map(p => `<img src="${esc(p.url)}" alt="" style="width:34px;height:42px;object-fit:cover;border:1px solid var(--filet)">`).join('')}</span>` : ''}</button>`,
     ].filter(Boolean);
     const [prochaine, ...autres] = conseils, actives = Object.entries(NOMS_OPTIONS).filter(([k]) => a(k));
     return `${parcours()}${carteCollection()}
@@ -371,6 +376,12 @@ const VUES = {
             ['photoGalerie', 'Photo de la galerie', 'La grande photo de la mosaïque, à côté du lieu et de la table.'],
             ['photoTenue', 'Image de la tenue', "Remplace l'illustration des invités en tenue : vos tissus, une inspiration, une photo de vos tenues."]]
             .map(([k, lib, aide]) => `<label>${lib}<input type="file" data-photo-perso="${k}" accept="image/*"><small class="aide">${P[k] ? 'Votre photo est en place.' : aide}</small>${P[k] ? `<img class="vignette-perso" src="${esc(P[k])}" alt="">` : ''}</label>${k === 'photoSurprise' ? IDEES_SURPRISE : ''}`).join('')}</div></fieldset>
+        ${SCENES_3D.includes(evt.modele) ? `<fieldset><legend>Votre photo sur l’invitation 3D (en option)</legend>
+          <label>Photo, avec vos prénoms<input type="file" data-photo-perso="photoInvitation" accept="image/*"><small class="aide">${P.photoInvitation ? 'Votre photo est en place.' : 'Elle apparaît au moment où vos prénoms se découvrent. Sans photo, l’invitation reste telle quelle.'}</small></label>
+          ${P.photoInvitation ? `<img class="photo-couple" src="${esc(P.photoInvitation)}" alt="Votre photo sur l’invitation">` : ''}
+          <div class="styles-photo">${[['cercle', 'Petit cercle', 'au-dessus des prénoms'], ['degrade', 'Dégradé', 'fondue dans la carte'], ['fond', 'En fond', 'derrière les prénoms']].map(([v, lib, aide]) => `<label><input type="radio" name="photoInvitationStyle" value="${v}" data-photo-invit="style" ${(P.photoInvitationStyle || 'cercle') === v ? 'checked' : ''}><img src="../${esc(evt.modele)}/apercus/photo-${v}.webp" alt="" loading="lazy"><b>${lib}</b><small>${aide}</small></label>`).join('')}</div>
+          ${P.photoInvitation ? `<div class="cadrage"><span class="app-note">Cadrage : placez bien les visages.</span>${[['x', 'Gauche ↔ droite', 50], ['y', 'Haut ↕ bas', (evt.modele === 'fond-marin' ? { degrade: 30, fond: 30 } : { degrade: 13, fond: 13 })[P.photoInvitationStyle] ?? 30], ['z', 'Zoom', 0]].map(([a, lib, d]) => `<label>${lib}<input type="range" min="0" max="100" step="1" data-photo-invit="${a}" value="${+(P.photoInvitationPos?.[a] ?? d)}"></label>`).join('')}</div>
+          <label class="app-note"><input type="checkbox" data-oter-photo="photoInvitation"> Retirer la photo de l’invitation</label>` : ''}</fieldset>` : ''}
         <fieldset><legend>Votre site du mariage</legend>${zone('histoire', 'Notre histoire', P.histoire, 'Comment vous vous êtes rencontrés. Vide : pas de partie « Notre histoire ».')}
           ${zone('hebergement', 'Hébergement', P.hebergement, 'Une adresse par ligne, par exemple : Hôtel de la Gare — à 5 minutes, tarif invité. Vide : pas de partie hébergement.')}</fieldset>
         <fieldset><legend>Votre phrase</legend>${zone('citation', 'Citation', P.citation, 'Une phrase sur votre histoire, signée de vos prénoms. Vide : pas de citation.')}</fieldset>
@@ -395,7 +406,7 @@ const VUES = {
           ${champ('reponse', 'Répondre avant le', P.reponse, 'Par défaut : un mois avant', 'type="date"')}${zone('merci', 'Mot de la fin', P.merci, 'En bas du faire-part')}</fieldset>
         <p class="app-note">Le programme reprend vos cérémonies et les moments « invités » du déroulé. <button type="button" class="lien-btn" data-onglet="ceremonies">Modifier le programme</button></p>
         <button class="btn">Enregistrer</button><p class="ok-msg" id="m-perso"></p></form>
-      <div class="fp-perso-apercu"><div class="telephone"><iframe src="../${esc(c.slug)}/faire-part.html?e=${E}&ouvert&v=${encodeURIComponent(JSON.stringify(P).length + (evt.titre || '') + evt.date + evt.lieu)}" title="Aperçu"></iframe></div>
+      <div class="fp-perso-apercu"><div class="telephone"><iframe src="../${esc(c.slug)}/faire-part.html?e=${E}&ouvert&v=${encodeURIComponent(JSON.stringify({ ...P, photoInvitation: SCENES_3D.includes(c.slug) ? '' : P.photoInvitation, photoInvitationPos: 0, photoInvitationStyle: 0 }).length + (evt.titre || '') + evt.date + evt.lieu)}" title="Aperçu"></iframe></div>
         <div class="puces" style="justify-content:center;margin-top:10px"><button class="btn petit voir" data-apercu="fp">Voir en grand</button><button class="btn petit clair" data-apercu="site">Voir le site</button></div></div></div>`;
   },
 
@@ -1016,6 +1027,11 @@ document.addEventListener('change', async ev => {
     const [k, j] = t.dataset.tenueCouleur.split(':'), T = TENUES[evt.modele] || { h: [], f: [] }, C = { h: [...(evt.perso?.tenueCouleurs?.h || T.h)], f: [...(evt.perso?.tenueCouleurs?.f || T.f)] };
     C[k][+j] = t.value; return updateDoc(doc(db, 'events', E), { 'perso.tenueCouleurs': C });
   }
+  if (t.dataset.photoInvit) {   // présentation choisie (le cadrage repart de zéro) ou cadrage
+    const a = t.dataset.photoInvit;
+    return updateDoc(doc(db, 'events', E), a === 'style' ? { 'perso.photoInvitationStyle': t.value, 'perso.photoInvitationPos': {} } : { ['perso.photoInvitationPos.' + a]: +t.value });
+  }
+  if (t.dataset.oterPhoto) return updateDoc(doc(db, 'events', E), { ['perso.' + t.dataset.oterPhoto]: '' });
   if (t.dataset.photoPerso && t.files[0]) {
     // réduite avant l'envoi (une photo de téléphone fait souvent 4 à 8 Mo) : elle s'affiche tout de suite sur le faire-part
     const k = t.dataset.photoPerso, r = ref(storage, `events/${E}/design/${k}-${Date.now()}.jpg`), m = $('#m-lieu');
@@ -1068,6 +1084,13 @@ document.addEventListener('input', ev => {
     document.querySelector('.fp-perso-apercu iframe')?.contentDocument?.documentElement.style.setProperty('--photo-pos', pos);
   }
 });
+
+// La photo sur l'invitation 3D : l'aperçu suit la présentation et les curseurs, avant même l'enregistrement
+function apercuPhoto3D() {
+  const v = a => document.querySelector(`[data-photo-invit=${a}]`)?.value, pos = Object.fromEntries(['x', 'y', 'z'].filter(a => v(a) !== undefined).map(a => [a, +v(a)]));
+  document.querySelector('.fp-perso-apercu iframe')?.contentWindow?.mvPhoto?.(evt.perso?.photoInvitation || '', document.querySelector('[data-photo-invit=style]:checked')?.value || 'cercle', pos);
+}
+document.addEventListener('input', ev => { if (ev.target.dataset.photoInvit && ev.target.dataset.photoInvit !== 'style') apercuPhoto3D(); });
 
 // Glisser-déposer des convives d'une table à l'autre.
 document.addEventListener('dragstart', ev => { const c = ev.target.closest?.('[data-glisser]'); if (c) { ev.dataTransfer.setData('text/plain', c.dataset.glisser); ev.dataTransfer.effectAllowed = 'move'; } });

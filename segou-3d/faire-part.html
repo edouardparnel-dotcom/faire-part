@@ -106,11 +106,33 @@ const defaut = { a: 'Assétou', b: 'Idrissa', date: '13 · 11 · 2027', lieu: 'D
 let P = defaut;
 try { if (location.hash.length > 2) P = Object.assign({}, defaut, JSON.parse(decodeURIComponent(location.hash.slice(1)))); } catch {}
 
+// ---------- L'invité, reconnu par son lien personnel (?g=), comme sur sa page de réponse. Une seule connexion par visite.
+let mvLien = null;
+const mvConnexion = () => mvLien ||= (async () => {
+  const q = new URLSearchParams(location.search), E = q.get('e'), G = q.get('g');
+  const { db, auth, storage } = await import('../app/commun.js?v=5');
+  const fs = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js');
+  const fa = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js');
+  await new Promise(ok => { const f = fa.onAuthStateChanged(auth, () => { f(); ok(); }); });
+  let moi = auth.currentUser;
+  if (moi && !moi.isAnonymous) return { orga: true, db, fs, E, G };
+  moi = moi || (await fa.signInAnonymously(auth)).user;
+  let m = await fs.getDoc(fs.doc(db, `events/${E}/membres/${moi.uid}`));
+  if (m.exists() && m.data().token !== G) { await fa.signOut(auth); moi = (await fa.signInAnonymously(auth)).user; m = await fs.getDoc(fs.doc(db, `events/${E}/membres/${moi.uid}`)); }
+  if (!m.exists()) await fs.setDoc(fs.doc(db, `events/${E}/membres/${moi.uid}`), { token: G });
+  return { db, storage, fs, moi, E, G };
+})().catch(err => { mvLien = null; throw err; });
+// « Awa Diallo » → Awa ; « Paul et Marie Petit » → Paul et Marie ; « Famille Petit », « Tonton Jo » → en entier
+const prenomInvite = nom => { const n = String(nom || '').trim().replace(/\s+/g, ' '); if (/^(la famille|famille|m\.|mr|mme|mlle|monsieur|madame|mademoiselle|tonton|tata|tante|oncle|papi|mamie|papa|maman)\s/i.test(n)) return n.slice(0, 30); return n.split(/\s+(?:&|et)\s+/i).map(x => x.split(' ')[0]).filter(Boolean).join(' et ').slice(0, 30); };
+// Pendant le chargement de la scène : « Bonjour Awa »
+let mvSalut = 0;
+const saluer = prenom => { P.prenom = prenom; const c = document.getElementById('chargement'); if (!prenom || !c || c.classList.contains('fini')) return; const h = document.createElement('p'); h.textContent = 'Bonjour ' + prenom; h.style.cssText = `font:400 clamp(38px,11vw,60px)/1.15 ${P.F.script};letter-spacing:0;text-transform:none;text-align:center;padding:0 24px;opacity:0;transition:opacity .8s ease`; c.querySelector('p').before(h); requestAnimationFrame(() => requestAnimationFrame(() => { h.style.opacity = 1; })); mvSalut = performance.now(); };
+const accueillir = async () => { const c = await mvConnexion(), i = await c.fs.getDoc(c.fs.doc(c.db, `events/${c.E}/invites/${c.G}`)); if (i.exists()) saluer(prenomInvite(i.data().nom)); };
 // ---------- Personnalisation (?e=<événement>) : prénoms, date, lieu, programme, tenue, photo du couple, comme perso.js
 // Save-the-date (?f=std) : celui de Marine, aux mêmes couleurs, personnalisé par perso.js
 if (new URLSearchParams(location.search).get('f') === 'std') location.replace('../bogolan/faire-part.html' + location.search);
 const MV_E = new URLSearchParams(location.search).get('e');
-if (!MV_E) { P.photo = '../_commun/surprises/surprise-enfants.jpg'; P.cadrage = [.5, .5, 1]; }
+if (!MV_E) { const essai = new URLSearchParams(location.search).get('photo'); if (essai) { P.photoInvit = P.photo; P.photoInvitStyle = essai; const py = new URLSearchParams(location.search).get('py'); if (py) P.photoInvitPos = { y: +py }; } const essaiNom = new URLSearchParams(location.search).get('prenom'); if (essaiNom) saluer(prenomInvite(essaiNom.slice(0, 40))); P.photo = '../_commun/surprises/surprise-enfants.jpg'; P.cadrage = [.5, .5, 1]; }
 if (MV_E) { try { await Promise.race([persoFondMarin(MV_E), new Promise(fin => setTimeout(fin, 9000))]); } catch (err) { console.warn('Personnalisation', err); } }
 async function persoFondMarin(E) {
   const q = new URLSearchParams(location.search), G = q.get('g');
@@ -144,10 +166,12 @@ async function persoFondMarin(E) {
   if (X.merci) N.merci = X.merci;
   // Jamais la photo d'un autre couple : la leur, sinon une photo du lieu
   N.photo = X.photoSurprise || X.photo || 'lieu.webp';
+  N.photoInvit = X.photoInvitation || ''; N.photoInvitStyle = X.photoInvitationStyle || 'cercle'; N.photoInvitPos = X.photoInvitationPos || null;
   N.cadrage = X.photoPos ? [+X.photoPos.x / 100, +X.photoPos.y / 100, .8] : [.5, .45, .8];
   N.jeton = new URLSearchParams(location.search).get('g') || '';
   N.repLien = N.jeton ? `../app/invite.html?e=${encodeURIComponent(E)}&g=${encodeURIComponent(N.jeton)}` : 'site.html' + location.search + '#reponse';
   Object.assign(P, N);
+  if (N.jeton) P.accueil = accueillir().catch(err => console.warn('Prénom de l’invité', err));   // sans attendre : la scène se prépare pendant ce temps
   document.title = `${evt.titre || 'Votre invitation'} · votre faire-part`;
 }
 async function codeFondMarin(E, attendu) {
@@ -177,7 +201,7 @@ const policesPretes = new Promise(r => { lien.onload = r; lien.onerror = r; setT
 
 // Barre de chargement : chaque étape laisse le navigateur respirer (l'écran de plongée reste fluide)
 const etape = p => { const b = document.querySelector('#chargement i'); if (b) b.style.width = p + '%'; return new Promise(fin => setTimeout(fin, 0)); };
-const finChargement = () => { const c = document.getElementById('chargement'); if (!c) return; c.querySelector('i').style.width = '100%'; requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('fini'))); setTimeout(() => c.remove(), 1400); };
+const finChargement = async () => { const c = document.getElementById('chargement'); if (!c) return; if (P.accueil) await Promise.race([P.accueil, new Promise(ok => setTimeout(ok, 2500))]); if (mvSalut) await new Promise(ok => setTimeout(ok, Math.max(0, 2200 - (performance.now() - mvSalut)))); c.querySelector('i').style.width = '100%'; requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('fini'))); setTimeout(() => c.remove(), 1400); };
 // ---------- Hasard reproductible et bruit
 let graine = 20271007;
 const alea = () => { graine |= 0; graine = graine + 0x6D2B79F5 | 0; let t = Math.imul(graine ^ graine >>> 15, 1 | graine); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -629,6 +653,28 @@ function murs(p) { const b = bord(p.z) - .85; p.x = Math.max(-b, Math.min(b, p.x
 }
 await etape(50);
 // ---------- La gravure : les prénoms peints en brun sur l'enduit clair de la niche
+// ---------- La photo du couple sur l'invitation, avec les prénoms (option, Parnel 23/12) : 'cercle', 'degrade' ou 'fond'
+// PI = { t: [haut, bas] du texte sur le canevas, h: haut libre, m: marge du cadre, v: couleur de la carte, o: ovale, d: bords fondus, or: filet du cercle }
+const photosLues = new Map(), chargerPhoto = url => { if (!photosLues.has(url)) photosLues.set(url, lirePhoto(url)); return photosLues.get(url); };
+const lirePhoto = url => new Promise(fini => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => fini(im); im.onerror = () => { console.warn('Photo de l’invitation illisible'); fini(null); }; setTimeout(() => fini(null), 8000); im.src = url; });
+// au départ, les têtes ne sont jamais coupées ; le couple recadre s'il veut
+const cadrerPhoto = (im, w, h, y0 = 30) => { const c = document.createElement('canvas'); c.width = Math.round(w); c.height = Math.round(h); const p = P.photoInvitPos || {}, e = Math.max(w / im.naturalWidth, h / im.naturalHeight) * (1 + (p.z ?? 0) / 50), W = im.naturalWidth * e, H = im.naturalHeight * e; c.getContext('2d').drawImage(im, (w - W) * (p.x ?? 50) / 100, (h - H) * (p.y ?? y0) / 100, W, H); return c; };
+const calque = (W, H, f) => { const c = document.createElement('canvas'); c.width = W; c.height = H; f(c.getContext('2d')); return c; };
+const voileP = (c, a) => { const n = parseInt(c.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a})`; };
+async function photoInvitation(cv, PI) {
+  if (!P.photoInvit) return null; const im = await chargerPhoto(P.photoInvit); if (!im) return null;
+  const x = cv.getContext('2d'), W = cv.width, H = cv.height, style = ['cercle', 'degrade', 'fond'].includes(P.photoInvitStyle) ? P.photoInvitStyle : 'cercle', carte = calque(W, H, q => q.drawImage(cv, 0, 0)); x.clearRect(0, 0, W, H);
+  return () => { const texte = calque(W, H, q => q.drawImage(cv, 0, 0)), [t0, t1] = PI.t, m = PI.m, w = W - 2 * m, h = H - 2 * m; x.save(); x.shadowColor = 'transparent'; x.shadowBlur = x.shadowOffsetY = 0; x.globalAlpha = 1; x.clearRect(0, 0, W, H); x.drawImage(carte, 0, 0);
+    // la photo suit la forme de la carte : cadre, ovale, bords fondus
+    const forme = q => { q.globalCompositeOperation = 'destination-in'; if (PI.o) { q.save(); q.translate(W / 2, H / 2); q.scale(1, H / W); const g = q.createRadialGradient(0, 0, 0, 0, 0, W / 2); g.addColorStop(0, '#000'); g.addColorStop(.86, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); q.fillStyle = g; q.fillRect(-W / 2, -W / 2, W, W); q.restore(); } else if (PI.d) for (const [a, b, X, Y] of [[0, 0, W, 0], [0, 0, 0, H]]) { const g = q.createLinearGradient(a, b, X, Y), k = X ? PI.d : PI.d * W / H; g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(k, '#000'); g.addColorStop(1 - k, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); q.fillStyle = g; q.fillRect(0, 0, W, H); } };
+    let haut = PI.h;
+    if (style === 'cercle') { const D = H * .27, cy = PI.h + D / 2, R = D / 2; x.save(); x.beginPath(); x.arc(W / 2, cy, R, 0, 7); x.clip(); x.drawImage(cadrerPhoto(im, D, D), W / 2 - R, cy - R); x.restore(); x.strokeStyle = PI.or; x.lineWidth = 9; x.beginPath(); x.arc(W / 2, cy, R + 3, 0, 7); x.stroke(); x.lineWidth = 3; x.beginPath(); x.arc(W / 2, cy, R + 17, 0, 7); x.stroke(); haut = PI.h + D + 34; }
+    if (style === 'degrade') { const ph = H * .52; x.drawImage(calque(W, H, q => { q.drawImage(cadrerPhoto(im, w, ph, 13), m, m); q.globalCompositeOperation = 'destination-in'; const g = q.createLinearGradient(0, m, 0, m + ph); g.addColorStop(0, '#000'); g.addColorStop(.62, '#000'); g.addColorStop(.8, 'rgba(0,0,0,.4)'); g.addColorStop(.95, 'rgba(0,0,0,0)'); q.fillStyle = g; q.fillRect(0, 0, W, H); forme(q); }), 0, 0); haut = m + ph * .93; }
+    if (style === 'fond') { x.drawImage(calque(W, H, q => { { const p = P.photoInvitPos || {}, ph = H * .52, e = Math.max(w / im.naturalWidth, ph / im.naturalHeight) * (1 + (p.z ?? 0) / 50), iw = im.naturalWidth * e, ih = im.naturalHeight * e, Y = m + (ph - ih) * (p.y ?? 13) / 100, fin = Math.min(H - m, Y + ih); q.save(); q.beginPath(); q.rect(m, m, w, h); q.clip(); q.drawImage(im, m + (w - iw) * (p.x ?? 50) / 100, Y, iw, ih); q.restore();
+      if (fin < H - m) { q.globalCompositeOperation = 'destination-in'; const g = q.createLinearGradient(0, fin - H * .2, 0, fin); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); q.fillStyle = g; q.fillRect(0, 0, W, H); q.globalCompositeOperation = 'source-over'; } }  /* même cadrage que le dégradé, la photo continue sous les prénoms */ const g = q.createLinearGradient(0, m, 0, H - m); g.addColorStop(0, voileP(PI.v, .08)); g.addColorStop(.3, voileP(PI.v, .22)); g.addColorStop(.5, voileP(PI.v, .72)); g.addColorStop(1, voileP(PI.v, .88)); q.fillStyle = g; q.fillRect(m, m, w, h); forme(q); }), 0, 0); haut = Math.max(PI.h, H * .44); }
+    // les prénoms, la date et le lieu se resserrent sous la photo
+    const bas = PI.b || t1, s = Math.min(1, (bas - haut) / (t1 - t0)); x.drawImage(texte, 0, t0, W, t1 - t0, W / 2 - W * s / 2, bas - (t1 - t0) * s, W * s, (t1 - t0) * s); x.restore(); };
+}
 async function graver() {
   await policesPretes;
   await Promise.all([`200px ${P.F.script}`, `80px ${P.F.titre}`, `30px ${P.F.texte}`].map(f => document.fonts.load(f, P.a + P.b + 'MARIAGE&·0123456789').catch(() => null)));
@@ -639,6 +685,7 @@ async function graver() {
   for (let k = 0; k < 90; k++) { x.strokeStyle = `rgba(${k % 2 ? '255,248,232' : '150,100,60'},.05)`; x.lineWidth = 26 + (k * 37 % 40); const X = (k * 397) % W, Y = (k * 211) % H; x.beginPath(); x.arc(X, Y, 90 + (k * 53 % 150), k, k + 1.5); x.stroke(); }
   x.strokeStyle = ROUGE; x.lineWidth = 9; x.strokeRect(44, 44, W - 88, H - 88); x.lineWidth = 3; x.strokeRect(66, 66, W - 132, H - 132);
   x.textAlign = 'center'; x.textBaseline = 'middle';
+  const PM = await photoInvitation(cv, { t: [355, 1305], h: 92, m: 70, v: '#f1e0c3', or: '#98411f' });
   const ajuste = (s, taille) => { let k = taille; do { x.font = `${k}px ${P.F.script}`; k -= 5; } while (x.measureText(s).width > W - 230 && k > 70); };
   const caps = (s, y, t, esp, max = W - 240) => { let k = t; do { x.font = `600 ${k}px ${P.F.texte}`; x.letterSpacing = Math.round(k * esp) + 'px'; k -= 2; } while (x.measureText(s).width > max && k > 26); x.fillText(s, W / 2 + k * esp / 2, y); x.letterSpacing = '0px'; };
   // un petit soleil couchant sur le fleuve, au trait
@@ -647,8 +694,9 @@ async function graver() {
   const peint = (t, y) => { x.fillStyle = 'rgba(255,250,238,.7)'; x.fillText(t, W / 2 + 3, y + 4); x.fillStyle = BRUN; x.fillText(t, W / 2, y); };
   ajuste(P.a, 250); peint(P.a, 560); if (P.b) { x.fillStyle = ROUGE; x.font = `100px ${P.F.titre}`; x.fillText('&', W / 2, 735); ajuste(P.b, 250); peint(P.b, 905); }
   x.fillStyle = ROUGE; x.font = `100px ${P.F.titre}`; x.letterSpacing = '4px'; x.fillText(P.date, W / 2, 1082); x.letterSpacing = '0px'; x.fillStyle = BRUN; caps(P.lieu.toUpperCase(), 1190, 56, .12); caps((P.ville || '').toUpperCase(), 1268, 46, .28, 700);
+  PM?.();
   texteGrande.needsUpdate = true;
-  if (CAPTURE) graverPlaques(); else (window.requestIdleCallback || (f => setTimeout(f, 2500)))(graverPlaques, { timeout: 9000 });
+  if (window.mvPhotoSeule) return; if (CAPTURE) graverPlaques(); else (window.requestIdleCallback || (f => setTimeout(f, 2500)))(graverPlaques, { timeout: 9000 });
 }
 
 
@@ -669,9 +717,15 @@ const titreV = (x, t, y, max = 940, taille = 180) => titreP(x, t, y, max, taille
 const separe = (x, y, c = OR) => { x.strokeStyle = x.fillStyle = c; x.lineWidth = 4; for (const s of [-1, 1]) { x.beginPath(); x.moveTo(600 + s * 34, y); x.lineTo(600 + s * 190, y); x.stroke(); } x.beginPath(); x.moveTo(600, y - 13); x.lineTo(613, y); x.lineTo(600, y + 13); x.lineTo(587, y); x.fill(); };
 // jarres : un nombre peint en brun sur l'engobe clair
 function dessinerCompte() { resteP().forEach((v, i) => ecrireSur(PLAQUES.jarres[i], (x, W, H) => { x.setTransform(1, 0, 0, 1, 0, 0); papierFond(x, W, H, '#ecd9b8'); x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillStyle = '#7a3318'; let k = 300; do { x.font = `${k}px ${P.F.titre}`; k -= 6; } while (x.measureText(String(v)).width > 470 && k > 80); x.fillText(String(v), W / 2, 205); x.fillStyle = ENCRE; x.font = `700 84px ${P.F.texte}`; x.letterSpacing = '5px'; x.fillText(['JOURS', 'HEURES', 'MIN'][i], W / 2 + 2, 418); x.letterSpacing = '0px'; })); }
+// ---------- Programme de plus de 6 moments (Parnel, 23/12 : « le texte se réduit pour tout faire rentrer ») : l'heure et le titre côte à côte, une seule taille pour toute la liste, titres longs sur deux lignes
+const couperP = (x, t, max) => { const r = []; let l = ''; for (const w of t.split(' ')) { const e = l ? l + ' ' + w : w; if (x.measureText(e).width > max && l) { r.push(l); l = w; } else l = e; } r.push(l); return r; };
+const tailleP = (x, haut, g, d) => { let k = Math.min(84, haut * .56), s = k; const larg = () => { x.font = `${k}px ${P.F.titre}`; return Math.max(...P.prog.map(q => x.measureText(q[0]).width)); }; while (larg() > (d - g) * .27 && k > 16) k -= 1.5; const c = larg() + Math.max(24, k * .5), max = d - g - c;
+  for (s = Math.min(84, haut * .56); s > 16; s -= 1) { x.font = `600 ${s}px ${P.F.texte}`; if (P.prog.every(q => { const L = couperP(x, q[1], max); return L.every(l => x.measureText(l).width <= max) && (L.length === 1 || (L.length === 2 && s <= haut * .41)); })) break; } return { k, s, c, max }; };
+const rangP = (x, y, haut, h, t, ch, ct, g = 100, d = 1100) => { x.save(); x.textAlign = 'left'; const { k, s, c, max } = tailleP(x, haut, g, d); x.fillStyle = ch; x.font = `${k}px ${P.F.titre}`; x.fillText(h, g, y); x.fillStyle = ct; x.font = `600 ${s}px ${P.F.texte}`; const L = couperP(x, t, max); L.forEach((l, i) => x.fillText(l, g + c, y + (i - (L.length - 1) / 2) * s * 1.08, max)); x.restore(); };
+const rangsP = (x, y0, y1, ch, ct, g, d) => { const p = (y1 - y0) / P.prog.length; P.prog.forEach(([h, t], i) => rangP(x, y0 + (i + .5) * p, p, h, t, ch, ct, g, d)); };
 function graverPlaques() {
   // le feuillet : le programme
-  ecrireSur(PLAQUES[0].mat, (x, W, H) => { papierFond(x, W, H, '#f4e8cf'); x.strokeStyle = OR; x.lineWidth = 5; x.strokeRect(40, 40, W - 80, H - 80); x.lineWidth = 2; x.strokeRect(54, 54, W - 108, H - 108); x.fillStyle = BORD; titreV(x, 'Le programme', 185, 960, 165); x.fillStyle = ENCRE; capsP(x, P.jour, 312, 50, 6, 980); separe(x, 392); const n = Math.min(6, P.prog.length), y0 = 440, p = (H - 100 - y0) / n; P.prog.slice(0, n).forEach(([h, t], i) => { const y = y0 + (i + .5) * p; x.fillStyle = BORD; x.textAlign = 'left'; x.font = `82px ${P.F.titre}`; x.fillText(h, 100, y); x.fillStyle = ENCRE; let k = 78; do { x.font = `600 ${k}px ${P.F.texte}`; k -= 2; } while (x.measureText(t).width > 690 && k > 30); x.fillText(t, 420, y); if (i < n - 1) { x.strokeStyle = 'rgba(90,50,20,.32)'; x.lineWidth = 2.5; x.beginPath(); x.moveTo(100, y0 + (i + 1) * p); x.lineTo(W - 100, y0 + (i + 1) * p); x.stroke(); } }); x.textAlign = 'center'; });
+  ecrireSur(PLAQUES[0].mat, (x, W, H) => { papierFond(x, W, H, '#f4e8cf'); x.strokeStyle = OR; x.lineWidth = 5; x.strokeRect(40, 40, W - 80, H - 80); x.lineWidth = 2; x.strokeRect(54, 54, W - 108, H - 108); x.fillStyle = BORD; titreV(x, 'Le programme', 185, 960, 165); x.fillStyle = ENCRE; capsP(x, P.jour, 312, 50, 6, 980); separe(x, 392); const n = P.prog.length, y0 = 440, p = (H - 100 - y0) / n; if (n > 6) rangsP(x, y0 - 10, H - 90, BORD, ENCRE, 100, W - 100); else P.prog.forEach(([h, t], i) => { const y = y0 + (i + .5) * p; x.fillStyle = BORD; x.textAlign = 'left'; x.font = `82px ${P.F.titre}`; x.fillText(h, 100, y); x.fillStyle = ENCRE; let k = 78; do { x.font = `600 ${k}px ${P.F.texte}`; k -= 2; } while (x.measureText(t).width > 690 && k > 30); x.fillText(t, 420, y); if (i < n - 1) { x.strokeStyle = 'rgba(90,50,20,.32)'; x.lineWidth = 2.5; x.beginPath(); x.moveTo(100, y0 + (i + 1) * p); x.lineTo(W - 100, y0 + (i + 1) * p); x.stroke(); } }); x.textAlign = 'center'; });
   // le flanc de la pirogue : planche peinte en clair
   ecrireSur(PLAQUES[1].mat, (x, W, H) => { papierFond(x, W, H, '#f1e2c4'); x.strokeStyle = '#3f6d6b'; x.lineWidth = 12; x.strokeRect(26, 26, W - 52, H - 52); x.fillStyle = BORD; titreV(x, 'Le lieu', 145, 800, 140); x.fillStyle = ENCRE; ligneP(x, P.lieu, 305, 136, P.F.titre, 1050); if (P.ville) capsP(x, P.ville, 425, 72, 9, 980); separe(x, 508); x.fillStyle = ENCRE; ligneP(x, P.jour, 600, 88, P.F.titre, 1040); x.fillStyle = BORD; ligneP(x, P.heure, 720, 108, P.F.titre); });
   // l'étoffe : un tissu écru, uni, bordé d'un filet
@@ -702,6 +756,7 @@ function image(t, ta) { poserCamera(t, ta); animer(t, ta, false); luciole.visibl
 // ---------- Pilotage : capture image par image (vidéo), ou le jeu
 await etape(52);
 await graver();
+{ let occupe = false, suite = null; window.mvPhoto = async (photo, style, pos) => { if (occupe) { suite = [photo, style, pos]; return; } occupe = true; window.mvPhotoSeule = true; Object.assign(P, { photoInvit: photo, photoInvitStyle: style, photoInvitPos: pos }); try { await graver(); } finally { occupe = false; window.mvPhotoSeule = false; if (suite) { const s = suite; suite = null; window.mvPhoto(...s); } } }; }
 await etape(58);
 await Promise.all(ARRIVEES);
 { const b = document.querySelector('#chargement i'); if (b) { b.style.transition = 'width 5s cubic-bezier(.2,.6,.3,1)'; b.style.width = '94%'; } }
@@ -844,9 +899,9 @@ function jouer() {
     const camera = Object.assign(document.createElement('input'), { type: 'file', accept: 'image/*' }); camera.setAttribute('capture', 'user'); camera.style.display = 'none'; document.body.appendChild(camera);   // l'appareil photo avant, directement
     const fen = document.createElement('div'); fen.id = 'selfie'; document.body.appendChild(fen);
     
-    let nom = '';
+    let nom = (P.prenom || '').slice(0, 22);
     const prenomOk = () => { const c = document.getElementById('selfie-nom'); if (c) nom = c.value.trim(); if (nom) return true; if (c) { c.classList.add('manque'); c.focus(); } return false; };
-    const proposer = () => { fen.innerHTML = '<p style="font-size:15px;color:#e8f6fb">Votre photo souvenir, dans le cadre du mariage</p><input id="selfie-nom" type="text" placeholder="Votre prénom" maxlength="22" autocomplete="given-name" value="' + nom.replace(/"/g, '') + '"><div class="bt"><button class="plein" data-cam>📸 Prendre une photo</button><button class="plein" data-gal>Galerie</button><button data-f>Non merci</button></div><p>Votre photo et votre prénom sont envoyés aux mariés.</p>'; fen.classList.add('vue'); };
+    const proposer = () => { nom = nom || (P.prenom || '').slice(0, 22); fen.innerHTML = '<p style="font-size:15px;color:#e8f6fb">Votre photo souvenir, dans le cadre du mariage</p><input id="selfie-nom" type="text" placeholder="Votre prénom" maxlength="22" autocomplete="given-name" value="' + nom.replace(/"/g, '') + '"><div class="bt"><button class="plein" data-cam>📸 Prendre une photo</button><button class="plein" data-gal>Galerie</button><button data-f>Non merci</button></div><p>Votre photo et votre prénom sont envoyés aux mariés.</p>'; fen.classList.add('vue'); };
     actionsEl.addEventListener('click', e => { if (!P.jeton && e.target.closest('[data-r="1"]')) setTimeout(proposer, 1600); });
     // l'appareil photo, directement dans la page (vue en miroir, bouton pour déclencher) ; sinon le sélecteur du téléphone
     const arreter = () => { if (fen.flux) { fen.flux.getTracks().forEach(t => t.stop()); fen.flux = null; } };
@@ -859,21 +914,7 @@ function jouer() {
       const f = src.files[0]; if (!f) { return; }
       const img = await createImageBitmap(f, { imageOrientation: 'from-image' }).catch(() => null); if (img) composer(img); };
     // Envoi aux mariés : l'invité est reconnu par son lien personnel (?g=), comme sur sa page de réponse
-    // L'invité est reconnu par son lien personnel (?g=), comme sur sa page de réponse
-    const connexion = async () => {
-      const q = new URLSearchParams(location.search), E = q.get('e'), G = q.get('g');
-      const { db, auth, storage } = await import('../app/commun.js?v=5');
-      const fs = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js');
-      const fa = await import('https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js');
-      await new Promise(ok => { const f = fa.onAuthStateChanged(auth, () => { f(); ok(); }); });
-      let moi = auth.currentUser;
-      if (moi && !moi.isAnonymous) return { orga: true };
-      moi = moi || (await fa.signInAnonymously(auth)).user;
-      let m = await fs.getDoc(fs.doc(db, `events/${E}/membres/${moi.uid}`));
-      if (m.exists() && m.data().token !== G) { await fa.signOut(auth); moi = (await fa.signInAnonymously(auth)).user; m = await fs.getDoc(fs.doc(db, `events/${E}/membres/${moi.uid}`)); }
-      if (!m.exists()) await fs.setDoc(fs.doc(db, `events/${E}/membres/${moi.uid}`), { token: G });
-      return { db, storage, fs, moi, E, G };
-    };
+    const connexion = mvConnexion;
     // Réponse dans la scène : « présent » ou « pas présent » pour tous ses moments ; le détail reste sur sa page (« Préciser ma réponse »)
     window.mvRepondre = async oui => {
       dire('Un instant…');
@@ -884,8 +925,8 @@ function jouer() {
         const cles = inv.ceremonies && inv.ceremonies.length ? inv.ceremonies : (((await c.fs.getDoc(c.fs.doc(c.db, 'events', c.E))).data() || {}).ceremonies || []).map(x => x.cle);
         const reponses = { ...(inv.reponses || {}) }; cles.forEach(k => { reponses[k] = oui ? 'oui' : 'non'; });
         await c.fs.updateDoc(iref, { reponses, reponduLe: c.fs.serverTimestamp() });
-        if (!nom && inv.nom) nom = inv.nom.split(' ')[0].slice(0, 22);
-        dire(oui ? 'Merci ! Votre présence est notée' : 'Merci, votre réponse est notée. Vous nous manquerez', 4500);
+        P.prenom = P.prenom || prenomInvite(inv.nom); if (!nom) nom = P.prenom.slice(0, 22); const cher = P.prenom ? ' ' + P.prenom : '';
+        dire(oui ? `Merci${cher} ! Votre présence est notée` : `Merci${cher}, votre réponse est notée. Vous nous manquerez`, 4500);
         if (oui) setTimeout(proposer, 1400);
       } catch (err) { console.warn('Réponse', err); dire('La réponse n’a pas abouti : touchez « Préciser ma réponse »', 6000); }
     };
@@ -1062,7 +1103,7 @@ function jouer() {
     if (prises === 3) { if (!J.cible && Math.hypot(J.pos.x, J.pos.z) < 9) ouvrir(); else allerVers(o, 0); } else allerVers(o, 2.3); };
   fleche.addEventListener('click', suivre); fleche.addEventListener('touchend', suivre, { passive: false });
   const passer = $('passer'), sauter = e => { e.preventDefault(); e.stopPropagation(); if (!ouvertA && !enIntro()) ouvrir(); };
-  passer.addEventListener('click', sauter); passer.addEventListener('touchend', sauter, { passive: false });
+  if (new URLSearchParams(location.search).has('ouvert')) setTimeout(() => { if (!ouvertA) ouvrir(); }, 3400); passer.addEventListener('click', sauter); passer.addEventListener('touchend', sauter, { passive: false });
   const CLE_VU = 'vivat-vu:' + location.pathname + location.search.replace(/[?&]capture\b/, ''), direct = $('direct'); let dejaVu = false; try { dejaVu = !!localStorage.getItem(CLE_VU); } catch (e) {}
   direct.addEventListener('click', sauter); direct.addEventListener('touchend', sauter, { passive: false });
   addEventListener('keydown', e => { touches[e.key.toLowerCase()] = true; }); addEventListener('keyup', e => { touches[e.key.toLowerCase()] = false; });
