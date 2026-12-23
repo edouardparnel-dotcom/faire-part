@@ -570,6 +570,21 @@
 "nom": "Keswa"
 },
 {
+"src": "../chalet-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "Chalet en 3D"
+},
+{
+"src": "../chalet-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "Chalet en 3D"
+},
+{
+"src": "../chalet-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "Chalet en 3D"
+},
+{
 "src": "../plage-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "Plage en 3D"

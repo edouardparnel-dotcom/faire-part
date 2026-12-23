@@ -276,6 +276,12 @@
   "img": "../monogramme/apercus/vignette.webp"
  },
  {
+  "slug": "chalet-3d",
+  "nom": "Chalet en 3D",
+  "culture": "Hiver · en 3D",
+  "img": "../chalet-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "plage-3d",
   "nom": "Plage en 3D",
   "culture": "Bord de mer · en 3D",
