@@ -570,6 +570,21 @@
 "nom": "Keswa"
 },
 {
+"src": "../segou-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "Domaine de Ségou en 3D"
+},
+{
+"src": "../segou-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "Domaine de Ségou en 3D"
+},
+{
+"src": "../segou-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "Domaine de Ségou en 3D"
+},
+{
 "src": "../paris-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "Toits de Paris en 3D"

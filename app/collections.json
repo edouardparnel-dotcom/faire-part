@@ -114,6 +114,12 @@
   "img": "../keswa/apercus/vignette.webp"
  },
  {
+  "slug": "segou-3d",
+  "nom": "Domaine de Ségou en 3D",
+  "culture": "Bords du Niger · en 3D",
+  "img": "../segou-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "riad-3d",
   "nom": "Riad en 3D",
   "culture": "Riad · en 3D",
