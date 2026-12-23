@@ -276,6 +276,12 @@
   "img": "../monogramme/apercus/vignette.webp"
  },
  {
+  "slug": "paris-3d",
+  "nom": "Toits de Paris en 3D",
+  "culture": "Paris · en 3D",
+  "img": "../paris-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "verriere-3d",
   "nom": "Verrière en 3D",
   "culture": "Jardin de nuit · en 3D",

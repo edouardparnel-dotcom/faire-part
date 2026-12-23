@@ -570,6 +570,21 @@
 "nom": "Keswa"
 },
 {
+"src": "../paris-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "Toits de Paris en 3D"
+},
+{
+"src": "../paris-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "Toits de Paris en 3D"
+},
+{
+"src": "../paris-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "Toits de Paris en 3D"
+},
+{
 "src": "../verriere-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "Verrière en 3D"
