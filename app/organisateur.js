@@ -12,7 +12,7 @@ import { lireCSV, invitesDepuisCSV, telephone, telechargerCSV, personnes, declin
 
 // Idées de surprise : les couples ne savent pas quelle image choisir ; des exemples concrets pour se projeter (Parnel, 21/12)
 // Collections avec une scène 3D
-const SCENES_3D = ['segou-3d', 'paris-3d', 'verriere-3d', 'chalet-3d', 'plage-3d', 'provence-3d', 'riad-3d', 'lakou-3d', 'fond-marin', 'chateau', 'citadelle-3d', 'lanternes-celestes'];
+const SCENES_3D = ['gatsby-3d', 'segou-3d', 'paris-3d', 'verriere-3d', 'chalet-3d', 'plage-3d', 'provence-3d', 'riad-3d', 'lakou-3d', 'fond-marin', 'chateau', 'citadelle-3d', 'lanternes-celestes'];
 const IDEES_SURPRISE = `<details class="idees-surprise"><summary>Des idées de surprise</summary><ul>${[
   ['enfants', 'Vous deux enfants', 'Deux photos d’enfance côte à côte : vos invités cherchent qui est qui.'],
   ['premiere-photo', 'Votre toute première photo ensemble', 'Même floue, même ancienne : c’est elle qui fait sourire.'],
@@ -20,10 +20,20 @@ const IDEES_SURPRISE = `<details class="idees-surprise"><summary>Des idées de s
   ['rencontre', 'Le lieu de votre rencontre', 'Le café, la fac, la plage, la soirée : là où tout a commencé.'],
   ['parents', 'Vos parents ou grands-parents, le jour de leur mariage', 'Une photo de famille d’hier, qui répond à la vôtre aujourd’hui.'],
   ['chien', 'Votre compagnon à quatre pattes', 'Le chien ou le chat de la maison, avec un nœud papillon : le témoin le plus fidèle.'],
-  ['carte', 'Un mot écrit à la main', 'Photographiez une carte : « Merci d’être dans notre vie ».'],
-  ['voyage', 'La destination du voyage de noces', 'Une image du lieu où vous partirez juste après.'],
+  ['idee-noces', 'La destination du voyage de noces', 'Une image du lieu où vous partirez juste après.'],
+  ['voyage', 'Votre plus beau voyage à deux', 'Le bout du monde ou le bout de la rue : le souvenir qui vous ressemble.'],
+  ['idee-plongee', 'Votre passion commune', 'La plongée, la danse, la randonnée, la cuisine : vos invités vous découvrent autrement.'],
+  ['idee-voiture', 'La voiture du grand jour', 'Ancienne, décapotable ou décorée par les cousins : un avant-goût de l’arrivée.'],
+  ['idee-chanteuse', 'L’artiste de la soirée', 'Une chanteuse, un groupe, un DJ : annoncez qui fera danser tout le monde.'],
+  ['idee-feu', 'Le moment à ne pas manquer', 'Un feu d’artifice, un lâcher de lanternes, un spectacle : personne ne partira trop tôt.'],
+  ['idee-henne', 'Une tradition de famille', 'Le henné, une danse, un plat, un geste : ce que vous voulez transmettre ce jour-là.'],
   ['nouvelle', 'Une nouvelle à annoncer', 'Une maison, un projet, une arrivée : à vous de voir ce que vous voulez partager.']
-].map(([img, t, d]) => `<li><img src="../_commun/surprises/${img}.webp" alt="Exemple : ${t}" loading="lazy" width="640" height="800"><b>${t}</b><span>${d}</span></li>`).join('')}</ul><p class="aide">Photos d’exemple, pour vous donner des idées.</p></details>`;
+].map(([img, t, d]) => `<li><img src="../_commun/surprises/${img}.webp" alt="Exemple : ${t}" loading="lazy" width="640" height="800"><b>${t}</b><span>${d}</span></li>`).join('')}</ul><p class="aide">Photos d’exemple, pour vous donner des idées. Évitez les photos avec du texte : elles ne se traduisent pas. Pour écrire quelque chose, utilisez plutôt le mot des mariés.</p></details>`;
+// Mots proposés : les trois premiers et le quatrième sont déjà traduits dans toutes les langues (langues3d.js)
+const MOTS_SURPRISE = ['Merci d’être dans notre vie', 'Gardez de la place pour le gâteau', 'La première danse vous attend', 'On a hâte de vous serrer dans nos bras'];
+// Textes écrits par les mariés que l'invitation 3D affiche : à traduire pour les invités d'une autre langue
+const textes3D = P => [['Le mot surprise', P.surpriseMot], ['Tenue : titre', P.tenueTitre || TENUES[evt.modele]?.titre], ['Tenue : conseils', P.tenue || TENUES[evt.modele]?.texte], ['Mot de remerciement', P.merci], ...(evt.deroulePublic || []).map(d => ['Programme', d.titre])].filter(([, t]) => t);
+const traductions3D = (f, perso) => { const neufs = Object.fromEntries(textes3D(perso)), anciens = textes3D(evt.perso || {}), T = anciens.map(([lib, t]) => lib === 'Programme' ? t : neufs[lib] || t); return Object.fromEntries(evt.design.langues.filter(l => l !== 'fr').map(l => [l, T.map((t, i) => { const v = (f[`trad@${l}@${i}`] || '').trim(), vieux = anciens[i][1]; return { f: t, t: t !== vieux && v === ((evt.perso?.trad?.[l] || []).find(x => x.f === vieux)?.t || '') ? '' : v }; }).filter(x => x.t)])); };
 
 if (LOCAL) bandeau('Mode local · émulateurs Firebase, données de test');
 const vue = $('#vue'), Q = new URLSearchParams(location.search);
@@ -376,7 +386,14 @@ const VUES = {
             ['photoGalerie', 'Photo de la galerie', 'La grande photo de la mosaïque, à côté du lieu et de la table.'],
             ['photoTenue', 'Image de la tenue', "Remplace l'illustration des invités en tenue : vos tissus, une inspiration, une photo de vos tenues."]]
             .map(([k, lib, aide]) => `<label>${lib}<input type="file" data-photo-perso="${k}" accept="image/*"><small class="aide">${P[k] ? 'Votre photo est en place.' : aide}</small>${P[k] ? `<img class="vignette-perso" src="${esc(P[k])}" alt="">` : ''}</label>${k === 'photoSurprise' ? IDEES_SURPRISE : ''}`).join('')}</div></fieldset>
-        ${SCENES_3D.includes(evt.modele) ? `<fieldset><legend>Votre photo sur l’invitation 3D (en option)</legend>
+        ${SCENES_3D.includes(evt.modele) ? `<fieldset><legend>La surprise de l’invitation 3D (en option)</legend>
+          <p class="app-note">Une photo (« Photo à gratter », ci-dessus), un mot, ou les deux. Sans photo ni mot, l’étape surprise n’apparaît pas dans la scène.</p>
+          ${P.photoSurprise ? '<label class="app-note"><input type="checkbox" data-oter-photo="photoSurprise"> Retirer la photo surprise</label>' : ''}
+          <label>Un mot de vous<textarea name="surpriseMot" rows="2" maxlength="160" placeholder="Merci d’être dans notre vie">${esc(P.surpriseMot || '')}</textarea><small class="aide">Seul, il s’écrit en grand dans la scène. Avec une photo, il s’affiche en dessous.</small></label>
+          <div class="mots-surprise">${MOTS_SURPRISE.map(m => `<button type="button" class="btn petit" data-mot-surprise="${esc(m)}">${esc(m)}</button>`).join('')}</div></fieldset>
+        ${(evt.design?.langues || []).length > 1 ? `<fieldset><legend>Vos textes dans les autres langues</legend><p class="app-note">Les titres, les dates et les boutons sont déjà traduits. Il reste vos propres textes ; une case vide garde le français.</p>
+          ${evt.design.langues.filter(l => l !== 'fr').map(l => `<details><summary>${esc(LANGUES[l])}</summary>${textes3D(P).map(([lib, t], i) => `<label>${lib} · ${esc(t)}<textarea name="trad@${l}@${i}" rows="${t.length > 60 ? 3 : 1}">${esc((P.trad?.[l] || []).find(x => x.f === t)?.t || '')}</textarea></label>`).join('')}</details>`).join('')}</fieldset>` : ''}
+        <fieldset><legend>Votre photo sur l’invitation 3D (en option)</legend>
           <label>Photo, avec vos prénoms<input type="file" data-photo-perso="photoInvitation" accept="image/*"><small class="aide">${P.photoInvitation ? 'Votre photo est en place.' : 'Elle apparaît au moment où vos prénoms se découvrent. Sans photo, l’invitation reste telle quelle.'}</small></label>
           ${P.photoInvitation ? `<img class="photo-couple" src="${esc(P.photoInvitation)}" alt="Votre photo sur l’invitation">` : ''}
           <div class="styles-photo">${[['cercle', 'Petit cercle', 'au-dessus des prénoms'], ['degrade', 'Dégradé', 'fondue dans la carte'], ['fond', 'En fond', 'derrière les prénoms']].map(([v, lib, aide]) => `<label><input type="radio" name="photoInvitationStyle" value="${v}" data-photo-invit="style" ${(P.photoInvitationStyle || 'cercle') === v ? 'checked' : ''}><img src="../${esc(evt.modele)}/apercus/photo-${v}.webp" alt="" loading="lazy"><b>${lib}</b><small>${aide}</small></label>`).join('')}</div>
@@ -866,6 +883,7 @@ document.addEventListener('click', async ev => {
   if (d.apCeremonie !== undefined) { apercuCer = d.apCeremonie; return apercu('fp'); }
   if (d.tenueOrigine) return updateDoc(doc(db, 'events', E), { 'perso.tenueCouleurs': deleteField() });
   if (d.retouche) return updateDoc(doc(db, 'events', E), { 'perso.retouche': d.retouche in STYLES ? d.retouche : 'naturel' });
+  if (d.motSurprise) { const z = $('#f-perso').surpriseMot; z.value = d.motSurprise; z.focus(); return; }
   if (d.nuancier) return updateDoc(doc(db, 'events', E), { 'perso.nuancier': d.nuancier === '-' ? '' : d.nuancier });
   if (d.personnaliser) { if (!COLLECTIONS.some(x => x.slug === evt.modele)) { location.href = `editeur.html?e=${E}`; return; } onglet = 'fairepart'; rendre(); scrollTo(0, 0); return; }
   if (d.lien) { location.href = d.lien; return; }
@@ -1141,6 +1159,8 @@ document.addEventListener('submit', async ev => {
   if (id === 'f-acces') { ev.target.reset(); await setDoc(doc(db, `events/${E}/acces/${jeton()}`), { role: f.role, nom: f.nom.trim(), creeLe: serverTimestamp() }); }
   if (id === 'f-perso') {
     const perso = { ...(evt.perso || {}), ...Object.fromEntries(['chapeau', 'tenueTitre', 'tenue', 'reponse', 'merci', 'citation', 'histoire', 'hebergement'].map(k => [k, (f[k] || '').trim()])) };
+    if ('surpriseMot' in f) perso.surpriseMot = f.surpriseMot.trim().slice(0, 160);
+    if (SCENES_3D.includes(evt.modele) && (evt.design?.langues || []).length > 1) perso.trad = { ...(evt.perso?.trad || {}), ...traductions3D(f, perso) };
     if (evt.perso?.photo) perso.photo = evt.perso.photo;
     if (evt.perso?.nuancier) perso.nuancier = evt.perso.nuancier;
     if (evt.perso?.musique) perso.musique = evt.perso.musique;

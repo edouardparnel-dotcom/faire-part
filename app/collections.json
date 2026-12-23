@@ -288,6 +288,12 @@
   "img": "../paris-3d/apercus/vignette.webp"
  },
  {
+  "slug": "gatsby-3d",
+  "nom": "Gatsby en 3D",
+  "culture": "Années folles · en 3D",
+  "img": "../gatsby-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "verriere-3d",
   "nom": "Verrière en 3D",
   "culture": "Jardin de nuit · en 3D",

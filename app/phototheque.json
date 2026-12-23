@@ -600,6 +600,21 @@
 "nom": "Toits de Paris en 3D"
 },
 {
+"src": "../gatsby-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "Gatsby en 3D"
+},
+{
+"src": "../gatsby-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "Gatsby en 3D"
+},
+{
+"src": "../gatsby-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "Gatsby en 3D"
+},
+{
 "src": "../verriere-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "Verrière en 3D"
