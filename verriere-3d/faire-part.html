@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Verrière en 3D : faire-part de mariage sous une verrière en 3D (démonstration) · Maison Vivat</title>
+<title>Verrière en 3D · faire-part de mariage en 3D · Maison Vivat</title>
 <meta name="description" content="Verrière en 3D, le faire-part de mariage de Maison Vivat : une grande serre ancienne au clair de lune, éclairée aux bougies ; vos invités cueillent trois orchidées, de grandes feuilles s'écartent sur vos prénoms, puis l'invitation se découvre sur de vrais objets : vieux livres, bouteille de champagne, écrin, nénuphar, phonographe, machine à écrire.">
 <link rel="canonical" href="https://maisonvivat.com/verriere-3d/faire-part.html">
 <meta property="og:title" content="Verrière en 3D · faire-part de mariage en 3D">
@@ -75,8 +75,7 @@ body.capture .mv-desc-btn{display:none}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.core.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/utils/BufferGeometryUtils.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/EffectComposer.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/RenderPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/UnrealBloomPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/OutputPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/BokehPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/ShaderPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/Pass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/postprocessing/MaskPass.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/shaders/OutputShader.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/shaders/CopyShader.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/shaders/BokehShader.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/shaders/LuminosityHighPassShader.js"><link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/geometries/ParametricGeometry.js">
 
-<link rel="preload" as="image" href="realisme/scans/l_tronc_diff.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/scans/l_tronc_nor.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/scans/v_brique_diff.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/scans/v_brique_nor.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/scans/v_pierre_diff.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/scans/v_pierre_nor.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/env.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/sol.jpg" crossorigin="anonymous"><!-- seo:debut --><meta name="description" content="Pour un mariage sous une verrière, dans une orangerie ou un jardin d&#x27;hiver, et pour des invités qui aiment les petits jeux. Démonstration de la collection Verrière en 3D."><meta property="og:description" content="Pour un mariage sous une verrière, dans une orangerie ou un jardin d&#x27;hiver, et pour des invités qui aiment les petits jeux. Démonstration de la collection Verrière en 3D."><!-- seo:fin -->
-</head><body>
+<link rel="preload" as="image" href="realisme/scans/l_tronc_diff.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/scans/l_tronc_nor.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/scans/v_brique_diff.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/scans/v_brique_nor.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/scans/v_pierre_diff.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/scans/v_pierre_nor.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/env.jpg" crossorigin="anonymous"><link rel="preload" as="image" href="realisme/sol.jpg" crossorigin="anonymous"></head><body>
 <div id="chargement"><span class="rai"></span><span class="rai"></span><span class="rai"></span>
 <span class="bul" style="left:22%;animation-duration:6s"></span><span class="bul" style="left:41%;animation-delay:-2s;width:5px;height:5px"></span><span class="bul" style="left:63%;animation-delay:-4s"></span><span class="bul" style="left:78%;animation-delay:-1s;width:6px;height:6px;animation-duration:7s"></span>
 <p>Les bougies s’allument</p><div class="barre"><i></i></div></div>
@@ -207,10 +206,12 @@ const U = { uTemps: { value: 0 } };
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
 // Profondeur de champ : la mise au point suit le coquillage, le fond se brouille comme dans un vrai objectif
-// Image plus fine à l'arrêt : on mesure 40 images, on monte à 2 si l'appareil tient, on redescend pour de bon s'il peine
-const plusFin = (() => { let avant = 0, somme = 0, n = 0, etat = devicePixelRatio > 1.5 ? 0 : 2; const regler = v => { renderer.setPixelRatio(v); composer.setPixelRatio(v); };
-  return (arret, now) => { const d = now - avant; avant = now; if (etat === 2) return; if (!arret || d > 400) { somme = n = 0; return; } somme += d; if (++n < 40) return; const m = somme / n; somme = n = 0;
-    if (etat === 0 && m < 24) { regler(Math.min(devicePixelRatio, 2)); etat = 1; } else if (etat === 1 && m > 34) { regler(1.5); etat = 2; } else if (etat === 0) etat = 2; }; })();
+// Finesse de l'image (Parnel, 23/12 : « le sol semble pixeliser ») : bords lissés dès le départ, puis 2 points par pixel si l'appareil tient ; on redescend pour de bon s'il peine
+const plusFin = (() => { const CRANS = [[2, 4], [1.5, 4], [1.5, 0]]; let cran = 1, monte = devicePixelRatio > 1.5, avant = 0, somme = 0, n = -45, lents = 0; window.__cran = cran; composer.renderTarget2.samples = 4;
+  const regler = k => { cran = window.__cran = k; lents = 0; const [p, l] = CRANS[k], v = Math.min(devicePixelRatio, p); composer.renderTarget2.samples = l; composer.renderTarget2.dispose(); renderer.setPixelRatio(v); composer.setPixelRatio(v); somme = 0; n = -20; };
+  return now => { const d = now - avant; avant = now; if (d > 400) { somme = 0; n = Math.min(n, 0); return; } if (++n <= 0) return; somme += Math.min(d, 60); if (n < 40) return; const m = somme / n; somme = n = 0;
+    lents = m > 37 ? lents + 1 : 0; if (lents > 2 && cran < 2) { monte = false; regler(cran + 1); } else if (monte && cran === 1 && m < 21) { monte = false; regler(0); } }; })();
+{ const rendu = composer.render.bind(composer); composer.render = (...a) => { composer.readBuffer = composer.renderTarget2; composer.writeBuffer = composer.renderTarget1; if (!CAPTURE) plusFin(performance.now()); rendu(...a); }; }
 const bokeh = new BokehPass(scene, camera, { focus: 6, aperture: .0022, maxblur: .0035 }); composer.addPass(bokeh);
 { const rendre = bokeh.render.bind(bokeh), caches = [];
   bokeh.render = (...a) => { scene.traverse(o => { if (o.visible && (o.isSprite || o.isPoints || (o.material && !Array.isArray(o.material) && (o.material.blending === THREE.AdditiveBlending || (o.material.transparent && !o.material.depthWrite))))) { o.visible = false; caches.push(o); } });
@@ -322,12 +323,15 @@ const hauteur = (x, z) => .34 * pas(bord(z) + .12, bord(z) + .2, Math.abs(x)) * 
 const matSol = new THREE.MeshStandardMaterial({ roughness: .5, envMapIntensity: .8 });
 matSol.onBeforeCompile = sh => { sh.vertexShader = 'varying vec3 vS;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vS = position;');
   sh.fragmentShader = 'varying vec3 vS; float gRid, gRug;\n' + GLSL_BRUIT + sh.fragmentShader.replace('#include <map_fragment>', `
-    { vec2 p = vS.xz, q = vec2(p.x + p.y, p.x - p.y) / .72, i = floor(q), f = fract(q) - .5; float pair = mod(i.x + i.y, 2.0), h = hn(i), g = fb(p * 5.0), pres = 1.0 - smoothstep(10.0, 34.0, distance(vS, cameraPosition));
-      float m = max(abs(f.x), abs(f.y)), joint = smoothstep(.484, .497, m) * (.35 + .65 * pres);
-      vec3 clair = vec3(.60,.55,.45), fonce = vec3(.085,.155,.125); float r = length(f); float motif = smoothstep(.20, .19, abs(f.x) + abs(f.y)) - smoothstep(.12, .11, r); 
-      vec3 c = mix(clair, fonce, pair); c = mix(c, mix(vec3(.46,.24,.16), vec3(.52,.44,.30), pair), max(0.0, motif) * .85 * (.4 + .6 * pres));
+    { vec2 p = vS.xz, q = vec2(p.x + p.y, p.x - p.y) / .72, i = floor(q), f = fract(q) - .5; vec2 w = max(abs(dFdx(q)), abs(dFdy(q))) + .002; float wm = max(w.x, w.y), fin = 1.0 - smoothstep(.10, .55, wm), pres = (1.0 - smoothstep(10.0, 34.0, distance(vS, cameraPosition))) * fin;
+      // damier moyenné sur la surface du pixel : au loin il fond en un ton uni au lieu de scintiller
+      vec2 k = 2.0 * (abs(fract((q - .5 * w) * .5) - .5) - abs(fract((q + .5 * w) * .5) - .5)) / w; float pair = mix(.5 - .5 * k.x * k.y, .5, smoothstep(.7, 1.6, wm));
+      float h = mix(.5, hn(i), fin), g = mix(.5, fb(p * 5.0), 1.0 - smoothstep(.12, .5, wm));
+      float m = max(abs(f.x), abs(f.y)), joint = smoothstep(.484 - wm, .497 + wm * .3, m) * (.35 + .65 * pres) * fin / (1.0 + 12.0 * wm);
+      vec3 clair = vec3(.60,.55,.45), fonce = vec3(.085,.155,.125); float r = length(f); float motif = smoothstep(.20 + wm, .19 - wm, abs(f.x) + abs(f.y)) - smoothstep(.12 + wm, .11 - wm, r); 
+      vec3 c = mix(clair, fonce, pair); c = mix(c, mix(vec3(.46,.24,.16), vec3(.52,.44,.30), pair), max(0.0, motif) * .85 * (.4 + .6 * pres) * fin);
       c *= (.80 + .3 * h) * (.78 + .42 * g); c = mix(c, vec3(.16,.14,.11), joint * .8);
-      float terre = step(.2, vS.y); c = mix(c, vec3(.075,.055,.038) * (.6 + .9 * fb(p * 9.0)), terre); diffuseColor.rgb = c; gRug = mix(.34 + .4 * g + joint * .3, 1.0, terre); gRid = (-joint * .012 + h * .003 * (1.0 - joint)) * pres + terre * fb(p * 14.0) * .05; }`)
+      float terre = step(.2, vS.y); c = mix(c, vec3(.075,.055,.038) * (.6 + .9 * fb(p * 9.0)), terre); diffuseColor.rgb = c; gRug = mix(.34 + .4 * g + joint * .3, 1.0, terre); gRid = terre * fb(p * 14.0) * .05; }`)
     .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n roughnessFactor = gRug;')
     .replace('#include <normal_fragment_maps>', `{ vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float dt = dot(sx, r1); vec3 gr = sign(dt) * (dFdx(gRid) * r1 + dFdy(gRid) * r2); normal = normalize(abs(dt) * normal - gr); }`); };
 const nappe3 = (nx, nz, fx, fz, h) => { const p = new Float32Array((nx + 1) * (nz + 1) * 3), ix = []; let q = 0; for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) { const x = fx(i / nx, j / nz), z = fz(i / nx, j / nz); p[q++] = x; p[q++] = h(x, z); p[q++] = z; } for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const k = j * (nx + 1) + i; ix.push(k, k + nx + 1, k + 1, k + 1, k + nx + 1, k + nx + 2); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setIndex(ix); g.computeVertexNormals(); return g; };
@@ -1011,7 +1015,7 @@ function jouer() {
         mFin.lookAt(camera.position, c.vise, Y); qFin.setFromRotationMatrix(mFin); camera.quaternion.slerpQuaternions(D.de.quat, qFin, doux(Math.min(1, k * 1.7)));
         if (D.i >= 0) lampe.position.copy(CENTRES[D.i]).add(new THREE.Vector3(-2.6, 3.2, 2)); lampe.intensity += ((D.i === 3 && !VUES[3] ? 2.4 : 0) - lampe.intensity) * .05;
         animer(t, ta, true);
-        bokeh.uniforms.focus.value = camera.position.distanceTo(c.vise); bokeh.uniforms.aperture.value = .0014 * (1 - u); plusFin(u >= 1, now);
+        bokeh.uniforms.focus.value = camera.position.distanceTo(c.vise); bokeh.uniforms.aperture.value = .0014 * (1 - u);
         if (k >= 1 && !D.arrive) arriver();
       } else {
       if (!appui) { orbite.yaw *= .94; orbite.pitch *= .94; } // on lâche : la vue revient de face
@@ -1021,7 +1025,7 @@ function jouer() {
       const u = doux(Math.min(1, e / 3));
       camera.position.lerpVectors(depart.pos, posF, u); camera.quaternion.slerpQuaternions(depart.quat, qFin, u);
       animer(t, ta, true);
-      bokeh.uniforms.focus.value = camera.position.distanceTo(viseFin); bokeh.uniforms.aperture.value = .0018 * (1 - u); plusFin(u >= 1, now);
+      bokeh.uniforms.focus.value = camera.position.distanceTo(viseFin); bokeh.uniforms.aperture.value = .0018 * (1 - u);
       if (e > 4.5 && e < 4.6) dire('');
       if (e > 5) rejouer.style.display = 'block';
       if (e > 5.4 && !D.vu) { D.vu = true; majSuite(); }
@@ -1040,43 +1044,4 @@ function jouer() {
   }
   recommencer(); boucle();
 }
-</script><script src="/_commun/compteur.js" defer></script>
-<!-- desc:debut -->
-<style>
-html,body{overflow-x:clip}
-.mv-desc-btn{position:fixed;z-index:60;bottom:calc(14px + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;
- border:1px solid rgba(185,138,62,.7);background:rgba(255,252,246,.88);backdrop-filter:blur(4px);color:#7E5A1F;
- font:italic 600 20px/1 Georgia,serif;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.18);
- opacity:0;animation:mvDescIn .6s 3s forwards}
-@keyframes mvDescIn{to{opacity:1}}
-.mv-desc{position:fixed;z-index:70;left:50%;bottom:calc(72px + env(safe-area-inset-bottom));transform:translateX(-50%);
- width:min(560px,calc(100vw - 28px));max-height:70vh;overflow:auto;background:#FFFBF3;color:#2B2620;border:1px solid rgba(185,138,62,.5);
- border-radius:14px;box-shadow:0 18px 50px rgba(0,0,0,.28);padding:22px 22px 18px;font:15px/1.65 system-ui,sans-serif}
-.mv-desc[hidden]{display:none}
-.mv-desc h2{font:500 22px/1.25 Georgia,serif;margin:0 30px 10px 0}
-.mv-desc h3{font:600 12px/1 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#8C6E36;margin:16px 0 6px}
-.mv-desc p{margin:0 0 10px}
-.mv-desc a{color:#7E5A1F}
-.mv-desc .mv-fermer{position:absolute;top:10px;right:12px;border:0;background:none;font-size:22px;cursor:pointer;color:#7E5A1F}
-</style>
-<button class="mv-desc-btn" type="button" aria-label="Description" aria-controls="mv-desc" aria-expanded="false" style="right:calc(14px + env(safe-area-inset-right))">i</button>
-<aside class="mv-desc" id="mv-desc" hidden aria-label="Description">
-  <button class="mv-fermer" type="button" aria-label="Fermer">×</button>
-  <h2>Verrière en 3D : faire-part de mariage sous une verrière en 3D</h2>
-  <p>Pour un mariage sous une verrière, dans une orangerie ou un jardin d&#x27;hiver, et pour des invités qui aiment les petits jeux.</p><p>Un vrai petit monde en 3D : on marche la nuit entre les palmiers et les bougies, un papillon guide vers trois orchidées, de grandes feuilles s&#x27;écartent sur vos prénoms, puis l&#x27;invitation se lit sur de vrais objets : une pile de vieux livres, une bouteille de champagne, un écrin à bijoux, un nénuphar, un phonographe et une machine à écrire.</p>
-  <h3>Ce que comprend l'invitation</h3>
-  <p>Le faire-part animé, qui s&#x27;ouvre en musique ; le save-the-date ; le site du mariage, avec le programme, le lieu, l&#x27;hébergement et les réponses ; le plan de table ; le mur photo et le livre d&#x27;or. Chaque invité reçoit son lien sur WhatsApp, ne voit que les cérémonies où il est attendu et répond dans sa langue. Vous ne payez qu&#x27;au moment d&#x27;envoyer le lien.</p>
-  <p><a href="index.html">La collection Verrière en 3D</a> · <a href="/faire-part-mariage-anime">Toutes nos invitations pour un faire-part de mariage animé</a> · <a href="/creer/?evt=mariage">Créer mon espace</a></p>
-  <p style="font-size:13px;color:#7A6A5C">Démonstration : couple, prénoms et lieux fictifs.</p>
-</aside>
-<script>
-  (() => { const b = document.querySelector(".mv-desc-btn"), p = document.getElementById("mv-desc");
-    // Vraie invitation d'un couple (?e=) : pas de description de démonstration
-    if (new URLSearchParams(location.search).has("e")) { b.remove(); p.remove(); return; }
-    const ouvrir = o => { p.hidden = !o; b.setAttribute("aria-expanded", o); };
-    b.addEventListener("click", () => ouvrir(p.hidden));
-    p.querySelector(".mv-fermer").addEventListener("click", () => ouvrir(false));
-    addEventListener("keydown", ev => { if (ev.key === "Escape") ouvrir(false); }); })();
-</script>
-<!-- desc:fin -->
-</body></html>
+</script></body></html>
