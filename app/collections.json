@@ -144,6 +144,12 @@
   "img": "../huipil-3d/apercus/vignette.webp"
  },
  {
+  "slug": "kente-3d",
+  "nom": "Golden Palm Gardens en 3D",
+  "culture": "Accra, Ghana · en 3D",
+  "img": "../kente-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "kreyol-3d",
   "nom": "La Case sur la Baie en 3D",
   "culture": "Sainte-Luce, Martinique · en 3D",
