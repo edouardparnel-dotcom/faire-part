@@ -402,6 +402,12 @@
   "img": "../celeste-3d/apercus/vignette.webp"
  },
  {
+  "slug": "champetre-3d",
+  "nom": "Le Domaine du Moulin en 3D",
+  "culture": "Bourgogne, champêtre · en 3D",
+  "img": "../champetre-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "gatsby-3d",
   "nom": "Gatsby en 3D",
   "culture": "Années folles · en 3D",
