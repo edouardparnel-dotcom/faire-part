@@ -18,12 +18,6 @@
   "img": "../riad-3d/apercus/vignette.webp"
  },
  {
-  "slug": "madras",
-  "nom": "Madras",
-  "culture": "Madras · tèt maré",
-  "img": "../madras/apercus/vignette.webp"
- },
- {
   "slug": "toghu",
   "nom": "Toghu",
   "culture": "Toghu · Grassfields",
@@ -124,6 +118,12 @@
   "nom": "La Terrasse du Fleuve en 3D",
   "culture": "Kinshasa · en 3D",
   "img": "../liputa-3d/apercus/vignette.webp"
+ },
+ {
+  "slug": "madras-3d",
+  "nom": "L’Habitation des Alizés en 3D",
+  "culture": "Martinique · en 3D",
+  "img": "../madras-3d/apercus/vignette.webp"
  },
  {
   "slug": "lakou-3d",
@@ -347,6 +347,13 @@
   "culture": "Lakou · maisons gingerbread",
   "archive": "lakou-3d",
   "img": "../lakay/photo.jpg"
+ },
+ {
+  "slug": "madras",
+  "nom": "Madras",
+  "culture": "Madras · tèt maré",
+  "archive": "madras-3d",
+  "img": "../madras/photo.jpg"
  },
  {
   "slug": "kente",

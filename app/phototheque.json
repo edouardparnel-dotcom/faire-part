@@ -1020,6 +1020,21 @@
 "nom": "La Soierie des Canuts en 3D"
 },
 {
+"src": "../madras-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "L’Habitation des Alizés en 3D"
+},
+{
+"src": "../madras-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "L’Habitation des Alizés en 3D"
+},
+{
+"src": "../madras-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "L’Habitation des Alizés en 3D"
+},
+{
 "src": "../kreyol-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Case sur la Baie en 3D"

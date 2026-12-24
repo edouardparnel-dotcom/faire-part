@@ -63,6 +63,7 @@ EMOTIONS = {
     'kanaval-3d': "Une aile qui se recolle, des couleurs, un air d'accordéon. Le papillon s'envole, et le bal vous attend.",
     'liputa-3d': "Un disque tourne, deux pas s'accordent, un micro s'allume. La rumba commence, et le fleuve vous attend.",
     'soie-3d': "Un fil, un dessin, un métier qui se met en marche. L'étoffe s'écarte, et vos prénoms apparaissent.",
+    'madras-3d': "Une yole prend le vent, deux berceuses se balancent, le bélé appelle. La véranda s'ouvre, et le lagon est à vous.",
     'kreyol-3d': "L'odeur du café, la radio qui joue votre chanson, le parquet encore frais. On tourne la manivelle, les volets se replient, et la baie entre dans la maison avec vos prénoms.",
     'lehenga-3d': "Les œillets cueillis à l'aube, les bracelets qui tintent, le soleil qui descend sur le lac. On tire le cordon, le rideau de fleurs s'écarte, et vos prénoms apparaissent. Deux familles vont danser toute la nuit.",
     'gatsby-3d': "Le téléphone sonne : c'est ce soir. Le champagne descend de coupe en coupe, une trompette lance l'orchestre, et le grand éventail se replie sur vos prénoms. La nuit ne fait que commencer.",
