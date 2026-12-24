@@ -120,6 +120,12 @@
   "img": "../segou-3d/apercus/vignette.webp"
  },
  {
+  "slug": "karakou-3d",
+  "nom": "La Villa des Arcades en 3D",
+  "culture": "Tipaza, Algérie · en 3D",
+  "img": "../karakou-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "kreyol-3d",
   "nom": "La Case sur la Baie en 3D",
   "culture": "Sainte-Luce, Martinique · en 3D",
