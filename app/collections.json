@@ -312,6 +312,12 @@
   "img": "../chapelle-3d/apercus/vignette.webp"
  },
  {
+  "slug": "opera-3d",
+  "nom": "Le Théâtre des Lumières en 3D",
+  "culture": "Théâtre à l’italienne · en 3D",
+  "img": "../opera-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "gatsby-3d",
   "nom": "Gatsby en 3D",
   "culture": "Années folles · en 3D",
