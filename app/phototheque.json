@@ -705,6 +705,21 @@
 "nom": "Le Grand Hôtel en 3D"
 },
 {
+"src": "../qunkwa-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "Le Jardin de Jade en 3D"
+},
+{
+"src": "../qunkwa-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "Le Jardin de Jade en 3D"
+},
+{
+"src": "../qunkwa-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "Le Jardin de Jade en 3D"
+},
+{
 "src": "../kreyol-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Case sur la Baie en 3D"
