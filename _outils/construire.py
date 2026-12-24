@@ -360,7 +360,7 @@ def apercu(m, dossier):
     og = dossier / '_og.html'
     og.write_text(html, encoding='utf-8')
     png = dossier / '_og.png'
-    subprocess.run([EDGE, '--headless=new', '--disable-gpu', '--hide-scrollbars', '--virtual-time-budget=2000',
+    subprocess.run([EDGE, '--headless=new', '--no-first-run', '--disable-extensions', '--disable-component-update', '--disable-background-networking', '--disable-gpu', '--hide-scrollbars', '--virtual-time-budget=2000',
                     f'--screenshot={png}', '--window-size=1200,630', og.as_uri()], capture_output=True, timeout=60)
     subprocess.run(['powershell', '-NoProfile', '-Command',
                     "Add-Type -AssemblyName System.Drawing; $i=[System.Drawing.Image]::FromFile($env:PNG);"

@@ -126,6 +126,12 @@
   "img": "../toghu-3d/apercus/vignette.webp"
  },
  {
+  "slug": "bazin-3d",
+  "nom": "Les Salons du Parc en 3D",
+  "culture": "Mali et Paris · en 3D",
+  "img": "../bazin-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "lakou-3d",
   "nom": "Lakou en 3D",
   "culture": "Lakou · en 3D",
@@ -136,12 +142,6 @@
   "nom": "Adinkra",
   "culture": "Adinkra · symboles akan",
   "img": "../adinkra/apercus/vignette.webp"
- },
- {
-  "slug": "bazin",
-  "nom": "Bazin",
-  "culture": "Bazin riche · grand boubou",
-  "img": "../bazin/apercus/vignette.webp"
  },
  {
   "slug": "shiromuku-3d",
@@ -536,6 +536,13 @@
   "culture": "Univers · gothique romantique",
   "archive": "nocturne-3d",
   "img": "../nocturne/photo.jpg"
+ },
+ {
+  "slug": "bazin",
+  "nom": "Bazin",
+  "culture": "Bazin riche · grand boubou",
+  "archive": "bazin-3d",
+  "img": "../bazin/photo.jpg"
  },
  {
   "slug": "kreyol",

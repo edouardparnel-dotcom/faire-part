@@ -1080,6 +1080,21 @@
 "nom": "La Salle des Collines en 3D"
 },
 {
+"src": "../bazin-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "Les Salons du Parc en 3D"
+},
+{
+"src": "../bazin-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "Les Salons du Parc en 3D"
+},
+{
+"src": "../bazin-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "Les Salons du Parc en 3D"
+},
+{
 "src": "../kreyol-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Case sur la Baie en 3D"

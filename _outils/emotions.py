@@ -67,6 +67,7 @@ EMOTIONS = {
     'kita-3d': "Le maquis s'allume, le coffret de la dot s'ouvre, l'éventail se déploie. Akwaba : tout Abidjan vous attend au bord de la lagune.",
     'orangerie-3d': "Deux chaises se rapprochent, une citronnade se partage, un pépin devient un citronnier. Les portes de l'orangerie s'ouvrent, l'air sent la fleur d'oranger.",
     'toghu-3d': "Un parapluie s'ouvre pour deux, la kola se partage, deux alliances s'enlacent. La grande porte s'ouvre, les lampions s'allument autour du vieux fromager.",
+    'bazin-3d': "Un écouteur chacun, un trait d'or jusqu'à Bamako, un feu qui passe au vert. Les portes d'eau s'ouvrent, et la rivière vous emmène jusqu'à la fête.",
     'kreyol-3d': "L'odeur du café, la radio qui joue votre chanson, le parquet encore frais. On tourne la manivelle, les volets se replient, et la baie entre dans la maison avec vos prénoms.",
     'lehenga-3d': "Les œillets cueillis à l'aube, les bracelets qui tintent, le soleil qui descend sur le lac. On tire le cordon, le rideau de fleurs s'écarte, et vos prénoms apparaissent. Deux familles vont danser toute la nuit.",
     'gatsby-3d': "Le téléphone sonne : c'est ce soir. Le champagne descend de coupe en coupe, une trompette lance l'orchestre, et le grand éventail se replie sur vos prénoms. La nuit ne fait que commencer.",
