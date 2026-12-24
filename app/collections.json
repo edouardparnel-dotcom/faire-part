@@ -132,16 +132,16 @@
   "img": "../karabela-3d/apercus/vignette.webp"
  },
  {
+  "slug": "adinkra-3d",
+  "nom": "Le Jardin des Flamboyants en 3D",
+  "culture": "Accra, jardin sur l’océan · en 3D",
+  "img": "../adinkra-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "lakou-3d",
   "nom": "Lakou en 3D",
   "culture": "Lakou · en 3D",
   "img": "../lakou-3d/apercus/vignette.webp"
- },
- {
-  "slug": "adinkra",
-  "nom": "Adinkra",
-  "culture": "Adinkra · symboles akan",
-  "img": "../adinkra/apercus/vignette.webp"
  },
  {
   "slug": "shiromuku-3d",
@@ -550,6 +550,13 @@
   "culture": "Univers · gothique romantique",
   "archive": "nocturne-3d",
   "img": "../nocturne/photo.jpg"
+ },
+ {
+  "slug": "adinkra",
+  "nom": "Adinkra",
+  "culture": "Adinkra · symboles akan",
+  "archive": "adinkra-3d",
+  "img": "../adinkra/photo.jpg"
  },
  {
   "slug": "bazin",

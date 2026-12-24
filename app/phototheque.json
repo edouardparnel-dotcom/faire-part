@@ -1125,6 +1125,21 @@
 "nom": "La Maison des Galeries en 3D"
 },
 {
+"src": "../adinkra-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "Le Jardin des Flamboyants en 3D"
+},
+{
+"src": "../adinkra-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "Le Jardin des Flamboyants en 3D"
+},
+{
+"src": "../adinkra-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "Le Jardin des Flamboyants en 3D"
+},
+{
 "src": "../kreyol-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Case sur la Baie en 3D"
