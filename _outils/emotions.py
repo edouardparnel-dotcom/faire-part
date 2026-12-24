@@ -35,6 +35,7 @@ EMOTIONS = {
     'keswa': "Le satin brodé que l'on garde dans la famille, une terrasse blanche face à la mer, et la mariée qui se dévoile pendant la jelwa : un mariage tunisien, lumineux et tendre.",
     'segou-3d': "Le soleil descend sur le Niger, la terre rouge garde la chaleur du jour. La cola pour la demande, la kora pour les familles, l'eau pour l'accueil : la grande porte s'ouvre, et chacun entre chez vous.",
     'paris-3d': "Le soir tombe sur les toits de zinc, les guirlandes s'allument au-dessus de la terrasse. Un ticket, deux cafés, un cadenas : vos invités refont votre histoire, et Paris s'illumine sur vos prénoms.",
+    'lehenga-3d': "Les œillets cueillis à l'aube, les bracelets qui tintent, le soleil qui descend sur le lac. On tire le cordon, le rideau de fleurs s'écarte, et vos prénoms apparaissent. Deux familles vont danser toute la nuit.",
     'gatsby-3d': "Le téléphone sonne : c'est ce soir. Le champagne descend de coupe en coupe, une trompette lance l'orchestre, et le grand éventail se replie sur vos prénoms. La nuit ne fait que commencer.",
     'verriere-3d': "La nuit est tombée sur la grande serre, les bougies tremblent entre les fougères. Vos invités suivent un papillon jusqu'à une bougie, un arrosoir et une orchidée, et les feuilles s'écartent sur vos prénoms.",
     'chalet-3d': "La nuit tombe sur la montagne, les fenêtres du chalet s'allument. Vos invités suivent un rouge-gorge jusqu'à une lanterne, une pomme de pin et une cloche, et la neige glisse pour découvrir vos prénoms.",

@@ -600,6 +600,21 @@
 "nom": "Toits de Paris en 3D"
 },
 {
+"src": "../lehenga-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "Palais du Lac en 3D"
+},
+{
+"src": "../lehenga-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "Palais du Lac en 3D"
+},
+{
+"src": "../lehenga-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "Palais du Lac en 3D"
+},
+{
 "src": "../gatsby-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "Gatsby en 3D"
