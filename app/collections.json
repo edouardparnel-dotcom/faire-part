@@ -192,12 +192,6 @@
   "img": "../emeraude/apercus/vignette.webp"
  },
  {
-  "slug": "ivoire",
-  "nom": "Ivoire",
-  "culture": "Intemporel · broderie",
-  "img": "../ivoire/apercus/vignette.webp"
- },
- {
   "slug": "porcelaine",
   "nom": "Porcelaine",
   "culture": "Intemporel · faïence",
@@ -286,6 +280,12 @@
   "nom": "L’Hôtel de Valmont en 3D",
   "culture": "Hôtel particulier, Paris · en 3D",
   "img": "../faubourg-3d/apercus/vignette.webp"
+ },
+ {
+  "slug": "ivoire-3d",
+  "nom": "Les Jardins de la Falaise en 3D",
+  "culture": "Amboise, falaise au bord de la Loire · en 3D",
+  "img": "../ivoire-3d/apercus/vignette.webp"
  },
  {
   "slug": "gatsby-3d",
@@ -452,6 +452,13 @@
   "culture": "Intemporel · Paris",
   "archive": "faubourg-3d",
   "img": "../faubourg/photo.jpg"
+ },
+ {
+  "slug": "ivoire",
+  "nom": "Ivoire",
+  "culture": "Intemporel · broderie",
+  "archive": "ivoire-3d",
+  "img": "../ivoire/photo.jpg"
  },
  {
   "slug": "marine",

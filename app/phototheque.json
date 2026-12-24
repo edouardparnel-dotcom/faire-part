@@ -1140,6 +1140,21 @@
 "nom": "Le Jardin des Flamboyants en 3D"
 },
 {
+"src": "../ivoire-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "Les Jardins de la Falaise en 3D"
+},
+{
+"src": "../ivoire-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "Les Jardins de la Falaise en 3D"
+},
+{
+"src": "../ivoire-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "Les Jardins de la Falaise en 3D"
+},
+{
 "src": "../kreyol-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Case sur la Baie en 3D"
