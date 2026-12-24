@@ -132,6 +132,12 @@
   "img": "../teranga-3d/apercus/vignette.webp"
  },
  {
+  "slug": "heritage-3d",
+  "nom": "Le Domaine des Acacias en 3D",
+  "culture": "Ghana et France, un domaine près de Lyon · en 3D",
+  "img": "../heritage-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "kreyol-3d",
   "nom": "La Case sur la Baie en 3D",
   "culture": "Sainte-Luce, Martinique · en 3D",
