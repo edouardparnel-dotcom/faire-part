@@ -210,6 +210,12 @@
   "img": "../qunkwa-3d/apercus/vignette.webp"
  },
  {
+  "slug": "hanbok-3d",
+  "nom": "La Maison de thé des Pruniers en 3D",
+  "culture": "Jeonju, Corée · en 3D",
+  "img": "../hanbok-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "lehenga-3d",
   "nom": "Palais du Lac en 3D",
   "culture": "Udaipur, Inde · en 3D",
