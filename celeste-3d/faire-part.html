@@ -2,10 +2,10 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>L’Observatoire du Mont-Clair en 3D : faire-part de mariage étoiles en 3D (démonstration) · Maison Vivat</title>
-<meta name="description" content="L'Observatoire du Mont-Clair en 3D, le faire-part de mariage sous les étoiles de Maison Vivat : un chemin de lavandes et de lanternes, la voie lactée, les étoiles filantes ; vos invités suivent une petite comète jusqu'au bocal, à la carte du ciel et à la sphère armillaire, le grand iris s'ouvre sur vos prénoms, puis l'invitation se découvre sur de vrais objets : meuble à cartes, globe céleste, portant d'étoles, éclipse, lunette, tente de nuit.">
+<meta name="description" content="L'Observatoire du Mont-Clair en 3D, le faire-part de mariage sous les étoiles de Maison Vivat : un chemin de lavandes et de lanternes, la voie lactée, les étoiles filantes ; vos invités suivent une étoile dorée jusqu'au bocal, à la carte du ciel et à la sphère armillaire, le grand iris s'ouvre sur vos prénoms, puis l'invitation se découvre sur de vrais objets : meuble à cartes, globe céleste, portant d'étoles, éclipse, lunette, tente de nuit.">
 <link rel="canonical" href="https://maisonvivat.com/celeste-3d/faire-part.html">
 <meta property="og:title" content="L’Observatoire du Mont-Clair en 3D · faire-part de mariage en 3D">
-<meta property="og:description" content="L'Observatoire du Mont-Clair en 3D, le faire-part de mariage sous les étoiles de Maison Vivat : un chemin de lavandes et de lanternes, la voie lactée, les étoiles filantes ; vos invités suivent une petite comète jusqu'au bocal, à la carte du ciel et à la sphère armillaire, le grand iris s'ouvre sur vos prénoms, puis l'invitation se découvre sur de vrais objets : meuble à cartes, globe céleste, portant d'étoles, éclipse, lunette, tente de nuit.">
+<meta property="og:description" content="L'Observatoire du Mont-Clair en 3D, le faire-part de mariage sous les étoiles de Maison Vivat : un chemin de lavandes et de lanternes, la voie lactée, les étoiles filantes ; vos invités suivent une étoile dorée jusqu'au bocal, à la carte du ciel et à la sphère armillaire, le grand iris s'ouvre sur vos prénoms, puis l'invitation se découvre sur de vrais objets : meuble à cartes, globe céleste, portant d'étoles, éclipse, lunette, tente de nuit.">
 <meta property="og:image" content="https://maisonvivat.com/celeste-3d/photo.jpg">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <style>
@@ -130,7 +130,7 @@ const saluer = prenom => { P.prenom = prenom; const c = document.getElementById(
 const accueillir = async () => { const c = await mvConnexion(), i = await c.fs.getDoc(c.fs.doc(c.db, `events/${c.E}/invites/${c.G}`)); if (i.exists()) saluer(prenomInvite(i.data().nom)); };
 // ---------- La langue de l'invité (Parnel, 23/12) : celle de sa fiche, sinon celle par défaut du mariage ; ?lang= pour essayer
 let traduit = x => x;
-const parler = async (lg, trad) => { if (!lg || lg === 'fr') return; const m = await import('../app/langues3d.js?v=31'); traduit = m.installer3D(lg, trad || []); P.langue = lg; };
+const parler = async (lg, trad) => { if (!lg || lg === 'fr') return; const m = await import('../app/langues3d.js?v=35'); traduit = m.installer3D(lg, trad || []); P.langue = lg; };
 // Un mot en guise de surprise : écrit sur une carte aux couleurs de la scène, donc dans la langue de l'invité (aucun texte dans une image toute faite)
 async function carteMot(mot) {
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = P.fonts;
@@ -463,9 +463,10 @@ function allumer(p, v) { const s = p.userData.lueur; if (s) s.material.opacity =
 
 
 
-// ---------- Le guide : une petite comète et sa traîne
-const luciole = new THREE.Group(); { const et = []; for (let i = 0; i < 5; i++) for (const s of [-1, 1]) et.push(new THREE.ConeGeometry(.02, .062, 4).translate(0, .042, 0).rotateZ(i * 1.2566).scale(1, 1, .8)); const e = new THREE.Mesh(mergeGeometries(et), M_('#ffe9b0', .4, { emissive: '#ffcf6a', emissiveIntensity: 1.5 })); e.scale.setScalar(.9); luciole.add(e, new THREE.Mesh(new THREE.SphereGeometry(.028, 16, 12), e.material)); const g = new THREE.SphereGeometry(.09, 20, 14); luciole.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: '#ffd98a', transparent: true, opacity: .16, depthWrite: false, blending: THREE.AdditiveBlending }))); luciole.userData.e = e; const n = 26, tr = Array.from({ length: n }, (_, i) => { const m = new THREE.Mesh(new THREE.SphereGeometry(.013 * (1 - i / n) + .003, 8, 6), new THREE.MeshBasicMaterial({ color: i % 3 ? '#ffe2a0' : '#cfe0ff', transparent: true, opacity: .85 * (1 - i / n), depthWrite: false, blending: THREE.AdditiveBlending })); m.position.set(.018 * Math.sin(i * 2.4) * (i / 8), .012 * Math.cos(i * 1.9) * (i / 8), -.05 - i * .021); luciole.add(m); return m; }); luciole.userData.tr = tr; scene.add(luciole); }
-const battre = (g, ta) => { g.userData.e.rotation.z = ta * 1.4; g.userData.e.rotation.y = .4 * Math.sin(ta * 1.7); g.userData.tr.forEach((m, i) => { m.position.y = .014 * Math.sin(ta * 5 - i * .5) * (i / 10); }); };
+// ---------- Le guide : une étoile d'or à cinq branches et ses étincelles
+const luciole = new THREE.Group(); { const etoile = (R, r, e) => { const P = [], I = [], N = 10; for (let i = 0; i < N; i++) { const a = Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r : R; P.push(Math.cos(a) * q, Math.sin(a) * q, 0); } P.push(0, 0, e, 0, 0, -e); for (let i = 0; i < N; i++) { const n = (i + 1) % N; I.push(i, n, N, n, i, N + 1); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); const o = g.toNonIndexed(); o.computeVertexNormals(); return o; };
+  const e = new THREE.Mesh(etoile(.086, .037, .024), M_('#f8c955', .3, { metalness: .35, emissive: '#e59a22', emissiveIntensity: .75 })); luciole.add(e); luciole.userData.e = e; const mE = new THREE.MeshBasicMaterial({ color: '#ffe6a8' }); luciole.userData.tr = Array.from({ length: 9 }, (_, i) => { const m = new THREE.Mesh(etoile(.013, .0046, .004), mE); m.userData = { a: i * 2.4, r: .115 + .04 * (i % 3) }; luciole.add(m); return m; }); scene.add(luciole); }
+const battre = (g, ta) => { const { e, tr } = g.userData; e.rotation.set(.15 * Math.sin(ta * 1.2), .55 * Math.sin(ta * 1.1), .25 * Math.sin(ta * .9)); tr.forEach((m, i) => { const a = m.userData.a + ta * .5, r = m.userData.r; m.position.set(Math.cos(a) * r, Math.sin(a) * r, .04 * Math.sin(ta + i)); m.rotation.z = ta + i; m.scale.setScalar(.35 + .65 * Math.abs(Math.sin(ta * 1.8 + i * 1.7))); }); };
 
 // ---------- L'invitation : le panneau des prénoms (texteGrande), commun aux scènes ; la scène l'habille
 const coquille = new THREE.Group(); scene.add(coquille);
@@ -1260,7 +1261,7 @@ html,body{overflow-x:clip}
 <aside class="mv-desc" id="mv-desc" hidden aria-label="Description">
   <button class="mv-fermer" type="button" aria-label="Fermer">×</button>
   <h2>L’Observatoire du Mont-Clair en 3D : faire-part de mariage étoiles en 3D</h2>
-  <p>Pour un mariage d&#x27;été à la belle étoile, ou pour un couple qui compte les étoiles filantes, et pour des invités qui aiment les petits jeux.</p><p>Un vrai petit monde en 3D : la nuit des étoiles filantes, une petite comète guide entre les lavandes vers le bocal, la carte du ciel et la sphère armillaire, le grand iris de l&#x27;observatoire s&#x27;ouvre sur vos prénoms, puis l&#x27;invitation se lit sur de vrais objets : un meuble à cartes, un globe céleste, un portant d&#x27;étoles, une éclipse, une lunette et une tente de nuit.</p>
+  <p>Pour un mariage d&#x27;été à la belle étoile, ou pour un couple qui compte les étoiles filantes, et pour des invités qui aiment les petits jeux.</p><p>Un vrai petit monde en 3D : la nuit des étoiles filantes, une étoile dorée guide entre les lavandes vers le bocal, la carte du ciel et la sphère armillaire, le grand iris de l&#x27;observatoire s&#x27;ouvre sur vos prénoms, puis l&#x27;invitation se lit sur de vrais objets : un meuble à cartes, un globe céleste, un portant d&#x27;étoles, une éclipse, une lunette et une tente de nuit.</p>
   <h3>Ce que comprend l'invitation</h3>
   <p>Le faire-part animé, qui s&#x27;ouvre en musique ; le save-the-date ; le site du mariage, avec le programme, le lieu, l&#x27;hébergement et les réponses ; le plan de table ; le mur photo et le livre d&#x27;or. Chaque invité reçoit son lien sur WhatsApp, ne voit que les cérémonies où il est attendu et répond dans sa langue. Vous ne payez qu&#x27;au moment d&#x27;envoyer le lien.</p>
   <p><a href="index.html">La collection L’Observatoire du Mont-Clair en 3D</a> · <a href="/faire-part-mariage-anime">Toutes nos invitations pour un faire-part de mariage animé</a> · <a href="/creer/?evt=mariage">Créer mon espace</a></p>
