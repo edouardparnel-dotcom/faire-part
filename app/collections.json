@@ -204,12 +204,6 @@
   "img": "../fond-marin/apercus/vignette.webp"
  },
  {
-  "slug": "monogramme",
-  "nom": "Monogramme",
-  "culture": "Intemporel · papier découpé",
-  "img": "../monogramme/apercus/vignette.webp"
- },
- {
   "slug": "paris-3d",
   "nom": "Toits de Paris en 3D",
   "culture": "Paris · en 3D",
@@ -286,6 +280,12 @@
   "nom": "Les Jardins de la Falaise en 3D",
   "culture": "Amboise, falaise au bord de la Loire · en 3D",
   "img": "../ivoire-3d/apercus/vignette.webp"
+ },
+ {
+  "slug": "monogramme-3d",
+  "nom": "Le Labyrinthe de Beaulieu en 3D",
+  "culture": "Saumur, labyrinthe de château · en 3D",
+  "img": "../monogramme-3d/apercus/vignette.webp"
  },
  {
   "slug": "gatsby-3d",
@@ -473,6 +473,13 @@
   "culture": "Intemporel · dessin à l’encre",
   "archive": "soie-3d",
   "img": "../soie/photo.jpg"
+ },
+ {
+  "slug": "monogramme",
+  "nom": "Monogramme",
+  "culture": "Intemporel · papier découpé",
+  "archive": "monogramme-3d",
+  "img": "../monogramme/photo.jpg"
  },
  {
   "slug": "karabela",
