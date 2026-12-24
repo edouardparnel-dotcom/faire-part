@@ -1058,7 +1058,7 @@ function jouer() {
     if (D.i === -1) { D.actif = false; orbite.yaw = orbite.pitch = orbite.y = orbite.p = 0; depart = { pos: camera.position.clone(), quat: camera.quaternion.clone() }; ouvertA = performance.now() - 9000; rejouer.style.display = 'block'; return; }
     actionsEl.innerHTML = ACTIONS[D.i] || ''; actionsEl.classList.toggle('vue', !!ACTIONS[D.i]);
     actionsEl.querySelectorAll('[data-r]').forEach(b => b.onclick = () => P.jeton && window.mvRepondre ? window.mvRepondre(b.dataset.r === '1') : dire('Démonstration : la réponse arrive directement dans l’espace des mariés', 4500));
-    if (D.i === 3 && !surprise.eclate) setTimeout(() => { if (D.i === 3 && D.arrive && !surprise.eclate) { surprise.eclate = performance.now(); dire(''); } }, 600);
+    if (D.i === 3 && !surprise.eclate) setTimeout(() => { if (D.i === 3 && D.arrive && !surprise.eclate) { surprise.eclate = performance.now(); dire(''); } }, 80);
     if (D.i >= 0 && D.i < 3 && !ACTIONS[D.i] && !D.astuce) { D.astuce = true; dire('Touchez « Suivant »', 3500); }
   }
   const suivant = () => { if (!ouvertA) return; { let k = D.i + 1; while (k < 5 && saute(k)) k++; aller(k > 5 ? -1 : k); }; };
@@ -1213,7 +1213,7 @@ function jouer() {
     } else {
       // Ouverture : la caméra vient se placer face au coquillage, puis on peut tourner autour
       const trajetO = Math.max(2.8, Math.min(3.8, 1.6 + depart.pos.distanceTo(posFin) * .22)), e = (now - ouvertA) / 1000 - trajetO + 1.1; t = OUVRE + Math.max(-.001, e);
-      { const k = surprise.eclate ? Math.min(1, Math.max(0, (now - surprise.eclate) / 1000)) : 0, avanceS = 1000 * k * k * (3 - 2 * k); surprise.animer(ta, now + avanceS); }
+      { const k = surprise.eclate ? Math.min(1, Math.max(0, (now - surprise.eclate) / 2000)) : 0, avanceS = 1800 * k * (2 - k); surprise.animer(ta, now + avanceS); }
       eclairerObjet(D.actif ? D.i : -1, ta, D.actif && (D.arrive || now - D.t0 > D.dur * 620) ? D.i : -1);
       if (D.actif) {
         const k = Math.min(1, (now - D.t0) / 1000 / D.dur), u = doux(k), c = vueStation(D.i);
