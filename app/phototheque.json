@@ -900,6 +900,21 @@
 "nom": "Le Domaine des Collines en 3D"
 },
 {
+"src": "../keswa-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "La Villa Dar El Bahr en 3D"
+},
+{
+"src": "../keswa-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "La Villa Dar El Bahr en 3D"
+},
+{
+"src": "../keswa-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "La Villa Dar El Bahr en 3D"
+},
+{
 "src": "../kreyol-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Case sur la Baie en 3D"

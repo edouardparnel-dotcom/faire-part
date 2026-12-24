@@ -168,6 +168,12 @@
   "img": "../imbali-3d/apercus/vignette.webp"
  },
  {
+  "slug": "keswa-3d",
+  "nom": "La Villa Dar El Bahr en 3D",
+  "culture": "La Marsa, Tunisie · en 3D",
+  "img": "../keswa-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "kreyol-3d",
   "nom": "La Case sur la Baie en 3D",
   "culture": "Sainte-Luce, Martinique · en 3D",
