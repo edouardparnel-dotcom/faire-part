@@ -1050,6 +1050,21 @@
 "nom": "Les Jardins de la Riviera en 3D"
 },
 {
+"src": "../orangerie-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "L’Orangerie des Ormes en 3D"
+},
+{
+"src": "../orangerie-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "L’Orangerie des Ormes en 3D"
+},
+{
+"src": "../orangerie-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "L’Orangerie des Ormes en 3D"
+},
+{
 "src": "../kreyol-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Case sur la Baie en 3D"
