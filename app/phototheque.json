@@ -1005,6 +1005,21 @@
 "nom": "La Terrasse du Fleuve en 3D"
 },
 {
+"src": "../soie-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "La Soierie des Canuts en 3D"
+},
+{
+"src": "../soie-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "La Soierie des Canuts en 3D"
+},
+{
+"src": "../soie-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "La Soierie des Canuts en 3D"
+},
+{
 "src": "../kreyol-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Case sur la Baie en 3D"

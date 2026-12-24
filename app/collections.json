@@ -456,6 +456,12 @@
   "img": "../bordeaux-3d/apercus/vignette.webp"
  },
  {
+  "slug": "soie-3d",
+  "nom": "La Soierie des Canuts en 3D",
+  "culture": "Lyon, France · en 3D",
+  "img": "../soie-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "gatsby-3d",
   "nom": "Gatsby en 3D",
   "culture": "Années folles · en 3D",
