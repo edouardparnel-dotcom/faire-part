@@ -795,6 +795,21 @@
 "nom": "Golden Palm Gardens en 3D"
 },
 {
+"src": "../ndop-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "Le Domaine des Hauts Plateaux en 3D"
+},
+{
+"src": "../ndop-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "Le Domaine des Hauts Plateaux en 3D"
+},
+{
+"src": "../ndop-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "Le Domaine des Hauts Plateaux en 3D"
+},
+{
 "src": "../kreyol-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Case sur la Baie en 3D"
