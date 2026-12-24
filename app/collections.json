@@ -162,6 +162,12 @@
   "img": "../bindalli-3d/apercus/vignette.webp"
  },
  {
+  "slug": "imbali-3d",
+  "nom": "Le Domaine des Collines en 3D",
+  "culture": "Durban, Afrique du Sud · en 3D",
+  "img": "../imbali-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "kreyol-3d",
   "nom": "La Case sur la Baie en 3D",
   "culture": "Sainte-Luce, Martinique · en 3D",
