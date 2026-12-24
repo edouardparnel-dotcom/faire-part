@@ -1170,6 +1170,21 @@
 "nom": "Le Labyrinthe de Beaulieu en 3D"
 },
 {
+"src": "../classique-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "Les Ballons de Valmont en 3D"
+},
+{
+"src": "../classique-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "Les Ballons de Valmont en 3D"
+},
+{
+"src": "../classique-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "Les Ballons de Valmont en 3D"
+},
+{
 "src": "../kreyol-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Case sur la Baie en 3D"

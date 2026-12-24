@@ -180,12 +180,6 @@
   "img": "../lehenga-3d/apercus/vignette.webp"
  },
  {
-  "slug": "classique",
-  "nom": "Classique",
-  "culture": "Classique · intemporel",
-  "img": "../classique/apercus/vignette.webp"
- },
- {
   "slug": "emeraude",
   "nom": "Émeraude",
   "culture": "Intemporel · soirée précieuse",
@@ -286,6 +280,12 @@
   "nom": "Le Labyrinthe de Beaulieu en 3D",
   "culture": "Saumur, labyrinthe de château · en 3D",
   "img": "../monogramme-3d/apercus/vignette.webp"
+ },
+ {
+  "slug": "classique-3d",
+  "nom": "Les Ballons de Valmont en 3D",
+  "culture": "Val de Loire, vol en ballon · en 3D",
+  "img": "../classique-3d/apercus/vignette.webp"
  },
  {
   "slug": "gatsby-3d",
@@ -396,6 +396,13 @@
   "culture": "Classique · bohème",
   "archive": "provence-3d",
   "img": "../boheme/photo.jpg"
+ },
+ {
+  "slug": "classique",
+  "nom": "Classique",
+  "culture": "Classique · intemporel",
+  "archive": "classique-3d",
+  "img": "../classique/photo.jpg"
  },
  {
   "slug": "kita",

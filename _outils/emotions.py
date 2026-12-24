@@ -73,6 +73,7 @@ EMOTIONS = {
     'adinkra-3d': "Un premier cœur imprimé de travers, une montre qu'on range, et la patience a gagné. Le mur s'ouvre, l'océan est là, les flamboyants aussi.",
     'ivoire-3d': "Une robe ancienne, une perle qui manque, un après-midi à compter à deux. Six ans plus tard, le pont s'abaisse et tout s'éclaire.",
     'monogramme-3d': "Un carnet abîmé, deux initiales dorées à la main, un « & » qui les unit. Et la première page s'ouvre.",
+    'classique-3d': "Le vent se lève, la flamme prend, la corde se défait. Et votre histoire s'envole.",
     'kreyol-3d': "L'odeur du café, la radio qui joue votre chanson, le parquet encore frais. On tourne la manivelle, les volets se replient, et la baie entre dans la maison avec vos prénoms.",
     'lehenga-3d': "Les œillets cueillis à l'aube, les bracelets qui tintent, le soleil qui descend sur le lac. On tire le cordon, le rideau de fleurs s'écarte, et vos prénoms apparaissent. Deux familles vont danser toute la nuit.",
     'gatsby-3d': "Le téléphone sonne : c'est ce soir. Le champagne descend de coupe en coupe, une trompette lance l'orchestre, et le grand éventail se replie sur vos prénoms. La nuit ne fait que commencer.",
