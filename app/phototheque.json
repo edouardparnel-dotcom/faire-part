@@ -1185,6 +1185,21 @@
 "nom": "Les Ballons de Valmont en 3D"
 },
 {
+"src": "../porcelaine-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "La Manufacture de Porcelaine en 3D"
+},
+{
+"src": "../porcelaine-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "La Manufacture de Porcelaine en 3D"
+},
+{
+"src": "../porcelaine-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "La Manufacture de Porcelaine en 3D"
+},
+{
 "src": "../kreyol-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Case sur la Baie en 3D"
