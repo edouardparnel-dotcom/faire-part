@@ -156,6 +156,12 @@
   "img": "../ndop-3d/apercus/vignette.webp"
  },
  {
+  "slug": "bindalli-3d",
+  "nom": "Le Yalı des Platanes en 3D",
+  "culture": "Istanbul, Bosphore · en 3D",
+  "img": "../bindalli-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "kreyol-3d",
   "nom": "La Case sur la Baie en 3D",
   "culture": "Sainte-Luce, Martinique · en 3D",
