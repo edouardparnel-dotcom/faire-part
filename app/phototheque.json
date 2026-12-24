@@ -1065,6 +1065,21 @@
 "nom": "L’Orangerie des Ormes en 3D"
 },
 {
+"src": "../toghu-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "La Salle des Collines en 3D"
+},
+{
+"src": "../toghu-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "La Salle des Collines en 3D"
+},
+{
+"src": "../toghu-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "La Salle des Collines en 3D"
+},
+{
 "src": "../kreyol-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Case sur la Baie en 3D"

@@ -18,12 +18,6 @@
   "img": "../riad-3d/apercus/vignette.webp"
  },
  {
-  "slug": "toghu",
-  "nom": "Toghu",
-  "culture": "Toghu · Grassfields",
-  "img": "../toghu/apercus/vignette.webp"
- },
- {
   "slug": "sape",
   "nom": "Sape",
   "culture": "La Sape · élégance",
@@ -124,6 +118,12 @@
   "nom": "Les Jardins de la Riviera en 3D",
   "culture": "Côte d’Ivoire · en 3D",
   "img": "../kita-3d/apercus/vignette.webp"
+ },
+ {
+  "slug": "toghu-3d",
+  "nom": "La Salle des Collines en 3D",
+  "culture": "Cameroun · en 3D",
+  "img": "../toghu-3d/apercus/vignette.webp"
  },
  {
   "slug": "lakou-3d",
@@ -368,6 +368,13 @@
   "culture": "Aso-ebi · gele",
   "archive": "owambe-3d",
   "img": "../owambe/photo.jpg"
+ },
+ {
+  "slug": "toghu",
+  "nom": "Toghu",
+  "culture": "Toghu · Grassfields",
+  "archive": "toghu-3d",
+  "img": "../toghu/photo.jpg"
  },
  {
   "slug": "teranga",
