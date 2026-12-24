@@ -220,7 +220,8 @@ def actuels(slugs):
     """La même liste, chaque collection archivée remplacée par sa scène 3D, sans doublon."""
     return list(dict.fromkeys(ARCHIVES.get(x, x) for x in slugs))
 for _s in SITES:
-    _s['groupes'] = [(a, b, actuels(c)) for a, b, c in _s['groupes']]
+    _vus = set()   # une scène n'apparaît que dans le premier groupe qui la cite
+    _s['groupes'] = [(a, b, [x for x in actuels(c) if not (x in _vus or _vus.add(x))]) for a, b, c in _s['groupes']]
 
 # ── Directions du moteur (app/themes.js), lues ici pour les pages statiques ──
 import re
