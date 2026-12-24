@@ -192,12 +192,6 @@
   "img": "../emeraude/apercus/vignette.webp"
  },
  {
-  "slug": "faubourg",
-  "nom": "Faubourg",
-  "culture": "Intemporel · Paris",
-  "img": "../faubourg/apercus/vignette.webp"
- },
- {
   "slug": "ivoire",
   "nom": "Ivoire",
   "culture": "Intemporel · broderie",
@@ -286,6 +280,12 @@
   "nom": "L’Orangerie des Ormes en 3D",
   "culture": "Jardin d’hiver · en 3D",
   "img": "../orangerie-3d/apercus/vignette.webp"
+ },
+ {
+  "slug": "faubourg-3d",
+  "nom": "L’Hôtel de Valmont en 3D",
+  "culture": "Hôtel particulier, Paris · en 3D",
+  "img": "../faubourg-3d/apercus/vignette.webp"
  },
  {
   "slug": "gatsby-3d",
@@ -445,6 +445,13 @@
   "culture": "Intemporel · bord de mer",
   "archive": "chapelle-3d",
   "img": "../chapelle/photo.jpg"
+ },
+ {
+  "slug": "faubourg",
+  "nom": "Faubourg",
+  "culture": "Intemporel · Paris",
+  "archive": "faubourg-3d",
+  "img": "../faubourg/photo.jpg"
  },
  {
   "slug": "marine",
