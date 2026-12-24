@@ -30,12 +30,6 @@
   "img": "../sape/apercus/vignette.webp"
  },
  {
-  "slug": "kita",
-  "nom": "Kita",
-  "culture": "Pagne kita · tissage baoulé",
-  "img": "../kita/apercus/vignette.webp"
- },
- {
   "slug": "karabela",
   "nom": "Karabela",
   "culture": "Karabela · robe quadrille",
@@ -124,6 +118,12 @@
   "nom": "L’Habitation des Alizés en 3D",
   "culture": "Martinique · en 3D",
   "img": "../madras-3d/apercus/vignette.webp"
+ },
+ {
+  "slug": "kita-3d",
+  "nom": "Les Jardins de la Riviera en 3D",
+  "culture": "Côte d’Ivoire · en 3D",
+  "img": "../kita-3d/apercus/vignette.webp"
  },
  {
   "slug": "lakou-3d",
@@ -389,6 +389,13 @@
   "culture": "Classique · bohème",
   "archive": "provence-3d",
   "img": "../boheme/photo.jpg"
+ },
+ {
+  "slug": "kita",
+  "nom": "Kita",
+  "culture": "Pagne kita · tissage baoulé",
+  "archive": "kita-3d",
+  "img": "../kita/photo.jpg"
  },
  {
   "slug": "tibeb",
