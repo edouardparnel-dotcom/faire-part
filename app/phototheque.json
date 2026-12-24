@@ -870,6 +870,21 @@
 "nom": "Le Domaine du Moulin en 3D"
 },
 {
+"src": "../bordeaux-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "Le Château Belle-Rive en 3D"
+},
+{
+"src": "../bordeaux-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "Le Château Belle-Rive en 3D"
+},
+{
+"src": "../bordeaux-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "Le Château Belle-Rive en 3D"
+},
+{
 "src": "../kreyol-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Case sur la Baie en 3D"

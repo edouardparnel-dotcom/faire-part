@@ -53,6 +53,7 @@ EMOTIONS = {
     'bindalli-3d': "Un ferry, un soir de vent, un foulard qui s'envole. Les bougies du henné, une tulipe qui s'ouvre, et le voile rouge se lève.",
     'celeste-3d': "Une étoile filante tombe dans un bocal, une constellation se dessine, les cercles s'alignent. L'iris s'ouvre, et tout le ciel vous attend.",
     'champetre-3d': "Une graine, un peu d'eau, une marguerite. Deux cerises sur la même tige. La cloche sonne, et la porte du moulin s'ouvre.",
+    'bordeaux-3d': "Une grappe de septembre, deux verres qui se remplissent, un sceau de cire. La porte du chai s'ouvre, et la fête commence.",
     'kreyol-3d': "L'odeur du café, la radio qui joue votre chanson, le parquet encore frais. On tourne la manivelle, les volets se replient, et la baie entre dans la maison avec vos prénoms.",
     'lehenga-3d': "Les œillets cueillis à l'aube, les bracelets qui tintent, le soleil qui descend sur le lac. On tire le cordon, le rideau de fleurs s'écarte, et vos prénoms apparaissent. Deux familles vont danser toute la nuit.",
     'gatsby-3d': "Le téléphone sonne : c'est ce soir. Le champagne descend de coupe en coupe, une trompette lance l'orchestre, et le grand éventail se replie sur vos prénoms. La nuit ne fait que commencer.",

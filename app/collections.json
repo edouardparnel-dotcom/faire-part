@@ -408,6 +408,12 @@
   "img": "../champetre-3d/apercus/vignette.webp"
  },
  {
+  "slug": "bordeaux-3d",
+  "nom": "Le Château Belle-Rive en 3D",
+  "culture": "Saint-Émilion, vendanges · en 3D",
+  "img": "../bordeaux-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "gatsby-3d",
   "nom": "Gatsby en 3D",
   "culture": "Années folles · en 3D",
