@@ -615,6 +615,21 @@
 "nom": "Le Jardin de Haru en 3D"
 },
 {
+"src": "../chapelle-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "La Chapelle des Embruns en 3D"
+},
+{
+"src": "../chapelle-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "La Chapelle des Embruns en 3D"
+},
+{
+"src": "../chapelle-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "La Chapelle des Embruns en 3D"
+},
+{
 "src": "../kreyol-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Case sur la Baie en 3D"

@@ -36,6 +36,7 @@ EMOTIONS = {
     'segou-3d': "Le soleil descend sur le Niger, la terre rouge garde la chaleur du jour. La cola pour la demande, la kora pour les familles, l'eau pour l'accueil : la grande porte s'ouvre, et chacun entre chez vous.",
     'paris-3d': "Le soir tombe sur les toits de zinc, les guirlandes s'allument au-dessus de la terrasse. Un ticket, deux cafés, un cadenas : vos invités refont votre histoire, et Paris s'illumine sur vos prénoms.",
     'shiromuku-3d': 'Les pétales qui tombent sans bruit, trois gorgées partagées, le bambou qui frappe la pierre. Les cloisons glissent, et le jardin entier semble dire vos deux prénoms.',
+    'chapelle-3d': "Le vent de mer dans le voile, la cloche qui s'élance, les pétales qui prennent le large. Les portes bleues s'ouvrent, et l'horizon tout entier est invité.",
     'kreyol-3d': "L'odeur du café, la radio qui joue votre chanson, le parquet encore frais. On tourne la manivelle, les volets se replient, et la baie entre dans la maison avec vos prénoms.",
     'lehenga-3d': "Les œillets cueillis à l'aube, les bracelets qui tintent, le soleil qui descend sur le lac. On tire le cordon, le rideau de fleurs s'écarte, et vos prénoms apparaissent. Deux familles vont danser toute la nuit.",
     'gatsby-3d': "Le téléphone sonne : c'est ce soir. Le champagne descend de coupe en coupe, une trompette lance l'orchestre, et le grand éventail se replie sur vos prénoms. La nuit ne fait que commencer.",

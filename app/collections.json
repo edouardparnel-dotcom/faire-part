@@ -306,6 +306,12 @@
   "img": "../paris-3d/apercus/vignette.webp"
  },
  {
+  "slug": "chapelle-3d",
+  "nom": "La Chapelle des Embruns en 3D",
+  "culture": "Bonifacio, Corse · en 3D",
+  "img": "../chapelle-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "gatsby-3d",
   "nom": "Gatsby en 3D",
   "culture": "Années folles · en 3D",
