@@ -516,6 +516,8 @@ const texteGrande = coul(toile(1200, 1380, (x, W, H) => { x.fillStyle = FOND_G; 
 const L_G = 2.34, H_G = L_G * 1380 / 1200, Y_G = .42 + H_G / 2, Z_G = -.62, enseigne = new THREE.Group(); enseigne.position.set(0, 0, Z_G); coquille.add(enseigne);
 const panneau = mesh(new THREE.PlaneGeometry(L_G, H_G), new THREE.MeshStandardMaterial({ map: texteGrande, color: '#cfc8bb', roughness: 1, envMapIntensity: .25, emissive: '#fff6e6', emissiveMap: texteGrande, emissiveIntensity: LUEUR_G }), 0, Y_G, .024, enseigne); panneau.castShadow = false;
 const cadreG = (m, l = .07, p = .075, dos = m) => { mesh(boiteU(L_G + .05, H_G + .05, .04), dos, 0, Y_G, 0, enseigne); for (const s of [-1, 1]) { mesh(boiteU(l, H_G + 2 * l, p), m, s * (L_G / 2 + l / 2), Y_G, .006, enseigne); mesh(boiteU(L_G, l, p), m, 0, Y_G + s * (H_G / 2 + l / 2), .006, enseigne); } };
+// quand l'invité avance, le panneau pivote sur son bord gauche comme une porte : la caméra passe au milieu sans jamais le traverser
+const pivoter = z => { const t = Math.max(0, Math.min(1, (4.9 - z) / 3.2)), a = 1.78 * t * t * (3 - 2 * t), h = L_G / 2 + .07; if (pivoter.a === a) return; pivoter.a = a; enseigne.rotation.y = a; enseigne.position.set(h * (Math.cos(a) - 1), 0, Z_G - h * Math.sin(a)); };
 
 cadreG(M_('#9a5f3c', .65), .075, .08, matMarbre);
 for (const [sx, sy] of [[-1, 1], [1, 1], [-1, -1], [1, -1]]) { const X = sx * (L_G / 2 + .04), Y = Y_G + sy * (H_G / 2 + .04); for (const a of [0, Math.PI / 4]) mesh(boiteU(.17, .17, .03).rotateZ(a), matLaiton, X, Y, .05, enseigne); mesh(new THREE.SphereGeometry(.035, 16, 12), matMarbre, X, Y, .075, enseigne); }
@@ -534,7 +536,7 @@ const poudre = points(200, .05, .8), PO = Array.from({ length: 200 }, () => [ent
 ouvrirPortes(0);
 for (const [mat, geos] of LOTS) { const m = new THREE.Mesh(mergeGeometries(geos), mat); m.castShadow = m.receiveShadow = true; scene.add(m); } LOTS.clear();
 let nOmbre = 0; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
-function vivre(ta) { const c = camera.position; luciole.visible = c.z > -5; suivreSoleil(c.z - 14); if (nOmbre++ % 6 === 0 || CAPTURE) renderer.shadowMap.needsUpdate = true; vivreScene(ta, c); }
+function vivre(ta) { const c = camera.position; luciole.visible = c.z > -5; if (c.z > 8) pivoter(99); suivreSoleil(c.z - 14); if (nOmbre++ % 6 === 0 || CAPTURE) renderer.shadowMap.needsUpdate = true; vivreScene(ta, c); }
 await etape(44);
 
 const LUM = { portee: 13, teinte: '#fff6e6', texte: .36, papier: '#d0c8bb', phare: '#fff0de', force: [5, 5, 5, 5, 5, 5], de: new THREE.Vector3(-1, 2, 1.7) };
@@ -1256,7 +1258,7 @@ function jouer() {
       if (D.actif) {
         const k = Math.min(1, (now - D.t0) / 1000 / D.dur), u = doux(k), c = vueStation(D.i);
         mFin.lookAt(c.pos, c.vise, Y); qFin.setFromRotationMatrix(mFin);
-        camera.position.lerpVectors(D.de.pos, c.pos, u); { const av = D.i < 0 ? c.pos : D.de.pos, ar = D.i < 0 ? D.de.pos : c.pos; if (av.z > 3 && ar.z < -4) { const pts = [av, new THREE.Vector3(1.6, 2, 3), new THREE.Vector3(1.68, 1.95, 0.4), new THREE.Vector3(1.68, 1.95, -3.4), new THREE.Vector3(1.0, 2.05, -8.5), ar].map(p => p.clone()); if (D.i < 0) pts.reverse(); camera.position.copy(new THREE.CatmullRomCurve3(pts, false, 'centripetal').getPointAt(u)); } else camera.position.y += Math.sin(Math.PI * u) * D.arc; camera.position.y += Math.sin(ta * .7) * .025 * u; }
+        camera.position.lerpVectors(D.de.pos, c.pos, u); { const av = D.i < 0 ? c.pos : D.de.pos, ar = D.i < 0 ? D.de.pos : c.pos; if (av.z > 3 && ar.z < -4) { const pts = [av, new THREE.Vector3(0.5, 2, 3), new THREE.Vector3(0.5, 1.95, 0.4), new THREE.Vector3(0.5, 1.95, -3), new THREE.Vector3(0.4, 2.05, -8.4), ar].map(p => p.clone()); if (D.i < 0) pts.reverse(); camera.position.copy(new THREE.CatmullRomCurve3(pts, false, 'centripetal').getPointAt(u)); } else camera.position.y += Math.sin(Math.PI * u) * D.arc; camera.position.y += Math.sin(ta * .7) * .025 * u; } pivoter(camera.position.z);
         mFin.lookAt(camera.position, c.vise, Y); qFin.setFromRotationMatrix(mFin); camera.quaternion.slerpQuaternions(D.de.quat, qFin, doux(Math.min(1, k * 1.7)));
         if (D.i >= 0) lampe.position.copy(CENTRES[D.i]).add(new THREE.Vector3(-2.6, 3.2, 2)); lampe.intensity += ((D.i === 3 && !VUES[3] ? 2.4 : 0) - lampe.intensity) * .05;
         animer(t, ta, true);
