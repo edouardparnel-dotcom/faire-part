@@ -263,7 +263,7 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure
 document.body.prepend(renderer.domElement);
 const scene = new THREE.Scene();
 const EAU = new THREE.Color('#c79c95');
-const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, .15, 400);
+const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, .3, 400);
 const U = { uTemps: { value: 0 } };
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
@@ -1116,7 +1116,7 @@ STATIONS.forEach(([x, z], k) => {
     const mw = W_P + .3, md = H_P + .2, mh = .9, cuir = new THREE.MeshStandardMaterial({ color: '#7a4a2a', roughness: .6 }), bord = matDore;
     mesh(new THREE.BoxGeometry(mw, mh, md), cuir, 0, mh / 2, md / 2, G);
     for (const zz of [.25, md - .25]) mesh(new THREE.BoxGeometry(mw + .02, mh + .02, .06), new THREE.MeshStandardMaterial({ color: '#4a2c18', roughness: .6 }), 0, mh / 2, zz, G);
-    mesh(new THREE.BoxGeometry(mw - .2, .02, md - .2), new THREE.MeshStandardMaterial({ color: '#16707A', roughness: .9 }), 0, mh - .01, md / 2, G);
+    mesh(new THREE.BoxGeometry(mw - .2, .02, md - .2), new THREE.MeshStandardMaterial({ color: '#16707A', roughness: .9 }), 0, mh - .006, md / 2, G);
     const couv = new THREE.Group(); couv.position.set(0, mh, 0); G.add(couv);
     mesh(new THREE.BoxGeometry(mw, .14, md).translate(0, .07, md / 2), cuir, 0, 0, 0, couv);
     mesh(new THREE.BoxGeometry(.3, .08, .06), bord, 0, -.02, md + .02, couv);
@@ -1537,6 +1537,7 @@ await graver();
 await etape(58);
 await Promise.all(ARRIVEES);
 { const b = document.querySelector('#chargement i'); if (b) { b.style.transition = 'width 5s cubic-bezier(.2,.6,.3,1)'; b.style.width = '94%'; } }
+window.__zfin = scene.traverse(o => { const g = o.geometry, m = o.material; if (!o.isMesh || !m || Array.isArray(m) || m.polygonOffset || !/^(Plane|Circle|Shape)Geometry$/.test(g.type)) return; if (!g.boundingSphere) g.computeBoundingSphere(); if (g.boundingSphere.radius < 2.2) { m.polygonOffset = true; m.polygonOffsetFactor = -1; m.polygonOffsetUnits = -4; } });
 if (renderer.compileAsync) { const rt0 = renderer.getRenderTarget(); renderer.setRenderTarget(composer.readBuffer); try { await renderer.compileAsync(scene, camera); } catch {} renderer.setRenderTarget(rt0); }
 if (CAPTURE) {
   window.rendre = t => new Promise(r => { image(t, t); requestAnimationFrame(() => requestAnimationFrame(r)); });
@@ -1574,7 +1575,7 @@ function jouer() {
         for (let i = 0; i < 5; i++) { const q = new THREE.PlaneGeometry(.05, .03, 6, 4), p = q.attributes.position; for (let k = 0; k < p.count; k++) p.setZ(k, .012 * Math.pow(p.getX(k) / .025, 2)); q.computeVertexNormals(); q.rotateX(-Math.PI / 2).rotateY(i * 1.3).translate(Math.cos(i * 2.4) * .13, .209, Math.sin(i * 2.4) * .13); a(q, mT('#d5407f', .8, 0, { side: THREE.DoubleSide })); }
         // la louche : une petite courge fendue, posée sur le bord
         const L = new THREE.Group(); for (const [q, m] of [[tour([[0, 0], [.03, .004], [.055, .03], [.058, .055], [.054, .055], [.05, .03], [.026, .01], [0, .008]], 40), co], [new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[.05, .045, 0], [.13, .08, 0], [.24, .15, 0], [.3, .165, 0]].map(q => new THREE.Vector3(...q))), 30, .0095, 10), co]]) { const o = new THREE.Mesh(q, m); o.castShadow = true; L.add(o); } L.position.set(.03, .2, .03); g.add(L); g.userData.louche = L; } },
-    bague: { geste: 'offre', h: .4, f(a, g) { const v = mT('#6d1526', .85), i = mT('#f0e2cc', .9); a(new THREE.BoxGeometry(.3, .1, .26).translate(0, .05, 0), v); a(new THREE.BoxGeometry(.26, .02, .22).translate(0, .101, 0), i); const o = OR_T(); a(new THREE.BoxGeometry(.304, .008, .264).translate(0, .096, 0), o); const c = new THREE.Group(); c.position.set(0, .1, -.13); for (const [G, m] of [[new THREE.BoxGeometry(.3, .07, .26).translate(0, .035, .13), v], [new THREE.BoxGeometry(.26, .01, .22).translate(0, -.002, .13), i]]) { const q = new THREE.Mesh(G, m); q.castShadow = true; c.add(q); } g.add(c); g.userData.couvercle = c;
+    bague: { geste: 'offre', h: .4, f(a, g) { const v = mT('#6d1526', .85), i = mT('#f0e2cc', .9); a(new THREE.BoxGeometry(.3, .1, .26).translate(0, .05, 0), v); a(new THREE.BoxGeometry(.26, .02, .22).translate(0, .101, 0), i); const o = OR_T(); a(new THREE.BoxGeometry(.304, .008, .264).translate(0, .0975, 0), o); const c = new THREE.Group(); c.position.set(0, .1, -.13); for (const [G, m] of [[new THREE.BoxGeometry(.3, .07, .26).translate(0, .035, .13), v], [new THREE.BoxGeometry(.26, .01, .22).translate(0, -.002, .13), i]]) { const q = new THREE.Mesh(G, m); q.castShadow = true; c.add(q); } g.add(c); g.userData.couvercle = c;
         const b = new THREE.Group(); b.position.y = .1; const A = (G, m) => { const q = new THREE.Mesh(G, m); q.castShadow = true; b.add(q); }; A(new THREE.TorusGeometry(.062, .0085, 14, 48).translate(0, .055, 0), o); A(new THREE.CylinderGeometry(.03, .012, .02, 8).translate(0, .125, 0), o); A(new THREE.CylinderGeometry(.026, .036, .012, 8).translate(0, .158, 0), mT('#f4fbff', .02, .1, { envMapIntensity: 3, emissive: '#9fc4ff', emissiveIntensity: .35, flatShading: true })); A(new THREE.ConeGeometry(.036, .03, 8).rotateX(Math.PI).translate(0, .137, 0), mT('#e8f4ff', .02, .1, { envMapIntensity: 3, emissive: '#9fc4ff', emissiveIntensity: .3, flatShading: true })); g.add(b); g.userData.bijou = b; } },
     etoile: { geste: 'danse', h: .46, f(a) { const n = 180, p = [0, 0, .07], ix = []; for (const [k, z] of [[.55, .055], [.85, .028], [1, 0]]) for (let i = 0; i < n; i++) { const t = i / n * Math.PI * 2, r = (.085 + .165 * Math.pow(.5 + .5 * Math.cos(5 * (t - Math.PI / 2)), 1.7)) * k; p.push(Math.cos(t) * r, Math.sin(t) * r, z + .004 * Math.sin(i * 2.1) * (k < 1)); } for (let i = 0; i < n; i++) { const j = (i + 1) % n; ix.push(0, 1 + i, 1 + j); for (let q = 0; q < 2; q++) { const A = 1 + q * n; ix.push(A + i, A + n + i, A + n + j, A + i, A + n + j, A + j); } }
         const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setIndex(ix); g.computeVertexNormals(); const m = mT('#e2683a', .8, 0, { side: THREE.DoubleSide, emissive: '#7a2408', emissiveIntensity: .35 }); a(g, m); a(g.clone().rotateY(Math.PI), m); const b = []; for (let r = 0; r < 5; r++) for (let k = 0; k < 7; k++) { const t = Math.PI / 2 + r * Math.PI * .4, d = .03 + k * .028; b.push(new THREE.SphereGeometry(.0085 - k * .0006, 8, 6).translate(Math.cos(t) * d, Math.sin(t) * d, .066 - k * .0085)); } a(mergeGeometries(b), mT('#ffd9b0', .7)); } },
