@@ -1110,6 +1110,21 @@
 "nom": "L’Hôtel de Valmont en 3D"
 },
 {
+"src": "../karabela-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "La Maison des Galeries en 3D"
+},
+{
+"src": "../karabela-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "La Maison des Galeries en 3D"
+},
+{
+"src": "../karabela-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "La Maison des Galeries en 3D"
+},
+{
 "src": "../kreyol-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Case sur la Baie en 3D"

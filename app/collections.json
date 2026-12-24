@@ -24,12 +24,6 @@
   "img": "../sape/apercus/vignette.webp"
  },
  {
-  "slug": "karabela",
-  "nom": "Karabela",
-  "culture": "Karabela · robe quadrille",
-  "img": "../karabela/apercus/vignette.webp"
- },
- {
   "slug": "segou-3d",
   "nom": "Domaine de Ségou en 3D",
   "culture": "Bords du Niger · en 3D",
@@ -130,6 +124,12 @@
   "nom": "Les Salons du Parc en 3D",
   "culture": "Mali et Paris · en 3D",
   "img": "../bazin-3d/apercus/vignette.webp"
+ },
+ {
+  "slug": "karabela-3d",
+  "nom": "La Maison des Galeries en 3D",
+  "culture": "Jacmel, maison à galeries · en 3D",
+  "img": "../karabela-3d/apercus/vignette.webp"
  },
  {
   "slug": "lakou-3d",
@@ -466,6 +466,13 @@
   "culture": "Intemporel · dessin à l’encre",
   "archive": "soie-3d",
   "img": "../soie/photo.jpg"
+ },
+ {
+  "slug": "karabela",
+  "nom": "Karabela",
+  "culture": "Karabela · robe quadrille",
+  "archive": "karabela-3d",
+  "img": "../karabela/photo.jpg"
  },
  {
   "slug": "qunkwa",
