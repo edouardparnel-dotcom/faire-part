@@ -840,6 +840,21 @@
 "nom": "Le Yalı des Platanes en 3D"
 },
 {
+"src": "../celeste-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "L’Observatoire du Mont-Clair en 3D"
+},
+{
+"src": "../celeste-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "L’Observatoire du Mont-Clair en 3D"
+},
+{
+"src": "../celeste-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "L’Observatoire du Mont-Clair en 3D"
+},
+{
 "src": "../kreyol-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Case sur la Baie en 3D"
