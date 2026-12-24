@@ -186,6 +186,12 @@
   "img": "../owambe-3d/apercus/vignette.webp"
  },
  {
+  "slug": "kanaval-3d",
+  "nom": "La Terrasse des Balcons en 3D",
+  "culture": "Jacmel, Haïti · en 3D",
+  "img": "../kanaval-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "kreyol-3d",
   "nom": "La Case sur la Baie en 3D",
   "culture": "Sainte-Luce, Martinique · en 3D",

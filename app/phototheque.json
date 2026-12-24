@@ -975,6 +975,21 @@
 "nom": "La Chapelle Saint-Éloi en 3D"
 },
 {
+"src": "../kanaval-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "La Terrasse des Balcons en 3D"
+},
+{
+"src": "../kanaval-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "La Terrasse des Balcons en 3D"
+},
+{
+"src": "../kanaval-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "La Terrasse des Balcons en 3D"
+},
+{
 "src": "../kreyol-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Case sur la Baie en 3D"
