@@ -990,6 +990,21 @@
 "nom": "La Terrasse des Balcons en 3D"
 },
 {
+"src": "../liputa-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "La Terrasse du Fleuve en 3D"
+},
+{
+"src": "../liputa-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "La Terrasse du Fleuve en 3D"
+},
+{
+"src": "../liputa-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "La Terrasse du Fleuve en 3D"
+},
+{
 "src": "../kreyol-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Case sur la Baie en 3D"

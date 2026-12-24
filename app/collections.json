@@ -192,6 +192,12 @@
   "img": "../kanaval-3d/apercus/vignette.webp"
  },
  {
+  "slug": "liputa-3d",
+  "nom": "La Terrasse du Fleuve en 3D",
+  "culture": "Kinshasa · en 3D",
+  "img": "../liputa-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "kreyol-3d",
   "nom": "La Case sur la Baie en 3D",
   "culture": "Sainte-Luce, Martinique · en 3D",

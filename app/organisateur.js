@@ -12,7 +12,7 @@ import { lireCSV, invitesDepuisCSV, telephone, telechargerCSV, personnes, declin
 
 // Idées de surprise : les couples ne savent pas quelle image choisir ; des exemples concrets pour se projeter (Parnel, 21/12)
 // Collections avec une scène 3D
-const SCENES_3D = ['kanaval-3d', 'nocturne-3d', 'owambe-3d', 'tibeb-3d', 'kanchipuram-3d', 'keswa-3d', 'imbali-3d', 'bordeaux-3d', 'champetre-3d', 'celeste-3d', 'bindalli-3d', 'versailles-3d', 'ndop-3d', 'kente-3d', 'huipil-3d', 'hanbok-3d', 'marine-3d', 'heritage-3d', 'qunkwa-3d', 'grand-hotel-3d', 'teranga-3d', 'aodai-3d', 'karakou-3d', 'opera-3d', 'chapelle-3d', 'shiromuku-3d', 'kreyol-3d', 'lehenga-3d', 'gatsby-3d', 'segou-3d', 'paris-3d', 'verriere-3d', 'chalet-3d', 'plage-3d', 'provence-3d', 'riad-3d', 'lakou-3d', 'fond-marin', 'chateau', 'citadelle-3d', 'lanternes-celestes'];
+const SCENES_3D = ['liputa-3d', 'kanaval-3d', 'nocturne-3d', 'owambe-3d', 'tibeb-3d', 'kanchipuram-3d', 'keswa-3d', 'imbali-3d', 'bordeaux-3d', 'champetre-3d', 'celeste-3d', 'bindalli-3d', 'versailles-3d', 'ndop-3d', 'kente-3d', 'huipil-3d', 'hanbok-3d', 'marine-3d', 'heritage-3d', 'qunkwa-3d', 'grand-hotel-3d', 'teranga-3d', 'aodai-3d', 'karakou-3d', 'opera-3d', 'chapelle-3d', 'shiromuku-3d', 'kreyol-3d', 'lehenga-3d', 'gatsby-3d', 'segou-3d', 'paris-3d', 'verriere-3d', 'chalet-3d', 'plage-3d', 'provence-3d', 'riad-3d', 'lakou-3d', 'fond-marin', 'chateau', 'citadelle-3d', 'lanternes-celestes'];
 const IDEES_SURPRISE = `<details class="idees-surprise"><summary>Des idées de surprise</summary><ul>${[
   ['enfants', 'Vous deux enfants', 'Deux photos d’enfance côte à côte : vos invités cherchent qui est qui.'],
   ['premiere-photo', 'Votre toute première photo ensemble', 'Même floue, même ancienne : c’est elle qui fait sourire.'],
