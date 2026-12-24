@@ -20,7 +20,7 @@ const IDEES_SURPRISE = `<details class="idees-surprise"><summary>Des idées de s
   ['rencontre', 'Le lieu de votre rencontre', 'Le café, la fac, la plage, la soirée : là où tout a commencé.'],
   ['idee-aines', 'Vos parents ou grands-parents', 'Les premiers amoureux de la famille, hier ou aujourd’hui.'],
   ['idee-amis', 'Vos amis, prêts pour la fête', 'La bande au complet : chacun se cherche sur la photo.'],
-  ['chien', 'Votre compagnon à quatre pattes', 'Le chien ou le chat de la maison, avec un nœud papillon : le témoin le plus fidèle.'],
+  ['idee-brunch', 'Le brunch du lendemain', 'La fête continue le jour d’après : donnez envie de rester un peu plus longtemps.'],
   ['idee-noces', 'La destination du voyage de noces', 'Une image du lieu où vous partirez juste après.'],
   ['voyage', 'Votre plus beau voyage à deux', 'Le bout du monde ou le bout de la rue : le souvenir qui vous ressemble.'],
   ['idee-plongee', 'Votre passion commune', 'La plongée, la danse, la randonnée, la cuisine : vos invités vous découvrent autrement.'],
