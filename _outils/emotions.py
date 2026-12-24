@@ -44,6 +44,7 @@ EMOTIONS = {
     'grand-hotel-3d': "Le groom salue, un nuage de parfum, une sonnerie. La grille s'ouvre, et votre plus beau jour vous attend à l'étage.",
     'qunkwa-3d': "Le thé fume, le bol est sucré, les pétards crépitent. La porte de lune s'ouvre, et deux familles n'en font plus qu'une.",
     'heritage-3d': "Deux fils, une étoffe, trois coups à la porte. La grille s'ouvre, et toute la famille vous attend sur la pelouse.",
+    'marine-3d': "On vous a vus venir, le nœud est fait, la corne sonne. La voile se lève, et tout l'équipage embarque.",
     'kreyol-3d': "L'odeur du café, la radio qui joue votre chanson, le parquet encore frais. On tourne la manivelle, les volets se replient, et la baie entre dans la maison avec vos prénoms.",
     'lehenga-3d': "Les œillets cueillis à l'aube, les bracelets qui tintent, le soleil qui descend sur le lac. On tire le cordon, le rideau de fleurs s'écarte, et vos prénoms apparaissent. Deux familles vont danser toute la nuit.",
     'gatsby-3d': "Le téléphone sonne : c'est ce soir. Le champagne descend de coupe en coupe, une trompette lance l'orchestre, et le grand éventail se replie sur vos prénoms. La nuit ne fait que commencer.",
