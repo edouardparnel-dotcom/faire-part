@@ -127,6 +127,19 @@ const prenomInvite = nom => { const n = String(nom || '').trim().replace(/\s+/g,
 // Pendant le chargement de la scène : « Bonjour Awa »
 let mvSalut = 0;
 const saluer = prenom => { P.prenom = prenom; const c = document.getElementById('chargement'); if (!prenom || !c || c.classList.contains('fini')) return; const h = document.createElement('p'); h.textContent = 'Bonjour ' + prenom; h.style.cssText = `font:400 clamp(38px,11vw,60px)/1.15 ${P.F.script};letter-spacing:0;text-transform:none;text-align:center;padding:0 24px;opacity:0;transition:opacity .8s ease`; c.querySelector('p').before(h); requestAnimationFrame(() => requestAnimationFrame(() => { h.style.opacity = 1; })); mvSalut = performance.now(); };
+// Pendant le chargement aussi : la phrase des mariés ; « — » sépare la référence
+let mvLecture = 0;
+const direPhrase = async brut => {
+  const c = document.getElementById('chargement'), t = String(brut || '').trim().slice(0, 300); if (!t || !c || c.classList.contains('fini')) return;
+  const [, mot, ref] = t.match(/^([\s\S]*?)(?:\s+[—–-]\s+([^\n—–]{2,60}))?$/) || [0, t], n = mot.length, F = P.F.titre;
+  const tons = (getComputedStyle(c).backgroundImage.match(/rgba?\([^)]+\)/g) || ['rgb(30,30,40)', 'rgb(30,30,40)']).map(q => q.match(/[\d.]+/g).slice(0, 3).map(Number)), m = tons[1] || tons[0], clair = m[0] * .299 + m[1] * .587 + m[2] * .114 > 125;
+  const d = document.createElement('div'), p = document.createElement('div'); p.textContent = mot; p.dir = 'auto'; d.className = 'mv-phrase';
+  d.style.cssText = `position:relative;box-sizing:border-box;width:min(760px,100vw);margin:-30px 0 -14px;padding:64px max(30px,7vw);text-align:center;white-space:pre-line;text-wrap:balance;letter-spacing:0;text-transform:none;font:500 ${n < 60 ? 'clamp(29px,8vw,46px)' : n < 130 ? 'clamp(23px,6.2vw,35px)' : 'clamp(18px,4.9vw,27px)'}/1.34 ${F};background:radial-gradient(closest-side,rgba(${m},.94) 50%,rgba(${m},0));opacity:0;transition:opacity .7s ease`;
+  d.append(p); if (ref) { const r = document.createElement('div'); r.textContent = ref; r.dir = 'auto'; r.style.cssText = `font:600 clamp(14px,3.9vw,18px)/1.4 ${P.F.texte};margin-top:16px;opacity:.88`; d.append(r); }
+  c.style.color = clair ? '#2b2024' : '#fff6e6'; if (clair) { const b = c.querySelector('.barre'); b.style.background = 'rgba(43,32,36,.2)'; b.querySelector('i').style.background = '#2b2024'; }
+  const attente = [...c.querySelectorAll('p')].pop(); if (attente) attente.style.display = 'none'; c.querySelector('.barre').before(d);
+  mvLecture = performance.now() + Math.min(5500, 1900 + n * 34); requestAnimationFrame(() => requestAnimationFrame(() => { d.style.opacity = 1; }));
+};
 const accueillir = async () => { const c = await mvConnexion(), i = await c.fs.getDoc(c.fs.doc(c.db, `events/${c.E}/invites/${c.G}`)); if (i.exists()) saluer(prenomInvite(i.data().nom)); };
 // ---------- La langue de l'invité (Parnel, 23/12) : celle de sa fiche, sinon celle par défaut du mariage ; ?lang= pour essayer
 let traduit = x => x;
@@ -154,7 +167,7 @@ async function poserSurprise(photo, mot) {
 // Save-the-date (?f=std) : celui de Marine, aux mêmes couleurs, personnalisé par perso.js
 if (new URLSearchParams(location.search).get('f') === 'std') location.replace('../imbali/faire-part.html' + location.search);
 const MV_E = new URLSearchParams(location.search).get('e');
-if (!MV_E) { const essai = new URLSearchParams(location.search).get('photo') || 'cercle'; if (essai !== 'sans') { P.photoInvit = P.photo; P.photoInvitStyle = essai; const py = new URLSearchParams(location.search).get('py'); if (py) P.photoInvitPos = { y: +py }; else if (essai === 'cercle' && location.pathname.includes('lehenga-3d')) P.photoInvitPos = { y: 12 }; else if (P.photoY !== undefined) P.photoInvitPos = { y: P.photoY }; } const essaiNom = new URLSearchParams(location.search).get('prenom'); if (essaiNom) saluer(prenomInvite(essaiNom.slice(0, 40))); P.photo = '../_commun/surprises/3d-invites-durban.jpg'; P.cadrage = [.5, .5, 1]; const qs = new URLSearchParams(location.search); if (qs.get('lang')) await parler(qs.get('lang')); if (qs.get('surprise') === 'sans') await poserSurprise('', ''); if (qs.get('surprise') === 'mot') await poserSurprise('', traduit((qs.get('mot') || 'Merci d’être dans notre vie').slice(0, 160))); }
+if (!MV_E) { const essai = new URLSearchParams(location.search).get('photo') || 'cercle'; if (essai !== 'sans') { P.photoInvit = P.photo; P.photoInvitStyle = essai; const py = new URLSearchParams(location.search).get('py'); if (py) P.photoInvitPos = { y: +py }; else if (essai === 'cercle' && location.pathname.includes('lehenga-3d')) P.photoInvitPos = { y: 12 }; else if (P.photoY !== undefined) P.photoInvitPos = { y: P.photoY }; } const essaiNom = new URLSearchParams(location.search).get('prenom'); if (essaiNom) saluer(prenomInvite(essaiNom.slice(0, 40))); P.photo = '../_commun/surprises/3d-invites-durban.jpg'; P.cadrage = [.5, .5, 1]; const qs = new URLSearchParams(location.search); if (qs.get('lang')) await parler(qs.get('lang')); if (qs.get('phrase') !== 'sans') direPhrase(qs.get('phrase') || (!P.langue && location.pathname.includes('emeraude-3d') ? 'L’amour ne périt jamais. — 1 Corinthiens 13, 8' : '')); if (qs.get('surprise') === 'sans') await poserSurprise('', ''); if (qs.get('surprise') === 'mot') await poserSurprise('', traduit((qs.get('mot') || 'Merci d’être dans notre vie').slice(0, 160))); }
 if (MV_E) { try { await Promise.race([persoFondMarin(MV_E), new Promise(fin => setTimeout(fin, 9000))]); } catch (err) { console.warn('Personnalisation', err); } }
 async function persoFondMarin(E) {
   const q = new URLSearchParams(location.search), G = q.get('g');
@@ -204,9 +217,10 @@ async function persoFondMarin(E) {
   N.photoInvit = X.photoInvitation || ''; N.photoInvitStyle = X.photoInvitationStyle || 'cercle'; N.photoInvitPos = X.photoInvitationPos || null;
   N.cadrage = X.photoPos ? [+X.photoPos.x / 100, +X.photoPos.y / 100, .8] : [.5, .45, .8];
   N.sansEtapes = [...(Array.isArray(X.sansEtapes) ? X.sansEtapes : []), ...(X.tenueTitre || X.tenue ? [] : ['tenue']), ...(D.length || C.length > 1 ? [] : ['programme'])];
+  N.phrase = traduit((X.phrase || '').trim());
   N.jeton = new URLSearchParams(location.search).get('g') || '';
   N.repLien = N.jeton ? `../app/invite.html?e=${encodeURIComponent(E)}&g=${encodeURIComponent(N.jeton)}` : 'site.html' + location.search + '#reponse';
-  Object.assign(P, N);
+  Object.assign(P, N); direPhrase(P.phrase);
   await poserSurprise(X.photoSurprise || '', traduit((X.surpriseMot || '').trim()));
   if (N.jeton) P.accueil = accueillir().catch(err => console.warn('Prénom de l’invité', err));   // sans attendre : la scène se prépare pendant ce temps
   document.title = `${evt.titre || 'Votre invitation'} · votre faire-part`;
@@ -238,7 +252,7 @@ const policesPretes = new Promise(r => { lien.onload = r; lien.onerror = r; setT
 
 // Barre de chargement : chaque étape laisse le navigateur respirer (l'écran de plongée reste fluide)
 const etape = p => { const b = document.querySelector('#chargement i'); if (b) b.style.width = p + '%'; return new Promise(fin => setTimeout(fin, 0)); };
-const finChargement = async () => { const c = document.getElementById('chargement'); if (!c) return; if (P.accueil) await Promise.race([P.accueil, new Promise(ok => setTimeout(ok, 2500))]); if (mvSalut) await new Promise(ok => setTimeout(ok, Math.max(0, 2200 - (performance.now() - mvSalut)))); c.querySelector('i').style.width = '100%'; requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('fini'))); setTimeout(() => c.remove(), 1400); };
+const finChargement = async () => { const c = document.getElementById('chargement'); if (!c) return; if (P.accueil) await Promise.race([P.accueil, new Promise(ok => setTimeout(ok, 2500))]); if (mvSalut) await new Promise(ok => setTimeout(ok, Math.max(0, 2200 - (performance.now() - mvSalut)))); if (mvLecture) { await new Promise(ok => setTimeout(ok, Math.max(0, mvLecture - performance.now()))); window.mvRelance?.(); } c.querySelector('i').style.width = '100%'; requestAnimationFrame(() => requestAnimationFrame(() => c.classList.add('fini'))); setTimeout(() => c.remove(), 1400); };
 // ---------- Hasard reproductible et bruit
 let graine = 20271007;
 const alea = () => { graine |= 0; graine = graine + 0x6D2B79F5 | 0; let t = Math.imul(graine ^ graine >>> 15, 1 | graine); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
@@ -1071,6 +1085,7 @@ function jouer() {
   camera.rotation.order = 'YXZ';
   const dire = (txt, ms) => { const n = ++jeton; consigne.textContent = txt; consigne.classList.toggle('vue', !!txt); if (ms) setTimeout(() => { if (n === jeton) consigne.classList.remove('vue'); }, ms); };
   const majHud = () => hud.querySelectorAll('i').forEach((e, i) => e.classList.toggle('pris', i < prises));
+  window.mvRelance = () => { if (!ouvertA) t0 = avant = performance.now(); };   // la scène commence quand la phrase est lue
   function recommencer() {
     t0 = avant = performance.now(); ouvertA = null; depart = null; prises = 0; bouge = false;
     J.pos.set(DEPART[0], hauteur(DEPART[0], DEPART[1]) + 2.2, DEPART[1]); J.yaw = 0; J.pitch = -.1; J.cible = null;
@@ -1139,7 +1154,7 @@ function jouer() {
     if (prises === 3) { if (!J.cible && Math.hypot(J.pos.x, J.pos.z) < 9) ouvrir(); else allerVers(o, 0); } else allerVers(o, 2.3); };
   fleche.addEventListener('click', suivre); fleche.addEventListener('touchend', suivre, { passive: false });
   const passer = $('passer'), sauter = e => { e.preventDefault(); e.stopPropagation(); if (!ouvertA && !enIntro()) ouvrir(); };
-  if (new URLSearchParams(location.search).has('ouvert')) setTimeout(() => { if (!ouvertA) ouvrir(); }, 3400); passer.addEventListener('click', sauter); passer.addEventListener('touchend', sauter, { passive: false });
+  if (new URLSearchParams(location.search).has('ouvert')) setTimeout(function vite() { const c = $('chargement'); if (c && !c.classList.contains('fini')) return setTimeout(vite, 150); if (!ouvertA) ouvrir(); }, 3400); passer.addEventListener('click', sauter); passer.addEventListener('touchend', sauter, { passive: false });
   const CLE_VU = 'vivat-vu:' + location.pathname + location.search.replace(/[?&]capture\b/, ''), direct = $('direct'); let dejaVu = false; try { dejaVu = !!localStorage.getItem(CLE_VU); } catch (e) {}
   direct.addEventListener('click', sauter); direct.addEventListener('touchend', sauter, { passive: false });
   addEventListener('keydown', e => { touches[e.key.toLowerCase()] = true; }); addEventListener('keyup', e => { touches[e.key.toLowerCase()] = false; });

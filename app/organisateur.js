@@ -33,9 +33,11 @@ const IDEES_SURPRISE = `<details class="idees-surprise"><summary>Des idées de s
 // Mots proposés : les trois premiers et le quatrième sont déjà traduits dans toutes les langues (langues3d.js)
 // Parties de la scène 3D que le couple peut retirer (Parnel, 24/12) ; la surprise se retire en la laissant vide
 const ETAPES_LIBRES = [['programme', 'Le programme'], ['tenue', 'La tenue'], ['compte', 'Le compte à rebours']];
+// Phrase lue pendant le chargement de la scène 3D (Parnel, 24/12)
+const PHRASES = [['Amour', 'Deux chemins, une seule route'], ['Bible', 'L’amour ne périt jamais — 1 Corinthiens 13, 8'], ['Bible', 'Les grandes eaux ne peuvent éteindre l’amour — Cantique 8, 7'], ['Coran', 'Il a mis entre vous de l’affection et de la bonté — Coran 30, 21'], ['Proverbe', 'Seul on va plus vite, ensemble on va plus loin — Proverbe']];
 const MOTS_SURPRISE = ['Merci d’être dans notre vie', 'Gardez de la place pour le gâteau', 'La première danse vous attend', 'On a hâte de vous serrer dans nos bras'];
 // Textes écrits par les mariés que l'invitation 3D affiche : à traduire pour les invités d'une autre langue
-const textes3D = P => [['Le mot surprise', P.surpriseMot], ['Tenue : titre', P.tenueTitre], ['Tenue : conseils', P.tenue], ['Mot de remerciement', P.merci], ...(evt.deroulePublic || []).map(d => ['Programme', d.titre])].filter(([, t]) => t);
+const textes3D = P => [['Votre phrase', P.phrase], ['Le mot surprise', P.surpriseMot], ['Tenue : titre', P.tenueTitre], ['Tenue : conseils', P.tenue], ['Mot de remerciement', P.merci], ...(evt.deroulePublic || []).map(d => ['Programme', d.titre])].filter(([, t]) => t);
 const traductions3D = (f, perso) => { const neufs = Object.fromEntries(textes3D(perso)), anciens = textes3D(evt.perso || {}), T = anciens.map(([lib, t]) => lib === 'Programme' ? t : neufs[lib] || t); return Object.fromEntries(evt.design.langues.filter(l => l !== 'fr').map(l => [l, T.map((t, i) => { const v = (f[`trad@${l}@${i}`] || '').trim(), vieux = anciens[i][1]; return { f: t, t: t !== vieux && v === ((evt.perso?.trad?.[l] || []).find(x => x.f === vieux)?.t || '') ? '' : v }; }).filter(x => x.t)])); };
 
 if (LOCAL) bandeau('Mode local · émulateurs Firebase, données de test');
@@ -407,7 +409,8 @@ const VUES = {
           <label class="app-note"><input type="checkbox" data-oter-photo="photoInvitation"> Retirer la photo de l’invitation</label>` : ''}</fieldset>` : ''}
         <fieldset><legend>Votre site du mariage</legend>${zone('histoire', 'Notre histoire', P.histoire, 'Comment vous vous êtes rencontrés. Vide : pas de partie « Notre histoire ».')}
           ${zone('hebergement', 'Hébergement', P.hebergement, 'Une adresse par ligne, par exemple : Hôtel de la Gare — à 5 minutes, tarif invité. Vide : pas de partie hébergement.')}</fieldset>
-        <fieldset><legend>Votre phrase</legend>${zone('citation', 'Citation', P.citation, 'Une phrase sur votre histoire, signée de vos prénoms. Vide : pas de citation.')}</fieldset>
+        <fieldset><legend>Votre phrase</legend>${SCENES_3D.includes(c.slug) ? `<label>Pendant que la scène se charge<textarea name="phrase" rows="3" maxlength="240">${esc(P.phrase || '')}</textarea><small class="aide">Un mot d’amour, un verset, un proverbe. Vos invités la lisent juste avant la scène. Pour la référence, terminez par un tiret : « … — 1 Corinthiens 13, 8 ». Vide : pas de phrase.</small></label>
+          <details><summary>Des idées de phrases</summary>${PHRASES.map(([lib, t], i) => `<p class="app-note"><button type="button" class="lien-btn" data-phrase-proposee="${i}">${lib}</button> ${esc(t)}</p>`).join('')}</details>` : ''}${zone('citation', 'Citation', P.citation, 'Une phrase sur votre histoire, signée de vos prénoms. Vide : pas de citation.')}</fieldset>
         ${NUANCIERS[c.slug] ? `<fieldset><legend>Couleurs</legend><p class="app-note">Les couleurs des textes, des filets et du fond changent ; les images (enveloppe, décors, fleurs) gardent les leurs.</p>
           <div class="nuanciers">${[{ id: '', nom: 'Couleurs d’origine', c: {} }, ...NUANCIERS[c.slug]].map(n => `<button type="button" class="nuancier ${(P.nuancier || '') === n.id ? 'choisi' : ''}" data-nuancier="${n.id || '-'}"><span class="pastilles">${['fond', 'accent', 'or1'].filter(k => n.c[k]).map(k => `<i style="background:${n.c[k]}"></i>`).join('') || '<i class="origine"></i>'}</span>${esc(n.nom)}</button>`).join('')}</div></fieldset>` : ''}
         <fieldset><legend>Musique</legend>${(() => {
@@ -889,6 +892,7 @@ document.addEventListener('click', async ev => {
   if (d.apCeremonie !== undefined) { apercuCer = d.apCeremonie; return apercu('fp'); }
   if (d.tenueOrigine) return updateDoc(doc(db, 'events', E), { 'perso.tenueCouleurs': deleteField() });
   if (d.retouche) return updateDoc(doc(db, 'events', E), { 'perso.retouche': d.retouche in STYLES ? d.retouche : 'naturel' });
+  if (d.phraseProposee) { const f = $('#f-perso'); f.phrase.value = PHRASES[+d.phraseProposee][1]; f.phrase.focus(); return; }
   if (d.tenueProposee) { const f = $('#f-perso'), T = TENUES[evt.modele] || {}; f.tenueTitre.value = T.titre || ''; f.tenue.value = T.texte || ''; f.tenue.focus(); return; }
   if (d.motSurprise) { const z = $('#f-perso').surpriseMot; z.value = d.motSurprise; z.focus(); return; }
   if (d.nuancier) return updateDoc(doc(db, 'events', E), { 'perso.nuancier': d.nuancier === '-' ? '' : d.nuancier });
@@ -1100,7 +1104,7 @@ document.addEventListener('input', ev => {
   if (ev.target.id === 'recherche') { recherche = ev.target.value; appliquerRecherche(); }
   if (ev.target.closest?.('#f-perso') && !ev.target.dataset.cadrage) {
     const f = Object.fromEntries(new FormData(ev.target.form)), w = document.querySelector('.fp-perso-apercu iframe')?.contentWindow;
-    const perso = { ...(evt.perso || {}), ...Object.fromEntries(['chapeau', 'tenueTitre', 'tenue', 'reponse', 'merci', 'citation', 'histoire', 'hebergement'].map(k => [k, (f[k] || '').trim()])) };
+    const perso = { ...(evt.perso || {}), ...Object.fromEntries(['chapeau', 'tenueTitre', 'tenue', 'reponse', 'merci', 'citation', 'phrase', 'histoire', 'hebergement'].map(k => [k, (f[k] ?? (evt.perso?.[k] || '')).trim()])) };
     w?.persoAppliquer?.({ ...evt, titre: f.titre || evt.titre, date: f.date || evt.date, lieu: f.lieu ?? evt.lieu, perso });
   }
   if (ev.target.dataset.cadrage) {   // le cadrage suit le curseur dans l'aperçu et sur la vignette, avant même l'enregistrement
@@ -1165,7 +1169,7 @@ document.addEventListener('submit', async ev => {
   if (id === 'f-merci') { await updateDoc(doc(db, 'events', E), { merci: { ...(evt.merci || {}), texte: f.texte.trim(), actif: 'actif' in f } }); }
   if (id === 'f-acces') { ev.target.reset(); await setDoc(doc(db, `events/${E}/acces/${jeton()}`), { role: f.role, nom: f.nom.trim(), creeLe: serverTimestamp() }); }
   if (id === 'f-perso') {
-    const perso = { ...(evt.perso || {}), ...Object.fromEntries(['chapeau', 'tenueTitre', 'tenue', 'reponse', 'merci', 'citation', 'histoire', 'hebergement'].map(k => [k, (f[k] || '').trim()])) };
+    const perso = { ...(evt.perso || {}), ...Object.fromEntries(['chapeau', 'tenueTitre', 'tenue', 'reponse', 'merci', 'citation', 'phrase', 'histoire', 'hebergement'].map(k => [k, (f[k] ?? (evt.perso?.[k] || '')).trim()])) };
     if ('surpriseMot' in f) { perso.surpriseMot = f.surpriseMot.trim().slice(0, 160); perso.sansEtapes = ETAPES_LIBRES.map(([k]) => k).filter(k => !('etape_' + k in f)); }
     if (SCENES_3D.includes(evt.modele) && (evt.design?.langues || []).length > 1) perso.trad = { ...(evt.perso?.trad || {}), ...traductions3D(f, perso) };
     if (evt.perso?.photo) perso.photo = evt.perso.photo;
