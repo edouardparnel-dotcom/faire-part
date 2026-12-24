@@ -186,6 +186,12 @@
   "img": "../shiromuku-3d/apercus/vignette.webp"
  },
  {
+  "slug": "aodai-3d",
+  "nom": "La Maison des Lotus en 3D",
+  "culture": "Hội An, Vietnam · en 3D",
+  "img": "../aodai-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "lehenga-3d",
   "nom": "Palais du Lac en 3D",
   "culture": "Udaipur, Inde · en 3D",

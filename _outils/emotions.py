@@ -39,6 +39,7 @@ EMOTIONS = {
     'chapelle-3d': "Le vent de mer dans le voile, la cloche qui s'élance, les pétales qui prennent le large. Les portes bleues s'ouvrent, et l'horizon tout entier est invité.",
     'opera-3d': "Le velours, les dorures, le silence juste avant. Trois coups. Le rideau s'ouvre, et ce soir les premiers rôles, c'est vous.",
     'karakou-3d': "Le sucre des gâteaux, l'eau de rose sur les mains, la mer au bout des arcades. Les boiseries se replient, et la maison entière vous ouvre les bras.",
+    'aodai-3d': "La ruelle s'allume, le thé fume, un coup de gong. Les portes de laque s'ouvrent, et la rivière emporte les vœux.",
     'kreyol-3d': "L'odeur du café, la radio qui joue votre chanson, le parquet encore frais. On tourne la manivelle, les volets se replient, et la baie entre dans la maison avec vos prénoms.",
     'lehenga-3d': "Les œillets cueillis à l'aube, les bracelets qui tintent, le soleil qui descend sur le lac. On tire le cordon, le rideau de fleurs s'écarte, et vos prénoms apparaissent. Deux familles vont danser toute la nuit.",
     'gatsby-3d': "Le téléphone sonne : c'est ce soir. Le champagne descend de coupe en coupe, une trompette lance l'orchestre, et le grand éventail se replie sur vos prénoms. La nuit ne fait que commencer.",
