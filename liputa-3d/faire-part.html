@@ -130,7 +130,7 @@ const saluer = prenom => { P.prenom = prenom; const c = document.getElementById(
 const accueillir = async () => { const c = await mvConnexion(), i = await c.fs.getDoc(c.fs.doc(c.db, `events/${c.E}/invites/${c.G}`)); if (i.exists()) saluer(prenomInvite(i.data().nom)); };
 // ---------- La langue de l'invité (Parnel, 23/12) : celle de sa fiche, sinon celle par défaut du mariage ; ?lang= pour essayer
 let traduit = x => x;
-const parler = async (lg, trad) => { if (!lg || lg === 'fr') return; const m = await import('../app/langues3d.js?v=30'); traduit = m.installer3D(lg, trad || []); P.langue = lg; };
+const parler = async (lg, trad) => { if (!lg || lg === 'fr') return; const m = await import('../app/langues3d.js?v=31'); traduit = m.installer3D(lg, trad || []); P.langue = lg; };
 // Un mot en guise de surprise : écrit sur une carte aux couleurs de la scène, donc dans la langue de l'invité (aucun texte dans une image toute faite)
 async function carteMot(mot) {
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = P.fonts;
@@ -337,7 +337,8 @@ function eclairer(mat, cle, force = .55, deformation = '', tri = 0, detail = 1) 
 const ARRIVEES = [];
 const SOLEIL = new THREE.Vector3(-.50, .50, .62).normalize();
 const jourH = new THREE.HemisphereLight('#e4dccf', '#8a7a5e', .95); scene.add(jourH);
-const soleil = new THREE.DirectionalLight('#ffd6a0', 2.6); soleil.castShadow = true; soleil.shadow.mapSize.set(2048, 2048); Object.assign(soleil.shadow.camera, { left: -17, right: 17, top: 17, bottom: -17, near: 5, far: 90 }); soleil.shadow.bias = -.0003; soleil.shadow.normalBias = .025; scene.add(soleil, soleil.target);
+{ const c = THREE.ShaderChunk, n = 'shadowmap_pars_fragment', a = 'bool frustumTest = inFrustum && shadowCoord.z <= 1.0;'; c[n] = c[n].split(a).join(a + ' vec2 bordO = abs( shadowCoord.xy - 0.5 ) * 2.0; shadowIntensity *= 1.0 - smoothstep( 0.76, 0.97, max( bordO.x, bordO.y ) );'); }   // les ombres se fondent au bord de leur zone : rien ne surgit en marchant
+const soleil = new THREE.DirectionalLight('#ffd6a0', 2.6); soleil.castShadow = true; soleil.shadow.mapSize.set(2048, 2048); Object.assign(soleil.shadow.camera, { left: -23, right: 23, top: 23, bottom: -23, near: 1, far: 120 }); soleil.shadow.bias = -.0003; soleil.shadow.normalBias = .025; scene.add(soleil, soleil.target);
 const suivreSoleil = z => { const q = Math.round(z / 2) * 2; if (soleil.userData.z === q) return; soleil.userData.z = q; soleil.target.position.set(0, 0, q); soleil.position.copy(SOLEIL).multiplyScalar(45).add(soleil.target.position); renderer.shadowMap.needsUpdate = true; }; suivreSoleil(30);
 const lueur = new THREE.PointLight('#fff0d0', 0, 9, 1.6); lueur.position.set(0, 3, 2.2); scene.add(lueur);
 const lampe = new THREE.PointLight('#fff0d8', 0, 10, 1.4); scene.add(lampe);
@@ -400,7 +401,10 @@ const loin = (g, m, x = 0, y = 0, z = 0) => { const o = mesh(g, m, x, y, z); o.c
 await etape(20);
 // ---------- Le fleuve, large et lent, couleur de fin de journée
 { const m = new THREE.ShaderMaterial({ uniforms: { t: { value: 0 } }, vertexShader: 'varying vec3 w; void main(){ vec4 q = modelMatrix * vec4(position, 1.0); w = q.xyz; gl_Position = projectionMatrix * viewMatrix * q; }', fragmentShader: `varying vec3 w; uniform float t; float h(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5); } float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y); }
-void main(){ float d = clamp(length(w.xz - vec2(0.0, 10.0)) / 190.0, 0.0, 1.0); vec3 c = mix(vec3(.17, .33, .32), vec3(.80, .60, .44), sqrt(d)); float v = n(vec2(w.x * .35 + t * .22, w.z * .9 + t * .08)) * .6 + n(vec2(w.x * 1.1 - t * .3, w.z * 2.6)) * .4; c *= .82 + .34 * v; c += vec3(1.0, .74, .44) * smoothstep(.66, .92, v) * .36; gl_FragColor = vec4(c, 1.0); }` }), e = new THREE.Mesh(new THREE.PlaneGeometry(620, 620).rotateX(-Math.PI / 2), m); e.position.set(0, -.62, -60); scene.add(e); scene.userData.merI = m; }
+void main(){ vec3 v = normalize(w - cameraPosition); float D = distance(w, cameraPosition), d = clamp(length(w.xz - vec2(0.0, 10.0)) / 190.0, 0.0, 1.0), k = 1.5, ph = 0.0; vec2 q = w.xz, s = vec2(0.0), pl = q + (vec2(n(q * .5 + t * .12), n(q * .5 + 9.0 - t * .1)) - .5) * 1.4;
+  for (int i = 0; i < 8; i++) { float a = .5 + sin(float(i) * 2.4) * 1.1; vec2 o = vec2(cos(a), sin(a)); s += o * cos(dot(o, pl) * k - sqrt(9.81 * k) * t * .5 + ph) * .036 * exp(-pow(D * k * .0036, 2.0)); k *= 1.48; ph += 2.1; }
+  vec3 N = normalize(vec3(-s.x, 1.0, -s.y)), R = reflect(v, N); R.y = abs(R.y) + .02; float F = .03 + .97 * pow(1.0 - max(dot(-v, N), 0.0), 4.2), c0 = n(q * .22 + vec2(t * .10, 0.0)); vec3 eau = mix(vec3(.035, .18, .17), vec3(.09, .28, .23), c0); eau += vec3(.10, .13, .07) * smoothstep(.02, .10, s.x + s.y);
+  vec3 ci = mix(vec3(.98, .76, .54), vec3(.52, .66, .78), clamp(R.y * 1.7, 0.0, 1.0)); vec3 c = mix(eau, ci, clamp(F, 0.0, .72)); float g = n(q * 5.0 + s * 20.0 + t * .6) * n(q * 7.0 - t * .5); c += vec3(1.0, .84, .56) * smoothstep(.62, .80, g) * .7 * exp(-D * .03); c = mix(c, vec3(.86, .68, .52), smoothstep(.15, 1.0, d) * .8); gl_FragColor = vec4(c, 1.0); }` }), e = new THREE.Mesh(new THREE.PlaneGeometry(620, 620).rotateX(-Math.PI / 2), m); e.position.set(0, -.62, -60); scene.add(e); scene.userData.merI = m; }
 // ---------- Arbres : bois en tubes, houppiers en touffes instanciées
 const vegetal = (W, H, f) => { const t = coul(toile(W, H, (x, w, h) => { x.clearRect(0, 0, w, h); x.lineCap = 'round'; x.lineJoin = 'round'; f(x, w, h); })); t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; return t; };
 const TEX = {
@@ -518,7 +522,7 @@ const poudre = points(200, .05, .8), PO = Array.from({ length: 200 }, () => [ent
 ouvrirPortes(0);
 for (const [mat, geos] of LOTS) { const m = new THREE.Mesh(mergeGeometries(geos), mat); m.castShadow = m.receiveShadow = true; scene.add(m); } LOTS.clear();
 let nOmbre = 0; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
-function vivre(ta) { const c = camera.position; luciole.visible = c.z > -5; suivreSoleil(c.z - 7); if (nOmbre++ % 6 === 0 || CAPTURE) renderer.shadowMap.needsUpdate = true; vivreScene(ta, c); }
+function vivre(ta) { const c = camera.position; luciole.visible = c.z > -5; suivreSoleil(c.z - 14); if (nOmbre++ % 6 === 0 || CAPTURE) renderer.shadowMap.needsUpdate = true; vivreScene(ta, c); }
 await etape(44);
 
 const LUM = { portee: 13, teinte: '#fff4e6', texte: .36, papier: '#cfc8bc', phare: '#fff0dc', force: [5, 5, 5, 5, 5, 5], de: new THREE.Vector3(-1, 2, 1.7) };

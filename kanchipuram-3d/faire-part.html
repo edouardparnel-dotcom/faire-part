@@ -130,7 +130,7 @@ const saluer = prenom => { P.prenom = prenom; const c = document.getElementById(
 const accueillir = async () => { const c = await mvConnexion(), i = await c.fs.getDoc(c.fs.doc(c.db, `events/${c.E}/invites/${c.G}`)); if (i.exists()) saluer(prenomInvite(i.data().nom)); };
 // ---------- La langue de l'invité (Parnel, 23/12) : celle de sa fiche, sinon celle par défaut du mariage ; ?lang= pour essayer
 let traduit = x => x;
-const parler = async (lg, trad) => { if (!lg || lg === 'fr') return; const m = await import('../app/langues3d.js?v=25'); traduit = m.installer3D(lg, trad || []); P.langue = lg; };
+const parler = async (lg, trad) => { if (!lg || lg === 'fr') return; const m = await import('../app/langues3d.js?v=31'); traduit = m.installer3D(lg, trad || []); P.langue = lg; };
 // Un mot en guise de surprise : écrit sur une carte aux couleurs de la scène, donc dans la langue de l'invité (aucun texte dans une image toute faite)
 async function carteMot(mot) {
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = P.fonts;
@@ -337,7 +337,8 @@ function eclairer(mat, cle, force = .55, deformation = '', tri = 0, detail = 1) 
 const ARRIVEES = [];
 const SOLEIL = new THREE.Vector3(-.62, .52, .56).normalize();
 const jourH = new THREE.HemisphereLight('#e4e2e0', '#a88868', .95); scene.add(jourH);
-const soleil = new THREE.DirectionalLight('#ffe0b0', 2.6); soleil.castShadow = true; soleil.shadow.mapSize.set(2048, 2048); Object.assign(soleil.shadow.camera, { left: -17, right: 17, top: 17, bottom: -17, near: 5, far: 90 }); soleil.shadow.bias = -.0003; soleil.shadow.normalBias = .025; scene.add(soleil, soleil.target);
+{ const c = THREE.ShaderChunk, n = 'shadowmap_pars_fragment', a = 'bool frustumTest = inFrustum && shadowCoord.z <= 1.0;'; c[n] = c[n].split(a).join(a + ' vec2 bordO = abs( shadowCoord.xy - 0.5 ) * 2.0; shadowIntensity *= 1.0 - smoothstep( 0.76, 0.97, max( bordO.x, bordO.y ) );'); }   // les ombres se fondent au bord de leur zone : rien ne surgit en marchant
+const soleil = new THREE.DirectionalLight('#ffe0b0', 2.6); soleil.castShadow = true; soleil.shadow.mapSize.set(2048, 2048); Object.assign(soleil.shadow.camera, { left: -23, right: 23, top: 23, bottom: -23, near: 1, far: 120 }); soleil.shadow.bias = -.0003; soleil.shadow.normalBias = .025; scene.add(soleil, soleil.target);
 const suivreSoleil = z => { const q = Math.round(z / 2) * 2; if (soleil.userData.z === q) return; soleil.userData.z = q; soleil.target.position.set(0, 0, q); soleil.position.copy(SOLEIL).multiplyScalar(45).add(soleil.target.position); renderer.shadowMap.needsUpdate = true; }; suivreSoleil(30);
 const lueur = new THREE.PointLight('#fff0d0', 0, 9, 1.6); lueur.position.set(0, 3, 2.2); scene.add(lueur);
 const lampe = new THREE.PointLight('#fff0d8', 0, 10, 1.4); scene.add(lampe);
@@ -510,7 +511,7 @@ const poudre = points(200, .05, .8), PO = Array.from({ length: 200 }, () => [ent
 ouvrirPortes(0);
 for (const [mat, geos] of LOTS) { const m = new THREE.Mesh(mergeGeometries(geos), mat); m.castShadow = m.receiveShadow = true; scene.add(m); } LOTS.clear();
 let nOmbre = 0; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
-function vivre(ta) { const c = camera.position; luciole.visible = c.z > -5; suivreSoleil(c.z - 7); if (nOmbre++ % 6 === 0 || CAPTURE) renderer.shadowMap.needsUpdate = true; vivreScene(ta, c); }
+function vivre(ta) { const c = camera.position; luciole.visible = c.z > -5; suivreSoleil(c.z - 14); if (nOmbre++ % 6 === 0 || CAPTURE) renderer.shadowMap.needsUpdate = true; vivreScene(ta, c); }
 await etape(44);
 
 const LUM = { portee: 13, teinte: '#fff2e2', texte: .35, papier: '#cec6b8', phare: '#fff0d8', force: [5, 5, 5, 5, 5, 5], de: new THREE.Vector3(-1, 2, 1.7) };

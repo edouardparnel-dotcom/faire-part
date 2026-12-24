@@ -130,7 +130,7 @@ const saluer = prenom => { P.prenom = prenom; const c = document.getElementById(
 const accueillir = async () => { const c = await mvConnexion(), i = await c.fs.getDoc(c.fs.doc(c.db, `events/${c.E}/invites/${c.G}`)); if (i.exists()) saluer(prenomInvite(i.data().nom)); };
 // ---------- La langue de l'invité (Parnel, 23/12) : celle de sa fiche, sinon celle par défaut du mariage ; ?lang= pour essayer
 let traduit = x => x;
-const parler = async (lg, trad) => { if (!lg || lg === 'fr') return; const m = await import('../app/langues3d.js?v=3'); traduit = m.installer3D(lg, trad || []); P.langue = lg; };
+const parler = async (lg, trad) => { if (!lg || lg === 'fr') return; const m = await import('../app/langues3d.js?v=31'); traduit = m.installer3D(lg, trad || []); P.langue = lg; };
 // Un mot en guise de surprise : écrit sur une carte aux couleurs de la scène, donc dans la langue de l'invité (aucun texte dans une image toute faite)
 async function carteMot(mot) {
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = P.fonts;
@@ -154,7 +154,7 @@ async function poserSurprise(photo, mot) {
 // Save-the-date (?f=std) : celui de Marine, aux mêmes couleurs, personnalisé par perso.js
 if (new URLSearchParams(location.search).get('f') === 'std') location.replace('../kreyol/faire-part.html' + location.search);
 const MV_E = new URLSearchParams(location.search).get('e');
-if (!MV_E) { const essai = new URLSearchParams(location.search).get('photo') || 'cercle'; if (essai !== 'sans') { P.photoInvit = P.photo; P.photoInvitStyle = essai; const py = new URLSearchParams(location.search).get('py'); if (py) P.photoInvitPos = { y: +py }; else if (essai === 'cercle' && location.pathname.includes('lehenga-3d')) P.photoInvitPos = { y: 12 }; } const essaiNom = new URLSearchParams(location.search).get('prenom'); if (essaiNom) saluer(prenomInvite(essaiNom.slice(0, 40))); P.photo = '../_commun/surprises/3d-aines-kreyol.jpg'; P.cadrage = [.5, .5, 1]; const qs = new URLSearchParams(location.search); if (qs.get('lang')) await parler(qs.get('lang')); if (qs.get('surprise') === 'sans') await poserSurprise('', ''); if (qs.get('surprise') === 'mot') await poserSurprise('', traduit((qs.get('mot') || 'Merci d’être dans notre vie').slice(0, 160))); }
+if (!MV_E) { const essai = new URLSearchParams(location.search).get('photo') || 'cercle'; if (essai !== 'sans') { P.photoInvit = P.photo; P.photoInvitStyle = essai; const py = new URLSearchParams(location.search).get('py'); if (py) P.photoInvitPos = { y: +py }; else if (essai === 'cercle' && location.pathname.includes('lehenga-3d')) P.photoInvitPos = { y: 12 }; else if (P.photoY !== undefined) P.photoInvitPos = { y: P.photoY }; } const essaiNom = new URLSearchParams(location.search).get('prenom'); if (essaiNom) saluer(prenomInvite(essaiNom.slice(0, 40))); P.photo = '../_commun/surprises/3d-aines-kreyol.jpg'; P.cadrage = [.5, .5, 1]; const qs = new URLSearchParams(location.search); if (qs.get('lang')) await parler(qs.get('lang')); if (qs.get('surprise') === 'sans') await poserSurprise('', ''); if (qs.get('surprise') === 'mot') await poserSurprise('', traduit((qs.get('mot') || 'Merci d’être dans notre vie').slice(0, 160))); }
 if (MV_E) { try { await Promise.race([persoFondMarin(MV_E), new Promise(fin => setTimeout(fin, 9000))]); } catch (err) { console.warn('Personnalisation', err); } }
 async function persoFondMarin(E) {
   const q = new URLSearchParams(location.search), G = q.get('g');
@@ -338,7 +338,8 @@ function eclairer(mat, cle, force = .55, deformation = '', tri = 0, detail = 1) 
 const ARRIVEES = [];
 const SOLEIL = new THREE.Vector3(.70, .70, .12).normalize();   // le matin, à droite : la lumière passe entre les lames
 const jourH = new THREE.HemisphereLight('#e4eef0', '#cdbba2', 1.0); scene.add(jourH);
-const soleil = new THREE.DirectionalLight('#fff0d2', 3.6); soleil.castShadow = true; soleil.shadow.mapSize.set(2048, 2048); Object.assign(soleil.shadow.camera, { left: -17, right: 17, top: 15, bottom: -15, near: 5, far: 90 }); soleil.shadow.bias = -.0003; soleil.shadow.normalBias = .02; scene.add(soleil, soleil.target);
+{ const c = THREE.ShaderChunk, n = 'shadowmap_pars_fragment', a = 'bool frustumTest = inFrustum && shadowCoord.z <= 1.0;'; c[n] = c[n].split(a).join(a + ' vec2 bordO = abs( shadowCoord.xy - 0.5 ) * 2.0; shadowIntensity *= 1.0 - smoothstep( 0.76, 0.97, max( bordO.x, bordO.y ) );'); }   // les ombres se fondent au bord de leur zone : rien ne surgit en marchant
+const soleil = new THREE.DirectionalLight('#fff0d2', 3.6); soleil.castShadow = true; soleil.shadow.mapSize.set(2048, 2048); Object.assign(soleil.shadow.camera, { left: -23, right: 23, top: 21, bottom: -21, near: 1, far: 120 }); soleil.shadow.bias = -.0003; soleil.shadow.normalBias = .02; scene.add(soleil, soleil.target);
 const suivreSoleil = z => { const q = Math.round(z / 2) * 2; if (soleil.userData.z === q) return; soleil.userData.z = q; soleil.target.position.set(0, 0, q); soleil.position.copy(SOLEIL).multiplyScalar(45).add(soleil.target.position); renderer.shadowMap.needsUpdate = true; }; suivreSoleil(30);
 const lueur = new THREE.PointLight('#fff0d0', 0, 9, 1.6); lueur.position.set(0, 3, 2.2); scene.add(lueur);
 const lampe = new THREE.PointLight('#fff0d8', 0, 10, 1.4); scene.add(lampe);
@@ -558,7 +559,7 @@ const flocons = points(150, .028, .5), FL = Array.from({ length: 150 }, () => [e
 ouvrirPortes(0);
 for (const [mat, geos] of LOTS) { const m = new THREE.Mesh(mergeGeometries(geos), mat); m.castShadow = m.receiveShadow = true; scene.add(m); } LOTS.clear();
 let nOmbre = 0; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
-function vivre(ta) { const c = camera.position; luciole.visible = c.z > -5; suivreSoleil(c.z - 7); jourH.intensity = 1 + .8 * pas(-1.5, 3, c.z); if (nOmbre++ % 6 === 0 || CAPTURE) renderer.shadowMap.needsUpdate = true; VENTS.forEach((v, i) => { v.rotation.y = -ta * 1.5 + i; });
+function vivre(ta) { const c = camera.position; luciole.visible = c.z > -5; suivreSoleil(c.z - 14); jourH.intensity = 1 + .8 * pas(-1.5, 3, c.z); if (nOmbre++ % 6 === 0 || CAPTURE) renderer.shadowMap.needsUpdate = true; VENTS.forEach((v, i) => { v.rotation.y = -ta * 1.5 + i; });
   const p = flocons.geometry.attributes.position, m = (v, t) => ((v % t) + t) % t; for (let i = 0; i < FL.length; i++) { const [x, y, z, v, f] = FL[i]; p.setXYZ(i, x + Math.sin(ta * .3 + f) * .3, .1 + m(y + ta * v, 4), c.z - 8 + m(z + Math.cos(ta * .25 + f) * .4 - c.z, 16)); } p.needsUpdate = true; flocons.visible = c.z > 1; }
 await etape(44);
 

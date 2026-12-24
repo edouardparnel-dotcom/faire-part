@@ -130,7 +130,7 @@ const saluer = prenom => { P.prenom = prenom; const c = document.getElementById(
 const accueillir = async () => { const c = await mvConnexion(), i = await c.fs.getDoc(c.fs.doc(c.db, `events/${c.E}/invites/${c.G}`)); if (i.exists()) saluer(prenomInvite(i.data().nom)); };
 // ---------- La langue de l'invité (Parnel, 23/12) : celle de sa fiche, sinon celle par défaut du mariage ; ?lang= pour essayer
 let traduit = x => x;
-const parler = async (lg, trad) => { if (!lg || lg === 'fr') return; const m = await import('../app/langues3d.js?v=8'); traduit = m.installer3D(lg, trad || []); P.langue = lg; };
+const parler = async (lg, trad) => { if (!lg || lg === 'fr') return; const m = await import('../app/langues3d.js?v=31'); traduit = m.installer3D(lg, trad || []); P.langue = lg; };
 // Un mot en guise de surprise : écrit sur une carte aux couleurs de la scène, donc dans la langue de l'invité (aucun texte dans une image toute faite)
 async function carteMot(mot) {
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = P.fonts;
@@ -337,7 +337,8 @@ function eclairer(mat, cle, force = .55, deformation = '', tri = 0, detail = 1) 
 const ARRIVEES = [];
 const SOLEIL = new THREE.Vector3(-.62, .42, .52).normalize();
 const jourH = new THREE.HemisphereLight('#cfc4e2', '#c99a78', 1.55); scene.add(jourH);
-const soleil = new THREE.DirectionalLight('#ffd0a0', 1.9); soleil.castShadow = true; soleil.shadow.mapSize.set(2048, 2048); Object.assign(soleil.shadow.camera, { left: -17, right: 17, top: 17, bottom: -17, near: 5, far: 90 }); soleil.shadow.bias = -.0003; soleil.shadow.normalBias = .025; scene.add(soleil, soleil.target);
+{ const c = THREE.ShaderChunk, n = 'shadowmap_pars_fragment', a = 'bool frustumTest = inFrustum && shadowCoord.z <= 1.0;'; c[n] = c[n].split(a).join(a + ' vec2 bordO = abs( shadowCoord.xy - 0.5 ) * 2.0; shadowIntensity *= 1.0 - smoothstep( 0.76, 0.97, max( bordO.x, bordO.y ) );'); }   // les ombres se fondent au bord de leur zone : rien ne surgit en marchant
+const soleil = new THREE.DirectionalLight('#ffd0a0', 1.9); soleil.castShadow = true; soleil.shadow.mapSize.set(2048, 2048); Object.assign(soleil.shadow.camera, { left: -23, right: 23, top: 23, bottom: -23, near: 1, far: 120 }); soleil.shadow.bias = -.0003; soleil.shadow.normalBias = .025; scene.add(soleil, soleil.target);
 const suivreSoleil = z => { const q = Math.round(z / 2) * 2; if (soleil.userData.z === q) return; soleil.userData.z = q; soleil.target.position.set(0, 0, q); soleil.position.copy(SOLEIL).multiplyScalar(45).add(soleil.target.position); renderer.shadowMap.needsUpdate = true; }; suivreSoleil(30);
 const lueur = new THREE.PointLight('#fff0d0', 0, 9, 1.6); lueur.position.set(0, 3, 2.2); scene.add(lueur);
 const lampe = new THREE.PointLight('#fff0d8', 0, 10, 1.4); scene.add(lampe);
@@ -525,7 +526,7 @@ const poudre = points(200, .05, .8), PO = Array.from({ length: 200 }, () => [ent
 ouvrirPortes(0);
 for (const [mat, geos] of LOTS) { const m = new THREE.Mesh(mergeGeometries(geos), mat); m.castShadow = m.receiveShadow = true; scene.add(m); } LOTS.clear();
 let nOmbre = 0; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
-function vivre(ta) { const c = camera.position; luciole.visible = c.z > -5; suivreSoleil(c.z - 7); if (nOmbre++ % 6 === 0 || CAPTURE) renderer.shadowMap.needsUpdate = true; vivreScene(ta, c); }
+function vivre(ta) { const c = camera.position; luciole.visible = c.z > -5; suivreSoleil(c.z - 14); if (nOmbre++ % 6 === 0 || CAPTURE) renderer.shadowMap.needsUpdate = true; vivreScene(ta, c); }
 await etape(44);
 
 const LUM = { portee: 13, teinte: '#ffe6c6', texte: .34, papier: '#d6ccbd', phare: '#ffe2bc', force: [9, 9, 9, 9, 9, 9], de: new THREE.Vector3(-1, 2, 1.7) };
@@ -743,9 +744,9 @@ const ST = { encre: '#2f2020', accent: '#a82a2c', filet: '#b08038', fond: '#fffa
 // textes communs : chaque scène donne son style (ST), les mises en page s'adaptent à la hauteur du canevas (1200 de large)
 const titreV = (x, t, y, max = 940, taille = 170) => titreP(x, t, y, max, taille);
 const fondT = (x, W, H, o = {}) => { papierFond(x, W, H, o.fond || ST.fond, ST.tache); if (o.cadre !== false && ST.cadre) ST.cadre(x, W, H); };
-const progT = (mat, o = {}) => ecrireSur(mat, (x, W, H) => { fondT(x, W, H, o); const e = o.encre || ST.encre, a = o.accent || ST.accent, g = o.marge || 80; x.fillStyle = a; titreV(x, 'Le programme', H * .107, 1200 - 2 * g - 40, Math.min(160, H * .092)); x.fillStyle = e; capsP(x, P.jour, H * .186, 54, 5, 1200 - 2 * g - 60); ST.sep(x, H * .238); rangsP(x, H * .272, H - g * .7, a, e, g, W - g); });
+const progT = (mat, o = {}) => ecrireSur(mat, (x, W, H) => { fondT(x, W, H, o); const e = o.encre || ST.encre, a = o.accent || ST.accent, g = o.marge || 80; x.fillStyle = a; titreV(x, 'Le programme', H * .107, (o.titre || 1200 - 2 * g - 40), Math.min(160, H * .092)); x.fillStyle = e; capsP(x, P.jour, H * .186, 54, 5, 1200 - 2 * g - 60); ST.sep(x, H * .238); rangsP(x, H * .272, H - g * .7, a, e, g, W - g); });
 const lieuT = (mat, o = {}) => ecrireSur(mat, (x, W, H) => { fondT(x, W, H, o); const k = Math.min(1.15, H / 840), a = o.accent || ST.accent, e = o.encre || ST.encre, m = 1200 - 2 * (o.marge || 70); x.fillStyle = a; titreV(x, 'Le lieu', H * .13, m, 140 * k); x.fillStyle = e; ligneP(x, P.lieu, H * .345, 126 * k, P.F.titre, m); if (P.ville) capsP(x, P.ville, H * .485, 72 * k, 9, m); ST.sep(x, H * .585); x.fillStyle = e; ligneP(x, P.jour, H * .69, 84 * k, P.F.titre, m); x.fillStyle = a; ligneP(x, P.heure, H * .84, 116 * k, P.F.titre, m); });
-const tenueT = (mat, o = {}) => ecrireSur(mat, (x, W, H) => { fondT(x, W, H, o); const a = o.accent || ST.accent, e = o.encre || ST.encre, g = o.marge || 80, k = Math.min(1, H / 860); x.fillStyle = a; titreV(x, 'La tenue', 80 + 85 * k, 1000, 150 * k); x.fillStyle = e; capsP(x, P.tenue[0], 80 + 218 * k, 66 * k, 6, 1200 - 2 * g - 20); ST.sep(x, 80 + 300 * k); x.fillStyle = e; paveP(x, P.tenue[1], 80 + 345 * k, H - 80 - 345 * k - g * .8, 1200 - 2 * g, 80); });
+const tenueT = (mat, o = {}) => ecrireSur(mat, (x, W, H) => { fondT(x, W, H, o); const a = o.accent || ST.accent, e = o.encre || ST.encre, g = o.marge || 80, k = Math.min(1, H / 860); x.fillStyle = a; titreV(x, 'La tenue', 80 + 85 * k, 1000, 150 * k); x.fillStyle = e; capsP(x, P.tenue[0], 80 + 218 * k, 66 * k, 6, 1200 - 2 * g - 20); ST.sep(x, 80 + 300 * k); x.fillStyle = e; paveP(x, P.tenue[1], 80 + 345 * k, H - 80 - 345 * k - g * .8, 1200 - 2 * g, o.corps || 80); });
 const reponseT = (mat, o = {}) => ecrireSur(mat, (x, W, H) => { fondT(x, W, H, o); const a = o.accent || ST.accent, e = o.encre || ST.encre, m = 1200 - 2 * (o.marge || 80), k = Math.min(1.1, H / 1061); x.fillStyle = a; titreV(x, 'Votre réponse', H * .165, m, 145 * k); x.fillStyle = e; ligneP(x, 'Merci de répondre', H * .31, 94 * k, P.F.texte, m); ligneP(x, P.repondre, H * .422, 94 * k, P.F.texte, m); ST.sep(x, H * .525); x.fillStyle = a; titreV(x, `${P.a}${P.b ? ' & ' + P.b : ''}`, H * .65, m, 138 * k); x.fillStyle = e; ligneP(x, P.merci, H * .815, 76 * k, P.F.texte, m); });
 const uneLigneT = (mat, t, o = {}) => ecrireSur(mat, (x, W, H) => { fondT(x, W, H, { cadre: false, ...o }); x.fillStyle = o.couleur || ST.accent; if (o.caps) { x.font = `700 ${H * .5}px ${P.F.texte}`; let s = H * .5; x.letterSpacing = '6px'; while (x.measureText(t.toUpperCase()).width > W * .9 && s > 20) { s -= 3; x.font = `700 ${s}px ${P.F.texte}`; } x.fillText(t.toUpperCase(), W / 2 + 3, H / 2 + 4); x.letterSpacing = '0px'; } else ligneP(x, t, H / 2 + 5, o.taille || H * .62, P.F.titre, W * .9); });
 // un nombre et son mot par étiquette ; o.pile : le mot sous le nombre
