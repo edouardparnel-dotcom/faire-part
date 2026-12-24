@@ -252,6 +252,12 @@
   "img": "../hanbok-3d/apercus/vignette.webp"
  },
  {
+  "slug": "kanchipuram-3d",
+  "nom": "La Salle des Jasmins en 3D",
+  "culture": "Chennai, Inde du Sud · en 3D",
+  "img": "../kanchipuram-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "lehenga-3d",
   "nom": "Palais du Lac en 3D",
   "culture": "Udaipur, Inde · en 3D",
