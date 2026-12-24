@@ -46,6 +46,7 @@ EMOTIONS = {
     'heritage-3d': "Deux fils, une étoffe, trois coups à la porte. La grille s'ouvre, et toute la famille vous attend sur la pelouse.",
     'marine-3d': "On vous a vus venir, le nœud est fait, la corne sonne. La voile se lève, et tout l'équipage embarque.",
     'hanbok-3d': 'Deux chemins se rejoignent, les familles vous comblent, le vent se lève. Les portes de papier montent, et les pruniers sont en fleurs.',
+    'huipil-3d': "Treize pièces pour la confiance, une guitare pour le bal, une piñata pour la joie. Le rideau de fleurs s'écarte, et la fête commence.",
     'kreyol-3d': "L'odeur du café, la radio qui joue votre chanson, le parquet encore frais. On tourne la manivelle, les volets se replient, et la baie entre dans la maison avec vos prénoms.",
     'lehenga-3d': "Les œillets cueillis à l'aube, les bracelets qui tintent, le soleil qui descend sur le lac. On tire le cordon, le rideau de fleurs s'écarte, et vos prénoms apparaissent. Deux familles vont danser toute la nuit.",
     'gatsby-3d': "Le téléphone sonne : c'est ce soir. Le champagne descend de coupe en coupe, une trompette lance l'orchestre, et le grand éventail se replie sur vos prénoms. La nuit ne fait que commencer.",
