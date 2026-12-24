@@ -690,6 +690,21 @@
 "nom": "La Villa des Almadies en 3D"
 },
 {
+"src": "../grand-hotel-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "Le Grand Hôtel en 3D"
+},
+{
+"src": "../grand-hotel-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "Le Grand Hôtel en 3D"
+},
+{
+"src": "../grand-hotel-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "Le Grand Hôtel en 3D"
+},
+{
 "src": "../kreyol-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Case sur la Baie en 3D"

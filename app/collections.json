@@ -336,6 +336,12 @@
   "img": "../opera-3d/apercus/vignette.webp"
  },
  {
+  "slug": "grand-hotel-3d",
+  "nom": "Le Grand Hôtel en 3D",
+  "culture": "Un palace, Paris · en 3D",
+  "img": "../grand-hotel-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "gatsby-3d",
   "nom": "Gatsby en 3D",
   "culture": "Années folles · en 3D",

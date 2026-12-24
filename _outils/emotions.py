@@ -41,6 +41,7 @@ EMOTIONS = {
     'karakou-3d': "Le sucre des gâteaux, l'eau de rose sur les mains, la mer au bout des arcades. Les boiseries se replient, et la maison entière vous ouvre les bras.",
     'aodai-3d': "La ruelle s'allume, le thé fume, un coup de gong. Les portes de laque s'ouvrent, et la rivière emporte les vœux.",
     'teranga-3d': "Le car rapide klaxonne, l'encens monte, les verres trinquent. Les portes s'ouvrent, et tout Dakar vous dit bienvenue.",
+    'grand-hotel-3d': "Le groom salue, un nuage de parfum, une sonnerie. La grille s'ouvre, et votre plus beau jour vous attend à l'étage.",
     'kreyol-3d': "L'odeur du café, la radio qui joue votre chanson, le parquet encore frais. On tourne la manivelle, les volets se replient, et la baie entre dans la maison avec vos prénoms.",
     'lehenga-3d': "Les œillets cueillis à l'aube, les bracelets qui tintent, le soleil qui descend sur le lac. On tire le cordon, le rideau de fleurs s'écarte, et vos prénoms apparaissent. Deux familles vont danser toute la nuit.",
     'gatsby-3d': "Le téléphone sonne : c'est ce soir. Le champagne descend de coupe en coupe, une trompette lance l'orchestre, et le grand éventail se replie sur vos prénoms. La nuit ne fait que commencer.",
