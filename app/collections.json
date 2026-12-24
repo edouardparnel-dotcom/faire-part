@@ -120,6 +120,12 @@
   "img": "../segou-3d/apercus/vignette.webp"
  },
  {
+  "slug": "kreyol-3d",
+  "nom": "La Case sur la Baie en 3D",
+  "culture": "Sainte-Luce, Martinique · en 3D",
+  "img": "../kreyol-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "riad-3d",
   "nom": "Riad en 3D",
   "culture": "Riad · en 3D",
