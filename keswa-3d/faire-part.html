@@ -203,6 +203,7 @@ async function persoFondMarin(E) {
   N.photo = X.photoSurprise || 'lieu.webp';
   N.photoInvit = X.photoInvitation || ''; N.photoInvitStyle = X.photoInvitationStyle || 'cercle'; N.photoInvitPos = X.photoInvitationPos || null;
   N.cadrage = X.photoPos ? [+X.photoPos.x / 100, +X.photoPos.y / 100, .8] : [.5, .45, .8];
+  N.sansEtapes = Array.isArray(X.sansEtapes) ? X.sansEtapes : [];
   N.jeton = new URLSearchParams(location.search).get('g') || '';
   N.repLien = N.jeton ? `../app/invite.html?e=${encodeURIComponent(E)}&g=${encodeURIComponent(N.jeton)}` : 'site.html' + location.search + '#reponse';
   Object.assign(P, N);
@@ -492,7 +493,7 @@ const poudre = points(200, .05, .8), PO = Array.from({ length: 200 }, () => [ent
 ouvrirPortes(0);
 for (const [mat, geos] of LOTS) { const m = new THREE.Mesh(mergeGeometries(geos), mat); m.castShadow = m.receiveShadow = true; scene.add(m); } LOTS.clear();
 let nOmbre = 0; renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true;
-function vivre(ta) { const c = camera.position; luciole.visible = c.z > -5; if (c.z > 8) pivoter(99); suivreSoleil(c.z - 14); if (nOmbre++ % 6 === 0 || CAPTURE) renderer.shadowMap.needsUpdate = true; vivreScene(ta, c); }
+function vivre(ta) { const c = camera.position; luciole.visible = c.z > -5; if (c.z > 8) pivoter(99); suivreSoleil(c.z - 14); if ((nOmbre++ % 6 === 0 && !window.__marche) || CAPTURE) renderer.shadowMap.needsUpdate = true; vivreScene(ta, c); }
 await etape(44);
 
 const LUM = { portee: 13, teinte: '#fff2e2', texte: .35, papier: '#cec8bc', phare: '#fff0d8', force: [5, 5, 5, 5, 5, 5], de: new THREE.Vector3(-1, 2, 1.7) };
@@ -839,9 +840,6 @@ function jouer() {
 
   };
   let derniere = -1e9;
-  // Le regard se pose sur l'objet : à l'approche, puis pendant son geste
-  function regarder(now, dt) { const p = perles[ORDRE[now - derniere < 2000 ? prises - 1 : Math.min(2, prises)]]; if (!p || (prises === 3 && now - derniere >= 2000) || (appui && appui.glisse)) return; const ici = now - derniere < 2000, x = PERLES_POS[p.userData.i][0], z = PERLES_POS[p.userData.i][1], d = Math.hypot(x - J.pos.x, z - J.pos.z); if (d > 6 || d < .6 || (!ici && !J.cible)) return;
-    const T = p.userData.tresor, y = T ? p.userData.y + (T.y0 || 0) + T.h * .5 : p.userData.y, v = Math.min(1, dt * 3); J.pitch += (borne(Math.atan2(y - camera.position.y, d) + .1, -.75, .3) - J.pitch) * v; if (ici) J.yaw += ecartAngle(Math.atan2(J.pos.x - x, J.pos.z - z), J.yaw) * v; }
   // Pose l'objet là où était l'ancien (même assise), à sa taille
   function tresor(i, ancien) {
     const spec = QUETE[i]; if (!spec) return ancien(); const vieux = spec.o === 'ancien', T = vieux ? { geste: spec.geste, f(a, c) { const o = ancien(); o.traverse(q => { if (q.isSprite) q.visible = false; }); c.add(o); } } : TRESORS[spec.o], g = new THREE.Group(), c = new THREE.Group(), pivot = new THREE.Group(); g.add(pivot); pivot.add(c);
@@ -1038,6 +1036,7 @@ function jouer() {
     const vise = c.clone(); vise.y -= k === 3 ? .15 : .32;
     return { pos: c.clone().add(new THREE.Vector3(0, Math.sin(a) * d, Math.cos(a) * d)), vise };
   };
+  const ETAPES_LIBRES = { programme: 0, tenue: 2, compte: 4 }, sansE = (MV_E ? P.sansEtapes || [] : (new URLSearchParams(location.search).get('sans') || '').split(',')).map(x => ETAPES_LIBRES[x]), saute = k => k === 3 ? !!P.sansSurprise : sansE.includes(k);
   const majSuite = () => {
     suiteEl.style.display = pointsEl.style.display = 'flex';
     precEl.style.display = D.i >= 0 ? '' : 'none';
@@ -1045,7 +1044,7 @@ function jouer() {
     points.forEach((p, j) => p.classList.toggle('ici', j - 1 === D.i));
   };
   function aller(k) {
-    if (!ouvertA || (performance.now() - ouvertA) < 3000 || k < -1 || k > 5) return;
+    if (!ouvertA || (performance.now() - ouvertA) < 4500 || k < -1 || k > 5) return;
     const loin = D.i === -1 || k === -1;
     D.de = { pos: camera.position.clone(), quat: camera.quaternion.clone() }; D.arc = loin ? 1.6 : 1.5; D.dur = loin ? 4.4 : 3;
     D.i = k; D.t0 = performance.now(); D.actif = true; D.arrive = false;
@@ -1053,16 +1052,17 @@ function jouer() {
   }
   function arriver() {
     D.arrive = true;
-    if (D.i === -1) { D.actif = false; orbite.yaw = orbite.pitch = orbite.y = orbite.p = 0; depart = { pos: camera.position.clone(), quat: camera.quaternion.clone() }; ouvertA = performance.now() - 6000; rejouer.style.display = 'block'; return; }
+    if (D.i === -1) { D.actif = false; orbite.yaw = orbite.pitch = orbite.y = orbite.p = 0; depart = { pos: camera.position.clone(), quat: camera.quaternion.clone() }; ouvertA = performance.now() - 9000; rejouer.style.display = 'block'; return; }
     actionsEl.innerHTML = ACTIONS[D.i] || ''; actionsEl.classList.toggle('vue', !!ACTIONS[D.i]);
     actionsEl.querySelectorAll('[data-r]').forEach(b => b.onclick = () => P.jeton && window.mvRepondre ? window.mvRepondre(b.dataset.r === '1') : dire('Démonstration : la réponse arrive directement dans l’espace des mariés', 4500));
     if (D.i === 3 && !surprise.eclate) setTimeout(() => { if (D.i === 3 && D.arrive && !surprise.eclate) { surprise.eclate = performance.now(); dire(''); } }, 600);
-    if (D.i === 0 && !D.astuce) { D.astuce = true; dire('Touchez « Suivant »', 3500); }
+    if (D.i >= 0 && D.i < 3 && !ACTIONS[D.i] && !D.astuce) { D.astuce = true; dire('Touchez « Suivant »', 3500); }
   }
-  const suivant = () => { if (!ouvertA) return; aller(D.i < 5 ? D.i + 1 + (P.sansSurprise && D.i === 2 ? 1 : 0) : -1); };
-  const precedent = () => { if (D.actif && D.i >= 0) aller(D.i - 1 - (P.sansSurprise && D.i === 4 ? 1 : 0)); };
+  const suivant = () => { if (!ouvertA) return; { let k = D.i + 1; while (k < 5 && saute(k)) k++; aller(k > 5 ? -1 : k); }; };
+  const precedent = () => { if (D.actif && D.i >= 0) { let k = D.i - 1; while (k >= 0 && saute(k)) k--; aller(k); } };
   const clic = (el, f) => { el.addEventListener('click', e => { e.stopPropagation(); f(); }); };
-  clic(suivEl, suivant); clic(precEl, precedent); points.forEach((p, j) => clic(p, () => aller(j - 1))); if (P.sansSurprise) points[4].style.display = 'none';
+  clic(suivEl, suivant); clic(precEl, precedent); points.forEach((p, j) => clic(p, () => aller(j - 1))); for (const k of [0, 1, 2, 3, 4]) if (saute(k)) { points[k + 1].style.display = 'none'; if (k !== 3) for (const g of [...(typeof SOCLES === 'undefined' ? [] : [SOCLES[k]]), ...scene.children.filter(o => o.userData.etape === k)]) g?.clear(); }
+  if (saute(4)) ACTIONS[1] += ACTIONS[4];
   addEventListener('wheel', e => { const n = performance.now(); if (!ouvertA || n - D.roue < 900 || Math.abs(e.deltaY) < 25) return; D.roue = n; if (e.deltaY > 0) suivant(); else precedent(); }, { passive: true });
   addEventListener('keydown', e => { if (!ouvertA) return; if (['ArrowDown', 'PageDown', ' '].includes(e.key)) suivant(); if (['ArrowUp', 'PageUp'].includes(e.key)) precedent(); });
   camera.rotation.order = 'YXZ';
@@ -1078,8 +1078,11 @@ function jouer() {
   }
   const objectif = () => { const m = prises < 3 ? perles[ORDRE[prises]] : null; return m ? m.position : new THREE.Vector3(0, 1.2, 7.4); };
   const allerVers = (p, marge) => { if (J.cible && J.but && Math.hypot(J.but.x - p.x, J.but.z - p.z) < .5) return; J.but = { x: p.x, z: p.z }; J.etapes = cheminRiviere(J.pos, p, marge); J.cible = J.etapes.shift(); };   // par le pont si la cible est de l'autre côté de la rivière
+  // Marche fluide (fluide.py) : vitesse, direction, élan du regard ; arrive() dit quand l'objet peut jouer son geste
+  const F = window.__fl = { v: 0, dx: 0, dz: -1, wy: 0, wp: 0, att: 0, stop: 0, x: 0, z: 0, p0: -.1, foc: 0, vise: 9, max: 2.7, tenue: 3600 }; let ds = .016;
+  const arrive = (p, dt, ta, now) => { if (p !== perles[ORDRE[prises]]) return false; const [x, z] = PERLES_POS[p.userData.i]; if (ta < 3.8 || J.cible || F.v > .3 || (prises > 0 && now - derniere < F.tenue) || Math.hypot(x - J.pos.x, z - J.pos.z) > 3.4 || (appui && appui.glisse)) { F.att = 0; return false; } F.att += dt; return (F.att > .25 && F.vise < .09) || F.att > 1.8; };
   function prendre(p) {
-    if (p.userData.prise || p !== perles[ORDRE[prises]]) return; p.userData.prise = performance.now(); prises++; majHud();
+    if (p.userData.prise || p !== perles[ORDRE[prises]]) return; p.userData.prise = performance.now(); prises++; { const c = p.userData.tresor && p.userData.tresor.c.userData; F.tenue = c && (c.pistons || c.musique) ? 4900 : c && c.bras ? 4200 : !c || p.userData.tresor.geste === 'coiffe' ? 2200 : 3600; F.att = 0; } majHud();
     derniere = performance.now(); dire(RECIT[prises - 1], 3600);
   }
   function ouvrir() { $('passer').style.display = 'none'; $('direct').style.display = 'none'; try { localStorage.setItem(CLE_VU, '1'); } catch (e) {} J.ouvrirEnArrivant = false; ouvertA = performance.now(); depart = { pos: camera.position.clone(), quat: camera.quaternion.clone() }; dire(''); fleche.style.display = 'none'; hud.classList.remove('vue'); }
@@ -1088,7 +1091,7 @@ function jouer() {
     if (ouvertA) { if (D.actif && D.i === 3 && D.arrive && !surprise.eclate) { surprise.eclate = performance.now(); dire(MV_E ? P.surpriseMot || '' : P.photo.startsWith('data:') || P.langue ? '' : 'Exemple de surprise : les tantes sur la terrasse', MV_E ? 14000 : 6000); } return; }
     // Une perle touchée à moins de 70 px à l'écran compte, même si le doigt n'est pas pile dessus
     for (const p of perles) { if (p.userData.prise) continue; const v = p.position.clone().project(camera);
-      if (v.z < 1 && Math.hypot((v.x + 1) / 2 * innerWidth - x, (1 - v.y) / 2 * innerHeight - y) < 70) { if (Math.hypot(p.position.x - J.pos.x, p.position.z - J.pos.z) < 6) prendre(p); else allerVers(p.position, 2.3); return; } }
+      if (v.z < 1 && Math.hypot((v.x + 1) / 2 * innerWidth - x, (1 - v.y) / 2 * innerHeight - y) < 70) { allerVers(objectif(), 2.3); return; } }
     { const v = new THREE.Vector3(0, .8, 0).project(camera);
       if (v.z < 1 && Math.hypot((v.x + 1) / 2 * innerWidth - x, (1 - v.y) / 2 * innerHeight - y) < innerWidth * .28) {
         if (prises < 3) { const n = 3 - prises; dire(`Encore ${n} · Touchez la flèche`, 3000); }
@@ -1097,7 +1100,7 @@ function jouer() {
     const h = ray.intersectObjects(cibles, true)[0]; if (!h) return;
     let o = h.object; while (o && !perles.includes(o) && o !== coquille) o = o.parent;
     const dist = Math.hypot(J.pos.x, J.pos.z);
-    if (o && perles.includes(o)) { if (o.position.distanceTo(J.pos) < 8) prendre(o); else allerVers(o.position, 2.3); return; }
+    if (o && perles.includes(o)) { allerVers(objectif(), 2.3); return; }
     if (o === coquille) {
       if (prises < 3) { const n = 3 - prises; dire(`Encore ${n} · Touchez la flèche`, 3000); }
       else if (dist < 9) ouvrir(); else allerVers(coquille.position, 5);
@@ -1150,13 +1153,22 @@ function jouer() {
       if (touches['arrowup'] || touches['z'] || touches['w']) { J.cible = null; J.pos.x -= Math.sin(J.yaw) * 3 * dt; J.pos.z -= Math.cos(J.yaw) * 3 * dt; bouge = true; }
       if (touches['arrowdown'] || touches['s']) { J.cible = null; J.pos.x += Math.sin(J.yaw) * 2 * dt; J.pos.z += Math.cos(J.yaw) * 2 * dt; }
       // Nage vers le point touché, la vue se tourne doucement dans le sens de la nage
-      if (J.cible) {
-        const dx = J.cible.x - J.pos.x, dz = J.cible.z - J.pos.z, l = Math.hypot(dx, dz), d = l - J.cible.marge;
-        if (d < .25 && J.etapes && J.etapes.length) { J.cible = J.etapes.shift(); } else if (d < .25) { J.cible = null;  }
-        else { const v = Math.min(3.6, d * 1.4 + .5) * dt; J.pos.x += dx / l * v; J.pos.z += dz / l * v; bouge = true;
-          if (!(appui && appui.glisse)) J.yaw += ecartAngle(Math.atan2(-dx, -dz), J.yaw) * Math.min(1, dt * 2.2); }
-      }
-      if (prises === 3 && now - derniere > 2000 && !J.cible && Math.hypot(J.pos.x, J.pos.z) < 9 && !(appui && appui.glisse)) { J.yaw += ecartAngle(Math.atan2(J.pos.x, J.pos.z), J.yaw) * Math.min(1, dt * 2.5); J.pitch += (-.12 - J.pitch) * Math.min(1, dt * 2.5); }
+      ds += (dt - ds) * .15; if (ta < .1) { F.v = F.wy = F.wp = F.att = F.stop = 0; F.p0 = J.pitch; ds = .016; }
+      const tenu = prises > 0 && now - derniere < F.tenue, vedette = perles[ORDRE[tenu ? prises - 1 : Math.min(2, prises)]];
+      { const reel = Math.hypot(J.pos.x - F.x, J.pos.z - F.z) / Math.max(.001, ds), C = J.cible, et = J.etapes && J.etapes.length; let vt = 0; F.x = J.pos.x; F.z = J.pos.z;
+        if (C) { const dx = C.x - J.pos.x, dz = C.z - J.pos.z, l = Math.hypot(dx, dz) || 1, d = l - C.marge; F.stop = F.v > .1 && reel < .35 * F.v ? F.stop + dt : 0; bouge = true;
+          if ((et ? l < 1.1 : d < .12) || F.stop > .7) { F.stop = 0; J.cible = et ? J.etapes.shift() : null; }
+          else { if (F.v < .15) F.max = borne((l + 1.8 * (et || 0)) / 4, 2.6, 4.6); vt = Math.min(F.max, et ? Math.max(.9, (l + 1.8 * et - 2.3) * 1.15) : d * 1.15 + .12); if (l > 3 && prises < 3) vt *= .12 + .88 * Math.max(0, Math.cos(ecartAngle(Math.atan2(-dx, -dz), J.yaw))); const q = F.v < .15 ? 1 : Math.min(1, ds * 4.5); F.dx += (dx / l - F.dx) * q; F.dz += (dz / l - F.dz) * q; const n = Math.hypot(F.dx, F.dz) || 1; F.dx /= n; F.dz /= n; } }
+        F.v += (vt - F.v) * Math.min(1, ds * (vt > F.v ? 1.8 : 3.6)); if (F.v > .002) { J.pos.x += F.dx * F.v * ds; J.pos.z += F.dz * F.v * ds; }
+        window.__marche = !!J.cible || F.v > .1;
+        // le regard : dans le sens de la marche, puis il se pose sur l'objet à l'approche et y reste pendant son geste
+        let ty = null, tp = null; F.foc = 0; if (J.cible) { ty = Math.atan2(-F.dx, -F.dz); tp = F.p0; if (prises === 3) { const D3 = Math.hypot(J.pos.x, J.pos.z), k = Math.max(0, Math.min(1, (17 - D3) / 5)); ty += ecartAngle(Math.atan2(J.pos.x, J.pos.z), ty) * k * k * (3 - 2 * k); } }
+        if (vedette && (tenu || prises < 3)) { const u = vedette.userData, [x, z] = PERLES_POS[u.i], d = Math.hypot(x - J.pos.x, z - J.pos.z), fin = J.cible && (J.etapes && J.etapes.length ? J.etapes[J.etapes.length - 1] : J.cible), k = Math.max(0, Math.min(1, (6.2 - d) / 3)), w = J.cible ? (!tenu && Math.hypot(fin.x - x, fin.z - z) < 1 ? k * k * (3 - 2 * k) : 0) : tenu ? (d < 7 ? 1 : 0) : d < 3.4 ? 1 : 0;
+          if (w > 0 && d > .3) { const T = u.tresor, y = T ? u.y + (T.y0 || 0) + T.h * .5 : u.y, b = ty === null ? J.yaw : ty, c = tp === null ? J.pitch : tp; ty = b + ecartAngle(Math.atan2(J.pos.x - x, J.pos.z - z), b) * w; tp = c + (borne(Math.atan2(y - camera.position.y, d) + .05, -.75, .3) - c) * w; if (w > .5) F.foc = Math.hypot(d, y - camera.position.y); } }
+        if (prises === 3 && !tenu && !J.cible && Math.hypot(J.pos.x, J.pos.z) < 9) { ty = Math.atan2(J.pos.x, J.pos.z); tp = -.12; }
+        if (appui && appui.glisse) F.wy = F.wp = 0;
+        else { const W = 2.7, a = Math.max(0, 1 - 5 * ds); if (ty === null) { F.wy *= a; F.wp *= a; } else { F.wy = borne(F.wy + (W * W * ecartAngle(ty, J.yaw) - 2 * W * F.wy) * ds, -1.3, 1.3); F.wp = borne(F.wp + (W * W * (tp - J.pitch) - 2 * W * F.wp) * ds, -.8, .8); } J.yaw += F.wy * ds; J.pitch = borne(J.pitch + F.wp * ds, -.9, .55); }
+        F.vise = ty === null ? 9 : Math.abs(ecartAngle(ty, J.yaw)) + Math.abs(tp - J.pitch); }
       // Rochers et coquillage : on les contourne ; bords du monde
       let haut = hauteur(J.pos.x, J.pos.z) + 2.1;
       // Les rochers : on nage par-dessus (jamais bloqué)
@@ -1170,17 +1182,16 @@ function jouer() {
       // Arrivée en plongée, puis la main
       if (ta < 3.2) { const u = doux(ta / 3.2); camera.position.lerpVectors(introPos, J.pos, u); camera.rotation.set(THREE.MathUtils.lerp(-.02, J.pitch, u), J.yaw, 0); }
       else {
-        camera.position.copy(J.pos); camera.position.y += Math.sin(ta * .7) * .05; camera.rotation.set(J.pitch, J.yaw, 0);
+        camera.position.copy(J.pos); camera.position.y += Math.sin(ta * .7) * .04 * Math.min(1, (ta - 3.2) / 2); camera.rotation.set(J.pitch, J.yaw, 0);
         hud.classList.add('vue'); $('passer').style.display = 'block'; if (dejaVu && !ouvertA) direct.style.display = 'block';
         if (conseil === 0 && prises === 0) { conseil = 1; dire('Touchez la flèche'); }
         if (conseil >= 1 && !J.cible && !consigne.classList.contains('vue')) dire('Touchez la flèche');
       }
       // Perles : on les ramasse en passant tout près
-      regarder(now, dt);
       for (const p of perles) {
         const u = p.userData;
-        if (u.tresor) { animerTresor(p, u, ta, now); if (!u.prise) { if (Math.hypot(p.position.x - J.pos.x, p.position.z - J.pos.z) < 3.4 && ta > 3.2) prendre(p); } continue; }
-        if (!u.prise) { p.position.y = u.y + Math.sin(ta * 1.6 + u.i) * .02; p.rotation.y = Math.atan2(camera.position.x - p.position.x, camera.position.z - p.position.z) + Math.sin(ta * 1.3 + u.i) * .5; if (Math.hypot(p.position.x - J.pos.x, p.position.z - J.pos.z) < 3.4 && ta > 3.2) prendre(p); }
+        if (u.tresor) { animerTresor(p, u, ta, now); if (!u.prise) { if (arrive(p, dt, ta, now)) prendre(p); } continue; }
+        if (!u.prise) { p.position.y = u.y + Math.sin(ta * 1.6 + u.i) * .02; p.rotation.y = Math.atan2(camera.position.x - p.position.x, camera.position.z - p.position.z) + Math.sin(ta * 1.3 + u.i) * .5; if (arrive(p, dt, ta, now)) prendre(p); }
         else { const k = (now - u.prise) / 1000; allumer(p, Math.min(1, k * 2)); p.position.y = u.y + Math.min(k, 1) * .9; p.rotation.y = ta * 5; p.scale.setScalar(Math.max(.001, 1 - Math.max(0, k - .9) * 2)); if (k > 1.5) p.visible = false; }
       }
       // Le coquillage s'éclaire quand les 3 perles sont trouvées
@@ -1188,17 +1199,17 @@ function jouer() {
       if (prises === 3) { halo.material.opacity = .16 + Math.sin(ta * 2.4) * .07; lueur.intensity = .5 + Math.sin(ta * 2.4) * .2; }
       // Flèche au bord de l'écran quand l'objectif est hors champ
       const obj = prises === 3 ? new THREE.Vector3(0, 2.4, 0) : objectif(), v = obj.clone().project(camera);
-      if (ta <= 3.2 || now - derniere < 2000) fleche.style.display = 'none';
+      if (ta <= 3.2 || tenu) fleche.style.display = 'none';
       else if (v.z > 1 || Math.abs(v.x) > .8 || Math.abs(v.y) > .8) {
         let x = v.x, y = v.y; if (v.z > 1) { x = -x; y = -y; } const a = Math.atan2(y, x);
         fleche.style.display = 'block';
         fleche.style.transform = `translate(${innerWidth / 2 + Math.cos(a) * (innerWidth / 2 - 44)}px,${innerHeight / 2 - Math.sin(a) * (innerHeight / 2 - 90)}px) rotate(${-a}rad)`;
       } else { fleche.style.display = 'block'; fleche.style.transform = `translate(${(v.x + 1) / 2 * innerWidth}px,${(1 - v.y) / 2 * innerHeight - 70}px) rotate(90deg)`; }
-      const fv = Math.max(2.5, Math.min(9, camera.position.distanceTo(gPos))); bokeh.uniforms.focus.value += (fv - bokeh.uniforms.focus.value) * .08;
+      const fv = Math.max(2.5, Math.min(9, F.foc || camera.position.distanceTo(gPos))); bokeh.uniforms.focus.value += (fv - bokeh.uniforms.focus.value) * .08;
       bokeh.uniforms.aperture.value = .0008;
     } else {
       // Ouverture : la caméra vient se placer face au coquillage, puis on peut tourner autour
-      const e = (now - ouvertA) / 1000; t = OUVRE + e;
+      const trajetO = Math.max(2.8, Math.min(3.8, 1.6 + depart.pos.distanceTo(posFin) * .22)), e = (now - ouvertA) / 1000 - trajetO + 1.1; t = OUVRE + Math.max(-.001, e);
       surprise.animer(ta, now);
       eclairerObjet(D.actif ? D.i : -1, ta, D.actif && (D.arrive || now - D.t0 > D.dur * 620) ? D.i : -1);
       if (D.actif) {
@@ -1215,7 +1226,7 @@ function jouer() {
       orbite.y += (orbite.yaw - orbite.y) * .1; orbite.p += (orbite.pitch - orbite.p) * .1;
       const off = posFin.clone().sub(viseFin).applyAxisAngle(Y, orbite.y); off.y *= 1 + orbite.p;
       const posF = viseFin.clone().add(off); mFin.lookAt(posF, viseFin, Y); qFin.setFromRotationMatrix(mFin);
-      const u = doux(Math.min(1, e / 3));
+      const u = doux(Math.min(1, (now - ouvertA) / 1000 / trajetO));
       camera.position.lerpVectors(depart.pos, posF, u); camera.quaternion.slerpQuaternions(depart.quat, qFin, u);
       animer(t, ta, true);
       bokeh.uniforms.focus.value = camera.position.distanceTo(viseFin); bokeh.uniforms.aperture.value = .0018 * (1 - u);
@@ -1226,8 +1237,8 @@ function jouer() {
     }
     // Le poisson doré nage un peu devant nous, vers l'objectif ; il tourne autour quand on arrive
     {
-      const obj = D.actif && D.i >= 0 ? CENTRES[D.i].clone().add(new THREE.Vector3(0, 1.9, -.9)) : ouvertA ? new THREE.Vector3(0, 3.4, -1.5) : objectif(), vers = obj.clone().sub(J.pos); vers.y = 0; const d = vers.length(); vers.normalize();
-      const but = d < 3.5 || ouvertA ? obj.clone().add(new THREE.Vector3(Math.cos(ta * 1.3) * (ouvertA ? 3 : 1.4), .4 + Math.sin(ta * 2) * .2, Math.sin(ta * 1.3) * 1.4))
+      const obj = D.actif && D.i >= 0 ? CENTRES[D.i].clone().add(new THREE.Vector3(0, 1.9, -.9)) : ouvertA ? new THREE.Vector3(0, 3.4, -1.5) : prises > 0 && now - derniere < F.tenue ? perles[ORDRE[prises - 1]].position : objectif(), vers = obj.clone().sub(J.pos); vers.y = 0; const d = vers.length(); vers.normalize();
+      const but = !ouvertA && d < 4 && prises < 4 && F.foc ? obj.clone().add(new THREE.Vector3(Math.cos(J.yaw) * .55 - Math.sin(J.yaw) * .2 + Math.sin(ta * .9) * .07, .95 + Math.sin(ta * 1.5) * .06, -Math.sin(J.yaw) * .55 - Math.cos(J.yaw) * .2)) : d < 3.5 || ouvertA ? obj.clone().add(new THREE.Vector3(Math.cos(ta * 1.3) * (ouvertA ? 3 : 1.4), .4 + Math.sin(ta * 2) * .2, Math.sin(ta * 1.3) * 1.4))
         : J.pos.clone().addScaledVector(vers, Math.min(4, d - 1.5)).add(new THREE.Vector3(Math.sin(ta * 1.7) * .4, -.15 + Math.sin(ta * 2.3) * .2, 0));
       gAvant.copy(gPos); gPos.lerp(but, Math.min(1, dt * 1.4)); for (const [ox, oz, or] of [[1.55, 27.3, .75], [-1.5, 17.8, .75], [1.5, 6.9, .7]]) { const dx = gPos.x - ox, dz = gPos.z - oz, d = Math.hypot(dx, dz); if (d < or) { gPos.x = d > .01 ? ox + dx / d * or : ox - or; gPos.z = d > .01 ? oz + dz / d * or : oz; } } const vx = gPos.x - gAvant.x, vz = gPos.z - gAvant.z;
       if (Math.hypot(vx, vz) > 1e-4) fant.rotation.set(0, Math.atan2(-vz, vx), 0);

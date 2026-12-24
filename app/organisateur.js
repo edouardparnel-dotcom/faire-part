@@ -31,6 +31,8 @@ const IDEES_SURPRISE = `<details class="idees-surprise"><summary>Des idées de s
   ['nouvelle', 'Une nouvelle à annoncer', 'Une maison, un projet, une arrivée : à vous de voir ce que vous voulez partager.']
 ].map(([img, t, d]) => `<li><img src="../_commun/surprises/${img}.webp" alt="Exemple : ${t}" loading="lazy" width="640" height="800"><b>${t}</b><span>${d}</span></li>`).join('')}</ul><p class="aide">Photos d’exemple, pour vous donner des idées. Évitez les photos avec du texte : elles ne se traduisent pas. Pour écrire quelque chose, utilisez plutôt le mot des mariés.</p></details>`;
 // Mots proposés : les trois premiers et le quatrième sont déjà traduits dans toutes les langues (langues3d.js)
+// Parties de la scène 3D que le couple peut retirer (Parnel, 24/12) ; la surprise se retire en la laissant vide
+const ETAPES_LIBRES = [['programme', 'Le programme'], ['tenue', 'La tenue'], ['compte', 'Le compte à rebours']];
 const MOTS_SURPRISE = ['Merci d’être dans notre vie', 'Gardez de la place pour le gâteau', 'La première danse vous attend', 'On a hâte de vous serrer dans nos bras'];
 // Textes écrits par les mariés que l'invitation 3D affiche : à traduire pour les invités d'une autre langue
 const textes3D = P => [['Le mot surprise', P.surpriseMot], ['Tenue : titre', P.tenueTitre || TENUES[evt.modele]?.titre], ['Tenue : conseils', P.tenue || TENUES[evt.modele]?.texte], ['Mot de remerciement', P.merci], ...(evt.deroulePublic || []).map(d => ['Programme', d.titre])].filter(([, t]) => t);
@@ -387,7 +389,10 @@ const VUES = {
             ['photoGalerie', 'Photo de la galerie', 'La grande photo de la mosaïque, à côté du lieu et de la table.'],
             ['photoTenue', 'Image de la tenue', "Remplace l'illustration des invités en tenue : vos tissus, une inspiration, une photo de vos tenues."]]
             .map(([k, lib, aide]) => `<label>${lib}<input type="file" data-photo-perso="${k}" accept="image/*"><small class="aide">${P[k] ? 'Votre photo est en place.' : aide}</small>${P[k] ? `<img class="vignette-perso" src="${esc(P[k])}" alt="">` : ''}</label>${k === 'photoSurprise' ? IDEES_SURPRISE : ''}`).join('')}</div></fieldset>
-        ${SCENES_3D.includes(evt.modele) ? `<fieldset><legend>La surprise de l’invitation 3D (en option)</legend>
+        ${SCENES_3D.includes(evt.modele) ? `<fieldset><legend>Les parties de votre invitation 3D</legend>
+          <p class="app-note">Décochez ce que vous ne voulez pas montrer : la partie et son objet disparaissent de la scène et de votre site. Le lieu et la réponse restent toujours.</p>
+          <div class="coches">${ETAPES_LIBRES.map(([k, lib]) => `<label><input type="checkbox" name="etape_${k}" ${(P.sansEtapes || []).includes(k) ? '' : 'checked'}>${lib}</label>`).join('')}</div></fieldset>
+        <fieldset><legend>La surprise de l’invitation 3D (en option)</legend>
           <p class="app-note">Une photo (« Photo à gratter », ci-dessus), un mot, ou les deux. Sans photo ni mot, l’étape surprise n’apparaît pas dans la scène.</p>
           ${P.photoSurprise ? '<label class="app-note"><input type="checkbox" data-oter-photo="photoSurprise"> Retirer la photo surprise</label>' : ''}
           <label>Un mot de vous<textarea name="surpriseMot" rows="2" maxlength="160" placeholder="Merci d’être dans notre vie">${esc(P.surpriseMot || '')}</textarea><small class="aide">Seul, il s’écrit en grand dans la scène. Avec une photo, il s’affiche en dessous.</small></label>
@@ -1160,7 +1165,7 @@ document.addEventListener('submit', async ev => {
   if (id === 'f-acces') { ev.target.reset(); await setDoc(doc(db, `events/${E}/acces/${jeton()}`), { role: f.role, nom: f.nom.trim(), creeLe: serverTimestamp() }); }
   if (id === 'f-perso') {
     const perso = { ...(evt.perso || {}), ...Object.fromEntries(['chapeau', 'tenueTitre', 'tenue', 'reponse', 'merci', 'citation', 'histoire', 'hebergement'].map(k => [k, (f[k] || '').trim()])) };
-    if ('surpriseMot' in f) perso.surpriseMot = f.surpriseMot.trim().slice(0, 160);
+    if ('surpriseMot' in f) { perso.surpriseMot = f.surpriseMot.trim().slice(0, 160); perso.sansEtapes = ETAPES_LIBRES.map(([k]) => k).filter(k => !('etape_' + k in f)); }
     if (SCENES_3D.includes(evt.modele) && (evt.design?.langues || []).length > 1) perso.trad = { ...(evt.perso?.trad || {}), ...traductions3D(f, perso) };
     if (evt.perso?.photo) perso.photo = evt.perso.photo;
     if (evt.perso?.nuancier) perso.nuancier = evt.perso.nuancier;

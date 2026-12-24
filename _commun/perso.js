@@ -159,6 +159,12 @@ function appliquer(evt, { esc, dateLongue, heure, majuscule, nuanciers }) {
   texte('.chapeau .fp-seul', P.chapeau);
   texte('#tenue .titre-tenue', P.tenueTitre); texte('.inter-matiere figcaption', P.tenueTitre);
   texte('#tenue .titre-tenue + p', P.tenue);
+  // Parties retirées par le couple (programme, tenue, compte à rebours) : la section et son lien du sommaire disparaissent
+  for (const k of ['programme', 'tenue', 'compte']) {
+    const sans = (P.sansEtapes || []).includes(k), bloc = k === 'compte' ? document.getElementById('j')?.closest('section') : document.getElementById(k);
+    if (bloc) bloc.style.display = sans ? 'none' : '';
+    document.querySelectorAll(`.sommaire a[href="#${k}"]`).forEach(x => { x.style.display = sans ? 'none' : ''; });
+  }
   // Couleurs de tenue choisies par le couple (Messieurs, Mesdames : trois pastilles chacun) ; case vide = couleur de la collection
   document.querySelectorAll('.nuancier-tenue > div').forEach((bloc, i) => bloc.querySelectorAll('span').forEach((s, j) => {
     if (!ORIG.has(s)) ORIG.set(s, s.style.background);
