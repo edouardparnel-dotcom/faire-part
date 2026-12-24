@@ -126,6 +126,12 @@
   "img": "../karakou-3d/apercus/vignette.webp"
  },
  {
+  "slug": "teranga-3d",
+  "nom": "La Villa des Almadies en 3D",
+  "culture": "Dakar, Sénégal · en 3D",
+  "img": "../teranga-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "kreyol-3d",
   "nom": "La Case sur la Baie en 3D",
   "culture": "Sainte-Luce, Martinique · en 3D",

@@ -675,6 +675,21 @@
 "nom": "La Maison des Lotus en 3D"
 },
 {
+"src": "../teranga-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "La Villa des Almadies en 3D"
+},
+{
+"src": "../teranga-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "La Villa des Almadies en 3D"
+},
+{
+"src": "../teranga-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "La Villa des Almadies en 3D"
+},
+{
 "src": "../kreyol-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Case sur la Baie en 3D"
