@@ -288,6 +288,12 @@
   "img": "../emeraude-3d/apercus/vignette.webp"
  },
  {
+  "slug": "cyclades-3d",
+  "nom": "Le Balcon des Cyclades en 3D",
+  "culture": "Village des Cyclades, Santorin · en 3D",
+  "img": "../cyclades-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "gatsby-3d",
   "nom": "Gatsby en 3D",
   "culture": "Années folles · en 3D",
