@@ -142,7 +142,7 @@ SITES = [
              'Prestige'),
     # ordre alterné : deux collections voisines ne s'ouvrent pas de la même façon (livre, enveloppe, portes, papillon…)
     # la niche à la une (Parnel 14/11) : les Héritages d'abord, les signatures intemporelles ensuite
-    groupes=[('À la une', "Nos Héritages : le « Krik ? Krak ! » d'Haïti, la takchita du Maroc, l'indigo royal du Cameroun. Chaque tenue, chaque motif est vérifié.", ['kreyol', 'takchita', 'ndop']),
+    groupes=[('À la une', "Une case sur la baie à Sainte-Luce, un riad à Fès, les hauts plateaux du Cameroun : trois lieux où vos invités se promènent, en 3D.", ['kreyol', 'takchita', 'ndop']),
              ('Héritages', "Les codes des cultures d'Afrique, d'Orient, des Antilles et des Amériques, travaillés avec finesse.",
               ['karakou', 'karakou-3d', 'kente-3d', 'kente', 'teranga', 'teranga-3d', 'kanaval-3d', 'kanaval', 'keswa-3d', 'keswa', 'segou-3d', 'riad-3d', 'owambe-3d', 'owambe', 'huipil-3d', 'huipil', 'bindalli-3d', 'bindalli', 'lakay', 'kreyol-3d', 'lakou-3d', 'bazin', 'heritage-3d', 'heritage', 'karabela', 'madras', 'toghu', 'sape', 'kita', 'tibeb-3d', 'tibeb', 'ndop-3d', 'imbali-3d', 'imbali', 'liputa-3d', 'liputa', 'adinkra']),
              ('Asie', "Les tenues de mariage d'Asie, leurs couleurs et leurs gestes, vérifiés avec soin.", ['lehenga-3d', 'qunkwa-3d', 'qunkwa', 'aodai', 'aodai-3d', 'lehenga', 'hanbok-3d', 'hanbok', 'kanchipuram-3d', 'kanchipuram', 'shiromuku', 'shiromuku-3d']),
@@ -209,6 +209,18 @@ SITES = [
     titre_collections="Le faire-part, en dix directions",
     groupes=[]),
 ]
+
+# ── Archives (Parnel 24/12) : la collection 2D dont la scène 3D existe quitte le catalogue. Ses fichiers restent en ligne
+# pour les invitations déjà envoyées (?e=...) et pour ses images ; sa page de démonstration mène à la version 3D
+# (archiver.py). Chaque nouvelle scène « x-3d » archive toute seule la collection « x ».
+_ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ARCHIVES = {d[:-3]: d for d in os.listdir(_ICI) if d.endswith('-3d') and os.path.isfile(os.path.join(_ICI, d, 'faire-part.html')) and os.path.isdir(os.path.join(_ICI, d[:-3]))}
+ARCHIVES.update({'lakay': 'lakou-3d', 'takchita': 'riad-3d', 'boheme': 'provence-3d', 'lanternes': 'lanternes-celestes'})
+def actuels(slugs):
+    """La même liste, chaque collection archivée remplacée par sa scène 3D, sans doublon."""
+    return list(dict.fromkeys(ARCHIVES.get(x, x) for x in slugs))
+for _s in SITES:
+    _s['groupes'] = [(a, b, actuels(c)) for a, b, c in _s['groupes']]
 
 # ── Directions du moteur (app/themes.js), lues ici pour les pages statiques ──
 import re
@@ -836,7 +848,8 @@ $('b-payer').addEventListener('click', () => {
   location.href = `../app/organisateur.html?nouveau=${evt}&formule=${encodeURIComponent(F.nom.toLowerCase())}&options=${encodeURIComponent(opts.join(','))}&modele=${encodeURIComponent(E2.modeles[choix.modele]?.slug || '')}` + ['noms', 'date', 'lieu'].map(k => `&${k}=${encodeURIComponent($('f-' + k).value.trim())}`).join('');
 });
 changerEvt(evt);
-const depart = D[evt].modeles.findIndex(x => x.slug === q.get('modele'));
+const ARCHIVES = """ + json.dumps(ARCHIVES) + """;   // une ancienne collection 2D mène à sa scène 3D
+const depart = D[evt].modeles.findIndex(x => x.slug === (ARCHIVES[q.get('modele')] || q.get('modele')));
 if (depart > 0) { choix.modele = depart; rendre(); }
 history.replaceState(null, '', `?evt=${evt}` + (choix.formule ? `&formule=${choix.formule}` : ''));
 </script>
@@ -1061,10 +1074,11 @@ def page_collections(modeles=()):
         badge = '<span class="badge-une">À la une</span>' if une else ''
         site_ok = os.path.exists(os.path.join(RACINE_MINI, slug, 'site.html'))
         film = 'ouverture-3d.mp4' if os.path.exists(os.path.join(RACINE_MINI, slug, 'ouverture-3d.mp4')) else 'ouverture.mp4'
+        survol = f'<video class="survol" data-src="../{slug}/{film}" muted loop playsinline preload="none" aria-hidden="true"></video>' if os.path.exists(os.path.join(RACINE_MINI, slug, film)) else ''
         return (f"""      <a class="vignette-cat main reelle" data-groupe="{e(groupe)}" href="../{slug}/faire-part.html" """
                 f"""data-fp="../{slug}/faire-part.html" data-std="../{slug}/faire-part.html?f=std" data-site="../{slug}/{'site.html' if site_ok else 'index.html'}" """
                 f"""data-img-fp="{aper(slug, 'vignette.webp')}" data-img-std="{aper(slug, 'save-the-date.webp')}" data-img-site="{aper(slug, 'site.webp')}">{badge}
-        <span class="cadre-cat"><img src="{aper(slug, 'vignette.webp')}" alt="Collection {e(m['modele'])}" loading="lazy"><video class="survol" data-src="../{slug}/{film}" muted loop playsinline preload="none" aria-hidden="true"></video></span>
+        <span class="cadre-cat"><img src="{aper(slug, 'vignette.webp')}" alt="Collection {e(m['modele'])}" loading="lazy">{survol}</span>
         <span class="etq">{e(m['culture'])}</span><b>{e(m['modele'])}</b><small>{e(m['da'])}</small></a>""")
 
     vus, cartes, groupes_vus = set(), [], []
@@ -1264,6 +1278,8 @@ def construire_sites(modeles, racine):
     cols = [dict(slug=m['slug'], nom=m['modele'], culture=m['culture'],
                  img=next((f"../{m['slug']}/apercus/{n}" for n in ('vignette.webp', 'faire-part.webp') if (racine / m['slug'] / 'apercus' / n).exists()), f"../{m['slug']}/photo.jpg"))
             for _, _, slugs in SITES[0]['groupes'] for m in visibles if m['slug'] in slugs]
+    # les archivées restent connues de l'espace (un couple qui en a choisi une la garde), sans être proposées
+    cols += [dict(slug=m['slug'], nom=m['modele'], culture=m['culture'], archive=ARCHIVES[m['slug']], img=f"../{m['slug']}/photo.jpg") for m in visibles if m['slug'] in ARCHIVES]
     vus = set(); cols = [c for c in cols if not (c['slug'] in vus or vus.add(c['slug']))]
     (racine / 'app' / 'collections.json').write_text(json.dumps(cols, ensure_ascii=False, indent=1), encoding='utf-8')
     # Photothèque de l'éditeur : les lieux, fonds et ambiances des collections, que l'organisateur peut reprendre.

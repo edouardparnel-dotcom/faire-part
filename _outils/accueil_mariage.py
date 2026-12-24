@@ -229,7 +229,7 @@ def corps(site, pre, creer):
   <div class="cartes3">
 {''.join(f'''    <a href="{pre}{slug}/faire-part.html"><img src="{pre}accueil/{img}.webp" alt="{e(t)}, invitation en 3D"><span class="t"><b>{e(t)}</b><small>{e(d)}</small></span></a>
 ''' for slug, img, t, d in lieux3d)}  </div>
-  <div class="pastilles">{''.join(f'<a href="{pre}{s}/index.html">{e(t)}</a>' for s, t in pastilles)}<a class="tout" href="{pre}collections/index.html">Tous les lieux →</a></div>
+  <div class="pastilles">{''.join(f'<a href="{pre}{S.ARCHIVES.get(s, s)}/index.html">{e(t)}</a>' for s, t in pastilles)}<a class="tout" href="{pre}collections/index.html">Tous les lieux →</a></div>
 </div></section>
 
 <section id="formules" class="mv-clair"><div class="lg">

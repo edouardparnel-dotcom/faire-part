@@ -1,27 +1,21 @@
 [
  {
-  "slug": "takchita",
-  "nom": "Takchita",
-  "culture": "Takchita · sfifa et mdamma",
-  "img": "../takchita/apercus/vignette.webp"
+  "slug": "ndop-3d",
+  "nom": "Le Domaine des Hauts Plateaux en 3D",
+  "culture": "Dschang, Cameroun · en 3D",
+  "img": "../ndop-3d/apercus/vignette.webp"
  },
  {
-  "slug": "kreyol",
-  "nom": "Kreyòl",
-  "culture": "Kreyòl · « Krik ? Krak ! »",
-  "img": "../kreyol/apercus/vignette.webp"
+  "slug": "kreyol-3d",
+  "nom": "La Case sur la Baie en 3D",
+  "culture": "Sainte-Luce, Martinique · en 3D",
+  "img": "../kreyol-3d/apercus/vignette.webp"
  },
  {
-  "slug": "ndop",
-  "nom": "Ndop",
-  "culture": "Ndop · indigo royal",
-  "img": "../ndop/apercus/vignette.webp"
- },
- {
-  "slug": "lakay",
-  "nom": "Lakay",
-  "culture": "Lakou · maisons gingerbread",
-  "img": "../lakay/apercus/vignette.webp"
+  "slug": "riad-3d",
+  "nom": "Riad en 3D",
+  "culture": "Riad · en 3D",
+  "img": "../riad-3d/apercus/vignette.webp"
  },
  {
   "slug": "madras",
@@ -30,28 +24,10 @@
   "img": "../madras/apercus/vignette.webp"
  },
  {
-  "slug": "kente",
-  "nom": "Kente",
-  "culture": "Kente · symboles adinkra",
-  "img": "../kente/apercus/vignette.webp"
- },
- {
-  "slug": "owambe",
-  "nom": "Owambe",
-  "culture": "Aso-ebi · gele",
-  "img": "../owambe/apercus/vignette.webp"
- },
- {
   "slug": "toghu",
   "nom": "Toghu",
   "culture": "Toghu · Grassfields",
   "img": "../toghu/apercus/vignette.webp"
- },
- {
-  "slug": "teranga",
-  "nom": "Teranga",
-  "culture": "Grand boubou · bazin",
-  "img": "../teranga/apercus/vignette.webp"
  },
  {
   "slug": "sape",
@@ -66,52 +42,10 @@
   "img": "../kita/apercus/vignette.webp"
  },
  {
-  "slug": "tibeb",
-  "nom": "Tibeb",
-  "culture": "Habesha kemis · tibeb",
-  "img": "../tibeb/apercus/vignette.webp"
- },
- {
-  "slug": "heritage",
-  "nom": "Héritage",
-  "culture": "Signature · Afrique de l’Ouest",
-  "img": "../heritage/apercus/vignette.webp"
- },
- {
   "slug": "karabela",
   "nom": "Karabela",
   "culture": "Karabela · robe quadrille",
   "img": "../karabela/apercus/vignette.webp"
- },
- {
-  "slug": "kanaval",
-  "nom": "Kanaval",
-  "culture": "Kanaval · Jacmel",
-  "img": "../kanaval/apercus/vignette.webp"
- },
- {
-  "slug": "karakou",
-  "nom": "Karakou",
-  "culture": "Karakou · khit errouh",
-  "img": "../karakou/apercus/vignette.webp"
- },
- {
-  "slug": "bindalli",
-  "nom": "Bindallı",
-  "culture": "Bindallı · soirée du henné",
-  "img": "../bindalli/apercus/vignette.webp"
- },
- {
-  "slug": "huipil",
-  "nom": "Huipil",
-  "culture": "Huipil · lazo et arras",
-  "img": "../huipil/apercus/vignette.webp"
- },
- {
-  "slug": "keswa",
-  "nom": "Keswa",
-  "culture": "Keswa · fouta et blouza",
-  "img": "../keswa/apercus/vignette.webp"
  },
  {
   "slug": "segou-3d",
@@ -148,12 +82,6 @@
   "nom": "Golden Palm Gardens en 3D",
   "culture": "Accra, Ghana · en 3D",
   "img": "../kente-3d/apercus/vignette.webp"
- },
- {
-  "slug": "ndop-3d",
-  "nom": "Le Domaine des Hauts Plateaux en 3D",
-  "culture": "Dschang, Cameroun · en 3D",
-  "img": "../ndop-3d/apercus/vignette.webp"
  },
  {
   "slug": "bindalli-3d",
@@ -198,18 +126,6 @@
   "img": "../liputa-3d/apercus/vignette.webp"
  },
  {
-  "slug": "kreyol-3d",
-  "nom": "La Case sur la Baie en 3D",
-  "culture": "Sainte-Luce, Martinique · en 3D",
-  "img": "../kreyol-3d/apercus/vignette.webp"
- },
- {
-  "slug": "riad-3d",
-  "nom": "Riad en 3D",
-  "culture": "Riad · en 3D",
-  "img": "../riad-3d/apercus/vignette.webp"
- },
- {
   "slug": "lakou-3d",
   "nom": "Lakou en 3D",
   "culture": "Lakou · en 3D",
@@ -226,30 +142,6 @@
   "nom": "Bazin",
   "culture": "Bazin riche · grand boubou",
   "img": "../bazin/apercus/vignette.webp"
- },
- {
-  "slug": "liputa",
-  "nom": "Liputa",
-  "culture": "Liputa · pagne et rumba",
-  "img": "../liputa/apercus/vignette.webp"
- },
- {
-  "slug": "imbali",
-  "nom": "Imbali",
-  "culture": "Perlage zoulou · umabo",
-  "img": "../imbali/apercus/vignette.webp"
- },
- {
-  "slug": "qunkwa",
-  "nom": "Qun kwa",
-  "culture": "Qun kwa · cérémonie du thé",
-  "img": "../qunkwa/apercus/vignette.webp"
- },
- {
-  "slug": "kanchipuram",
-  "nom": "Kanchipuram",
-  "culture": "Kanchipuram · sari de soie et zari",
-  "img": "../kanchipuram/apercus/vignette.webp"
  },
  {
   "slug": "shiromuku-3d",
@@ -288,76 +180,16 @@
   "img": "../lehenga-3d/apercus/vignette.webp"
  },
  {
-  "slug": "lehenga",
-  "nom": "Lehenga",
-  "culture": "Lehenga · varmala et mandap",
-  "img": "../lehenga/apercus/vignette.webp"
- },
- {
-  "slug": "shiromuku",
-  "nom": "Shiromuku",
-  "culture": "Shiromuku · cérémonie shintō",
-  "img": "../shiromuku/apercus/vignette.webp"
- },
- {
-  "slug": "aodai",
-  "nom": "Áo dài",
-  "culture": "Áo dài · lotus",
-  "img": "../aodai/apercus/vignette.webp"
- },
- {
-  "slug": "hanbok",
-  "nom": "Hanbok",
-  "culture": "Hanbok · pyebaek",
-  "img": "../hanbok/apercus/vignette.webp"
- },
- {
-  "slug": "champetre",
-  "nom": "Champêtre",
-  "culture": "Classique · campagne",
-  "img": "../champetre/apercus/vignette.webp"
- },
- {
-  "slug": "boheme",
-  "nom": "Bohème chic",
-  "culture": "Classique · bohème",
-  "img": "../boheme/apercus/vignette.webp"
- },
- {
   "slug": "classique",
   "nom": "Classique",
   "culture": "Classique · intemporel",
   "img": "../classique/apercus/vignette.webp"
  },
  {
-  "slug": "grand-hotel",
-  "nom": "Grand Hôtel",
-  "culture": "Signature · palace parisien",
-  "img": "../grand-hotel/apercus/vignette.webp"
- },
- {
-  "slug": "gatsby",
-  "nom": "Gatsby",
-  "culture": "Intemporel · années folles",
-  "img": "../gatsby/apercus/vignette.webp"
- },
- {
   "slug": "emeraude",
   "nom": "Émeraude",
   "culture": "Intemporel · soirée précieuse",
   "img": "../emeraude/apercus/vignette.webp"
- },
- {
-  "slug": "bordeaux",
-  "nom": "Bordeaux",
-  "culture": "Intemporel · vignoble",
-  "img": "../bordeaux/apercus/vignette.webp"
- },
- {
-  "slug": "chapelle",
-  "nom": "Chapelle",
-  "culture": "Intemporel · bord de mer",
-  "img": "../chapelle/apercus/vignette.webp"
  },
  {
   "slug": "faubourg",
@@ -378,22 +210,10 @@
   "img": "../porcelaine/apercus/vignette.webp"
  },
  {
-  "slug": "marine",
-  "nom": "Marine",
-  "culture": "Intemporel · aquarelle",
-  "img": "../marine/apercus/vignette.webp"
- },
- {
   "slug": "fond-marin",
   "nom": "Fond marin",
   "culture": "Intemporel · en 3D",
   "img": "../fond-marin/apercus/vignette.webp"
- },
- {
-  "slug": "soie",
-  "nom": "Soie",
-  "culture": "Intemporel · dessin à l’encre",
-  "img": "../soie/apercus/vignette.webp"
  },
  {
   "slug": "monogramme",
@@ -510,30 +330,6 @@
   "img": "../lanternes-celestes/apercus/vignette.webp"
  },
  {
-  "slug": "lanternes",
-  "nom": "Lanternes",
-  "culture": "Intemporel · nuit au bord de l’eau",
-  "img": "../lanternes/apercus/vignette.webp"
- },
- {
-  "slug": "opera",
-  "nom": "Opéra",
-  "culture": "Intemporel · grand soir",
-  "img": "../opera/apercus/vignette.webp"
- },
- {
-  "slug": "versailles",
-  "nom": "Versailles",
-  "culture": "Intemporel · royal",
-  "img": "../versailles/apercus/vignette.webp"
- },
- {
-  "slug": "celeste",
-  "nom": "Céleste",
-  "culture": "Univers · sous les étoiles",
-  "img": "../celeste/apercus/vignette.webp"
- },
- {
   "slug": "nocturne-3d",
   "nom": "La Chapelle Saint-Éloi en 3D",
   "culture": "Rouen, France · en 3D",
@@ -546,15 +342,255 @@
   "img": "../citadelle-3d/apercus/vignette.webp"
  },
  {
+  "slug": "lakay",
+  "nom": "Lakay",
+  "culture": "Lakou · maisons gingerbread",
+  "archive": "lakou-3d",
+  "img": "../lakay/photo.jpg"
+ },
+ {
+  "slug": "kente",
+  "nom": "Kente",
+  "culture": "Kente · symboles adinkra",
+  "archive": "kente-3d",
+  "img": "../kente/photo.jpg"
+ },
+ {
+  "slug": "owambe",
+  "nom": "Owambe",
+  "culture": "Aso-ebi · gele",
+  "archive": "owambe-3d",
+  "img": "../owambe/photo.jpg"
+ },
+ {
+  "slug": "teranga",
+  "nom": "Teranga",
+  "culture": "Grand boubou · bazin",
+  "archive": "teranga-3d",
+  "img": "../teranga/photo.jpg"
+ },
+ {
+  "slug": "champetre",
+  "nom": "Champêtre",
+  "culture": "Classique · campagne",
+  "archive": "champetre-3d",
+  "img": "../champetre/photo.jpg"
+ },
+ {
+  "slug": "boheme",
+  "nom": "Bohème chic",
+  "culture": "Classique · bohème",
+  "archive": "provence-3d",
+  "img": "../boheme/photo.jpg"
+ },
+ {
+  "slug": "tibeb",
+  "nom": "Tibeb",
+  "culture": "Habesha kemis · tibeb",
+  "archive": "tibeb-3d",
+  "img": "../tibeb/photo.jpg"
+ },
+ {
+  "slug": "grand-hotel",
+  "nom": "Grand Hôtel",
+  "culture": "Signature · palace parisien",
+  "archive": "grand-hotel-3d",
+  "img": "../grand-hotel/photo.jpg"
+ },
+ {
+  "slug": "heritage",
+  "nom": "Héritage",
+  "culture": "Signature · Afrique de l’Ouest",
+  "archive": "heritage-3d",
+  "img": "../heritage/photo.jpg"
+ },
+ {
+  "slug": "gatsby",
+  "nom": "Gatsby",
+  "culture": "Intemporel · années folles",
+  "archive": "gatsby-3d",
+  "img": "../gatsby/photo.jpg"
+ },
+ {
+  "slug": "bordeaux",
+  "nom": "Bordeaux",
+  "culture": "Intemporel · vignoble",
+  "archive": "bordeaux-3d",
+  "img": "../bordeaux/photo.jpg"
+ },
+ {
+  "slug": "chapelle",
+  "nom": "Chapelle",
+  "culture": "Intemporel · bord de mer",
+  "archive": "chapelle-3d",
+  "img": "../chapelle/photo.jpg"
+ },
+ {
+  "slug": "marine",
+  "nom": "Marine",
+  "culture": "Intemporel · aquarelle",
+  "archive": "marine-3d",
+  "img": "../marine/photo.jpg"
+ },
+ {
+  "slug": "soie",
+  "nom": "Soie",
+  "culture": "Intemporel · dessin à l’encre",
+  "archive": "soie-3d",
+  "img": "../soie/photo.jpg"
+ },
+ {
+  "slug": "qunkwa",
+  "nom": "Qun kwa",
+  "culture": "Qun kwa · cérémonie du thé",
+  "archive": "qunkwa-3d",
+  "img": "../qunkwa/photo.jpg"
+ },
+ {
+  "slug": "kanaval",
+  "nom": "Kanaval",
+  "culture": "Kanaval · Jacmel",
+  "archive": "kanaval-3d",
+  "img": "../kanaval/photo.jpg"
+ },
+ {
+  "slug": "karakou",
+  "nom": "Karakou",
+  "culture": "Karakou · khit errouh",
+  "archive": "karakou-3d",
+  "img": "../karakou/photo.jpg"
+ },
+ {
+  "slug": "takchita",
+  "nom": "Takchita",
+  "culture": "Takchita · sfifa et mdamma",
+  "archive": "riad-3d",
+  "img": "../takchita/photo.jpg"
+ },
+ {
+  "slug": "celeste",
+  "nom": "Céleste",
+  "culture": "Univers · sous les étoiles",
+  "archive": "celeste-3d",
+  "img": "../celeste/photo.jpg"
+ },
+ {
+  "slug": "kanchipuram",
+  "nom": "Kanchipuram",
+  "culture": "Kanchipuram · sari de soie et zari",
+  "archive": "kanchipuram-3d",
+  "img": "../kanchipuram/photo.jpg"
+ },
+ {
+  "slug": "bindalli",
+  "nom": "Bindallı",
+  "culture": "Bindallı · soirée du henné",
+  "archive": "bindalli-3d",
+  "img": "../bindalli/photo.jpg"
+ },
+ {
+  "slug": "huipil",
+  "nom": "Huipil",
+  "culture": "Huipil · lazo et arras",
+  "archive": "huipil-3d",
+  "img": "../huipil/photo.jpg"
+ },
+ {
+  "slug": "keswa",
+  "nom": "Keswa",
+  "culture": "Keswa · fouta et blouza",
+  "archive": "keswa-3d",
+  "img": "../keswa/photo.jpg"
+ },
+ {
   "slug": "citadelle",
   "nom": "Citadelle",
   "culture": "Univers · fantasy médiévale",
-  "img": "../citadelle/apercus/vignette.webp"
+  "archive": "citadelle-3d",
+  "img": "../citadelle/photo.jpg"
  },
  {
   "slug": "nocturne",
   "nom": "Nocturne",
   "culture": "Univers · gothique romantique",
-  "img": "../nocturne/apercus/vignette.webp"
+  "archive": "nocturne-3d",
+  "img": "../nocturne/photo.jpg"
+ },
+ {
+  "slug": "kreyol",
+  "nom": "Kreyòl",
+  "culture": "Kreyòl · « Krik ? Krak ! »",
+  "archive": "kreyol-3d",
+  "img": "../kreyol/photo.jpg"
+ },
+ {
+  "slug": "ndop",
+  "nom": "Ndop",
+  "culture": "Ndop · indigo royal",
+  "archive": "ndop-3d",
+  "img": "../ndop/photo.jpg"
+ },
+ {
+  "slug": "liputa",
+  "nom": "Liputa",
+  "culture": "Liputa · pagne et rumba",
+  "archive": "liputa-3d",
+  "img": "../liputa/photo.jpg"
+ },
+ {
+  "slug": "imbali",
+  "nom": "Imbali",
+  "culture": "Perlage zoulou · umabo",
+  "archive": "imbali-3d",
+  "img": "../imbali/photo.jpg"
+ },
+ {
+  "slug": "lehenga",
+  "nom": "Lehenga",
+  "culture": "Lehenga · varmala et mandap",
+  "archive": "lehenga-3d",
+  "img": "../lehenga/photo.jpg"
+ },
+ {
+  "slug": "shiromuku",
+  "nom": "Shiromuku",
+  "culture": "Shiromuku · cérémonie shintō",
+  "archive": "shiromuku-3d",
+  "img": "../shiromuku/photo.jpg"
+ },
+ {
+  "slug": "aodai",
+  "nom": "Áo dài",
+  "culture": "Áo dài · lotus",
+  "archive": "aodai-3d",
+  "img": "../aodai/photo.jpg"
+ },
+ {
+  "slug": "hanbok",
+  "nom": "Hanbok",
+  "culture": "Hanbok · pyebaek",
+  "archive": "hanbok-3d",
+  "img": "../hanbok/photo.jpg"
+ },
+ {
+  "slug": "lanternes",
+  "nom": "Lanternes",
+  "culture": "Intemporel · nuit au bord de l’eau",
+  "archive": "lanternes-celestes",
+  "img": "../lanternes/photo.jpg"
+ },
+ {
+  "slug": "opera",
+  "nom": "Opéra",
+  "culture": "Intemporel · grand soir",
+  "archive": "opera-3d",
+  "img": "../opera/photo.jpg"
+ },
+ {
+  "slug": "versailles",
+  "nom": "Versailles",
+  "culture": "Intemporel · royal",
+  "archive": "versailles-3d",
+  "img": "../versailles/photo.jpg"
  }
 ]

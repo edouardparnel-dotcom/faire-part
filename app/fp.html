@@ -125,7 +125,7 @@ if (q.get('demo')) {
         try { await relier(); invite = (await getDoc(doc(db, `events/${E}/invites/${T}`))).data() || null; } catch { invite = null; }
       }
       // Collection réelle choisie : l'invité voit sa page, à vos prénoms (perso.js), avec son lien de réponse.
-      const reelles = await fetch('collections.json?v=2').then(r => r.json()).catch(() => []);
+      const reelles = await fetch('collections.json?v=3').then(r => r.json()).catch(() => []);
       // Faire-part, save-the-date et site du mariage : les pages de la collection, aux informations du couple (_commun/perso.js).
       if (evt.modele && reelles.some(x => x.slug === evt.modele)) {
         location.replace(`../${evt.modele}/${format === 'site' ? 'site' : 'faire-part'}.html?e=${encodeURIComponent(E)}${T ? '&g=' + encodeURIComponent(T) : ''}${format === 'std' ? '&f=std' : ''}`);

@@ -516,6 +516,8 @@ if __name__ == '__main__':
         # Les collections réalistes (moodboard + suite) ont leur propre navigation : on n'y ajoute pas l'ancien bas de page.
         if (VITRINE / m['slug'] / 'photo.jpg').exists() and '_commun/suite.css' not in page.read_text(encoding='utf-8'):
             sites.pied_modele(m, page)
+    import archiver
+    archiver.appliquer()
     import compteur
     compteur.ajouter()
     print('vitrine ok')

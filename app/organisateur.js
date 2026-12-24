@@ -49,7 +49,7 @@ const lienCamera = k => new URL(`filmer.html?e=${encodeURIComponent(E)}&k=${enco
 let tarifs = null, paiements = [], choixFormule = Q.get('formule') || '', choixOptions = new Set((Q.get('options') || '').split(',').filter(Boolean)), msgPaiement = '', msgPublier = '';
 let COLLECTIONS = [], choisirCollection = false, NUANCIERS = {};
 fetch('../_commun/nuanciers.json?v=3').then(r => r.json()).then(l => { NUANCIERS = l; rendre(); }).catch(() => {});
-fetch('collections.json?v=2').then(r => r.json()).then(l => { COLLECTIONS = l; rendre(); }).catch(() => {});
+fetch('collections.json?v=3').then(r => r.json()).then(l => { COLLECTIONS = l; rendre(); }).catch(() => {});
 let filtreEnvoi = 'aenvoyer', apercuImport = null, msgImport = '', avantPlacement = null, msgPlacement = '', recherche = '', enAttente = false;
 
 // Le lien partagé ouvre le faire-part personnel (fp.html) ; son bouton « Répondre » mène à la page invité.
@@ -286,7 +286,7 @@ function apercu(f) {
 // Carte « Votre collection » : la voir, la personnaliser, en changer ou la retirer.
 function carteCollection() {
   const c = COLLECTIONS.find(x => x.slug === evt.modele);
-  const choix = choisirCollection || !c ? `<div class="choix-collections">${COLLECTIONS.map(x => `<button class="vignette-col ${x.slug === evt.modele ? 'choisie' : ''}" data-collection="${esc(x.slug)}"><img src="${esc(x.img)}" alt="" loading="lazy"><b>${esc(x.nom)}</b><span>${esc(x.culture)}</span></button>`).join('')}</div>` : '';
+  const choix = choisirCollection || !c ? `<div class="choix-collections">${COLLECTIONS.filter(x => !x.archive || x.slug === evt.modele).map(x => `<button class="vignette-col ${x.slug === evt.modele ? 'choisie' : ''}" data-collection="${esc(x.slug)}"><img src="${esc(x.img)}" alt="" loading="lazy"><b>${esc(x.nom)}</b><span>${esc(x.culture)}</span></button>`).join('')}</div>` : '';
   if (!COLLECTIONS.length) return '';
   if (!c) return `<div class="app-carte"><h2>Choisissez votre collection</h2><p class="app-note" style="margin-bottom:14px">Elle donne son ouverture, sa musique et sa mise en page à votre invitation ; vous pourrez en changer à tout moment.</p>${choix}</div>`;
   return `<div class="app-carte carte-collection"><img src="${esc(c.img)}" alt=""><div><span class="etq">Votre collection</span><h2>${esc(c.nom)}</h2><p class="app-note">${esc(c.culture)}</p>
@@ -406,7 +406,7 @@ const VUES = {
         ${NUANCIERS[c.slug] ? `<fieldset><legend>Couleurs</legend><p class="app-note">Les couleurs des textes, des filets et du fond changent ; les images (enveloppe, décors, fleurs) gardent les leurs.</p>
           <div class="nuanciers">${[{ id: '', nom: 'Couleurs d’origine', c: {} }, ...NUANCIERS[c.slug]].map(n => `<button type="button" class="nuancier ${(P.nuancier || '') === n.id ? 'choisi' : ''}" data-nuancier="${n.id || '-'}"><span class="pastilles">${['fond', 'accent', 'or1'].filter(k => n.c[k]).map(k => `<i style="background:${n.c[k]}"></i>`).join('') || '<i class="origine"></i>'}</span>${esc(n.nom)}</button>`).join('')}</div></fieldset>` : ''}
         <fieldset><legend>Musique</legend>${(() => {
-          const M = P.musique || {}, src = M.source || 'collection', autre = COLLECTIONS.filter(x => x.slug !== c.slug);
+          const M = P.musique || {}, src = M.source || 'collection', autre = COLLECTIONS.filter(x => x.slug !== c.slug && !x.archive);
           const ecoute = src === 'aucune' ? '' : src === 'perso' ? M.url : src === 'piste' ? `../${M.piste}/musique.mp3` : `../${c.slug}/musique.mp3`;
           return `<p class="app-note">Incluse dans toutes les formules. Vos invités l'activent ou la coupent avec le haut-parleur de l'invitation.</p>
           <div class="choix-ligne">${[['collection', `La musique de la collection ${esc(c.nom)}`], ['piste', 'Une autre musique de notre bibliothèque'], ['perso', 'Votre propre morceau'], ['aucune', 'Sans musique']]
