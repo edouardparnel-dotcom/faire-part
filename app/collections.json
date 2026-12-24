@@ -18,12 +18,6 @@
   "img": "../riad-3d/apercus/vignette.webp"
  },
  {
-  "slug": "sape",
-  "nom": "Sape",
-  "culture": "La Sape · élégance",
-  "img": "../sape/apercus/vignette.webp"
- },
- {
   "slug": "segou-3d",
   "nom": "Domaine de Ségou en 3D",
   "culture": "Bords du Niger · en 3D",
@@ -136,6 +130,12 @@
   "nom": "Le Jardin des Flamboyants en 3D",
   "culture": "Accra, jardin sur l’océan · en 3D",
   "img": "../adinkra-3d/apercus/vignette.webp"
+ },
+ {
+  "slug": "sape-3d",
+  "nom": "Le Salon du Fleuve en 3D",
+  "culture": "Salon moderniste, Kinshasa · en 3D",
+  "img": "../sape-3d/apercus/vignette.webp"
  },
  {
   "slug": "lakou-3d",
@@ -382,6 +382,13 @@
   "culture": "Grand boubou · bazin",
   "archive": "teranga-3d",
   "img": "../teranga/photo.jpg"
+ },
+ {
+  "slug": "sape",
+  "nom": "Sape",
+  "culture": "La Sape · élégance",
+  "archive": "sape-3d",
+  "img": "../sape/photo.jpg"
  },
  {
   "slug": "champetre",

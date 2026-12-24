@@ -1200,6 +1200,21 @@
 "nom": "La Manufacture de Porcelaine en 3D"
 },
 {
+"src": "../sape-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "Le Salon du Fleuve en 3D"
+},
+{
+"src": "../sape-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "Le Salon du Fleuve en 3D"
+},
+{
+"src": "../sape-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "Le Salon du Fleuve en 3D"
+},
+{
 "src": "../kreyol-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Case sur la Baie en 3D"
