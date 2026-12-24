@@ -201,7 +201,7 @@ async function persoFondMarin(E) {
   N.photo = X.photoSurprise || 'lieu.webp';
   N.photoInvit = X.photoInvitation || ''; N.photoInvitStyle = X.photoInvitationStyle || 'cercle'; N.photoInvitPos = X.photoInvitationPos || null;
   N.cadrage = X.photoPos ? [+X.photoPos.x / 100, +X.photoPos.y / 100, .8] : [.5, .45, .8];
-  N.sansEtapes = Array.isArray(X.sansEtapes) ? X.sansEtapes : [];
+  N.sansEtapes = [...(Array.isArray(X.sansEtapes) ? X.sansEtapes : []), ...(X.tenueTitre || X.tenue ? [] : ['tenue']), ...(D.length || C.length > 1 ? [] : ['programme'])];
   N.jeton = new URLSearchParams(location.search).get('g') || '';
   N.repLien = N.jeton ? `../app/invite.html?e=${encodeURIComponent(E)}&g=${encodeURIComponent(N.jeton)}` : 'site.html' + location.search + '#reponse';
   Object.assign(P, N);

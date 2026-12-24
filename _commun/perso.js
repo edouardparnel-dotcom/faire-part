@@ -161,7 +161,8 @@ function appliquer(evt, { esc, dateLongue, heure, majuscule, nuanciers }) {
   texte('#tenue .titre-tenue + p', P.tenue);
   // Parties retirées par le couple (programme, tenue, compte à rebours) : la section et son lien du sommaire disparaissent
   for (const k of ['programme', 'tenue', 'compte']) {
-    const sans = (P.sansEtapes || []).includes(k), bloc = k === 'compte' ? document.getElementById('j')?.closest('section') : document.getElementById(k);
+    const vide = /-3d$|^(fond-marin|chateau|lanternes-celestes)$/.test(evt.modele || '') && (k === 'tenue' ? !P.tenueTitre && !P.tenue : k === 'programme' && !D.length && C.length < 2);   // scène 3D : partie laissée vide = absente
+    const sans = vide || (P.sansEtapes || []).includes(k), bloc = k === 'compte' ? document.getElementById('j')?.closest('section') : document.getElementById(k);
     if (bloc) bloc.style.display = sans ? 'none' : '';
     document.querySelectorAll(`.sommaire a[href="#${k}"]`).forEach(x => { x.style.display = sans ? 'none' : ''; });
   }

@@ -180,12 +180,6 @@
   "img": "../lehenga-3d/apercus/vignette.webp"
  },
  {
-  "slug": "emeraude",
-  "nom": "Émeraude",
-  "culture": "Intemporel · soirée précieuse",
-  "img": "../emeraude/apercus/vignette.webp"
- },
- {
   "slug": "fond-marin",
   "nom": "Fond marin",
   "culture": "Intemporel · en 3D",
@@ -286,6 +280,12 @@
   "nom": "La Manufacture de Porcelaine en 3D",
   "culture": "Manufacture de porcelaine, Sceaux · en 3D",
   "img": "../porcelaine-3d/apercus/vignette.webp"
+ },
+ {
+  "slug": "emeraude-3d",
+  "nom": "La Galerie des Saules en 3D",
+  "culture": "Galerie d’art, Chantilly · en 3D",
+  "img": "../emeraude-3d/apercus/vignette.webp"
  },
  {
   "slug": "gatsby-3d",
@@ -445,6 +445,13 @@
   "culture": "Intemporel · années folles",
   "archive": "gatsby-3d",
   "img": "../gatsby/photo.jpg"
+ },
+ {
+  "slug": "emeraude",
+  "nom": "Émeraude",
+  "culture": "Intemporel · soirée précieuse",
+  "archive": "emeraude-3d",
+  "img": "../emeraude/photo.jpg"
  },
  {
   "slug": "bordeaux",
