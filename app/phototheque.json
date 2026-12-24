@@ -810,6 +810,21 @@
 "nom": "Le Domaine des Hauts Plateaux en 3D"
 },
 {
+"src": "../versailles-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "Le Bosquet de Montclair en 3D"
+},
+{
+"src": "../versailles-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "Le Bosquet de Montclair en 3D"
+},
+{
+"src": "../versailles-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "Le Bosquet de Montclair en 3D"
+},
+{
 "src": "../kreyol-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Case sur la Baie en 3D"

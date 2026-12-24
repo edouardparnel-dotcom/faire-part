@@ -384,6 +384,12 @@
   "img": "../marine-3d/apercus/vignette.webp"
  },
  {
+  "slug": "versailles-3d",
+  "nom": "Le Bosquet de Montclair en 3D",
+  "culture": "Jardin à la française · en 3D",
+  "img": "../versailles-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "gatsby-3d",
   "nom": "Gatsby en 3D",
   "culture": "Années folles · en 3D",

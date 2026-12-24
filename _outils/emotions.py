@@ -49,6 +49,7 @@ EMOTIONS = {
     'huipil-3d': "Treize pièces pour la confiance, une guitare pour le bal, une piñata pour la joie. Le rideau de fleurs s'écarte, et la fête commence.",
     'kente-3d': "Deux poids qui s'équilibrent, une cabosse qui s'ouvre, le shékéré qui appelle. Les palmes d'or s'écartent, et la soirée peut commencer.",
     'ndop-3d': "L'arbre de paix vous accueille, la mariée est retrouvée parmi les voiles, la flûte monte. Les bambous se lèvent, et les collines font silence.",
+    'versailles-3d': "Un soulier oublié, une harpe qui s'éveille, un tour de vanne. L'eau s'écarte, et le jardin tout entier vous reçoit.",
     'kreyol-3d': "L'odeur du café, la radio qui joue votre chanson, le parquet encore frais. On tourne la manivelle, les volets se replient, et la baie entre dans la maison avec vos prénoms.",
     'lehenga-3d': "Les œillets cueillis à l'aube, les bracelets qui tintent, le soleil qui descend sur le lac. On tire le cordon, le rideau de fleurs s'écarte, et vos prénoms apparaissent. Deux familles vont danser toute la nuit.",
     'gatsby-3d': "Le téléphone sonne : c'est ce soir. Le champagne descend de coupe en coupe, une trompette lance l'orchestre, et le grand éventail se replie sur vos prénoms. La nuit ne fait que commencer.",
