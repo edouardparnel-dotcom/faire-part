@@ -930,6 +930,21 @@
 "nom": "La Salle des Jasmins en 3D"
 },
 {
+"src": "../tibeb-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "Les Jardins d’Entoto en 3D"
+},
+{
+"src": "../tibeb-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "Les Jardins d’Entoto en 3D"
+},
+{
+"src": "../tibeb-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "Les Jardins d’Entoto en 3D"
+},
+{
 "src": "../kreyol-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Case sur la Baie en 3D"

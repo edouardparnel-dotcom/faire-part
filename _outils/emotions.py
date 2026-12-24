@@ -57,6 +57,7 @@ EMOTIONS = {
     'imbali-3d': "Des perles qui s'enfilent toutes seules, un panier de présents, un tambour au loin. La natte se lève, et les protéas vous attendent.",
     'keswa-3d': "Un téléphone qui sonne, un petit avion entre deux villes, trois coups à la porte. Elle s'ouvre, et la mer vous attend.",
     'kanchipuram-3d': "Un kolam qui se dessine, deux guirlandes qui s'échangent, la musique au loin. Les feuilles s'écartent, et les jasmins vous attendent.",
+    'tibeb-3d': 'Le café qui grille, trois tasses à partager, le vent dans les eucalyptus. Les lames tournent, et le café vous attend.',
     'kreyol-3d': "L'odeur du café, la radio qui joue votre chanson, le parquet encore frais. On tourne la manivelle, les volets se replient, et la baie entre dans la maison avec vos prénoms.",
     'lehenga-3d': "Les œillets cueillis à l'aube, les bracelets qui tintent, le soleil qui descend sur le lac. On tire le cordon, le rideau de fleurs s'écarte, et vos prénoms apparaissent. Deux familles vont danser toute la nuit.",
     'gatsby-3d': "Le téléphone sonne : c'est ce soir. Le champagne descend de coupe en coupe, une trompette lance l'orchestre, et le grand éventail se replie sur vos prénoms. La nuit ne fait que commencer.",
