@@ -300,6 +300,12 @@
   "img": "../come-3d/apercus/vignette.webp"
  },
  {
+  "slug": "bali-3d",
+  "nom": "La Terrasse des Rizières en 3D",
+  "culture": "Rizières de Bali, au lever du jour · en 3D",
+  "img": "../bali-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "gatsby-3d",
   "nom": "Gatsby en 3D",
   "culture": "Années folles · en 3D",
