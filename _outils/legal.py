@@ -78,6 +78,8 @@ CONFIDENTIALITE = f"""
 <li><b>GitHub</b> : hébergement des pages du site (aucune donnée d'invité).</li>
 <li><b>OVH</b> : nom de domaine et messagerie.</li>
 <li><b>Stripe Payments Europe, Ltd.</b> (1 Grand Canal Street Lower, Dublin 2, Irlande) : traitement sécurisé des paiements en ligne. Stripe reçoit les données de carte bancaire ; Maison Vivat n'y a jamais accès.</li>
+<li><b>Mistral AI</b> (Paris, France) : l'assistante virtuelle du site. Vos questions lui sont transmises pour préparer la réponse ; n'y écrivez pas de données sensibles.</li>
+<li><b>Brevo</b> (Paris, France) : envoi des courriels (rappels aux invités, réponses reçues, questions laissées sur le site).</li>
 <li><b>Google Fonts</b> : affichage des polices de caractères. Votre navigateur se connecte aux serveurs de Google pour les charger, ce qui leur transmet votre adresse IP.</li>
 </ul>
 
@@ -86,6 +88,7 @@ CONFIDENTIALITE = f"""
 <li><b>Données d'un événement</b> (invités, réponses, voyages, photos, livre d'or) : jusqu'à 12 mois après la date de l'événement, puis suppression. L'organisateur peut tout supprimer avant, à tout moment.</li>
 <li><b>Compte organisateur</b> : tant qu'il est utilisé, puis supprimé après 3 ans sans connexion.</li>
 <li><b>Factures</b> : 10 ans, comme l'exige la loi.</li>
+<li><b>Discussion avec l'assistante virtuelle</b> : gardée dans votre onglet, effacée quand vous le fermez ; nous ne l'enregistrons pas. Si vous nous laissez votre question, nous recevons par courriel votre adresse, la question et les derniers messages, pour vous répondre ; ils sont supprimés après 12 mois.</li>
 </ul>
 
 <h2>Cookies et stockage dans le navigateur</h2>
@@ -193,7 +196,7 @@ def page_legale(sites, titre, etiquette, corps, image):
   <nav class="nav" aria-label="Pages légales"><a href="../mentions-legales/index.html">Mentions légales</a><a href="../confidentialite/index.html">Confidentialité</a><a href="../cgv/index.html">CGV</a><a class="rdv" href="../index.html">Retour au site</a></nav>
 </div></header>
 <main id="haut">
-  {sites.ouverture_page('../', etiquette, titre, f"{sites.MARQUE}, l'art de recevoir dès l'invitation. Dernière mise à jour : {MISE_A_JOUR}.", image, classe='ouverture-courte')}
+  {sites.ouverture_page('../', etiquette, titre, f"{sites.MARQUE}, l'art de recevoir dès l'invitation. Dernière mise à jour : {'25 décembre 2026' if image == 'champetre/photo.jpg' else MISE_A_JOUR}.", image, classe='ouverture-courte')}
   <div class="conteneur"><div class="legal">
 {corps}
   </div></div>

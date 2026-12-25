@@ -146,8 +146,12 @@ changerEvt(evt);
 const ARCHIVES = {"adinkra": "adinkra-3d", "aodai": "aodai-3d", "bazin": "bazin-3d", "bindalli": "bindalli-3d", "bordeaux": "bordeaux-3d", "celeste": "celeste-3d", "champetre": "champetre-3d", "chapelle": "chapelle-3d", "citadelle": "citadelle-3d", "classique": "classique-3d", "emeraude": "emeraude-3d", "faubourg": "faubourg-3d", "gatsby": "gatsby-3d", "grand-hotel": "grand-hotel-3d", "hanbok": "hanbok-3d", "heritage": "heritage-3d", "huipil": "huipil-3d", "imbali": "imbali-3d", "ivoire": "ivoire-3d", "kanaval": "kanaval-3d", "kanchipuram": "kanchipuram-3d", "karabela": "karabela-3d", "karakou": "karakou-3d", "kente": "kente-3d", "keswa": "keswa-3d", "kita": "kita-3d", "kreyol": "kreyol-3d", "lehenga": "lehenga-3d", "liputa": "liputa-3d", "madras": "madras-3d", "marine": "marine-3d", "monogramme": "monogramme-3d", "ndop": "ndop-3d", "nocturne": "nocturne-3d", "opera": "opera-3d", "orangerie": "orangerie-3d", "owambe": "owambe-3d", "porcelaine": "porcelaine-3d", "qunkwa": "qunkwa-3d", "sape": "sape-3d", "shiromuku": "shiromuku-3d", "soie": "soie-3d", "teranga": "teranga-3d", "tibeb": "tibeb-3d", "toghu": "toghu-3d", "versailles": "versailles-3d", "lakay": "lakou-3d", "takchita": "riad-3d", "boheme": "provence-3d", "lanternes": "lanternes-celestes"};   // une ancienne collection 2D mène à sa scène 3D
 const depart = D[evt].modeles.findIndex(x => x.slug === (ARCHIVES[q.get('modele')] || q.get('modele')));
 if (depart > 0) { choix.modele = depart; rendre(); }
+// Options proposées par l'assistante du site (?options=direct,montage) : cochées d'avance, le couple reste libre.
+const proposees = (q.get('options') || '').split(',').filter(o => D[evt].options.some(x => x.cle === o && !x.devis));
+if (proposees.length) { proposees.forEach(o => choix.options.add(o)); rendre(); }
 history.replaceState(null, '', `?evt=${evt}` + (choix.formule ? `&formule=${choix.formule}` : ''));
 </script>
 <script src="/_commun/compteur.js" defer></script>
+<script src="/_commun/assistante.js?v=1" defer></script>
 </body>
 </html>

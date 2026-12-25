@@ -346,7 +346,7 @@ def pied(site, pre):
   </ul></div>
   {'<div><h4>Par tradition</h4><ul>' + ''.join(f'<li><a href="{pre}{p["dossier"]}/">{e(p["titre"].replace("Faire-part de mariage ", "Mariage ").replace("Invitation pour la dot et le mariage coutumier", "Dot et coutumier"))}</a></li>' for p in __import__('recherches').PAGES if not p.get('pays') and not p.get('court')) + '</ul></div>' if site['cle'] == 'mariage' else ''}
   {'<div><h4>Pour votre mariage</h4><ul>' + ''.join(f'<li><a href="{pre}{p["dossier"]}/">{e(p["court"])}</a></li>' for p in __import__('recherches').PAGES if p.get('court')) + '</ul></div>' if site['cle'] == 'mariage' else ''}
-  <div><h4>Pour vous</h4><ul><li><a href="{pre}creer/?evt={site['cle']}">{e(site['cta'])}</a></li>{espace}<li><a href="{pre}app/organisateur.html">Mon espace (déjà client)</a></li><li><a href="{accueil}#formules">Formules</a></li><li><a href="{accueil}#assistance">Assistance</a></li><li><a href="{pre}partenaires/index.html">Wedding planners</a></li>{f'<li><a href="{pre}journal/">Le Journal</a></li>' if site['cle'] == 'mariage' else ''}</ul></div>
+  <div><h4>Pour vous</h4><ul><li><a href="{pre}creer/?evt={site['cle']}">{e(site['cta'])}</a></li>{espace}<li><a href="{pre}app/organisateur.html">Mon espace (déjà client)</a></li><li><a href="{accueil}#formules">Formules</a></li><li><a href="{accueil}#assistance" data-assistante>Assistance</a></li><li><a href="{pre}partenaires/index.html">Wedding planners</a></li>{f'<li><a href="{pre}journal/">Le Journal</a></li>' if site['cle'] == 'mariage' else ''}</ul></div>
   <p class="mention"><a href="{pre}mentions-legales/index.html">Mentions légales</a> · <a href="{pre}confidentialite/index.html">Confidentialité</a> · <a href="{pre}cgv/index.html">CGV</a> · démonstrations : personnes et lieux fictifs, photos Pexels</p>
 </div></footer>
 <script>
@@ -852,6 +852,9 @@ changerEvt(evt);
 const ARCHIVES = """ + json.dumps(ARCHIVES) + """;   // une ancienne collection 2D mène à sa scène 3D
 const depart = D[evt].modeles.findIndex(x => x.slug === (ARCHIVES[q.get('modele')] || q.get('modele')));
 if (depart > 0) { choix.modele = depart; rendre(); }
+// Options proposées par l'assistante du site (?options=direct,montage) : cochées d'avance, le couple reste libre.
+const proposees = (q.get('options') || '').split(',').filter(o => D[evt].options.some(x => x.cle === o && !x.devis));
+if (proposees.length) { proposees.forEach(o => choix.options.add(o)); rendre(); }
 history.replaceState(null, '', `?evt=${evt}` + (choix.formule ? `&formule=${choix.formule}` : ''));
 </script>
 </body>
