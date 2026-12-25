@@ -104,7 +104,32 @@ body{background:#16130F}
 .mv-essai .lg{max-width:820px;display:flex;flex-direction:column;gap:26px;align-items:center}
 .mv-essai h2{font-size:clamp(34px,4vw,48px);line-height:1.15;color:#F8F3EA}
 .mv-essai p{font-size:18px;line-height:1.6;color:#CFC5B5}
+/* ce que vit chaque invité : deux films, puis la grand-mère */
+.mv-valeur{padding:104px clamp(24px,5vw,80px) 40px;background:#1E1914}
+.mv-valeur .intro{max-width:860px;display:flex;flex-direction:column;gap:14px;margin-bottom:56px}
+.mv-valeur h2{font-size:clamp(34px,4vw,52px);line-height:1.12;color:#F8F3EA}
+.mv-valeur .intro p:last-child{font-size:19px;line-height:1.6;color:#CFC5B5}
+.valeurs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:28px}
+.valeurs a{display:flex;gap:34px;align-items:center;background:#16130F;border:1px solid #332B22;border-radius:24px;padding:28px;text-decoration:none;color:#F3EDE2;transition:border-color .25s,transform .25s}
+.valeurs a:hover{border-color:#C9A86A;transform:translateY(-3px);color:#F3EDE2}
+.valeurs video{flex:0 0 42%;width:42%;max-width:270px;aspect-ratio:9/16;object-fit:cover;border-radius:18px;background:#0d0b09}
+.valeurs .t{display:flex;flex-direction:column;gap:14px;min-width:0}
+.valeurs h3{font-size:clamp(27px,2.3vw,36px);line-height:1.12}
+.valeurs .t>span{font-size:17px;line-height:1.6;color:#CFC5B5}
+.valeurs .t>b{font-weight:500;font-size:16px;color:#C9A86A}
+/* options : la carte entière est cliquable */
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px;margin-top:48px}
+.mv .opts a{display:flex;flex-direction:column;gap:10px;background:#FFFDF8;border:1px solid #E5DCCB;border-radius:18px;padding:28px;text-decoration:none;color:#2A241C;transition:border-color .25s,transform .25s}
+.mv .opts a:hover{border-color:#A8834A;transform:translateY(-3px)}
+.opts small{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:#8A6A36}
+.opts h3{font-size:27px;line-height:1.15}
+.opts span{font-size:16px;line-height:1.55;color:#5C5246}
+.opts b{margin-top:auto;padding-top:8px;font-weight:600;font-size:15.5px;color:#2A241C}
+.opts i{font-style:normal;font-size:15px;color:#8A6A36}
 @media (max-width:760px){
+  .mv-valeur{padding:72px 22px 20px}.mv-valeur .intro{margin-bottom:34px}
+  .valeurs a{flex-direction:column;align-items:stretch;padding:22px;gap:22px}.valeurs video{flex:none;width:100%;max-width:280px;margin:0 auto}
+  .opts{gap:14px}.mv .opts a{padding:22px}
   .mv-haut{padding:20px 22px}.mv-nav{gap:16px;font-size:14px}.mv-nav .masque{display:none}
   .mv-ouv{padding:28px 22px 72px;gap:44px}.mv-ouv .sous{font-size:18px}
   .mv-clair,.mv-loin,.mv-lieux,.mv-essai{padding:72px 22px}
@@ -130,11 +155,13 @@ JS = """
   vids.forEach((v, j) => { v.addEventListener('ended', () => { if (j === i) { montrer((i + 1) % vids.length); } }); });
   ong.forEach((b, j) => { b.addEventListener('click', () => { montrer(j); }); });
   montrer(0);
-  // La vidéo de la grand-mère ne se charge qu'en arrivant à l'écran
-  const l = document.getElementById('video-loin');
-  if (l && 'IntersectionObserver' in window) {
-    new IntersectionObserver(es => { es.forEach(x => { if (x.isIntersecting) { if (!l.getAttribute('src')) { l.src = l.dataset.src; } l.play().catch(() => {}); } else { l.pause(); } }); }, { threshold: .35 }).observe(l);
-  } else if (l) { l.src = l.dataset.src; l.autoplay = true; }
+  // Les autres vidéos ne se chargent qu'en arrivant à l'écran, et s'arrêtent en le quittant
+  const diff = [...document.querySelectorAll('video[data-src]')];
+  const jouer = v => { if (!v.getAttribute('src')) { v.src = v.dataset.src; } v.play().catch(() => {}); };
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { es.forEach(x => { if (x.isIntersecting) { jouer(x.target); } else { x.target.pause(); } }); }, { threshold: .35 });
+    diff.forEach(v => { io.observe(v); });
+  } else { diff.forEach(jouer); }
 })();
 """
 
@@ -143,9 +170,10 @@ def corps(site, pre, creer):
     import sites as S
     demo = f'{pre}citadelle-3d/faire-part.html'
     # 1. le diaporama du haut
-    diapos = [('faire-part', 'Le faire-part 3D', "Vos invités entrent dans le lieu, trouvent trois objets cachés, et vos prénoms apparaissent."),
-              ('direct', 'Le direct', "Le jour J, la famille restée loin suit la cérémonie sur son téléphone, et vous écrit."),
-              ('film', 'Le film', "Le lendemain, le film de votre journée arrive, à partager avec tous vos invités.")]
+    # Ordre du 25/12 (Parnel : « le faire-part est une partie, pas l'essentiel ») : le direct, le film, puis l'invitation.
+    diapos = [('direct', 'Le direct', "Le jour J, la famille restée loin suit la cérémonie sur son téléphone, et vous écrit."),
+              ('film', 'Le film', "Le lendemain, le film de votre journée arrive, à partager avec tous vos invités."),
+              ('faire-part', 'L’invitation 3D', "Vos invités entrent dans le lieu, trouvent trois objets cachés, et vos prénoms apparaissent.")]
     videos = ''.join(f'<video src="{pre}accueil/diapo-{k}.mp4" poster="{pre}accueil/diapo-{k}.jpg" muted playsinline preload="{"auto" if n == 0 else "metadata"}" aria-label="{e(t)}"></video>'
                      for n, (k, t, l) in enumerate(diapos))
     onglets = ''.join(f'<button type="button" role="tab" aria-selected="{str(n == 0).lower()}" data-legende="{e(l)}">{e(t)}</button>' for n, (k, t, l) in enumerate(diapos))
@@ -166,6 +194,21 @@ def corps(site, pre, creer):
     prix_film = ''
     if film and isinstance(film[4], int):
         prix_film = f"{S.prix(S.opt_lancement(film[4]))}, puis {S.prix(film[4])}" if S.palier() else S.prix(film[4])
+    # Les options mises en avant : (clé du tarif, moment, titre, situation vécue, page de démonstration)
+    tarifs = {o[0]: o[4] for o in site['options']}
+    def tarif(k):
+        p = tarifs[k]
+        return f"{S.prix(S.opt_lancement(p))}, puis {S.prix(p)}" if S.palier() else S.prix(p)
+    choix = [('direct', 'Le jour J', 'Le direct privé', 'Trois proches filment avec leur téléphone. La famille au loin regarde, et vous écrit.', S.PAGE_OPTION['direct']),
+             ('montage', 'Après', 'Le film souvenir', 'Cinq minutes montées et mises en musique, à revoir en famille.', None),
+             ('ceremonies', 'Avant', 'Les cérémonies de chacun', 'La cousine voit la mairie, l’église et la soirée. La collègue, seulement la soirée.', S.PAGE_OPTION['ceremonies']),
+             ('langue', 'Avant', 'Une langue de plus', 'Quatorze langues, dont le créole, l’anglais et l’arabe. On lit et on répond dans la sienne.', S.PAGE_OPTION['langue']),
+             ('qr', 'Le jour J', 'Le QR code à l’entrée', 'Chaque invité montre son code. Plus de liste papier à parcourir devant la porte.', S.PAGE_OPTION['qr']),
+             ('murphoto', 'Le jour J', 'Le mur photo', 'Les photos de vos invités s’affichent pendant la fête, sans application.', S.PAGE_OPTION['mur']),
+             ('livredor', 'Le jour J', 'Le livre d’or en vidéo', 'Des voix et des visages à réécouter dans dix ans.', None),
+             ('album', 'Après', 'L’album partagé', 'Les photos de tout le monde au même endroit, en haute définition.', None)]
+    cartes_o = '\n'.join(f'    <a href="{pre + page + "/" if page else creer}"><small>{e(m)}</small><h3>{e(t)}</h3><span>{e(d)}</span><b>{tarif(k)}</b><i>{"Voir la démonstration" if page else "L’ajouter"} →</i></a>'
+                         for k, m, t, d, page in choix)
     lancement = f'<p class="lance">Lancement, pour les 50 premiers couples : {S.texte_lancement()} sur toutes les formules et les options.</p>' if S.palier() else ''
     lieux3d = [('chateau', 'lieu-chateau', 'Le château', 'Un parc au coucher du soleil · en 3D'),
                ('citadelle-3d', 'lieu-citadelle', 'La citadelle', 'Une forteresse au clair de lune · en 3D'),
@@ -178,19 +221,19 @@ def corps(site, pre, creer):
 <header class="mv-haut lg">
   <a class="mv-marque" href="{pre}index.html"><span class="et" aria-hidden="true">✦</span><span class="nom">MAISON VIVAT</span><span class="dev">L’ART DE RECEVOIR</span></a>
   <nav class="mv-nav" aria-label="Sections">
-    <a class="masque" href="#parcours">Comment ça marche</a><a class="masque" href="#lieux">Les lieux</a><a class="masque" href="#formules">Formules</a>
+    <a class="masque" href="#parcours">Comment ça marche</a><a class="masque" href="#options">Les options</a><a class="masque" href="#lieux">Les invitations</a><a class="masque" href="#formules">Formules</a>
     <a href="{pre}app/organisateur.html">Mon espace</a><a class="langue" href="{pre}en/" lang="en">EN</a>
-    <a class="cta" href="{creer}">Créer mon invitation</a>
+    <a class="cta" href="{creer}">Préparer mon mariage</a>
   </nav>
 </header>
 
 <main id="haut">
 <section class="mv-ouv lg">
   <div class="txt">
-    <p class="etq">Mariages · invitations vivantes</p>
+    <p class="etq">De l’invitation au film souvenir</p>
     <h1>Vos invités vivent votre mariage, du premier message au dernier souvenir.</h1>
-    <p class="sous">Une invitation qu’on vit en 3D, des réponses sans relance, la cérémonie en direct pour ceux qui sont loin, et un film pour s’en souvenir.</p>
-    <div class="actions"><a class="btn-or" href="{demo}">Vivre l’invitation en 3D</a><a class="btn-ligne" href="#parcours">Voir comment ça marche</a></div>
+    <p class="sous">Chacun voit les cérémonies où il est attendu, dans sa langue. Ceux qui sont loin suivent la fête en direct. Et vous, vous ne relancez personne.</p>
+    <div class="actions"><a class="btn-or" href="#valeur">Voir ce que vivent vos invités</a><a class="btn-ligne" href="{demo}">Essayer l’invitation en 3D</a></div>
     <p class="petit">Sur le téléphone de vos invités, sans application à installer. Gratuit jusqu’à la publication : vous ne payez qu’au moment d’envoyer le lien.</p>
     {lancement}
   </div>
@@ -201,14 +244,14 @@ def corps(site, pre, creer):
   </div>
 </section>
 
-<section id="parcours" class="mv-clair"><div class="lg">
-  <div class="intro"><p class="etq">Le parcours de vos invités</p><h2>Le faire-part n’est que le début.</h2>
-    <p>Maison Vivat accompagne chaque invité, de l’invitation jusqu’au souvenir. Vous, vous ne relancez plus personne.</p></div>
-  <div class="etapes4">
-    <div><p class="n">1 · ILS REÇOIVENT</p><h3>Une invitation qu’ils n’oublient pas</h3><p>Un petit monde en 3D à parcourir : on suit la flèche, on trouve trois objets cachés, et vos prénoms apparaissent.</p></div>
-    <div><p class="n">2 · ILS RÉPONDENT</p><h3>En un geste, cérémonie par cérémonie</h3><p>Mairie, église, réception : chacun dit où il vient. Vous voyez tout dans votre espace, sans tableau à tenir.</p></div>
-    <div><p class="n">3 · ILS SONT LÀ</p><h3>Même ceux qui sont loin</h3><p>Le jour J : le QR code à l’entrée, leur place à table, et la cérémonie en direct pour la famille restée au pays.</p></div>
-    <div><p class="n">4 · ILS GARDENT</p><h3>Un souvenir à partager</h3><p>Les photos de vos invités, leurs mots dans le livre d’or, et le film souvenir de la journée.</p></div>
+<section id="valeur" class="mv-valeur"><div class="lg">
+  <div class="intro"><p class="etq">Ce que vivent vos invités</p><h2>Un seul mariage. Pour chacun, le sien.</h2>
+    <p>Votre cousine, votre collègue et votre grand-père n’attendent pas la même chose de vous. Chacun reçoit ce qui la concerne.</p></div>
+  <div class="valeurs">
+    <a href="{pre}{S.PAGE_OPTION['ceremonies']}/"><video data-src="{pre}accueil/valeur-ceremonies.mp4" poster="{pre}accueil/valeur-ceremonies.jpg" muted loop playsinline preload="none" aria-label="La cousine voit trois cérémonies, la collègue seulement la soirée"></video>
+      <span class="t"><h3>À chacun ses cérémonies</h3><span>La dot en famille, l’église avec les proches, la soirée avec tout le monde. Chaque invité voit seulement celles où il est attendu.</span><b>Voir la démonstration →</b></span></a>
+    <a href="{pre}{S.PAGE_OPTION['langue']}/"><video data-src="{pre}accueil/valeur-langue.mp4" poster="{pre}accueil/valeur-langue.jpg" muted loop playsinline preload="none" aria-label="La même invitation en créole, en anglais et en français"></video>
+      <span class="t"><h3>À chacun sa langue</h3><span>Papi en créole, Marc en anglais, Naomi en français : on lit et on répond dans la sienne. Une seule invitation, et personne ne demande qu’on lui traduise.</span><b>Voir la démonstration →</b></span></a>
   </div>
 </div></section>
 
@@ -223,8 +266,27 @@ def corps(site, pre, creer):
   </div>
 </div></section>
 
+<section id="parcours" class="mv-clair"><div class="lg">
+  <div class="intro"><p class="etq">Le parcours de vos invités</p><h2>Le faire-part n’est que le début.</h2>
+    <p>Maison Vivat accompagne chaque invité, de l’invitation jusqu’au souvenir. Vous, vous ne relancez plus personne.</p></div>
+  <div class="etapes4">
+    <div><p class="n">1 · ILS REÇOIVENT</p><h3>Une invitation qu’ils n’oublient pas</h3><p>Un petit monde en 3D à parcourir : on suit la flèche, on trouve trois objets cachés, et vos prénoms apparaissent.</p></div>
+    <div><p class="n">2 · ILS RÉPONDENT</p><h3>En un geste, cérémonie par cérémonie</h3><p>Mairie, église, réception : chacun dit où il vient. Vous voyez tout dans votre espace, sans tableau à tenir.</p></div>
+    <div><p class="n">3 · ILS SONT LÀ</p><h3>Même ceux qui sont loin</h3><p>Le jour J : le QR code à l’entrée, leur place à table, et la cérémonie en direct pour la famille restée au pays.</p></div>
+    <div><p class="n">4 · ILS GARDENT</p><h3>Un souvenir à partager</h3><p>Les photos de vos invités, leurs mots dans le livre d’or, et le film souvenir de la journée.</p></div>
+  </div>
+</div></section>
+
+<section id="options" class="mv-clair" style="padding-top:0"><div class="lg">
+  <div class="intro"><p class="etq">Les options</p><h2>Ajoutez ce qui compte pour vous.</h2>
+    <p>Une grand-mère au pays, trois cérémonies, deux cents personnes à l’entrée : chaque mariage a sa priorité. Plusieurs options sont déjà comprises dans les formules.</p></div>
+  <div class="opts">
+{cartes_o}
+  </div>
+</div></section>
+
 <section id="lieux" class="mv-lieux"><div class="lg">
-  <div class="tete"><div><p class="etq">Choisissez votre lieu</p><h2>Votre invitation se passe là où vous vous mariez.</h2></div>
+  <div class="tete"><div><p class="etq">Et l’invitation</p><h2>On ne la lit pas, on s’y promène.</h2></div>
     <p>Un domaine, une habitation, un riad, un château : l’ambiance vient du lieu. Votre touche (une fleur, une langue, une couleur) s’ajoute en option.</p></div>
   <div class="cartes3">
 {''.join(f'''    <a href="{pre}{slug}/faire-part.html"><img src="{pre}accueil/{img}.webp" alt="{e(t)}, invitation en 3D"><span class="t"><b>{e(t)}</b><small>{e(d)}</small></span></a>
@@ -243,7 +305,7 @@ def corps(site, pre, creer):
 
 <section class="mv-essai"><div class="lg">
   <span style="color:#C9A86A;font-size:18px" aria-hidden="true">✦</span>
-  <h2>Essayez-la comme vos invités la recevront.</h2>
+  <h2>Mettez-vous à la place d’un invité.</h2>
   <p>Ouvrez la démonstration sur votre téléphone : une minute, une flèche à suivre, et vous saurez.</p>
   <a class="btn-or" href="{demo}">Vivre l’invitation en 3D</a>
 </div></section>
