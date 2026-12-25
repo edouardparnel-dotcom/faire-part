@@ -294,6 +294,12 @@
   "img": "../cyclades-3d/apercus/vignette.webp"
  },
  {
+  "slug": "come-3d",
+  "nom": "La Villa des Camélias en 3D",
+  "culture": "Villa au bord du lac de Côme · en 3D",
+  "img": "../come-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "gatsby-3d",
   "nom": "Gatsby en 3D",
   "culture": "Années folles · en 3D",
