@@ -1101,6 +1101,7 @@ await etape(58);
 await Promise.all(ARRIVEES);
 { const b = document.querySelector('#chargement i'); if (b) { b.style.transition = 'width 5s cubic-bezier(.2,.6,.3,1)'; b.style.width = '94%'; } }
 window.__zfin = scene.traverse(o => { const g = o.geometry, m = o.material; if (!o.isMesh || !m || Array.isArray(m) || m.polygonOffset || !/^(Plane|Circle|Shape)Geometry$/.test(g.type)) return; if (!g.boundingSphere) g.computeBoundingSphere(); if (g.boundingSphere.radius < 2.2) { m.polygonOffset = true; m.polygonOffsetFactor = -1; m.polygonOffsetUnits = -4; } });
+window.__pres = 1; { const r = composer.render.bind(composer); composer.render = (...a) => { let d = 9; for (const v of VUES) if (v) d = Math.min(d, camera.position.distanceTo(v.c)); const n = Math.min(.3, Math.max(.05, d * .3)); if (Math.abs(camera.near - n) > .001) { camera.near = n; camera.updateProjectionMatrix(); } r(...a); }; }
 if (renderer.compileAsync) { const rt0 = renderer.getRenderTarget(); renderer.setRenderTarget(composer.readBuffer); try { await renderer.compileAsync(scene, camera); } catch {} renderer.setRenderTarget(rt0); }
 if (CAPTURE) {
   window.rendre = t => new Promise(r => { image(t, t); requestAnimationFrame(() => requestAnimationFrame(r)); });
