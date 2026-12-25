@@ -766,3 +766,15 @@ body[data-btn=souligne] #agenda,[data-trame=edito] #agenda{-webkit-mask:none!imp
 :is(body[data-teinte=accent],body[data-teinte=sombre]):not([data-compte=chiffres]):not([data-compte=ligne]):not([data-compte=tuiles]) .suite-main>section.bloc:not(#reponse):not(#lieu):not(#compte-x) .medaillons b{color:var(--accent)!important}   /* cercles clairs : chiffres lisibles dans un bloc coloré (test invité 14/11) ; 3 :not(#…) pour passer devant la règle des blocs colorés */
 body[data-teinte=accent] .suite-main>section.bloc:nth-of-type(3n+2):not(#reponse):not(#lieu):not(#zz1) .bouton.plein,
 body[data-teinte=sombre] .suite-main>section.bloc:nth-of-type(4n+3):not(#reponse):not(#lieu):not(#zz1) .bouton.plein{background:var(--carte)!important;color:var(--accent)!important;border-color:var(--carte)!important}   /* bouton plein lisible dans les blocs colorés seulement (site du couple, 14/11) */
+
+/* En-têtes du plan de table, du livre d'or et du mur photo : le décor se pose au-dessus du titre, il ne le recouvre plus (25/12/2026) */
+[data-collection] .suite-titre:has(>.deco-haut,>.deco-arche,>.deco-coin,>.drape){padding-top:0}
+[data-trame] .suite-titre:has(>.deco-coin){padding-top:0}
+.suite-titre>.deco-haut{position:relative;top:0;left:0;width:calc(100% + 44px);margin:-2px -22px 6px;max-height:250px;object-fit:cover;object-position:50% 0}
+.suite-titre>.deco-arche{position:relative;top:0;left:0;width:min(62%,250px);margin:22px auto 10px;display:block;filter:none}
+.suite-titre>.deco-coin{position:relative;margin:0 0 -30px -22px;width:min(62vw,270px);display:block}
+.suite-titre>.drape{position:relative;margin:0 -22px 12px;width:auto}
+[data-trame=arche] .suite-titre:has(>.deco-haut),[data-trame=edito] .suite-titre:has(>.deco-haut),[data-trame=carnet] .suite-titre:has(>.deco-haut),[data-trame=plein] .suite-titre:has(>.deco-haut){padding-top:70px}
+[data-collection^=karabela] .arche img[src$="couple.jpg"]{scale:1;animation:none;object-position:50% 0}
+[data-collection^=hanbok] .suite-couv .diag-h{width:min(62%,300px);margin-right:-4%}
+.suite-titre .envol{opacity:.9;translate:0 -14px}
