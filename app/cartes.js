@@ -1,7 +1,8 @@
 // Cartes à imprimer : douze modèles, composés avec le lieu de la collection du couple (aquarelle, trait, gravure, tableau, gaufrage, nuit).
 // Une carte = une section .ci de 154 × 216 mm : A5 (148 × 210) et 3 mm de fond perdu de chaque côté.
-import { esc } from './commun.js?v=6';
-const R = 'cartes/', LAT = 154, HAUT = 216;
+// adresses relatives à ce fichier : l'espace du couple et la page publique (cartes-a-imprimer/) s'en servent
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+const R = new URL('cartes/', import.meta.url).href, LAT = 154, HAUT = 216;
 export const POLICES = 'https://fonts.googleapis.com/css2?family=Imperial+Script&family=Herr+Von+Muellerhoff&family=Mrs+Saint+Delafield&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Cinzel:wght@400;500&family=Great+Vibes&family=Pinyon+Script&family=Cinzel+Decorative:wght@400;700&family=Alex+Brush&family=IM+Fell+Double+Pica:ital@0;1&family=Marcellus&family=Jost:wght@300;400&family=Libre+Baskerville:ital@0;1&family=La+Belle+Aurore&family=Allura&family=EB+Garamond:ital,wght@0,500;1,500&display=swap';
 // Encre, fond profond et ton de la toile de Jouy, accordés à la couleur dominante du lieu
 const PALETTES = [
@@ -62,7 +63,7 @@ async function decor(m, o, dos) {
     return { h: h + (dos ? '' : `<div class="medaillon" style="outline-color:${t}"></div>`), encre: P.sombre, limite, couleur };
   }
   if (m.id === 'photo') {
-    couleur = '#FDFBF6'; const src = o.photo || `../${o.modele}/couple.jpg`;
+    couleur = '#FDFBF6'; const src = o.photo || new URL(`../${o.modele}/couple.jpg`, import.meta.url).href;
     const lavis = image(`${R}fonds/lavis${p}.webp`, plein + `;opacity:${dos ? .5 : .85}`), bas = image(await L('couleur'), `left:9mm;bottom:${46 - 136 * f.r}mm;width:136mm`);
     h = lavis + bas + (dos ? '' : `<div class="arc"></div><div class="portrait">${image(src, `width:100%;height:100%;object-fit:cover;object-position:${o.photoPos || '50% 30%'}`)}</div>${image(`${R}fonds/bouquet2.webp`, 'right:15mm;top:9mm;width:44mm')}${image(`${R}fonds/bouquet1.webp`, 'left:14mm;top:60mm;width:46mm')}`);
     return { h, encre, limite, couleur };

@@ -326,9 +326,9 @@ def corps(site, pre, creer):
   <div class="intro"><p class="etq">Et sur le papier</p><h2>Une carte à garder, le même lieu à parcourir.</h2>
     <p>Certains invités aiment recevoir une carte. Chaque lieu a les siennes : aquarelle, trait d’encre, or, toile de Jouy. Au dos, le nom de l’invité, un mot pour lui, et le QR code qui ouvre l’invitation.</p></div>
   <div class="papiers">
-{''.join(f'''    <a href="{pre}{slug}/faire-part.html"><img src="{pre}accueil/carte-{img}.webp" width="520" height="738" loading="lazy" alt="{e(alt)}"></a>
+{''.join(f'''    <a href="{pre}cartes-a-imprimer/?lieu={slug}&amp;modele={img.replace('-dos', '')}"><img src="{pre}accueil/carte-{img}.webp" width="520" height="738" loading="lazy" alt="{e(alt)}"></a>
 ''' for slug, img, alt in PAPIERS)}  </div>
-  <p class="note">Douze modèles par lieu, à vos prénoms, compris dès la formule Signature. Vous les imprimez chez vous ou chez l’imprimeur de votre choix.</p>
+  <p class="note">Douze modèles par lieu, à vos prénoms, compris dès la formule Signature. Vous les imprimez chez vous ou chez l’imprimeur de votre choix. <a class="lien-or" href="{pre}cartes-a-imprimer/">Voir les douze modèles →</a></p>
 </div></section>
 
 <section id="formules" class="mv-clair"><div class="lg">

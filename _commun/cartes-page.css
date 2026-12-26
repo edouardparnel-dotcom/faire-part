@@ -1,0 +1,19 @@
+/* Page publique des cartes à imprimer */
+.papier-page{padding:56px 0 90px}
+.papier-tete{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:64px;align-items:center}
+.papier-dit h1{margin:10px 0 8px}.papier-dit>p{max-width:42ch}
+.papier-dit label{display:block;margin:26px 0 8px;font-weight:600}
+.papier-dit select{width:100%;max-width:380px;min-height:48px;font:inherit;padding:10px 12px;border:1px solid #B9AB92;background:#fff;color:inherit}
+.papier-actions{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin:24px 0 16px}
+.papier-faces{display:grid;grid-template-columns:1fr 1fr;gap:26px}.papier-faces figure{margin:0}
+.papier-faces figcaption{margin-top:14px;font-size:15px}
+.papier-page .vue{position:relative;overflow:hidden;aspect-ratio:154/216;background:#fff;box-shadow:0 22px 44px -22px rgba(42,30,16,.55)}
+.papier-page .vue>.ci{position:absolute;left:0;top:0;transform-origin:0 0}
+.papier-modeles{margin-top:84px}.papier-modeles h2{margin-bottom:28px}
+#p-modeles{display:grid;grid-template-columns:repeat(6,1fr);gap:30px 22px}
+#p-modeles button{font:inherit;color:inherit;text-align:left;background:none;border:0;padding:0;cursor:pointer}
+#p-modeles b,#p-modeles span{display:block}#p-modeles b{margin-top:12px}#p-modeles span{font-size:14px;opacity:.8}
+#p-modeles [aria-pressed=true] .vue{outline:2px solid var(--accent);outline-offset:5px}
+@media (max-width:1000px){.papier-page{padding-top:32px}.papier-tete{grid-template-columns:1fr;gap:34px}.papier-faces{order:-1;gap:14px}#p-modeles{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){#p-modeles{grid-template-columns:1fr 1fr;gap:26px 14px}.papier-modeles{margin-top:56px}}
+.papier-page section{padding:0;border:0}.papier-page .papier-modeles{margin-top:72px}
