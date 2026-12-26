@@ -1,5 +1,5 @@
-// Save-the-date en 3D (?f=std) : on entre dans le lieu, un seul geste, puis la grande carte annonce la date.
-// Le moteur de chaque scène appelle ce module (branchement : animations-3d/objets/std3d.py). Ni quête à trois objets, ni réponse demandée.
+// Save-the-date en 3D (?f=std) : on arrive devant la porte, on touche une fois, les prénoms et la date apparaissent.
+// Le moteur de chaque scène appelle ce module (branchement : animations-3d/objets/std3d.py). Aucun jeu (Parnel, 26/12).
 export const TITRE = "RÉSERVEZ LA DATE";
 let barre, mention = false;
 // Téléphone sans 3D : le save-the-date en images de la même famille
@@ -9,7 +9,7 @@ export async function preparer(repli) {
   document.documentElement.classList.add("std3d");
   document.title = "Réservez la date · Maison Vivat";
   const s = document.createElement("style");
-  s.textContent = `.std3d :is(#hud,#direct,#suite,#points,#actions,#selfie){display:none!important}
+  s.textContent = `.std3d :is(#hud,#direct,#suite,#points,#actions,#selfie,#fleche,#passer){display:none!important}
 #std-fin{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:40;transform:translate(-50%,14px);opacity:0;pointer-events:none;transition:opacity .8s,transform .8s;
  display:flex;flex-direction:column;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 32px);text-align:center;font-family:Karla,system-ui,sans-serif}
 #std-fin.vue{opacity:1;transform:translate(-50%,0);pointer-events:auto}

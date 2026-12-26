@@ -223,7 +223,7 @@ const ICO = {
 const pl = (n, un, des = un + 's') => `${n} ${n > 1 ? des : un}`;
 // Une page : nom, icône, ce qu'on y fait, l'état en direct, et les mots que les mariés tapent pour la trouver.
 const PAGES = {
-  fairepart: ['Personnaliser', 'plume', 'Vos prénoms, vos textes, vos photos, la musique.', '', 'modifier texte photo musique prénoms couleurs langue surprise phrase tenue date lieu hébergement histoire'],
+  fairepart: ['Personnaliser', 'plume', 'Vos prénoms, vos textes, vos photos, la musique.', '', 'modifier texte photo musique prénoms couleurs langue jeu sans jeu surprise phrase tenue date lieu hébergement histoire'],
   voir: ['Voir mon invitation', 'oeil', 'Exactement comme vos invités la recevront.', '', 'aperçu faire-part regarder', { 'data-apercu': 'fp' }],
   papier: ['Cartes à imprimer', 'carte', 'Douze modèles sur votre lieu, avec QR code.', '', 'papier imprimer pdf carton qr code imprimeur', { href: () => `imprimer.html?e=${E}` }],
   traditions: ['Nos traditions', 'coeur', 'Vos rites, expliqués avec vos mots. Rien ne part sans votre accord.', () => evt.guide?.valide ? 'Validé par vous' : evt.guide?.texte ? 'Brouillon à valider' : '', 'tradition rite coutume dot henné religion famille expliquer guide cérémonie', null, 'guide'],
@@ -481,6 +481,10 @@ const VUES = {
             ['photoGalerie', 'Photo de la galerie', 'La grande photo de la mosaïque, à côté du lieu et de la table.'],
             ['photoTenue', 'Image de la tenue', "Remplace l'illustration des invités en tenue : vos tissus, une inspiration, une photo de vos tenues."]]
             .map(([k, lib, aide]) => `<label>${lib}<input type="file" data-photo-perso="${k}" accept="image/*"><small class="aide">${P[k] ? 'Votre photo est en place.' : aide}</small>${P[k] ? `<img class="vignette-perso" src="${esc(P[k])}" alt="">` : ''}</label>${k === 'photoSurprise' ? IDEES_SURPRISE : ''}`).join('')}</div></fieldset>
+        ${SCENES_3D.includes(evt.modele) || SANS_LIEU.includes(evt.modele) ? `<fieldset><legend>Avec ou sans jeu</legend>
+          <p class="app-note">Comment vos invités découvrent vos prénoms. Le reste de l’invitation ne change pas.</p>
+          <div class="styles-photo">${[['', 'Avec le jeu', 'trois objets à trouver, puis vos prénoms'], ['sans', 'Sans jeu', 'on touche une fois, vos prénoms apparaissent']].map(([v, lib, aide]) => `<label><input type="radio" name="jeu" value="${v}" ${(P.sansJeu ? 'sans' : '') === v ? 'checked' : ''}><b>${lib}</b><small>${aide}</small></label>`).join('')}</div>
+          <p class="app-note"><a class="lien-or" href="../${esc(evt.modele)}/faire-part.html" target="_blank" rel="noopener">Essayer avec le jeu</a> · <a class="lien-or" href="../${esc(evt.modele)}/faire-part.html?sansjeu" target="_blank" rel="noopener">Essayer sans jeu</a></p></fieldset>` : ''}
         ${SCENES_3D.includes(evt.modele) ? `<fieldset><legend>Les parties de votre invitation 3D</legend>
           <p class="app-note">Décochez ce que vous ne voulez pas montrer : la partie et son objet disparaissent de la scène et de votre site. Une partie laissée vide n’apparaît pas non plus. Le lieu et la réponse restent toujours.</p>
           <div class="coches">${ETAPES_LIBRES.map(([k, lib]) => `<label><input type="checkbox" name="etape_${k}" ${(P.sansEtapes || []).includes(k) ? '' : 'checked'}>${lib}</label>`).join('')}</div></fieldset>
@@ -1301,6 +1305,7 @@ document.addEventListener('submit', async ev => {
     const perso = { ...(evt.perso || {}), ...Object.fromEntries(['chapeau', 'tenueTitre', 'tenue', 'reponse', 'merci', 'citation', 'phrase', 'histoire', 'hebergement'].map(k => [k, (f[k] ?? (evt.perso?.[k] || '')).trim()])) };
     if ('surpriseMot' in f) { perso.surpriseMot = f.surpriseMot.trim().slice(0, 160); perso.sansEtapes = ETAPES_LIBRES.map(([k]) => k).filter(k => !('etape_' + k in f)); }
     if (SCENES_3D.includes(evt.modele) && (evt.design?.langues || []).length > 1) perso.trad = { ...(evt.perso?.trad || {}), ...traductions3D(f, perso) };
+    if ('jeu' in f) perso.sansJeu = f.jeu === 'sans';
     if (evt.perso?.photo) perso.photo = evt.perso.photo;
     if (evt.perso?.nuancier) perso.nuancier = evt.perso.nuancier;
     if (evt.perso?.musique) perso.musique = evt.perso.musique;

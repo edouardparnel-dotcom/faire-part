@@ -143,7 +143,7 @@ const direPhrase = async brut => {
 const accueillir = async () => { const c = await mvConnexion(), i = await c.fs.getDoc(c.fs.doc(c.db, `events/${c.E}/invites/${c.G}`)); if (i.exists()) saluer(prenomInvite(i.data().nom)); };
 // ---------- La langue de l'invité (Parnel, 23/12) : celle de sa fiche, sinon celle par défaut du mariage ; ?lang= pour essayer
 let traduit = x => x;
-const parler = async (lg, trad) => { if (!lg || lg === 'fr') return; const m = await import('../app/langues3d.js?v=9'); traduit = m.installer3D(lg, trad || []); P.langue = lg; };
+const parler = async (lg, trad) => { if (!lg || lg === 'fr') return; const m = await import('../app/langues3d.js?v=10'); traduit = m.installer3D(lg, trad || []); P.langue = lg; };
 // Un mot en guise de surprise : écrit sur une carte aux couleurs de la scène, donc dans la langue de l'invité (aucun texte dans une image toute faite)
 async function carteMot(mot) {
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = P.fonts;
@@ -165,10 +165,13 @@ async function poserSurprise(photo, mot) {
 }
 // ---------- Personnalisation (?e=<événement>) : prénoms, date, lieu, programme, tenue, photo du couple, comme perso.js
 // Save-the-date (?f=std) : celui de Marine, aux mêmes couleurs, personnalisé par perso.js
-const STD = new URLSearchParams(location.search).get('f') === 'std' ? await import('../_commun/std3d.js?v=1') : null; if (STD) await STD.preparer('../huipil/faire-part.html');
+const STD = new URLSearchParams(location.search).get('f') === 'std' ? await import('../_commun/std3d.js?v=2') : null; if (STD) await STD.preparer('../huipil/faire-part.html');
 const MV_E = new URLSearchParams(location.search).get('e');
 if (!MV_E) { const essai = new URLSearchParams(location.search).get('photo') || 'cercle'; if (essai !== 'sans') { P.photoInvit = P.photo; P.photoInvitStyle = essai; const py = new URLSearchParams(location.search).get('py'); if (py) P.photoInvitPos = { y: +py }; else if (essai === 'cercle' && location.pathname.includes('lehenga-3d')) P.photoInvitPos = { y: 12 }; else if (P.photoY !== undefined) P.photoInvitPos = { y: P.photoY }; } const essaiNom = new URLSearchParams(location.search).get('prenom'); if (essaiNom) saluer(prenomInvite(essaiNom.slice(0, 40))); P.photo = '../_commun/surprises/3d-parents-oaxaca.jpg'; P.cadrage = [.5, .5, 1]; const qs = new URLSearchParams(location.search); if (qs.get('lang')) await parler(qs.get('lang')); if (qs.get('phrase') !== 'sans') direPhrase(qs.get('phrase') || (!P.langue && location.pathname.includes('emeraude-3d') ? 'L’amour ne périt jamais. — 1 Corinthiens 13, 8' : '')); if (qs.get('surprise') === 'sans') await poserSurprise('', ''); if (qs.get('surprise') === 'mot') await poserSurprise('', traduit((qs.get('mot') || 'Merci d’être dans notre vie').slice(0, 160))); }
 if (MV_E) { try { await Promise.race([persoFondMarin(MV_E), new Promise(fin => setTimeout(fin, 9000))]); } catch (err) { console.warn('Personnalisation', err); } }
+// Sans jeu (choix du couple) : on arrive devant la porte, on touche une fois, les prénoms apparaissent
+const DIRECT = !!STD || !!P.sansJeu || new URLSearchParams(location.search).has('sansjeu');
+if (DIRECT) document.head.appendChild(Object.assign(document.createElement('style'), { textContent: '#fleche,#passer,#direct,#hud{display:none!important}#consigne.vue{left:50%;right:auto;width:max-content;max-width:88vw;transform:translateX(-50%);background:rgba(20,16,12,.6);color:#FFF9EC;padding:12px 22px;border-radius:999px}' }));
 async function persoFondMarin(E) {
   const q = new URLSearchParams(location.search), G = q.get('g');
   const { db, auth, dateLongue, heure, majuscule } = await import('../app/commun.js?v=5');
@@ -217,6 +220,7 @@ async function persoFondMarin(E) {
   N.photo = X.photoSurprise || 'lieu.webp';
   N.photoInvit = X.photoInvitation || ''; N.photoInvitStyle = X.photoInvitationStyle || 'cercle'; N.photoInvitPos = X.photoInvitationPos || null;
   N.cadrage = X.photoPos ? [+X.photoPos.x / 100, +X.photoPos.y / 100, .8] : [.5, .45, .8];
+  N.sansJeu = !!X.sansJeu;
   N.sansEtapes = [...(Array.isArray(X.sansEtapes) ? X.sansEtapes : []), ...(X.tenueTitre || X.tenue ? [] : ['tenue']), ...(D.length || C.length > 1 ? [] : ['programme'])];
   N.phrase = traduit((X.phrase || '').trim());
   N.jeton = new URLSearchParams(location.search).get('g') || '';
@@ -1092,7 +1096,7 @@ function jouer() {
     points.forEach((p, j) => p.classList.toggle('ici', j - 1 === D.i));
   };
   function aller(k) {
-    if (!ouvertA || (performance.now() - ouvertA) < 4500 || k < -1 || k > 5) return;
+    if (!ouvertA || (performance.now() - ouvertA) < (DIRECT ? 2600 : 4500) || k < -1 || k > 5) return;
     const loin = D.i === -1 || k === -1;
     D.de = { pos: camera.position.clone(), quat: camera.quaternion.clone() }; D.arc = loin ? 1.6 : 1.5; D.dur = loin ? 4.4 : 3;
     D.i = k; D.t0 = performance.now(); D.actif = true; D.arrive = false;
@@ -1112,17 +1116,17 @@ function jouer() {
   clic(suivEl, suivant); clic(precEl, precedent); points.forEach((p, j) => clic(p, () => aller(j - 1))); for (const k of [0, 1, 2, 3, 4]) if (saute(k)) { points[k + 1].style.display = 'none'; if (k !== 3) for (const g of [...(typeof SOCLES === 'undefined' ? [] : [SOCLES[k]]), ...scene.children.filter(o => o.userData.etape === k)]) g?.clear(); }
   if (saute(4)) ACTIONS[1] += ACTIONS[4];
   addEventListener('wheel', e => { const n = performance.now(); if (!ouvertA || n - D.roue < 900 || Math.abs(e.deltaY) < 25) return; D.roue = n; if (e.deltaY > 0) suivant(); else precedent(); }, { passive: true });
-  addEventListener('keydown', e => { if (!ouvertA) return; if (['ArrowDown', 'PageDown', ' '].includes(e.key)) suivant(); if (['ArrowUp', 'PageUp'].includes(e.key)) precedent(); });
+  addEventListener('keydown', e => { if (DIRECT && !ouvertA && ['Enter', ' '].includes(e.key)) { ouvrir(); return; } if (!ouvertA) return; if (['ArrowDown', 'PageDown', ' '].includes(e.key)) suivant(); if (['ArrowUp', 'PageUp'].includes(e.key)) precedent(); });
   camera.rotation.order = 'YXZ';
   const dire = (txt, ms) => { const n = ++jeton; consigne.textContent = txt; consigne.classList.toggle('vue', !!txt); if (ms) setTimeout(() => { if (n === jeton) consigne.classList.remove('vue'); }, ms); };
   const majHud = () => hud.querySelectorAll('i').forEach((e, i) => e.classList.toggle('pris', i < prises));
   window.mvRelance = () => { if (!ouvertA) t0 = avant = performance.now(); };   // la scène commence quand la phrase est lue
   function recommencer() {
-    t0 = avant = performance.now(); ouvertA = null; depart = null; prises = STD ? 2 : 0; bouge = false; if (STD) STD.cacher();
-    J.pos.set(DEPART[0], hauteur(DEPART[0], DEPART[1]) + 2.2, DEPART[1]); J.yaw = 0; J.pitch = -.1; J.cible = null;
+    t0 = avant = performance.now(); ouvertA = null; depart = null; prises = DIRECT ? 3 : 0; bouge = false; if (STD) STD.cacher();
+    J.pos.set(DEPART[0], hauteur(DEPART[0], DEPART[1]) + 2.2, DEPART[1]); J.yaw = 0; J.pitch = -.1; J.cible = null; if (DIRECT) { J.pos.set(0, hauteur(0, 8.6) + 2.2, 8.6); introPos.set(0, J.pos.y + .5, 12); guide.visible = false; }
     gPos.set(DEPART[0] - 1.2, J.pos.y + .2, DEPART[1] - 4); orbite.yaw = orbite.pitch = orbite.y = orbite.p = 0;
     perles.forEach(p => { p.userData.prise = null; p.visible = true; p.userData.remettre?.(); p.scale.setScalar(1); if (!p.userData.tresor) allumer(p, 0); p.position.set(PERLES_POS[p.userData.i][0], p.userData.y, PERLES_POS[p.userData.i][1]); });
-    majHud(); hud.classList.remove('vue'); rejouer.style.display = 'none'; $('passer').style.display = 'none'; J.ouvrirEnArrivant = false; conseil = 0; dire('');
+    if (DIRECT) perles.forEach(p => { p.visible = false; }); majHud(); hud.classList.remove('vue'); rejouer.style.display = 'none'; $('passer').style.display = 'none'; J.ouvrirEnArrivant = false; conseil = 0; dire('');
     Object.assign(D, { actif: false, i: -1, vu: false, arrive: false, astuce: false }); suiteEl.style.display = pointsEl.style.display = 'none'; actionsEl.classList.remove('vue'); surprise.remettre(); lampe.intensity = 0; halo.material.opacity = 0;
   }
   const objectif = () => { const m = prises < 3 ? perles[ORDRE[prises]] : null; return m ? m.position : new THREE.Vector3(0, 1.2, 7.4); };
@@ -1136,6 +1140,8 @@ function jouer() {
   }
   function ouvrir() { $('passer').style.display = 'none'; $('direct').style.display = 'none'; try { localStorage.setItem(CLE_VU, '1'); } catch (e) {} J.ouvrirEnArrivant = false; ouvertA = performance.now(); depart = { pos: camera.position.clone(), quat: camera.quaternion.clone() }; dire(''); fleche.style.display = 'none'; hud.classList.remove('vue'); }
   function toucher(x, y) {
+    if (DIRECT && !ouvertA) { ouvrir(); return; }
+    if (STD) return;
     const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1), camera);
     if (ouvertA) { if (D.actif && D.i === 3 && D.arrive && !surprise.eclate) { surprise.eclate = performance.now(); dire(MV_E ? P.surpriseMot || '' : P.photo.startsWith('data:') || P.langue ? '' : 'Exemple de surprise : le plus beau des câlins', MV_E ? 14000 : 6000); } return; }
     // Une perle touchée à moins de 70 px à l'écran compte, même si le doigt n'est pas pile dessus
@@ -1157,7 +1163,7 @@ function jouer() {
     }
     allerVers(h.point, 0);
   }
-  const ecran = renderer.domElement, enIntro = () => (performance.now() - t0) / 1000 < 3.2;
+  const ecran = renderer.domElement, INTRO = DIRECT ? 1.2 : 3.2, enIntro = () => !DIRECT && (performance.now() - t0) / 1000 < INTRO;
   const debut = (x, y) => { appui = { x, y, x0: x, y0: y, t: performance.now(), glisse: false }; };
   const glisse = (x, y, k) => {
     if (!appui || enIntro()) return;
@@ -1170,6 +1176,7 @@ function jouer() {
     else { J.yaw += dx * .0045 * k; J.pitch = borne(J.pitch + dy * .003 * k, -.9, .55); bouge = true; }
   };
   const fin = (x, y) => {
+    if (DIRECT && !ouvertA && appui) { appui = null; ouvrir(); return; }   // tout toucher compte, même long ou un peu glissé
     if (appui && appui.glisse && ouvertA) { const dx = x - appui.x0, dy = y - appui.y0; if (Math.abs(dy) > 45 && Math.abs(dy) > Math.abs(dx) * 1.2) { if (dy < 0) suivant(); else precedent(); } }
     else if (appui && !appui.glisse && !enIntro() && performance.now() - appui.t < 600) toucher(x, y);
     appui = null; };
@@ -1229,15 +1236,13 @@ function jouer() {
       murs(J.pos);
       J.pos.y += (haut - J.pos.y) * Math.min(1, dt * (haut > J.pos.y ? 4 : 1.5));
       // Arrivée en plongée, puis la main
-      if (ta < 3.2) { const u = doux(ta / 3.2); camera.position.lerpVectors(introPos, J.pos, u); camera.rotation.set(THREE.MathUtils.lerp(-.02, J.pitch, u), J.yaw, 0); }
+      if (ta < INTRO) { const u = doux(ta / INTRO); camera.position.lerpVectors(introPos, J.pos, u); camera.rotation.set(THREE.MathUtils.lerp(-.02, J.pitch, u), J.yaw, 0); }
       else {
         camera.position.copy(J.pos); camera.position.y += Math.sin(ta * .7) * .04 * Math.min(1, (ta - 3.2) / 2); camera.rotation.set(J.pitch, J.yaw, 0);
         hud.classList.add('vue'); $('passer').style.display = 'block'; if (dejaVu && !ouvertA) direct.style.display = 'block';
-        if (conseil === 0 && prises === (STD ? 2 : 0)) { conseil = 1; dire('Touchez la flèche'); }
-        if (conseil >= 1 && !J.cible && !consigne.classList.contains('vue')) dire('Touchez la flèche');
+        if (conseil === 0 && prises === (DIRECT ? 3 : 0)) { conseil = 1; dire(DIRECT ? 'Touchez pour ouvrir' : 'Touchez la flèche'); }
+        if (conseil >= 1 && !J.cible && !consigne.classList.contains('vue')) dire(DIRECT ? 'Touchez pour ouvrir' : 'Touchez la flèche');
       }
-      // Save-the-date : après le geste, on va seul jusqu'à la carte
-      if (STD && prises === 3 && !tenu && !J.cible) { if (Math.hypot(J.pos.x, J.pos.z) < 9) ouvrir(); else { J.but = null; allerVers(objectif(), 0); } }
       // Perles : on les ramasse en passant tout près
       for (const p of perles) {
         const u = p.userData;
@@ -1260,7 +1265,7 @@ function jouer() {
       bokeh.uniforms.aperture.value = .0008;
     } else {
       // Ouverture : la caméra vient se placer face au coquillage, puis on peut tourner autour
-      const trajetO = Math.max(2.8, Math.min(3.8, 1.6 + depart.pos.distanceTo(posFin) * .22)), e = (now - ouvertA) / 1000 - trajetO + 1.1; t = OUVRE + Math.max(-.001, e);
+      const trajetO = DIRECT ? 1.6 : Math.max(2.8, Math.min(3.8, 1.6 + depart.pos.distanceTo(posFin) * .22)), e = (now - ouvertA) / 1000 - trajetO + 1.1; t = OUVRE + Math.max(-.001, DIRECT ? e * 1.6 : e);
       { const k = surprise.eclate ? Math.min(1, Math.max(0, (now - surprise.eclate) / 2000)) : 0, avanceS = 1800 * k * (2 - k); surprise.animer(ta, now + avanceS); }
       eclairerObjet(D.actif ? D.i : -1, ta, D.actif && (D.arrive || now - D.t0 > D.dur * 620) ? D.i : -1);
       if (D.actif) {
@@ -1283,7 +1288,7 @@ function jouer() {
       bokeh.uniforms.focus.value = camera.position.distanceTo(viseFin); bokeh.uniforms.aperture.value = .0018 * (1 - u);
       if (e > 4.5 && e < 4.6) dire('');
       if (e > 5) rejouer.style.display = 'block';
-      if (e > (STD ? 2.6 : 5.4) && !D.vu) { D.vu = true; if (STD) STD.fin(ACTIONS[4]); else majSuite(); }
+      if (e > (DIRECT ? 1.8 : 5.4) && !D.vu) { D.vu = true; if (STD) STD.fin(ACTIONS[4]); else majSuite(); }
       }
     }
     // Le poisson doré nage un peu devant nous, vers l'objectif ; il tourne autour quand on arrive
@@ -1291,7 +1296,7 @@ function jouer() {
       const obj = D.actif && D.i >= 0 ? CENTRES[D.i].clone().add(new THREE.Vector3(0, 1.9, -.9)) : ouvertA ? new THREE.Vector3(0, 3.4, -1.5) : prises > 0 && now - derniere < F.tenue ? perles[ORDRE[prises - 1]].position : objectif(), vers = obj.clone().sub(J.pos); vers.y = 0; const d = vers.length(); vers.normalize();
       const but = !ouvertA && d < 4 && prises < 4 && F.foc ? obj.clone().add(new THREE.Vector3(Math.cos(J.yaw) * .55 - Math.sin(J.yaw) * .2 + Math.sin(ta * .9) * .07, .95 + Math.sin(ta * 1.5) * .06, -Math.sin(J.yaw) * .55 - Math.cos(J.yaw) * .2)) : d < 3.5 || ouvertA ? obj.clone().add(new THREE.Vector3(Math.cos(ta * 1.3) * (ouvertA ? 3 : 1.4), .4 + Math.sin(ta * 2) * .2, Math.sin(ta * 1.3) * 1.4))
         : J.pos.clone().addScaledVector(vers, Math.min(4, d - 1.5)).add(new THREE.Vector3(Math.sin(ta * 1.7) * .4, -.15 + Math.sin(ta * 2.3) * .2, 0));
-      gAvant.copy(gPos); gPos.lerp(but, Math.min(1, dt * 1.4)); for (const [ox, oz, or] of [[1.7, 27, .8], [-1.7, 18, .75], [1.75, 6.8, .8]]) { const dx = gPos.x - ox, dz = gPos.z - oz, d = Math.hypot(dx, dz); if (d < or) { gPos.x = d > .01 ? ox + dx / d * or : ox - or; gPos.z = d > .01 ? oz + dz / d * or : oz; } } const vx = gPos.x - gAvant.x, vz = gPos.z - gAvant.z;
+      gAvant.copy(gPos); gPos.lerp(but, Math.min(1, dt * 1.4)); if (DIRECT) gPos.y = -60; for (const [ox, oz, or] of [[1.7, 27, .8], [-1.7, 18, .75], [1.75, 6.8, .8]]) { const dx = gPos.x - ox, dz = gPos.z - oz, d = Math.hypot(dx, dz); if (d < or) { gPos.x = d > .01 ? ox + dx / d * or : ox - or; gPos.z = d > .01 ? oz + dz / d * or : oz; } } const vx = gPos.x - gAvant.x, vz = gPos.z - gAvant.z;
       if (Math.hypot(vx, vz) > 1e-4) fant.rotation.set(0, Math.atan2(-vz, vx), 0);
       fant.position.copy(gPos); luciole.position.copy(gPos); fant.scale.setScalar(1); fant.updateMatrix(); guide.setMatrixAt(0, fant.matrix); guide.instanceMatrix.needsUpdate = true;
     }
