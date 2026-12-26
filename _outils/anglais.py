@@ -344,7 +344,7 @@ def page_lieux():
 <header class="entete"><div class="conteneur"><a class="marque" href="../"><b>Maison Vivat</b><span>Venues</span></a>
   <nav class="nav" aria-label="Sections"><a href="../#journey">How it works</a><a href="../#pricing">Pricing</a><a class="espace" href="../../app/organisateur.html">My space</a><a class="langue" href="../../collections/" lang="fr" aria-label="Version française">FR</a><a class="rdv" href="../../creer/?evt=mariage">Prepare my wedding</a></nav></div></header>
 <main id="haut">
-  {sites.ouverture_page('../../', 'The invitations', 'Where will you take them?', 'Each invitation is a place your guests walk through, on their phones. Start with a wish: the sea, a castle, your parents’ country.', 'accueil/lieu-chateau.webp',
+  {sites.ouverture_page('../../', 'The invitations', 'Where will you take them?', 'Each invitation is a place your guests walk through, on their phones. Start with a wish: the sea, a castle, your parents’ country.', 'accueil/lieu-lavande.webp',
                         '<div class="actions"><a class="btn" href="#antilles">Browse the venues</a><a class="btn clair" href="../../creer/?evt=mariage">Prepare my wedding</a></div>')}
   <div class="conteneur" style="padding-top:56px;padding-bottom:60px">
   <nav class="filtres" aria-label="Venue families" style="margin-bottom:40px">{''.join(f'<a href="#{k}">{e(t)}</a>' for k, (t, _) in FAMILLES_EN.items())}</nav>

@@ -10,7 +10,7 @@ from html import escape
 from emotions import EMOTIONS
 
 MARQUE = 'Maison Vivat'   # domaine maisonvivat.com (acheté le 08/11/2026)
-CHARTE_V = 1          # augmenter à chaque modification de _commun/charte.css
+CHARTE_V = 2          # augmenter à chaque modification de _commun/charte.css
 CSS_V = 28            # augmenter à chaque modification de _commun/maison.css (cache GitHub Pages)
 # Package : la vidéo de chaque option s'ouvre au survol (souris), chargée seulement à la demande ; au clic, la page de l'option
 JS_VIDEOS_PACKAGE = """document.querySelectorAll('.a-video').forEach(a => {
@@ -1147,7 +1147,7 @@ def page_collections(modeles=()):
 <main id="haut">
   {ouverture_page('../', 'Les invitations', 'Dans quel lieu les emmenez-vous&nbsp;?',
                    "Chaque invitation est un lieu où vos invités se promènent, sur leur téléphone. Commencez par une envie : la mer, un château, le pays de vos parents.",
-                   'accueil/lieu-chateau.webp', '<div class="actions"><a class="btn" href="#antilles">Parcourir les lieux</a><a class="btn clair" href="../creer/index.html">Créer mon espace</a></div>')}
+                   'accueil/lieu-lavande.webp', '<div class="actions"><a class="btn" href="#antilles">Parcourir les lieux</a><a class="btn clair" href="../creer/index.html">Créer mon espace</a></div>')}
 <div class="conteneur" style="padding-top:56px;padding-bottom:96px">
 <style>.banque-groupe{{font-family:var(--titre,serif);font-weight:400;font-size:30px;margin:48px 0 22px}}
 .vignette-cat.main{{position:relative}}.vignette-cat.main small{{display:block;margin-top:6px}}

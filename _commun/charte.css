@@ -1,6 +1,7 @@
 /* La charte de l'accueil (Italiana, Karla, crème, brun nuit, or) pour toutes les pages de la maison.
    Chargée après maison.css par sites.tete() ; jamais par les invitations ni l'application. */
-:root{--titre:'Italiana',serif;--ivoire:#F6F1E7;--papier:#FFFDF8;--encre:#2A241C;--doux:#5C5246;--filet:#E5DCCB;--accent:#8A6A36!important;--terracotta:#8A6A36}
+@font-face{font-family:'Vivat Trait';src:url(data:font/woff2;base64,d09GMgABAAAAAAIEAAoAAAAAA1QAAAG7AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAABmAAUAqBPIEzATYCJAMQCwoABCAFbAc2G44CAL4Ndyyi+M8YWS0VZaISDscNaXFGuFyPUQrXL/n4gcHz/Lj33PfuH9UAJ0UK2dEhLa3E3yfELWQT4I6ub0taiiEEkrZAIo0kW15gUSAhFnWZbDrA0RS+Ip9ODr7jBS4eWZhAFEgU13SDiPjawMW4HmzAkaUY+Prg91f8vr82c52el1XW7znAB9sA1Pz/1p32ThTw4aYJ5hfLWhRxJmGLkm9tLeKAIkxvWJ7NQbG49HsFGyvlcFD0d+AARV0gNSLQvn8QjC8AMAKMsyBIBPsqH/DgxjBSxSP8IwL/h7Z+h/t4nwIAFwACVHGbtSELKAeE7ZFmdXMLIkXU+W179moHT1i1N7vd6IXnaZabnYVYuWXxuuGt/0FqV6OopolcJZd/O+J1cyd3OMv54oHK0LhqnNNfbmy6t8fBwaSsCLpH+1xLPwAIEGzMkEs4rrCfwAf74izhPy+DZQAIjssfCYTbiyBJwzHUnGaCmk0qQCWhFSM1lYcAEJ7QuuHKkyXZHRFCgFYNHwlNWepdiGho7+jCZ6tfoMmoJb0WRNBgTq9RC+oMGrZoQq85hs0UEsVyXZjrHV3o4ujc4AIA) format('woff2');unicode-range:U+2D,U+2010,U+2011,U+2013,U+153}
+:root{--titre:'Vivat Trait','Italiana',serif;--ivoire:#F6F1E7;--papier:#FFFDF8;--encre:#2A241C;--doux:#5C5246;--filet:#E5DCCB;--accent:#8A6A36!important;--terracotta:#8A6A36}
 body{font-family:'Karla',system-ui,sans-serif;font-weight:400;font-size:17px;line-height:1.6}
 h1,h2,h3,h4{font-synthesis:none;font-weight:400!important;letter-spacing:0!important}h1 em,h2 em{font-style:normal}
 .serif{font-family:var(--titre)}.conteneur{max-width:1400px;padding:0 clamp(22px,5vw,72px)}

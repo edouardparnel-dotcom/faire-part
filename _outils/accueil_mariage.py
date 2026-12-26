@@ -11,7 +11,7 @@ body{background:#16130F}
 .mv .lg{max-width:1560px;margin:0 auto}
 .mv section{border-top:0}
 .mv .etq{margin:0;font-size:13px;letter-spacing:.3em;color:#C9A86A;text-transform:uppercase}
-.mv h1,.mv h2{font-family:'Italiana',serif;font-weight:400;margin:0}
+.mv h1,.mv h2{font-family:'Vivat Trait','Italiana',serif;font-weight:400;margin:0}
 .mv h3{font-family:'Cormorant Garamond',serif;font-weight:500;margin:0}
 .mv p{margin:0}
 .mv .btn-or{display:inline-block;background:#C9A86A;color:#16130F;text-decoration:none;padding:16px 28px;border-radius:999px;font-weight:600;font-size:16px}
@@ -22,7 +22,7 @@ body{background:#16130F}
 .mv-haut{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;padding:28px clamp(24px,5vw,80px)}
 .mv-marque{text-decoration:none;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 .mv-marque .et{color:#C9A86A;font-size:14px;line-height:1}
-.mv-marque .nom{font-family:'Italiana',serif;font-size:26px;letter-spacing:.22em;color:#F3EDE2}
+.mv-marque .nom{font-family:'Vivat Trait','Italiana',serif;font-size:26px;letter-spacing:.22em;color:#F3EDE2}
 .mv-marque .dev{font-size:10px;letter-spacing:.32em;color:#C9A86A}
 .mv-nav{display:flex;flex-wrap:wrap;gap:26px;align-items:center;font-size:15px}
 .mv-nav a{color:#D8CFC0;text-decoration:none}
@@ -89,7 +89,7 @@ body{background:#16130F}
 .formules3 h3{font-size:30px}
 .formules3 .acc{font-size:15px;color:#6B6052}
 .formules3 .sombre .acc{color:#C9BFAE}
-.formules3 .prix{font-family:'Italiana',serif;font-size:44px;line-height:1}
+.formules3 .prix{font-family:'Vivat Trait','Italiana',serif;font-size:44px;line-height:1}
 .formules3 .sombre .prix{color:#E2C891}
 .formules3 .lance{font-size:14px;color:#8A6A36;line-height:1.5}
 .formules3 .sombre .lance{color:#C9A86A}
