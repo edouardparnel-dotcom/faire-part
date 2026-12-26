@@ -3,6 +3,8 @@
 import { traduire, RTL } from './langues.js?v=14';
 const COL = ['en', 'es', 'pt', 'ht', 'it', 'de', 'nl', 'tr', 'ar', 'zh', 'vi', 'sw', 'yo'];
 const D = {
+  'Réservez la date': ['Save the date', 'Reserve la fecha', 'Reserve a data', 'Kenbe dat la', 'Salvate la data', 'Save the Date', 'Save the date', 'Tarihi ayırın', 'احفظوا التاريخ', '敬请预留日期', 'Hãy giữ ngày này', 'Hifadhi tarehe', 'Ẹ fi ọjọ́ náà sọ́kàn'],
+  'Réservez la date, l’invitation suivra': ['Save the date, invitation to follow', 'Reserve la fecha, la invitación llegará pronto', 'Reserve a data, o convite segue em breve', 'Kenbe dat la, envitasyon an ap vini', 'Salvate la data, seguirà l’invito', 'Save the Date, die Einladung folgt', 'Save the date, de uitnodiging volgt', 'Tarihi ayırın, davetiye yakında', 'احفظوا التاريخ، والدعوة تصلكم قريبًا', '敬请预留日期，请柬随后送达', 'Hãy giữ ngày này, thiệp mời sẽ đến sau', 'Hifadhi tarehe, mwaliko utafuata', 'Ẹ fi ọjọ́ náà sọ́kàn, ìwé ìpè ń bọ̀'],
   'Mariage': ['Wedding', 'Boda', 'Casamento', 'Maryaj', 'Matrimonio', 'Hochzeit', 'Bruiloft', 'Düğün', 'حفل زفاف', '婚礼', 'Lễ cưới', 'Harusi', 'Ìgbéyàwó'],
   'Mariage de': ['The wedding of', 'La boda de', 'O casamento de', 'Maryaj', 'Il matrimonio di', 'Die Hochzeit von', 'De bruiloft van', 'Düğün', 'حفل زفاف', '婚礼', 'Lễ cưới', 'Harusi ya', 'Ìgbéyàwó'],
   'Le programme': ['The day', 'El programa', 'O programa', 'Pwogram nan', 'Il programma', 'Das Programm', 'Het programma', 'Program', 'البرنامج', '当日流程', 'Chương trình', 'Ratiba', 'Ètò ọjọ́ náà'],

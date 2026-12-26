@@ -5,7 +5,7 @@ mais elle s'affiche « Sérénité » : le besoin comblé, pas l'objet (Parnel, 
 # formule : titre (le besoin), phrase, groupes (moment vécu, lignes), résumé court pour Créer et l'espace
 FR = {
   'Faire-part': dict(nom='Sérénité', besoin='Inviter, et savoir qui vient', phrase='Vous avez déjà votre organisation. Il vous manque une belle façon d’inviter.', groupes=[
-      ('Votre invitation', ['Un lieu en 3D à parcourir, à vos prénoms', 'Votre photo et votre musique', 'Le save-the-date, offert dès maintenant']),
+      ('Votre invitation', ['Un lieu en 3D à parcourir, à vos prénoms', 'Votre photo et votre musique', 'Le save-the-date en 3D, offert dès maintenant']),
       ('Vos invités', ['Un message personnel pour chacun : WhatsApp, SMS ou courriel', 'Qui vient, avec qui, et les allergies à signaler au traiteur', 'Ceux qui n’ont pas répondu, relancés d’un geste']),
       ('Vous deux', ['Un accès partagé avec votre moitié, un témoin ou votre wedding planner'])],
       resume=['Votre invitation en 3D, à vos prénoms', 'Qui vient, avec qui, les allergies', 'Les relances d’un geste']),
@@ -22,7 +22,7 @@ FR = {
 }
 EN = {
   'Faire-part': dict(nom='Serenity', besoin='Invite, and know who’s coming', phrase='You already have a plan. You just need a beautiful way to invite.', groupes=[
-      ('Your invitation', ['A 3D venue to explore, with your names', 'Your photo and your music', 'The save-the-date, free right now']),
+      ('Your invitation', ['A 3D venue to explore, with your names', 'Your photo and your music', 'The 3D save-the-date, free right now']),
       ('Your guests', ['A personal message for each: WhatsApp, text or email', 'Who’s coming, with whom, and allergies for the caterer', 'A gentle reminder in one tap for those who haven’t replied']),
       ('The two of you', ['Shared access with your partner, a witness or your planner'])]),
   'Signature': dict(nom='Signature', comprend='Everything in Serenity is included', besoin='Plan everything in one place', phrase='Several ceremonies, two families, a hundred things to think of: all together.', groupes=[
@@ -39,7 +39,7 @@ EN = {
 COMPARER = [
   (('Inviter', 'Inviting'), [
     ('L’invitation en 3D, votre photo, votre musique', 'The 3D invitation, your photo, your music', 0), ('Le faire-part papier : 12 modèles de cartes à imprimer', 'Paper invitations: 12 card designs to print', 1),
-    ('Le save-the-date, offert', 'The save-the-date, free', 0), ('Une invitation par cérémonie', 'One invitation per ceremony', 'ceremonies'),
+    ('Le save-the-date en 3D, offert', 'The 3D save-the-date, free', 0), ('Une invitation par cérémonie', 'One invitation per ceremony', 'ceremonies'),
     ('Le site du mariage', 'The wedding website', 1), ('Une langue de plus', 'One more language', 'langue'),
     ('Vos traditions expliquées aux invités', 'Your traditions explained to guests', 'guide'), ('Votre portrait à l’aquarelle', 'Your watercolour portrait', 'portrait'),
     ('Un code pour réserver l’invitation à vos proches', 'A code that keeps the invitation private', 'code')]),

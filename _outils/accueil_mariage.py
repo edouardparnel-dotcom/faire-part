@@ -44,8 +44,9 @@ body{background:#16130F}
 .mv-std>.lg>div:first-child{flex:1 1 460px;display:flex;flex-direction:column;gap:12px}
 .mv-std .etq{color:#8A6A36}.mv-std h2{font-size:clamp(34px,4vw,46px);line-height:1.12;color:#2A241C}
 .mv-std p{font-size:18px;line-height:1.55;color:#4E453A;max-width:620px}.mv-std .petit{font-size:14.5px;color:#6B6052}
+.mv-std .ph{flex:none}.mv-std .ph img{display:block;width:190px;height:auto;border-radius:24px;border:6px solid #2B251E}
 .mv-std .actions{display:flex;flex-direction:column;gap:16px;align-items:center}.mv-std .lien{color:#5E4520;font-weight:600}
-@media (max-width:760px){.mv-std{padding:0 22px 60px}.mv-std>.lg{padding:30px 24px}.mv-std .actions{width:100%}.mv-std .btn-or{width:100%;text-align:center;box-sizing:border-box}}
+@media (max-width:760px){.mv-std{padding:0 22px 60px}.mv-std>.lg{padding:30px 24px}.mv-std .ph{margin:0 auto}.mv-std .actions{width:100%}.mv-std .btn-or{width:100%;text-align:center;box-sizing:border-box}}
 /* diaporama de 3 vidéos dans un téléphone */
 .diapo{flex:1 1 380px;display:flex;flex-direction:column;align-items:center;gap:20px}
 .diapo .tel{position:relative;width:clamp(260px,22vw,340px);aspect-ratio:9/16;border-radius:38px;border:9px solid #2B251E;overflow:hidden;background:#0d0b09;box-shadow:0 30px 80px rgba(0,0,0,.55)}
@@ -229,9 +230,9 @@ def corps(site, pre, creer):
     cartes_o = '\n'.join(f'    <a href="{pre + page + "/" if page else creer + '&amp;options=' + k}"><small>{e(m)}</small><h3>{e(t)}</h3><span>{e(d)}</span><b>{tarif(k)}</b><i>{"Voir la démonstration" if page else "L’ajouter"} →</i></a>'
                          for k, m, t, d, page in choix)
     lancement = f'<p class="lance">Lancement, pour les 50 premiers couples : {S.texte_lancement()} sur toutes les formules et les options.</p>' if S.palier() else ''
-    lieux3d = [('chateau', 'lieu-chateau', 'Le château', 'Un parc au coucher du soleil · en 3D'),
-               ('citadelle-3d', 'lieu-citadelle', 'La citadelle', 'Une forteresse au clair de lune · en 3D'),
-               ('fond-marin', 'lieu-fond-marin', 'Sous la mer', 'Un coquillage s’ouvre sous les vagues · en 3D')]
+    lieux3d = [('chateau', 'vue-chateau', 'Le château', 'Un parc au coucher du soleil · en 3D'),
+               ('citadelle-3d', 'vue-citadelle', 'La citadelle', 'Une forteresse au clair de lune · en 3D'),
+               ('fond-marin', 'vue-fond-marin', 'Sous la mer', 'Un coquillage posé sous les vagues · en 3D')]
     pastilles = [('lanternes-celestes', 'Sous les lanternes · en 3D'), ('grand-hotel', 'Le grand hôtel'), ('orangerie', 'L’orangerie'),
                  ('chapelle', 'La chapelle au bord de mer'), ('bordeaux', 'Le vignoble'), ('champetre', 'La campagne'), ('versailles', 'Le palais')]
     return f"""<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Karla:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet">
@@ -265,8 +266,9 @@ def corps(site, pre, creer):
 
 <section class="mv-std"><div class="lg">
   <div><p class="etq">Offert, dès maintenant</p><h2>Commencez par la date.</h2>
-    <p>Choisissez un lieu, mettez vos prénoms et le jour. Partagez votre save-the-date sur WhatsApp : votre famille peut s’organiser.</p>
+    <p>Un lieu en 3D, vos prénoms, le jour. Vos proches y entrent depuis WhatsApp et trouvent la date.</p>
     <p class="petit">Sans carte bancaire. Une petite mention « Maison Vivat » figure en bas, jusqu’à ce que vous choisissiez une formule.</p></div>
+  <a class="ph" href="{pre}riad-3d/faire-part.html?f=std"><img src="{pre}accueil/save-the-date-3d.jpg" width="300" height="649" alt="Un save-the-date en 3D : une mosaïque dans un riad, deux prénoms et la date" loading="lazy"></a>
   <div class="actions"><a class="btn-or" href="{creer}&amp;std=1">Créer mon save-the-date gratuit</a><a class="lien" href="{pre}riad-3d/faire-part.html?f=std">Voir un exemple →</a></div>
 </div></section>
 

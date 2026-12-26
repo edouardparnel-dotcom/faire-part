@@ -144,7 +144,7 @@ const direPhrase = async brut => {
 const accueillir = async () => { const c = await mvConnexion(), i = await c.fs.getDoc(c.fs.doc(c.db, `events/${c.E}/invites/${c.G}`)); if (i.exists()) saluer(prenomInvite(i.data().nom)); };
 // ---------- La langue de l'invité (Parnel, 23/12) : celle de sa fiche, sinon celle par défaut du mariage ; ?lang= pour essayer
 let traduit = x => x;
-const parler = async (lg, trad) => { if (!lg || lg === 'fr') return; const m = await import('../app/langues3d.js?v=47'); traduit = m.installer3D(lg, trad || []); P.langue = lg; };
+const parler = async (lg, trad) => { if (!lg || lg === 'fr') return; const m = await import('../app/langues3d.js?v=9'); traduit = m.installer3D(lg, trad || []); P.langue = lg; };
 // Un mot en guise de surprise : écrit sur une carte aux couleurs de la scène, donc dans la langue de l'invité (aucun texte dans une image toute faite)
 async function carteMot(mot) {
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = P.fonts;
@@ -166,7 +166,7 @@ async function poserSurprise(photo, mot) {
 }
 // ---------- Personnalisation (?e=<événement>) : prénoms, date, lieu, programme, tenue, photo du couple, comme perso.js
 // Save-the-date (?f=std) : celui de Marine, aux mêmes couleurs, personnalisé par perso.js
-if (new URLSearchParams(location.search).get('f') === 'std') location.replace('../classique/faire-part.html' + location.search);
+const STD = new URLSearchParams(location.search).get('f') === 'std' ? await import('../_commun/std3d.js?v=1') : null; if (STD) await STD.preparer('../classique/faire-part.html');
 const MV_E = new URLSearchParams(location.search).get('e');
 if (!MV_E) { const essai = new URLSearchParams(location.search).get('photo') || 'cercle'; if (essai !== 'sans') { P.photoInvit = P.photo; P.photoInvitStyle = essai; const py = new URLSearchParams(location.search).get('py'); if (py) P.photoInvitPos = { y: +py }; else if (essai === 'cercle' && location.pathname.includes('lehenga-3d')) P.photoInvitPos = { y: 12 }; else if (essai === 'cercle' && location.pathname.includes('sape-3d')) P.photoInvitPos = { y: 4 }; else if (P.photoY !== undefined) P.photoInvitPos = { y: P.photoY }; } const essaiNom = new URLSearchParams(location.search).get('prenom'); if (essaiNom) saluer(prenomInvite(essaiNom.slice(0, 40))); P.photo = '../_commun/surprises/3d-amis-come.jpg'; P.cadrage = [.5, .5, 1]; const qs = new URLSearchParams(location.search); if (qs.get('lang')) await parler(qs.get('lang')); if (qs.get('phrase') !== 'sans') direPhrase(qs.get('phrase') || (!P.langue && location.pathname.includes('emeraude-3d') ? 'L’amour ne périt jamais. — 1 Corinthiens 13, 8' : '')); if (qs.get('surprise') === 'sans') await poserSurprise('', ''); if (qs.get('surprise') === 'mot') await poserSurprise('', traduit((qs.get('mot') || 'Merci d’être dans notre vie').slice(0, 160))); }
 if (MV_E) { try { await Promise.race([persoFondMarin(MV_E), new Promise(fin => setTimeout(fin, 9000))]); } catch (err) { console.warn('Personnalisation', err); } }
@@ -180,7 +180,8 @@ async function persoFondMarin(E) {
   if (!snap.exists()) return;
   const evt = snap.data(), orga = !!(u && !u.isAnonymous);
   // Invitation pas encore publiée : seuls les organisateurs la voient à leurs prénoms (même règle que perso.js)
-  if (evt.formule === 'essai' && !orga) return;
+  if (evt.formule === 'essai' && !orga && !(STD && evt.stdOffert)) return;
+  if (STD && evt.formule === 'essai' && !orga) STD.offert();
   {   // la langue d'abord : le code d'accès et toute la scène suivent
     const langues = evt.design?.langues || ['fr'], voulue = q.get('lang');
     if (langues.length > 1 || (orga && voulue)) { const { langueChoisie } = await import('../app/langues.js?v=14'); let fiche = '';
@@ -224,7 +225,7 @@ async function persoFondMarin(E) {
   Object.assign(P, N); direPhrase(P.phrase);
   await poserSurprise(X.photoSurprise || '', traduit((X.surpriseMot || '').trim()));
   if (N.jeton) P.accueil = accueillir().catch(err => console.warn('Prénom de l’invité', err));   // sans attendre : la scène se prépare pendant ce temps
-  document.title = `${evt.titre || 'Votre invitation'} · votre faire-part`;
+  document.title = STD ? `${evt.titre || 'Votre mariage'} · Réservez la date` : `${evt.titre || 'Votre invitation'} · votre faire-part`;
 }
 async function codeFondMarin(E, attendu) {
   try { if (localStorage.getItem('mv-code-' + E) === attendu) return; } catch {}
@@ -766,7 +767,7 @@ async function graver() {
     feu(-20, 30, 2.4, 110, '#36703f'); feu(20, 30, .7, 110, '#4f8a4c'); feu(0, -20, -1.57, 104, '#4f8a4c'); cam(0, 0, 74); x.restore(); }
   x.textAlign = 'center'; x.textBaseline = 'middle';
   const PM = await photoInvitation(cv, { t: [335, 1296], h: 92, m: 74, v: '#fbf6ea', or: '#a5803c' });
-  x.fillStyle = VERT; caps('MARIAGE', 372, 52, .42);
+  x.fillStyle = STD ? BRUN : VERT; caps((STD ? STD.TITRE : 'MARIAGE'), 372, STD ? 62 : 52, STD ? .22 : .42);
   x.fillStyle = BRUN; ajuste(P.a, 230); x.fillText(P.a, W / 2, 550); if (P.b) { x.fillStyle = ROUGE; x.font = `120px ${P.F.titre}`; x.fillText('&', W / 2, 722); x.fillStyle = BRUN; ajuste(P.b, 230); x.fillText(P.b, W / 2, 890); }
   x.strokeStyle = VERT; x.lineWidth = 3; for (const s of [-1, 1]) { x.beginPath(); x.moveTo(W / 2 + s * 90, 722); x.lineTo(W / 2 + s * 310, 722); x.stroke(); }
   x.fillStyle = ROUGE; x.font = `100px ${P.F.titre}`; x.letterSpacing = '4px'; x.fillText(P.date, W / 2, 1066); x.letterSpacing = '0px'; x.fillStyle = BRUN; caps(P.lieu.toUpperCase(), 1174, 56, .12); caps((P.ville || '').toUpperCase(), 1254, 46, .28, 700);
@@ -1151,7 +1152,7 @@ function jouer() {
     if (D.i === 3 && !surprise.eclate) setTimeout(() => { if (D.i === 3 && D.arrive && !surprise.eclate) { surprise.eclate = performance.now(); dire(''); } }, 80);
     if (D.i >= 0 && D.i < 3 && !ACTIONS[D.i] && !D.astuce) { D.astuce = true; dire('Touchez « Suivant »', 3500); }
   }
-  const suivant = () => { if (!ouvertA) return; { let k = D.i + 1; while (k < 5 && saute(k)) k++; aller(k > 5 ? -1 : k); }; };
+  const suivant = () => { if (!ouvertA || STD) return; { let k = D.i + 1; while (k < 5 && saute(k)) k++; aller(k > 5 ? -1 : k); }; };
   const precedent = () => { if (D.actif && D.i >= 0) { let k = D.i - 1; while (k >= 0 && saute(k)) k--; aller(k); } };
   const clic = (el, f) => { el.addEventListener('click', e => { e.stopPropagation(); f(); }); };
   clic(suivEl, suivant); clic(precEl, precedent); points.forEach((p, j) => clic(p, () => aller(j - 1))); for (const k of [0, 1, 2, 3, 4]) if (saute(k)) { points[k + 1].style.display = 'none'; if (k !== 3) for (const g of [...(typeof SOCLES === 'undefined' ? [] : [SOCLES[k]]), ...scene.children.filter(o => o.userData.etape === k)]) g?.clear(); }
@@ -1163,7 +1164,7 @@ function jouer() {
   const majHud = () => hud.querySelectorAll('i').forEach((e, i) => e.classList.toggle('pris', i < prises));
   window.mvRelance = () => { if (!ouvertA) t0 = avant = performance.now(); };   // la scène commence quand la phrase est lue
   function recommencer() {
-    t0 = avant = performance.now(); ouvertA = null; depart = null; prises = 0; bouge = false;
+    t0 = avant = performance.now(); ouvertA = null; depart = null; prises = STD ? 2 : 0; bouge = false; if (STD) STD.cacher();
     J.pos.set(DEPART[0], hauteur(DEPART[0], DEPART[1]) + 2.2, DEPART[1]); J.yaw = 0; J.pitch = -.1; J.cible = null;
     gPos.set(DEPART[0] - 1.2, J.pos.y + .2, DEPART[1] - 4); orbite.yaw = orbite.pitch = orbite.y = orbite.p = 0;
     perles.forEach(p => { p.userData.prise = null; p.visible = true; p.userData.remettre?.(); p.scale.setScalar(1); if (!p.userData.tresor) allumer(p, 0); p.position.set(PERLES_POS[p.userData.i][0], p.userData.y, PERLES_POS[p.userData.i][1]); });
@@ -1278,9 +1279,11 @@ function jouer() {
       else {
         camera.position.copy(J.pos); camera.position.y += Math.sin(ta * .7) * .04 * Math.min(1, (ta - 3.2) / 2); camera.rotation.set(J.pitch, J.yaw, 0);
         hud.classList.add('vue'); $('passer').style.display = 'block'; if (dejaVu && !ouvertA) direct.style.display = 'block';
-        if (conseil === 0 && prises === 0) { conseil = 1; dire('Touchez la flèche'); }
+        if (conseil === 0 && prises === (STD ? 2 : 0)) { conseil = 1; dire('Touchez la flèche'); }
         if (conseil >= 1 && !J.cible && !consigne.classList.contains('vue')) dire('Touchez la flèche');
       }
+      // Save-the-date : après le geste, on va seul jusqu'à la carte
+      if (STD && prises === 3 && !tenu && !J.cible) { if (Math.hypot(J.pos.x, J.pos.z) < 9) ouvrir(); else { J.but = null; allerVers(objectif(), 0); } }
       // Perles : on les ramasse en passant tout près
       for (const p of perles) {
         const u = p.userData;
@@ -1293,7 +1296,7 @@ function jouer() {
       if (prises === 3) { halo.material.opacity = .16 + Math.sin(ta * 2.4) * .07; lueur.intensity = .5 + Math.sin(ta * 2.4) * .2; }
       // Flèche au bord de l'écran quand l'objectif est hors champ
       const obj = prises === 3 ? new THREE.Vector3(0, 2.4, 0) : objectif(), v = obj.clone().project(camera);
-      if (ta <= 3.2 || tenu) fleche.style.display = 'none';
+      if (ta <= 3.2 || tenu || ouvertA) fleche.style.display = 'none';
       else if (v.z > 1 || Math.abs(v.x) > .8 || Math.abs(v.y) > .8) {
         let x = v.x, y = v.y; if (v.z > 1) { x = -x; y = -y; } const a = Math.atan2(y, x);
         fleche.style.display = 'block';
@@ -1326,7 +1329,7 @@ function jouer() {
       bokeh.uniforms.focus.value = camera.position.distanceTo(viseFin); bokeh.uniforms.aperture.value = .0018 * (1 - u);
       if (e > 4.5 && e < 4.6) dire('');
       if (e > 5) rejouer.style.display = 'block';
-      if (e > 5.4 && !D.vu) { D.vu = true; majSuite(); }
+      if (e > (STD ? 2.6 : 5.4) && !D.vu) { D.vu = true; if (STD) STD.fin(ACTIONS[4]); else majSuite(); }
       }
     }
     // Le poisson doré nage un peu devant nous, vers l'objectif ; il tourne autour quand on arrive

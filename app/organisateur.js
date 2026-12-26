@@ -561,7 +561,7 @@ const VUES = {
     const suivant = liste.find(i => i.tel);
     const etat = i => i.reponduLe ? '<span class="ok">A répondu</span>' : i.relance ? `Relancé ${i.relance.n > 1 ? i.relance.n + ' fois, ' : ''}le ${dateTs(i.relance.le)}` : i.envoi ? `Envoyé le ${dateTs(i.envoi.le)} (${esc(i.envoi.canal)})` : '<span class="attente">À envoyer</span>';
     const lienStd = new URL(`fp.html?e=${encodeURIComponent(E)}&f=std`, location.href).href;
-    const offert = evt.formule === 'essai' ? `<div class="app-carte" style="border-left:4px solid var(--accent, #A8834A)"><h2>Votre save-the-date est offert</h2>
+    const offert = evt.formule === 'essai' ? `<div class="app-carte" style="border-left:4px solid var(--accent, #A8834A)"><h2>Votre save-the-date en 3D est offert</h2>
         <p class="app-note" style="margin-bottom:12px">Annoncez la date dès maintenant, sans rien payer : copiez le lien de votre save-the-date et partagez-le sur WhatsApp (vos groupes de famille, vos amis). Une petite mention « créé gratuitement avec Maison Vivat » apparaît en bas ; elle disparaît quand vous validez votre formule. Le faire-part et le site du mariage partiront ensuite, avec un lien personnel pour chaque invité.</p>
         <a class="btn" href="${esc(lienStd)}" target="_blank" rel="noopener">Voir mon save-the-date</a> <button class="btn clair" data-copier-std="1">Copier le lien à partager</button><p class="ok-msg" id="m-std"></p></div>` : '';
     return `${offert}<div class="app-carte"><h2>Envoyer les invitations</h2>

@@ -219,7 +219,7 @@ def page():
         {groupes_f}
         <a class="choisir" href="{creer}&amp;formule={k}">Choose {e(nom)}</a></div>""")
     options = '\n'.join(f'    <a href="{creer}"><small>{e(m)}</small><h3>{e(t)}</h3><span>{e(d)}</span><b>{prix_option(k)}</b><i>Add it →</i></a>' for k, m, t, d in OPTIONS_EN)
-    lieux = [('chateau', 'lieu-chateau', 'The château', 'A park at sunset'), ('citadelle-3d', 'lieu-citadelle', 'The citadel', 'A fortress by moonlight'), ('fond-marin', 'lieu-fond-marin', 'Under the sea', 'A shell opens beneath the waves')]
+    lieux = [('chateau', 'vue-chateau', 'The château', 'A park at sunset'), ('citadelle-3d', 'vue-citadelle', 'The citadel', 'A fortress by moonlight'), ('fond-marin', 'vue-fond-marin', 'Under the sea', 'A shell opens beneath the waves')]
     return tete_en('Maison Vivat · 3D wedding invitations, live stream and keepsake film', 'Wedding invitations your guests walk through on their phones, in fourteen languages, with replies, seating plan, private live stream and printable cards.', 'en/', '', '../') + f"""
 <style>{A.CSS + B.CSS}</style>
 <div class="mv">
@@ -245,9 +245,10 @@ def page():
 
 <section class="mv-std"><div class="lg">
   <div><p class="etq">Free, right now</p><h2>Start with the date.</h2>
-    <p>Choose a venue, add your names and the day. Share your save-the-date on WhatsApp: your family can plan ahead.</p>
+    <p>A 3D venue, your names, the day. Your loved ones step inside from WhatsApp and find the date.</p>
     <p class="petit">No card, no payment. A small “made with Maison Vivat” note sits at the bottom until you choose a plan.</p></div>
-  <div class="actions"><a class="btn-or" href="{creer}&amp;std=1">Create my free save-the-date</a><a class="lien" href="../riad-3d/faire-part.html?f=std">See an example →</a></div>
+  <a class="ph" href="../riad-3d/faire-part.html?f=std&amp;lang=en"><img src="../accueil/save-the-date-3d-en.jpg" width="300" height="649" alt="A 3D save-the-date: a mosaic in a riad, two names and the date" loading="lazy"></a>
+  <div class="actions"><a class="btn-or" href="{creer}&amp;std=1">Create my free save-the-date</a><a class="lien" href="../riad-3d/faire-part.html?f=std&amp;lang=en">See an example →</a></div>
 </div></section>
 
 <section id="value" class="mv-valeur"><div class="lg">

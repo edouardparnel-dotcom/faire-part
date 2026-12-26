@@ -33,7 +33,7 @@ ORN = '<svg class="orn" viewBox="0 0 120 14" aria-hidden="true"><path d="M0 7h50
 # Options : clé, moment, nom, description, prix (None = inclus, 'devis' = sur devis), pensé pour la diaspora
 OPTIONS_MARIAGE = [
   ('fairepart', 'Avant', "L'invitation", "Cinquante collections réalistes, chacune avec son ouverture, sa mise en page et sa musique : invitation, save-the-date et site, à vos couleurs.", None, False),
-  ('savethedate', 'Avant', 'Save-the-date animé', "L'annonce envoyée des mois avant, pour que chacun bloque la date. Offerte dès maintenant, sans rien payer.", None, False),
+  ('savethedate', 'Avant', 'Save-the-date en 3D', "L'annonce envoyée des mois avant, pour que chacun bloque la date. Offerte dès maintenant, sans rien payer.", None, False),
   ('musique', 'Avant', 'Musique au choix', "Incluse dans toutes les formules : la musique de la collection, une autre de notre bibliothèque, ou votre propre morceau (composition, enregistrement de famille, musique libre de droits). Vos invités l'activent d'un geste.", None, False),
   ('ceremonies', 'Avant', 'Invitations par cérémonie', "Coutumier ou dot, mairie, église, soirée : chaque invité ne reçoit que ce à quoi il est convié.", 40, True),
   ('guide', 'Avant', 'Guide de la cérémonie', "La dot, le coutumier, les rites expliqués aux invités d'une autre culture.", 30, True),
@@ -463,7 +463,7 @@ def bloc_jour_j(pre):
                  ('direct', 'La famille au loin, en direct', "Trois proches filment avec leur téléphone ; ceux qui n'ont pas pu venir suivent la cérémonie.")]
     cartes = ''.join(f'<a class="jj-carte" href="{pre}{PAGE_OPTION[k]}/"><h3>{e(t)}</h3><p>{e(p)}</p><span>Voir la démonstration →</span></a>' for k, t, p in promesses)
     lignes = [("Faire-part animé, page des invités et réponses en direct", None), ("Envoi sur WhatsApp, un lien au prénom de chaque invité", None),
-              ("Invitations par cérémonie", 'ceremonies'), ("Save-the-date animé", 'savethedate'), ("Une langue en plus", 'langue'),
+              ("Invitations par cérémonie", 'ceremonies'), ("Save-the-date en 3D", 'savethedate'), ("Une langue en plus", 'langue'),
               ("Contrôle d'entrée par QR code", 'qr'), ("Mur photo en direct", 'murphoto'), ("Album partagé", 'album'),
               ("Direct privé pour la famille au loin", 'direct')]
     def case(f, cle):
@@ -629,7 +629,7 @@ def page(site, modeles):
       <h1>{site['h1']}</h1>
       <p>{e(site['sous'])}</p>
       <div class="actions">{bouton1}{essai}</div>
-      <p class="rassure">Gratuit jusqu'à la publication : vous préparez tout, vous ne payez qu'au moment d'envoyer le lien à vos invités. <b>Votre save-the-date animé est offert</b> : annoncez la date dès maintenant, sans rien payer.</p>
+      <p class="rassure">Gratuit jusqu'à la publication : vous préparez tout, vous ne payez qu'au moment d'envoyer le lien à vos invités. <b>Votre save-the-date en 3D est offert</b> : annoncez la date dès maintenant, sans rien payer.</p>
       {f'<p class="lancement-accueil"><a href="#formules">Lancement, pour les 50 premiers couples : {texte_lancement()} sur toutes les formules et les options.</a></p>' if site['cle'] == 'mariage' and palier() else ''}
     </div>
     <div class="arche revele{' haute' if mar else ''}">{f'<video src="{pre}options/accueil-film.mp4" poster="{pre}options/accueil-film.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Le direct pour les proches au loin, puis le film souvenir"></video>' if mar else f'<video src="{pre}{site["video"]}" poster="{pre}{site["image"]}" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>' if site.get('video') else f'<img src="{pre}{site["image"]}" alt="" fetchpriority="high">'}</div>
@@ -783,7 +783,7 @@ def page_creer(modeles):
     <label class="case"><input type="checkbox" id="c-cgv"><span>J'accepte les <a href="../cgv/index.html" target="_blank" rel="noopener">conditions générales de vente</a>.</span></label>
     <label class="case"><input type="checkbox" id="c-debut"><span>Je demande que la réalisation commence tout de suite. Je sais que je perdrai mon droit de rétractation une fois l'invitation validée par moi et mise en ligne.</span></label>
     <button class="btn" type="button" id="b-payer" style="width:100%" disabled>Créer mon espace, gratuitement</button>
-    <p class="rassure">Gratuit tant que vous préparez, et votre save-the-date animé est offert. Vous validez votre formule après avoir vu votre faire-part, par carte, sur la page sécurisée de Stripe.</p>
+    <p class="rassure">Gratuit tant que vous préparez, et votre save-the-date en 3D est offert. Vous validez votre formule après avoir vu votre faire-part, par carte, sur la page sécurisée de Stripe.</p>
     <p class="rassure">Sans rendez-vous. Assistance écrite sous 24 heures.</p>
     <p class="rassure">Vos données et celles de vos invités restent en France : <a href="../confidentialite/index.html">confidentialité</a>.</p>
   </aside>
@@ -882,7 +882,7 @@ if (proposees.length) { proposees.forEach(o => { choix.options.add(o); ouverts.a
 const STD = q.has('std') && evt === 'mariage';
 if (STD) {
   document.body.classList.add('std-offert');
-  document.querySelector('.creer h1').textContent = 'Votre save-the-date, offert';
+  document.querySelector('.creer h1').textContent = 'Votre save-the-date en 3D, offert';
   $('intro').textContent = 'Un lieu, vos prénoms, la date. Vous le partagez ensuite sur WhatsApp, sans rien payer.';
   $('b-payer').textContent = 'Créer mon save-the-date gratuit';
   document.querySelector('.recap .rassure').textContent = 'Sans carte bancaire. Vous choisirez une formule plus tard, si vous voulez inviter avec Maison Vivat.';
