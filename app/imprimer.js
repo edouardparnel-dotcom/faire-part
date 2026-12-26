@@ -109,6 +109,9 @@ exigerOrganisateur(vue, async () => {
   if (!s?.exists()) { vue.innerHTML = '<p class="app-note">Événement introuvable.</p>'; return; }
   evt = s.data();
   if (evt.type !== 'mariage') { location.replace(`couverture.html?e=${encodeURIComponent(E)}`); return; }
+  if (evt.formule === 'faire-part') {   // le papier est compris dès Signature
+    vue.innerHTML = `<div class="app-carte"><h1 class="serif">Vos cartes à imprimer</h1><p class="app-note" style="margin:12px 0 18px">Le faire-part papier est compris dès la formule Signature. Vous ne payez que la différence.</p><a class="btn" href="organisateur.html?e=${encodeURIComponent(E)}&onglet=paiement">Voir les formules</a></div>`; return;
+  }
   const [o, l] = await Promise.all([getDoc(doc(db, `events/${E}/outils/carte`)).catch(() => null), getDocs(collection(db, `events/${E}/invites`)).catch(() => null)]);
   if (!l) { vue.innerHTML = '<p class="app-note">Ces cartes appartiennent à un autre compte.</p>'; return; }
   invites = l.docs.map(d => ({ id: d.id, ...d.data() })).sort((x, y) => x.nom.localeCompare(y.nom, 'fr'));

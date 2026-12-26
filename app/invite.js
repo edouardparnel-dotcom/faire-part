@@ -13,7 +13,7 @@ import { preparer, versBlob, appliquerRetouche } from './retouche.js?v=2';
 if (LOCAL) bandeau('Mode local · émulateurs Firebase, données de test');
 const vue = $('#vue'), p = new URLSearchParams(location.search), E = p.get('e'), T = p.get('g');
 let covoit = [], msgCovoit = '', cadeaux = [], msgMot = '', evt, inv, live = '', photos = [], mots = [], album = [], quiz = null, classement = null, mesJeux = null, tenues = null, L = 'fr';
-const a = o => evt?.options?.includes(o);
+const a = o => evt?.options?.includes(o) || (['deroule', 'guide', 'merci'].includes(o) && evt?.type === 'mariage' && evt?.formule === 'prestige');
 const t = x => traduire(L, x);
 const dateLongue = d => dateLangue(d, L);
 const euros = n => (Number(n) || 0).toLocaleString('fr-FR', { maximumFractionDigits: 2 }) + ' €';

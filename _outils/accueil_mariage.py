@@ -198,6 +198,7 @@ def corps(site, pre, creer):
         cartes_f.append(f"""      <div class="{classe}">{'<p class="badge">Notre recommandation</p>' if n == 'Signature' else ''}
         {tete_f}
         <p class="prix">{S.prix(lc['prix']) if lc else S.prix(p)}</p>{f'<p class="lance">Prix de lancement : {e(lc["texte"])}</p>' if lc else ''}
+        {B.valeur_html(sum(S.opt_lancement(o[4]) for o in site['options'] if o[0] in inc and isinstance(o[4], int)), S.prix, e) if n == 'Signature' else ''}
         {groupes_f}
         <a class="choisir" href="{creer}&amp;formule={k}">Choisir {e(B.nom(n))}</a></div>""")
     film = next((o for o in site['options'] if o[0] == 'montage'), None)
@@ -310,7 +311,7 @@ def corps(site, pre, creer):
   <div class="papiers">
 {''.join(f'''    <a href="{pre}{slug}/faire-part.html"><img src="{pre}accueil/carte-{img}.webp" width="520" height="738" loading="lazy" alt="{e(alt)}"></a>
 ''' for slug, img, alt in PAPIERS)}  </div>
-  <p class="note">Douze modèles par lieu, à vos prénoms, compris dans toutes les formules. Vous les imprimez chez vous ou chez l’imprimeur de votre choix.</p>
+  <p class="note">Douze modèles par lieu, à vos prénoms, compris dès la formule Signature. Vous les imprimez chez vous ou chez l’imprimeur de votre choix.</p>
 </div></section>
 
 <section id="formules" class="mv-clair"><div class="lg">

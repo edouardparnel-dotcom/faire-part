@@ -144,7 +144,7 @@ OPTIONS_EN = [('direct', 'On the day', 'Private live stream', 'Three loved ones 
               ('album', 'Afterwards', 'The shared album', 'Everyone’s photos in one place, in high definition.')]
 FAQ_EN = [('Is there an app to install?', 'No. Your guests touch the link and the invitation opens on their phone.'),
           ('Can my guests read it in English?', 'Yes. The invitation, the website and the replies exist in fourteen languages. Each plan says how many are included, and you can add more.'),
-          ('Do you print the cards?', 'No. You download twelve card designs drawn from your venue, with your names, and print them at home or with the printer of your choice.'),
+          ('Do you print the cards?', 'No. From the Signature plan, you download twelve card designs drawn from your venue, with your names, and print them at home or with the printer of your choice.'),
           ('Does the price depend on the number of guests?', 'No. You pay once per wedding, whatever the number of guests.'),
           ('When do I pay?', 'Only when you publish, to send the link to your guests. Preparing everything is free.'),
           ('Is it private?', 'Each guest has a personal link, and you can protect the general page with an access code.'),
@@ -207,7 +207,7 @@ def page():
     videos = ''.join(f'<video src="../accueil/diapo-{k}.mp4" poster="../accueil/diapo-{k}.jpg" muted playsinline preload="{"auto" if n == 0 else "metadata"}" aria-label="{e(t)}"></video>' for n, (k, t, l) in enumerate(diapos))
     onglets = ''.join(f'<button type="button" role="tab" aria-selected="{str(n == 0).lower()}" data-legende="{e(l)}">{e(t)}</button>' for n, (k, t, l) in enumerate(diapos))
     cartes_f = []
-    for k, (n, p, _, _) in enumerate(site['formules']):
+    for k, (n, p, inc, _) in enumerate(site['formules']):
         if n not in FORMULES_EN:
             continue
         nom = FORMULES_EN[n]['nom']; tete_f, groupes_f = B.carte_html(FORMULES_EN[n], e, nom)
@@ -215,6 +215,7 @@ def page():
         cartes_f.append(f"""      <div class="{'reco' if n == 'Signature' else 'sombre' if n == 'Prestige' else ''}">{'<p class="badge">Our recommendation</p>' if n == 'Signature' else ''}
         {tete_f}
         <p class="prix">{eur(lc['prix'] if lc else p)}</p>{f'<p class="lance">Launch price for the first 50 couples, until {date_en(lc["jusqu"])}. Regular price: {eur(p)}</p>' if lc else ''}
+        {B.valeur_html(sum(sites.opt_lancement(o[4]) for o in site['options'] if o[0] in inc and isinstance(o[4], int)), eur, e, True) if n == 'Signature' else ''}
         {groupes_f}
         <a class="choisir" href="{creer}&amp;formule={k}">Choose {e(nom)}</a></div>""")
     options = '\n'.join(f'    <a href="{creer}"><small>{e(m)}</small><h3>{e(t)}</h3><span>{e(d)}</span><b>{prix_option(k)}</b><i>Add it →</i></a>' for k, m, t, d in OPTIONS_EN)
@@ -283,7 +284,7 @@ def page():
   <div class="papiers">
 {''.join(f'''    <a href="{demo_en(s, '../')}"><img src="../accueil/carte-{i}.webp" width="520" height="738" loading="lazy" alt="Printed wedding card, {e(a)}"></a>
 ''' for (s, i, _), a in zip(A.PAPIERS, ['watercolour of a riad in Fez', 'back of the card with the guest’s name and QR code', 'golden frame, a palace in Udaipur', 'engraving of a mill in Burgundy', 'night scene on the Lagos lagoon', 'flowers and a Creole house in Martinique']))}  </div>
-  <p class="note">Twelve designs per venue, with your names, included in every plan. Print them at home or with the printer of your choice.</p>
+  <p class="note">Twelve designs per venue, with your names, included from the Signature plan. Print them at home or with the printer of your choice.</p>
 </div></section>
 
 <section id="pricing" class="mv-clair"><div class="lg">

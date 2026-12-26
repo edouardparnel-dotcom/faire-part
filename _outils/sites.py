@@ -105,8 +105,9 @@ def lancement(n, p):
 FORMULES_MARIAGE = [
   # contenu dit avec les mots des mariés : besoins.py
   ('Faire-part', 125, [], besoins.lignes('Faire-part')),
-  ('Signature', 199, ['ceremonies', 'savethedate'], [besoins.FR["Signature"]["comprend"]] + besoins.lignes('Signature')),
-  ('Prestige', 495, ['ceremonies', 'savethedate', 'qr', 'murphoto', 'livredor', 'album', 'langue', 'direct', 'covoiturage', 'musique', 'code'], [besoins.FR["Prestige"]["comprend"]] + besoins.lignes('Prestige')),
+  # Signature : la plus avantageuse (Parnel, 26/12) ; elle prend tout ce qui coûte peu, la vidéo et les photos restent à Prestige
+  ('Signature', 199, ['ceremonies', 'savethedate', 'guide', 'covoiturage', 'deroule', 'merci'], [besoins.FR["Signature"]["comprend"]] + besoins.lignes('Signature')),
+  ('Prestige', 495, ['ceremonies', 'savethedate', 'qr', 'murphoto', 'livredor', 'album', 'langue', 'direct', 'covoiturage', 'musique', 'code', 'guide', 'deroule', 'merci'], [besoins.FR["Prestige"]["comprend"]] + besoins.lignes('Prestige')),
 ]
 FORMULES_EVENEMENT = [
   ('Essentiel', 49, [], ["L'invitation de la collection, à vos couleurs", "La page de l'événement et les réponses", "Envois et rappels aux invités, en un geste"]),

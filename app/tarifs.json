@@ -8,7 +8,7 @@
     "inclus": [],
     "besoin": "Inviter, et savoir qui vient",
     "resume": [
-     "Votre invitation en 3D et douze cartes papier",
+     "Votre invitation en 3D, à vos prénoms",
      "Qui vient, avec qui, les allergies",
      "Les relances d’un geste"
     ],
@@ -37,13 +37,19 @@
     "prix": 199,
     "inclus": [
      "ceremonies",
-     "savethedate"
+     "savethedate",
+     "guide",
+     "covoiturage",
+     "deroule",
+     "merci"
     ],
     "besoin": "Tout préparer au même endroit",
     "comprend": "Toute la formule Ensemble est incluse",
     "resume": [
+     "Le faire-part papier, au nom de chacun",
      "Plan de table, budget, tâches, prestataires",
-     "Le site, la cagnotte, deux langues"
+     "Le site, la cagnotte, deux langues",
+     "Le programme du jour, le covoiturage, les mercis"
     ],
     "lancement": {
      "prix": 140,
@@ -79,7 +85,10 @@
      "direct",
      "covoiturage",
      "musique",
-     "code"
+     "code",
+     "guide",
+     "deroule",
+     "merci"
     ],
     "besoin": "Vivre ce jour avec tous ceux que vous aimez",
     "comprend": "Les formules Ensemble et Signature sont incluses",
