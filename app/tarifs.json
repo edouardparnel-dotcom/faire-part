@@ -83,7 +83,7 @@
    },
    "prestige": {
     "nom": "Prestige",
-    "prix": 495,
+    "prix": 449,
     "inclus": [
      "etranger",
      "ceremonies",
@@ -111,23 +111,23 @@
      "Trois langues, le QR code à l’entrée, les jeux"
     ],
     "lancement": {
-     "prix": 347,
+     "prix": 315,
      "jusqu": "2027-01-01T00:00:00+01:00",
      "places": 50,
      "options": 0.7,
      "paliers": [
       {
        "jusqu": "2027-01-01T00:00:00+01:00",
-       "prix": 347,
+       "prix": 315,
        "options": 0.7
       },
       {
        "jusqu": "2027-04-01T00:00:00+02:00",
-       "prix": 421,
+       "prix": 382,
        "options": 0.85
       }
      ],
-     "texte": "347 € pour les 50 premiers couples, jusqu’au 31 décembre, puis 495 €"
+     "texte": "315 € pour les 50 premiers couples, jusqu’au 31 décembre, puis 449 €"
     }
    }
   },

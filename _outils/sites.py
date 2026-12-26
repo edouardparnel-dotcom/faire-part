@@ -109,7 +109,7 @@ FORMULES_MARIAGE = [
   ('Faire-part', 125, ['etranger', 'savethedate', 'deroule', 'album'], besoins.lignes('Faire-part')),
   # Signature : la plus avantageuse (Parnel, 26/12) ; elle prend tout ce qui coûte peu, la vidéo et le direct restent à Prestige (26/12 : mur photo dans Signature ; album et programme du jour partout)
   ('Signature', 199, ['etranger', 'ceremonies', 'savethedate', 'guide', 'covoiturage', 'deroule', 'murphoto', 'album', 'merci', 'livreaudio'], [besoins.FR["Signature"]["comprend"]] + besoins.lignes('Signature')),
-  ('Prestige', 495, ['etranger', 'ceremonies', 'savethedate', 'qr', 'murphoto', 'livredor', 'album', 'jeux', 'langue', 'direct', 'covoiturage', 'musique', 'code', 'guide', 'deroule', 'merci', 'livreaudio'], [besoins.FR["Prestige"]["comprend"]] + besoins.lignes('Prestige')),
+  ('Prestige', 449, ['etranger', 'ceremonies', 'savethedate', 'qr', 'murphoto', 'livredor', 'album', 'jeux', 'langue', 'direct', 'covoiturage', 'musique', 'code', 'guide', 'deroule', 'merci', 'livreaudio'], [besoins.FR["Prestige"]["comprend"]] + besoins.lignes('Prestige')),
 ]
 FORMULES_EVENEMENT = [
   ('Essentiel', 49, [], ["L'invitation de la collection, à vos couleurs", "La page de l'événement et les réponses", "Envois et rappels aux invités, en un geste"]),
