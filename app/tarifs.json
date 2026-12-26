@@ -233,7 +233,7 @@
   },
   "options": {
    "code": {
-    "nom": "Accès par code",
+    "nom": "Un code pour ouvrir l’invitation",
     "prix": 15
    },
    "langue": {

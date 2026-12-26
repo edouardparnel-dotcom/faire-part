@@ -42,7 +42,7 @@ COMPARER = [
     ('Le save-the-date en 3D, offert', 'The 3D save-the-date, free', 0), ('Une invitation par cérémonie', 'One invitation per ceremony', 'ceremonies'),
     ('Le site du mariage', 'The wedding website', 1), ('Une langue de plus', 'One more language', 'langue'),
     ('Vos traditions, écrites et validées par vous', 'Your traditions, written and approved by you', 'guide'), ('Votre portrait à l’aquarelle, d’après votre photo', 'Your watercolour portrait, from your photo', 'portrait'),
-    ('Un code pour réserver l’invitation à vos proches', 'A code that keeps the invitation private', 'code')]),
+    ('Un code pour ouvrir l’invitation', 'A code to open the invitation', 'code')]),
   (('Organiser', 'Planning'), [
     ('Réponses, accompagnants et allergies', 'Replies, plus-ones and allergies', 0), ('Envois et relances personnels', 'Personal messages and reminders', 0),
     ('Accès partagé avec vos proches', 'Shared access for your helpers', 0), ('Plan de table', 'Seating plan', 1), ('Budget et prestataires', 'Budget and suppliers', 1),
