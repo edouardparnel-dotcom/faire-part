@@ -1,35 +1,35 @@
 """Les formules mariage dites avec les mots des mariés (Parnel, 26/12/2026 : « des termes qui parlent aux mariés, qui correspondent à leur besoin »).
 Une seule source pour l'accueil, la page Créer, l'espace des mariés, les CGV et l'anglais. La clé « Faire-part » ne change pas (paiements déjà faits),
-mais elle s'affiche « Ensemble » : le besoin comblé, pas l'objet (Parnel, 26/12). Toujours passer par nom(). N'écrire ici que ce que l'espace fait vraiment. Prix et options incluses : sites.py."""
+mais elle s'affiche « Sérénité » : le besoin comblé, pas l'objet (Parnel, 26/12). Toujours passer par nom(). N'écrire ici que ce que l'espace fait vraiment. Prix et options incluses : sites.py."""
 
 # formule : titre (le besoin), phrase, groupes (moment vécu, lignes), résumé court pour Créer et l'espace
 FR = {
-  'Faire-part': dict(nom='Ensemble', besoin='Inviter, et savoir qui vient', phrase='Vous avez déjà votre organisation. Il vous manque une belle façon d’inviter.', groupes=[
+  'Faire-part': dict(nom='Sérénité', besoin='Inviter, et savoir qui vient', phrase='Vous avez déjà votre organisation. Il vous manque une belle façon d’inviter.', groupes=[
       ('Votre invitation', ['Un lieu en 3D à parcourir, à vos prénoms', 'Votre photo et votre musique']),
       ('Vos invités', ['Un message personnel pour chacun : WhatsApp, SMS ou courriel', 'Qui vient, avec qui, et les allergies à signaler au traiteur', 'Ceux qui n’ont pas répondu, relancés d’un geste']),
       ('Vous deux', ['Un accès partagé avec votre moitié, un témoin ou votre wedding planner'])],
       resume=['Votre invitation en 3D, à vos prénoms', 'Qui vient, avec qui, les allergies', 'Les relances d’un geste']),
-  'Signature': dict(nom='Signature', comprend='Toute la formule Ensemble est incluse', besoin='Tout préparer au même endroit', phrase='Plusieurs cérémonies, deux familles, cent choses à penser : tout est réuni.', groupes=[
+  'Signature': dict(nom='Signature', comprend='Toute la formule Sérénité est incluse', besoin='Tout préparer au même endroit', phrase='Plusieurs cérémonies, deux familles, cent choses à penser : tout est réuni.', groupes=[
       ('Et en plus, pour vos invités', ['Le faire-part papier : douze cartes à imprimer, avec le nom de chacun et son QR code', 'La date annoncée des mois avant (save-the-date)', 'Chacun ne voit que les cérémonies où il est attendu', 'Un site avec le programme, l’accès et l’hébergement', 'Deux langues et vos traditions expliquées, pour que les deux familles comprennent']),
       ('Le jour J', ['Le programme de la journée sur leur téléphone', 'Le covoiturage entre invités']),
       ('Pour vous', ['Le plan de table', 'Le budget : ce qui est prévu, ce qui est payé', 'Les tâches dans l’ordre, jusqu’au grand jour', 'Vos prestataires, leurs devis et leurs contacts', 'Votre liste de cadeaux et votre cagnotte', 'Un merci avec photo pour chaque invité'])],
       resume=['Le faire-part papier, au nom de chacun', 'Plan de table, budget, tâches, prestataires', 'Le site, la cagnotte, deux langues', 'Le programme du jour, le covoiturage, les mercis']),
-  'Prestige': dict(nom='Prestige', comprend='Les formules Ensemble et Signature sont incluses', besoin='Vivre ce jour avec tous ceux que vous aimez', phrase='Même ceux qui sont loin. Et tout garder après.', groupes=[
+  'Prestige': dict(nom='Prestige', comprend='Les formules Sérénité et Signature sont incluses', besoin='Vivre ce jour avec tous ceux que vous aimez', phrase='Même ceux qui sont loin. Et tout garder après.', groupes=[
       ('Et en plus, le jour J', ['La cérémonie en direct pour la famille au loin (2 heures, 100 connexions), à revoir pendant 30 jours', 'Des entrées fluides : chaque invité montre son QR code', 'Les photos de vos invités sur grand écran pendant la fête']),
       ('Vos souvenirs', ['Leurs voix et leurs vidéos dans le livre d’or', 'Toutes les photos réunies en haute définition']),
       ('Votre tranquillité', ['Un code : seuls vos proches ouvrent l’invitation', 'Trois langues'])],
       resume=['Le direct pour ceux qui sont loin', 'QR code, photos sur écran, livre d’or, album']),
 }
 EN = {
-  'Faire-part': dict(nom='Together', besoin='Invite, and know who’s coming', phrase='You already have a plan. You just need a beautiful way to invite.', groupes=[
+  'Faire-part': dict(nom='Serenity', besoin='Invite, and know who’s coming', phrase='You already have a plan. You just need a beautiful way to invite.', groupes=[
       ('Your invitation', ['A 3D venue to explore, with your names', 'Your photo and your music']),
       ('Your guests', ['A personal message for each: WhatsApp, text or email', 'Who’s coming, with whom, and allergies for the caterer', 'A gentle reminder in one tap for those who haven’t replied']),
       ('The two of you', ['Shared access with your partner, a witness or your planner'])]),
-  'Signature': dict(nom='Signature', comprend='Everything in Together is included', besoin='Plan everything in one place', phrase='Several ceremonies, two families, a hundred things to think of: all together.', groupes=[
+  'Signature': dict(nom='Signature', comprend='Everything in Serenity is included', besoin='Plan everything in one place', phrase='Several ceremonies, two families, a hundred things to think of: all together.', groupes=[
       ('Plus, for your guests', ['Paper invitations: twelve cards to print, with each guest’s name and QR code', 'The date announced months ahead (save-the-date)', 'Each guest sees only the ceremonies they are invited to', 'A website with schedule, directions and places to stay', 'Two languages and your traditions explained, so both families understand']),
       ('On the day', ['The day’s schedule on their phones', 'Carpooling between guests']),
       ('For you', ['The seating plan', 'The budget: what is planned, what is paid', 'Your tasks in order, up to the big day', 'Your suppliers, their quotes and contacts', 'Your gift list and cash fund', 'A thank-you with a photo for each guest'])]),
-  'Prestige': dict(nom='Prestige', comprend='Everything in Together and Signature is included', besoin='Share the day with everyone you love', phrase='Even those far away. And keep it all afterwards.', groupes=[
+  'Prestige': dict(nom='Prestige', comprend='Everything in Serenity and Signature is included', besoin='Share the day with everyone you love', phrase='Even those far away. And keep it all afterwards.', groupes=[
       ('Plus, on the day', ['The ceremony live for family far away (2 hours, 100 connections), to watch again for 30 days', 'A smooth entrance: each guest shows a QR code', 'Your guests’ photos on the big screen during the party']),
       ('Your memories', ['Their voices and videos in the guest book', 'All the photos together in high definition']),
       ('Your peace of mind', ['A code: only your loved ones open the invitation', 'Three languages'])]),

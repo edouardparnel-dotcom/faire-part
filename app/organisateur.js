@@ -68,9 +68,9 @@ const palierF = f => f.lancement ? (f.lancement.paliers || [f.lancement]).find(p
 const prixF = f => palierF(f)?.prix ?? f.prix;
 // Options prises avec une formule au prix de lancement : même remise (premier paiement seulement, comme le serveur).
 const prixO = (o, f, actuelle) => !actuelle && prixF(f) < f.prix && palierF(f)?.options ? Math.ceil(o.prix * palierF(f).options - 1e-9) : o.prix;
-// Nom affiché d'une formule (la clé « faire-part » s'affiche « Ensemble » depuis le 26/12/2026)
-const nomFormule = k => k === 'faire-part' ? 'Ensemble' : k ? k[0].toUpperCase() + k.slice(1) : '';
-// Formule Ensemble (clé faire-part) : l'invitation, les invités, les envois et les réponses ; le reste de l'espace s'ouvre en passant à une formule complète.
+// Nom affiché d'une formule (la clé « faire-part » s'affiche « Sérénité » depuis le 26/12/2026)
+const nomFormule = k => k === 'faire-part' ? 'Sérénité' : k ? k[0].toUpperCase() + k.slice(1) : '';
+// Formule Sérénité (clé faire-part) : l'invitation, les invités, les envois et les réponses ; le reste de l'espace s'ouvre en passant à une formule complète.
 const FAIRE_PART = ['accueil', 'invites', 'envois', 'paiement', 'equipe', 'reglages'];
 const jours = d => Math.ceil((new Date(d) - Date.now()) / 864e5);
 const aujourdhui = () => new Date().toISOString().slice(0, 10);
@@ -151,7 +151,7 @@ function ouvrir(id) {
       suivre('outils', l => outils = Object.fromEntries(l.map(d => [d.id, d])));
       if (proprio) suivre('acces', l => acces = recents(l));
       suivre('paiements', l => paiements = recents(l));
-      fetch('tarifs.json?v=2').then(r => r.json()).then(t => { tarifs = t; rendre(); }).catch(() => {});
+      fetch('tarifs.json?v=3').then(r => r.json()).then(t => { tarifs = t; rendre(); }).catch(() => {});
     }
     rendre();
   }, () => { vue.innerHTML = '<p class="app-note">Événement introuvable, ou votre accès a été retiré.</p>'; }));
@@ -258,7 +258,7 @@ const RUBRIQUES = {
   souvenirs: ['Souvenirs', 'coeur', 'Ce que vos proches vous laissent, pendant et après la fête.', ['photos', 'livredor', 'presences', 'album'], ['mur', 'direct', 'jeux', 'merci', 'film', 'duree']],
   compte: ['Mon compte', 'cle', '', ['paiement', 'equipe', 'reglages'], []]
 };
-// Formule Ensemble (clé faire-part) : l'invitation, les invités et les envois, sans le papier (dès Signature) ; la suite se découvre depuis « Ma formule ».
+// Formule Sérénité (clé faire-part) : l'invitation, les invités et les envois, sans le papier (dès Signature) ; la suite se découvre depuis « Ma formule ».
 const permis = k => evt.formule !== 'faire-part' || [...FAIRE_PART, 'fairepart', 'voir', 'collection', 'site', 'invitation', 'gens', 'compte'].includes(k) ;
 const rubriqueDe = o => RUBRIQUES[o] ? o : Object.keys(RUBRIQUES).find(k => [...RUBRIQUES[k][3], ...RUBRIQUES[k][4]].includes(o)) || 'accueil';
 const lienVers = (k, contenu, classe) => { const at = PAGES[k][5]; return at?.href ? `<a class="${classe}" href="${at.href()}">${contenu}</a>` : `<button type="button" class="${classe}" ${at ? Object.entries(at).map(([n, v]) => `${n}="${v}"`).join(' ') : `data-onglet="${k}"`}>${contenu}</button>`; };

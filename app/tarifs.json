@@ -3,7 +3,7 @@
  "mariage": {
   "formules": {
    "faire-part": {
-    "nom": "Ensemble",
+    "nom": "Sérénité",
     "prix": 125,
     "inclus": [],
     "besoin": "Inviter, et savoir qui vient",
@@ -44,7 +44,7 @@
      "merci"
     ],
     "besoin": "Tout préparer au même endroit",
-    "comprend": "Toute la formule Ensemble est incluse",
+    "comprend": "Toute la formule Sérénité est incluse",
     "resume": [
      "Le faire-part papier, au nom de chacun",
      "Plan de table, budget, tâches, prestataires",
@@ -91,7 +91,7 @@
      "merci"
     ],
     "besoin": "Vivre ce jour avec tous ceux que vous aimez",
-    "comprend": "Les formules Ensemble et Signature sont incluses",
+    "comprend": "Les formules Sérénité et Signature sont incluses",
     "resume": [
      "Le direct pour ceux qui sont loin",
      "QR code, photos sur écran, livre d’or, album"
