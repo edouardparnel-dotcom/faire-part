@@ -5,7 +5,6 @@
 // traduits dans l'éditeur (« titre@en »…). Une partie liée à une option payante ne s'affiche que si l'option est active.
 import { theme as themeDe, POLICES } from './themes.js?v=3';
 import { traduire, champ as enLangue, LOCALES, memoriserLangue, LANGUES, RTL } from './langues.js?v=14';
-import { GUIDES } from './guides.js?v=1';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const paragraphes = s => esc(s).split(/\n{2,}/).map(p => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
@@ -21,7 +20,7 @@ const ROMAIN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI
 export const SECTIONS = {
   accueil: { nom: 'Mot d\'accueil', champs: { titre: 'Titre', texte: 'Texte' }, defaut: { titre: 'Bienvenue', texte: 'Nous avons la joie de vous inviter à partager ce jour avec nous.' } },
   histoire: { nom: 'Notre histoire', champs: { titre: 'Titre', texte: 'Texte' }, defaut: { titre: 'Notre histoire', texte: 'Tout a commencé par une rencontre, un soir d\'été. Quelques années, deux familles et mille souvenirs plus tard, nous avons décidé de nous dire oui.' } },
-  traditions: { nom: 'Nos traditions', champs: { titre: 'Titre', texte: 'Texte' }, defaut: { titre: 'Nos traditions', texte: 'Notre mariage réunit deux familles et leurs coutumes. La dot, la cérémonie coutumière, les chants : voici ce qui vous attend, pour le vivre avec nous.' } },
+  traditions: { nom: 'Nos traditions', champs: { titre: 'Titre', texte: 'Texte' }, defaut: { titre: 'Nos traditions', texte: '' } },
   programme: { nom: 'Programme', champs: { titre: 'Titre' }, defaut: { titre: 'Le programme' }, auto: 'Sans étape écrite ici, le programme reprend vos cérémonies, avec l\'heure, le lieu et le plan' },
   covoiturage: { nom: 'Covoiturage', option: 'covoiturage', champs: { titre: 'Titre', texte: 'Texte' }, defaut: { titre: 'Covoiturage', texte: 'Vous avez de la place dans votre voiture, ou vous en cherchez une ? Proposez ou trouvez un trajet : les départs les plus proches de chez vous s\'affichent en premier.' } },
   compte: { nom: 'Compte à rebours', champs: { titre: 'Titre' }, defaut: { titre: 'Plus que' } },
@@ -34,8 +33,8 @@ export const SECTIONS = {
   bebe: { nom: 'Fiche de naissance', champs: { titre: 'Titre', prenom: 'Prénom', ne: 'Né ou née le', heure: 'Heure', poids: 'Poids', taille: 'Taille' }, defaut: { titre: 'Bienvenue', prenom: 'Léo', ne: '3 mars 2027', heure: '4 h 12', poids: '3,4 kg', taille: '51 cm' } },
   parrains: { nom: 'Parrain et marraine', champs: { titre: 'Titre', parrain: 'Parrain', marraine: 'Marraine', texte: 'Texte' }, defaut: { titre: 'Parrain et marraine', parrain: 'Jonathan', marraine: 'Naïka', texte: 'Ils veilleront sur lui, toute sa vie.' } },
   pronostic: { nom: 'Pronostics', champs: { titre: 'Titre', texte: 'Texte' }, defaut: { titre: 'Fille ou garçon ?', texte: 'Faites vos pronostics : donnez le vôtre en répondant à l\'invitation.' } },
-  guide: { nom: 'Guide de la cérémonie', option: 'guide', champs: { titre: 'Titre', intro: 'Introduction', texte: 'Les étapes (un bloc par étape : titre sur la première ligne, puis l\'explication ; « Conseil : » pour un bon à savoir)' },
-    defaut: { titre: 'Le guide de la cérémonie', intro: GUIDES.dot.intro, texte: GUIDES.dot.texte } },
+  guide: { nom: 'Nos traditions (à valider)', option: 'guide', champs: { titre: 'Titre', intro: 'Introduction', texte: 'Les étapes (un bloc par étape : titre sur la première ligne, puis l\'explication ; « Conseil : » pour un bon à savoir)' },
+    defaut: { titre: 'Nos traditions' } },
   galerie: { nom: 'Galerie de photos', champs: { titre: 'Titre', texte: 'Texte (facultatif)' }, defaut: { titre: 'En images', texte: '', photos: [] }, auto: 'Ajoutez vos photos ci-dessous ; elles s\'affichent en mosaïque' },
   texte: { nom: 'Texte libre', champs: { titre: 'Titre', texte: 'Texte' }, defaut: { titre: 'Un mot', texte: '' } },
   reponse: { nom: 'Bouton de réponse', champs: { titre: 'Titre', texte: 'Texte' }, defaut: { titre: 'Votre réponse', texte: 'Merci de nous répondre avant le grand jour.' } },
@@ -218,7 +217,9 @@ export function rendre(racine, ctx) {
         ${std ? `<p class="lieu-std">${esc(ctx.evt.lieu || '')}</p>` : ''}
       </div></header>`;
   const optionAbsente = s => SECTIONS[s.type].option && Array.isArray(ctx.evt.options) && !ctx.evt.options.includes(SECTIONS[s.type].option);
-  const parties = (d.sections || []).filter(s => s.visible !== false && SECTIONS[s.type] && !optionAbsente(s));
+  // Traditions : seulement les mots du couple, une fois validés par lui (Mon invitation → Nos traditions)
+  const parties = (d.sections || []).map(s => s.type === 'guide' ? { ...s, intro: '', texte: '', ...(ctx.evt.guide?.valide ? ctx.evt.guide : {}), titre: t('Nos traditions') } : s)
+    .filter(s => s.visible !== false && SECTIONS[s.type] && !optionAbsente(s) && !(['guide', 'traditions'].includes(s.type) && !(s.texte || '').trim()));
   const corps = std
     ? `<section class="bloc std"><p class="std-texte">${esc(enLangue(d.std, 'texte', L) || 'Invitation à suivre')}</p><a class="bouton" href="${ics(ctx.evt)}" download="${esc((ctx.evt.titre || 'evenement').replace(/[^\w]+/g, '-'))}.ics">${t('Ajouter à mon agenda')}</a></section>`
     : parties.map((s, k) => `<section class="bloc bloc-${s.type}" id="p-${k}" data-chapitre="${ROMAIN[k] || k + 1}"><div class="bloc-in">${section(s, ctx)}</div></section>`).join('');

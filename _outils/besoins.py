@@ -10,7 +10,7 @@ FR = {
       ('Vous deux', ['Un accès partagé avec votre moitié, un témoin ou votre wedding planner'])],
       resume=['Votre invitation en 3D, à vos prénoms', 'Qui vient, avec qui, les allergies', 'Les relances d’un geste']),
   'Signature': dict(nom='Signature', comprend='Toute la formule Sérénité est incluse', besoin='Tout préparer au même endroit', phrase='Plusieurs cérémonies, deux familles, cent choses à penser : tout est réuni.', groupes=[
-      ('Et en plus, pour vos invités', ['Le faire-part papier : 12 modèles de cartes à imprimer, avec le nom de chacun et son QR code', 'Chacun ne voit que les cérémonies où il est attendu', 'Un site avec le programme, l’accès et l’hébergement', 'Deux langues et vos traditions expliquées, pour que les deux familles comprennent']),
+      ('Et en plus, pour vos invités', ['Le faire-part papier : 12 modèles de cartes à imprimer, avec le nom de chacun et son QR code', 'Chacun ne voit que les cérémonies où il est attendu', 'Un site avec le programme, l’accès et l’hébergement', 'Deux langues et vos traditions, avec vos mots, pour que les deux familles comprennent']),
       ('Le jour J', ['Le programme de la journée sur leur téléphone', 'Le covoiturage entre invités']),
       ('Pour vous', ['Le plan de table', 'Le budget : ce qui est prévu, ce qui est payé', 'Les tâches dans l’ordre, jusqu’au grand jour', 'Vos prestataires, leurs devis et leurs contacts', 'Votre liste de cadeaux et votre cagnotte', 'Un merci avec photo pour chaque invité', 'Le livre d’or audio : leurs voix, à réécouter'])],
       resume=['12 modèles de cartes papier, au nom de chacun', 'Plan de table, budget, tâches, prestataires', 'Le site, la cagnotte, deux langues', 'Le programme du jour, les mercis, le livre d’or audio']),
@@ -26,7 +26,7 @@ EN = {
       ('Your guests', ['A personal message for each: WhatsApp, text or email', 'Who’s coming, with whom, and allergies for the caterer', 'A gentle reminder in one tap for those who haven’t replied']),
       ('The two of you', ['Shared access with your partner, a witness or your planner'])]),
   'Signature': dict(nom='Signature', comprend='Everything in Serenity is included', besoin='Plan everything in one place', phrase='Several ceremonies, two families, a hundred things to think of: all together.', groupes=[
-      ('Plus, for your guests', ['Paper invitations: 12 card designs to print, with each guest’s name and QR code', 'Each guest sees only the ceremonies they are invited to', 'A website with schedule, directions and places to stay', 'Two languages and your traditions explained, so both families understand']),
+      ('Plus, for your guests', ['Paper invitations: 12 card designs to print, with each guest’s name and QR code', 'Each guest sees only the ceremonies they are invited to', 'A website with schedule, directions and places to stay', 'Two languages, and your traditions in your own words, so both families understand']),
       ('On the day', ['The day’s schedule on their phones', 'Carpooling between guests']),
       ('For you', ['The seating plan', 'The budget: what is planned, what is paid', 'Your tasks in order, up to the big day', 'Your suppliers, their quotes and contacts', 'Your gift list and cash fund', 'A thank-you with a photo for each guest', 'The audio guest book: their voices, to hear again'])]),
   'Prestige': dict(nom='Prestige', comprend='Everything in Serenity and Signature is included', besoin='Share the day with everyone you love', phrase='Even those far away. And keep it all afterwards.', groupes=[
@@ -41,7 +41,7 @@ COMPARER = [
     ('L’invitation en 3D, votre photo, votre musique', 'The 3D invitation, your photo, your music', 0), ('Le faire-part papier : 12 modèles de cartes à imprimer', 'Paper invitations: 12 card designs to print', 1),
     ('Le save-the-date en 3D, offert', 'The 3D save-the-date, free', 0), ('Une invitation par cérémonie', 'One invitation per ceremony', 'ceremonies'),
     ('Le site du mariage', 'The wedding website', 1), ('Une langue de plus', 'One more language', 'langue'),
-    ('Vos traditions expliquées aux invités', 'Your traditions explained to guests', 'guide'), ('Votre portrait à l’aquarelle', 'Your watercolour portrait', 'portrait'),
+    ('Vos traditions, écrites et validées par vous', 'Your traditions, written and approved by you', 'guide'), ('Votre portrait à l’aquarelle, d’après votre photo', 'Your watercolour portrait, from your photo', 'portrait'),
     ('Un code pour réserver l’invitation à vos proches', 'A code that keeps the invitation private', 'code')]),
   (('Organiser', 'Planning'), [
     ('Réponses, accompagnants et allergies', 'Replies, plus-ones and allergies', 0), ('Envois et relances personnels', 'Personal messages and reminders', 0),
@@ -61,7 +61,7 @@ COMPARER = [
 
 # Les options dites en besoin : nom affiché (Créer, espace, facture, assistante), clé inchangée
 NOMS = {
-  'savethedate': 'La date annoncée à l’avance (save-the-date)', 'ceremonies': 'Une invitation par cérémonie', 'guide': 'Vos traditions expliquées', 'covoiturage': 'Covoiturage entre invités',
+  'savethedate': 'La date annoncée à l’avance (save-the-date)', 'ceremonies': 'Une invitation par cérémonie', 'guide': 'Vos traditions, avec vos mots', 'covoiturage': 'Covoiturage entre invités',
   'etranger': 'Accueillir ceux qui viennent de loin', 'portrait': 'Votre portrait à l’aquarelle', 'tenues': 'Les tenues de la famille', 'code': 'Invitation réservée à vos proches (code)',
   'langue': 'Une langue de plus', 'qr': 'Le QR code à l’entrée', 'direct': 'La fête en direct pour ceux qui sont loin', 'directplus': 'Le direct toute la journée (5 h, 200 connexions)',
   'deroule': 'Le programme du jour sur leur téléphone', 'murphoto': 'Les photos des invités sur grand écran', 'livredor': 'Le livre d’or vidéo', 'livreaudio': 'Le livre d’or audio', 'jeux': 'Un quiz sur vous deux',

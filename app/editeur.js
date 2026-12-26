@@ -5,9 +5,8 @@
 import { db, storage, fonctions, $, esc, LOCAL, bandeau, exigerOrganisateur, aLaMain } from './commun.js?v=6';
 import { httpsCallable } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-functions.js';
 import { THEMES, FAMILLES, FAMILLES_DE, POLICES, COUVERTURES, PROGRAMMES, RYTHMES, OUVERTURES, MISES_EN_PAGE, theme } from './themes.js?v=3';
-import { SECTIONS, designParDefaut, FORMULES } from './moteur.js?v=16';
+import { SECTIONS, designParDefaut, FORMULES } from './moteur.js?v=17';
 import { LANGUES, A_RELIRE } from './langues.js?v=14';
-import { GUIDES } from './guides.js?v=1';
 import { doc, getDoc, updateDoc } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import { ref, uploadBytes, getDownloadURL } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js';
 
@@ -139,9 +138,9 @@ function parties() {
           <label class="btn petit clair" style="cursor:pointer;justify-self:start">Ajouter des photos<input type="file" accept="image/*" multiple data-galerie="${k}" hidden></label><button class="mini" data-phototheque="galerie:${k}" style="justify-self:start">Choisir dans la photothèque</button><p class="app-note" id="m-galerie"></p>` : ''}
         ${s.type === 'programme' ? blocProgramme(s, k) : ''}
         ${s.type !== 'galerie' ? blocImage(s, k) : ''}
-        ${s.type === 'guide' && saisie === 'fr' ? `<label>Partir d'un modèle<select data-guide="${k}"><option value="">Choisir un modèle…</option>${Object.entries(GUIDES).map(([g, x]) => `<option value="${g}">${esc(x.nom)}</option>`).join('')}</select></label>` : ''}
+        ${s.type === 'guide' ? '<p class="app-note">Vos traditions s’écrivent et se valident dans votre espace : Mon invitation, puis Nos traditions.</p>' : ''}
         ${saisie !== 'fr' ? `<p class="app-note">Saisie en ${esc(LANGUES[saisie])} ; laissé vide, le texte français s'affiche.</p>` : ''}
-        ${Object.entries(SECTIONS[s.type]?.champs || {}).filter(([ch]) => saisie === 'fr' || !['prenom', 'heure', 'poids', 'taille', 'parrain', 'marraine', 'couleurs', 'lien'].includes(ch)).map(([ch, lib]) => ch === 'texte'
+        ${Object.entries(s.type === 'guide' ? {} : SECTIONS[s.type]?.champs || {}).filter(([ch]) => saisie === 'fr' || !['prenom', 'heure', 'poids', 'taille', 'parrain', 'marraine', 'couleurs', 'lien'].includes(ch)).map(([ch, lib]) => ch === 'texte'
           ? `<label>${esc(lib)}<textarea rows="${s.type === 'guide' ? 12 : 4}" data-champ="${k}:${cle(ch)}" maxlength="${s.type === 'guide' ? 6000 : 2000}" placeholder="${esc(saisie === 'fr' ? '' : s[ch] || '')}">${esc(s[cle(ch)] || '')}</textarea></label>`
           : `<label>${esc(lib)}<input data-champ="${k}:${cle(ch)}" value="${esc(s[cle(ch)] || '')}" maxlength="300" placeholder="${esc(saisie === 'fr' ? '' : s[ch] || '')}"></label>`).join('')}</div>` : ''}
     </li>`).join('');
@@ -275,7 +274,6 @@ document.addEventListener('change', async ev => {
     catch (e) { console.error(e); $('#m-galerie').textContent = 'Une photo n\'a pas pu être envoyée.'; }
   }
   if (t.dataset.langue) { const l = t.dataset.langue; design.langues = t.checked ? [...new Set([...design.langues, l])].slice(0, maxLangues()) : design.langues.filter(x => x !== l); return changer(true); }
-  if (t.dataset.guide && t.value) { const g = GUIDES[t.value], S = design.sections[+t.dataset.guide]; Object.assign(S, { intro: g.intro, texte: g.texte }); parties(); return changer(); }
   if (t.id === 'i-photo' && t.files[0]) {
     $('#m-photo').textContent = 'Envoi de la photo…';
     try {

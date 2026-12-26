@@ -77,7 +77,7 @@ function rendre() {
   if (enSaisie()) return;   // ne pas effacer une saisie en cours
   const mesC = (evt.ceremonies || []).filter(c => inv.ceremonies?.includes(c.cle));
   const prenom = inv.nom.split(' ')[0], langues = evt.design?.langues || ['fr'];
-  const guide = a('guide') ? (evt.design?.sections || []).find(s => s.type === 'guide' && s.visible !== false) : null;
+  const guide = a('guide') && evt.guide?.valide ? evt.guide : null;   // seulement ce que le couple a écrit ET validé
   const merci = a('merci') && evt.merci?.actif ? evt.merci : null;
   document.documentElement.lang = L; document.documentElement.dir = RTL.includes(L) ? 'rtl' : 'ltr';
   vue.innerHTML = `${langues.length > 1 ? `<div class="langues-invite">${langues.map(l => `<button type="button" data-langue="${l}" class="${l === L ? 'actif' : ''}">${esc(LANGUES[l])}</button>`).join('')}</div>` : ''}
@@ -102,8 +102,8 @@ function rendre() {
     ${a('covoiturage') ? blocCovoit(prenom) : ''}
     ${a('qr') ? `<div class="app-carte qr"><h2>${t("Votre pass d'entrée")}</h2><div id="qr"></div><p class="app-note">${t("Présentez ce code à l'entrée. Il est personnel")}${inv.max ? ` ${t('et vaut pour vous et')} ${inv.max} ${t(inv.max > 1 ? 'accompagnants' : 'accompagnant')}` : ''}.</p>${inv.entree ? `<p class="ok-msg">${t('Entrée validée à')} ${heure(inv.entree.toDate())}. ${t('Bonne fête !')}</p>` : ''}</div>` : ''}
     ${evt.tablesVisibles && inv.tableNom ? `<div class="app-carte" id="table" style="text-align:center"><span class="etq">${t('Votre table')}</span><h2 style="font-size:34px;margin:6px 0 0">${esc(inv.tableNom)}</h2></div>` : ''}
-    ${guide ? `<div class="app-carte"><h2>${esc(champ(guide, 'titre', L) || t('Le guide de la cérémonie'))}</h2>${champ(guide, 'intro', L) ? `<p class="app-note" style="margin-bottom:12px">${esc(champ(guide, 'intro', L))}</p>` : ''}
-      ${(champ(guide, 'texte', L) || '').split(/\n{2,}/).map(b => b.split('\n').filter(x => x.trim())).filter(b => b.length).map(([titre, ...l], k) => `<div class="etape-guide"><span class="etq">${t('Étape')} ${k + 1}</span><h3>${esc(titre)}</h3>${l.map(x => /^\s*(conseil|tip|consejo|dica|konsèy)\s*:/i.test(x) ? `<p class="conseil"><b>${t('Bon à savoir')}</b> ${esc(x.replace(/^[^:]*:\s*/, ''))}</p>` : `<p>${esc(x)}</p>`).join('')}</div>`).join('')}</div>` : ''}
+    ${guide ? `<div class="app-carte"><h2>${esc(t('Nos traditions'))}</h2>${champ(guide, 'intro', L) ? `<p class="app-note" style="margin-bottom:12px">${esc(champ(guide, 'intro', L))}</p>` : ''}
+      ${(champ(guide, 'texte', L) || '').split(/\n{2,}/).map(b => b.split('\n').filter(x => x.trim())).filter(b => b.length).map(([titre, ...l], k) => `<div class="etape-guide"><h3>${esc(titre)}</h3>${l.map(x => /^\s*(conseil|tip|consejo|dica|konsèy)\s*:/i.test(x) ? `<p class="conseil"><b>${t('Bon à savoir')}</b> ${esc(x.replace(/^[^:]*:\s*/, ''))}</p>` : `<p>${esc(x)}</p>`).join('')}</div>`).join('')}</div>` : ''}
     ${a('deroule') ? deroule(mesC) : ''}
     ${a('tenues') && tenues?.tissus?.length ? formTenue() : ''}
     ${evt.cagnotte?.lien || cadeaux.length ? `<div class="app-carte" id="cadeaux"><h2>${t('Liste et cagnotte')}</h2><p class="app-note" style="margin-bottom:12px">${esc(evt.cagnotte?.texte || t('Votre présence est notre plus beau cadeau. Pour ceux qui le souhaitent :'))}</p>

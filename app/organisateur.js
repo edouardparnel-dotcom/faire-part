@@ -7,6 +7,7 @@ import { collection, doc, query, where, getDocs, addDoc, setDoc, updateDoc, dele
 import { ref, deleteObject, uploadBytes, getDownloadURL } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js';
 import { httpsCallable } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-functions.js';
 import { LANGUES, dateLangue } from './langues.js?v=14';
+import { pageTraditions, momentVide, lireTraditions, pagePortrait, validerPortrait, retirerPortrait } from './traditions.js?v=1';
 import { STYLES, appliquerRetouche } from './retouche.js?v=2';
 import { lireCSV, invitesDepuisCSV, telephone, telechargerCSV, personnes, declineTout, prenom, MESSAGES, remplir, planningType, POSTES, METIERS, STATUTS, euros, LIENS, DISTANCE, infractions, MESSAGES_LANGUES, proposerPlacement } from './espace.js?v=4';
 
@@ -225,6 +226,8 @@ const PAGES = {
   fairepart: ['Personnaliser', 'plume', 'Vos prénoms, vos textes, vos photos, la musique.', '', 'modifier texte photo musique prénoms couleurs langue surprise phrase tenue date lieu hébergement histoire'],
   voir: ['Voir mon invitation', 'oeil', 'Exactement comme vos invités la recevront.', '', 'aperçu faire-part regarder', { 'data-apercu': 'fp' }],
   papier: ['Cartes à imprimer', 'carte', 'Douze modèles sur votre lieu, avec QR code.', '', 'papier imprimer pdf carton qr code imprimeur', { href: () => `imprimer.html?e=${E}` }],
+  traditions: ['Nos traditions', 'coeur', 'Vos rites, expliqués avec vos mots. Rien ne part sans votre accord.', () => evt.guide?.valide ? 'Validé par vous' : evt.guide?.texte ? 'Brouillon à valider' : '', 'tradition rite coutume dot henné religion famille expliquer guide cérémonie', null, 'guide'],
+  portrait: ['Notre portrait', 'visage', 'Vous deux à l’aquarelle, d’après votre photo.', () => evt.portrait?.url && !evt.portrait.choix ? 'À valider' : evt.portrait?.choix === 'valide' ? 'Validé par vous' : evt.portrait?.photo ? 'En préparation' : '', 'portrait aquarelle dessin peinture illustration', null, 'portrait'],
   ceremonies: ['Le programme', 'heure', 'Vos cérémonies, les horaires et les lieux.', () => (evt.ceremonies || []).length > 1 ? pl(evt.ceremonies.length, 'cérémonie') : '', 'cérémonie déroulé horaires mairie église dot henné soirée jour j'],
   collection: ['Changer de collection', 'lieu', 'Un autre lieu, une autre ambiance ; vos textes vous suivent.', () => COLLECTIONS.find(x => x.slug === evt.modele)?.nom || '', 'modèle thème décor collection lieu 3d'],
   site: ['Le site du mariage', 'site', 'La page à garder : programme, accès, hébergement.', '', 'site internet page accès hôtel', { 'data-apercu': 'site' }],
@@ -252,7 +255,7 @@ const PAGES = {
   reglages: ['Réglages et exports', 'reglage', 'Date, langues, téléchargements.', '', 'réglages langue export excel supprimer date code']
 };
 const RUBRIQUES = {
-  invitation: ['Mon invitation', 'invitation', 'Ce que vos invités reçoivent.', ['fairepart', 'voir', 'papier', 'ceremonies'], ['collection', 'site']],
+  invitation: ['Mon invitation', 'invitation', 'Ce que vos invités reçoivent.', ['fairepart', 'voir', 'papier', 'ceremonies'], ['traditions', 'portrait', 'collection', 'site']],
   gens: ['Mes invités', 'gens', 'Qui vient, avec qui, et à quelle table.', ['invites', 'envois', 'table'], ['entree']],
   preparatifs: ['Préparatifs', 'liste', 'Tout ce qu’il faut prévoir, au même endroit.', ['planning', 'budget', 'prestataires'], ['cadeaux', 'tenues']],
   souvenirs: ['Souvenirs', 'coeur', 'Ce que vos proches vous laissent, pendant et après la fête.', ['photos', 'livredor', 'presences', 'album'], ['mur', 'direct', 'jeux', 'merci', 'film', 'duree']],
@@ -739,6 +742,8 @@ return { film: film || '<div class="app-carte"><p class="app-note">Avec l’opti
       </tbody></table>${cmd.length ? '' : '<p class="app-note">Les commandes de vos invités arrivent ici.</p>'}<button class="btn petit clair" data-export="tenues" style="margin-top:12px">Exporter (Excel)</button></div>`;
   },
 
+  traditions() { return pageTraditions(evt, { note: noteOption('guide'), langues: LANGUES }); },
+  portrait() { return a('portrait') ? pagePortrait(evt) : `<div class="app-carte"><h2>Votre portrait à l’aquarelle</h2>${noteOption('portrait')}<p class="app-note">Vous nous envoyez une photo de vous deux, nous la peignons à l’aquarelle, et vous le validez avant que vos invités le voient. <button type="button" class="lien-btn" data-onglet="paiement">Voir les options</button></p></div>`; },
   // ── Remerciements : une carte par invité, avec une photo choisie et un mot ─
   merci() {
     const m = evt.merci || {}, galerie = [...album, ...photos].filter(p => p.visible !== false), presents = invites.filter(i => !declineTout(i));
@@ -986,6 +991,9 @@ document.addEventListener('click', async ev => {
   if (d.apCeremonie !== undefined) { apercuCer = d.apCeremonie; return apercu('fp'); }
   if (d.tenueOrigine) return updateDoc(doc(db, 'events', E), { 'perso.tenueCouleurs': deleteField() });
   if (d.retouche) return updateDoc(doc(db, 'events', E), { 'perso.retouche': d.retouche in STYLES ? d.retouche : 'naturel' });
+  if (d.momentPlus) { const z = $('#moments'); z.insertAdjacentHTML('beforeend', momentVide(z.children.length)); z.lastElementChild.querySelector('input').focus(); return; }
+  if (d.portraitValider) return updateDoc(doc(db, 'events', E), validerPortrait(evt));
+  if (d.portraitRetirer) return updateDoc(doc(db, 'events', E), retirerPortrait(evt));
   if (d.phraseProposee) { const f = $('#f-perso'); f.phrase.value = PHRASES[+d.phraseProposee][1]; f.phrase.focus(); return; }
   if (d.tenueProposee) { const f = $('#f-perso'), T = TENUES[evt.modele] || {}; f.tenueTitre.value = T.titre || ''; f.tenue.value = T.texte || ''; f.tenue.focus(); return; }
   if (d.motSurprise) { const z = $('#f-perso').surpriseMot; z.value = d.motSurprise; z.focus(); return; }
@@ -1168,6 +1176,12 @@ document.addEventListener('change', async ev => {
     return updateDoc(doc(db, 'events', E), a === 'style' ? { 'perso.photoInvitationStyle': t.value, 'perso.photoInvitationPos': {} } : { ['perso.photoInvitationPos.' + a]: +t.value });
   }
   if (t.dataset.oterPhoto) return updateDoc(doc(db, 'events', E), { ['perso.' + t.dataset.oterPhoto]: '' });
+  if (t.dataset.portraitPhoto && t.files[0]) {
+    const r = ref(storage, `events/${E}/design/portrait-source-${Date.now()}.jpg`), m = $('#m-portrait'); t.disabled = true; m.textContent = 'Envoi de la photo…';
+    try { const fichier = await reduirePhoto(t.files[0], 2400).catch(() => t.files[0]); await uploadBytes(r, fichier, { contentType: fichier.type || 'image/jpeg' });
+      return await updateDoc(doc(db, 'events', E), { 'portrait.photo': await getDownloadURL(r), 'portrait.envoyeLe': serverTimestamp() }); }
+    catch (e) { console.error(e); t.disabled = false; m.textContent = 'La photo n’a pas pu être envoyée. Réessayez dans un instant.'; return; }
+  }
   if (t.dataset.photoPerso && t.files[0]) {
     // réduite avant l'envoi (une photo de téléphone fait souvent 4 à 8 Mo) : elle s'affiche tout de suite sur le faire-part
     const k = t.dataset.photoPerso, r = ref(storage, `events/${E}/design/${k}-${Date.now()}.jpg`), m = $('#m-lieu');
@@ -1275,6 +1289,12 @@ document.addEventListener('submit', async ev => {
   if (id === 'f-tenues-reglages') {
     await setDoc(doc(db, `events/${E}/partage/tenues`), { tissus: partage.tenues?.tissus || [], tailles: f.tailles.split(',').map(x => x.trim()).filter(Boolean).slice(0, 20), dateLimite: f.dateLimite || '', consigne: f.consigne.trim(), paiement: f.paiement.trim() });
   }
+  if (id === 'f-traditions') {
+    const { guide, erreur } = lireTraditions(ev.target, ev.submitter?.value);
+    if (erreur) { $('#m-traditions').textContent = erreur; return; }
+    document.activeElement?.blur(); await updateDoc(doc(db, 'events', E), { guide: { ...guide, valideLe: guide.valide ? serverTimestamp() : null } }); return;
+  }
+  if (id === 'f-retouche') { document.activeElement?.blur(); await updateDoc(doc(db, 'events', E), { 'portrait.choix': 'retouche', 'portrait.mot': f.mot.trim().slice(0, 500) }); return; }
   if (id === 'f-merci') { await updateDoc(doc(db, 'events', E), { merci: { ...(evt.merci || {}), texte: f.texte.trim(), actif: 'actif' in f } }); }
   if (id === 'f-acces') { ev.target.reset(); await setDoc(doc(db, `events/${E}/acces/${jeton()}`), { role: f.role, nom: f.nom.trim(), creeLe: serverTimestamp() }); }
   if (id === 'f-perso') {

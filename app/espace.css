@@ -117,3 +117,8 @@ body.dans .entete{display:none}
 .formule-paie{align-content:start}.formule-paie b{line-height:1.12}.formule-paie .nomf{font-style:normal;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#8A6A36;font-weight:600}.formule-paie .besoin-l{padding-left:18px;position:relative;line-height:1.4;margin-top:4px}.formule-paie .besoin-l::before{content:"✓";position:absolute;left:0;color:#A8834A}
 
 .formule-paie small.comprend{padding:9px 12px 9px 32px;margin:6px 0 4px;position:relative;border-radius:11px;background:#F3EADA;color:#5E4520;font-weight:600;line-height:1.35}.formule-paie small.comprend::before{content:"✓";position:absolute;left:12px}
+
+/* Nos traditions, notre portrait : l'accord du couple avant toute diffusion */
+.etat-valide{margin:0 0 18px;padding:12px 16px;border-radius:14px;background:#F3EADA;color:#5E4520;font-weight:600;font-size:16px;line-height:1.4}.etat-valide.oui{background:#E4F0E8;color:#1F5B40}
+.moment{border:1px solid #E5DCCB;border-radius:18px;padding:16px 18px;margin:0 0 14px;display:grid;gap:12px}.moment legend{padding:0 8px;font-weight:600;color:#8A6A36}
+.portrait-duo{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 16px}.portrait-duo figure{margin:0;flex:0 1 240px}.portrait-duo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px}.portrait-duo figcaption{margin-top:6px;font-size:14px;color:#6B6052}
