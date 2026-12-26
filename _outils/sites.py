@@ -27,7 +27,7 @@ JS_VIDEOS_PACKAGE = """document.querySelectorAll('.a-video').forEach(a => {
   });"""
 # La page de chaque option du package (pages par besoin de recherches.py), ouverte au clic sur sa carte
 PAGE_OPTION = {'langue': 'faire-part-mariage-multilingue', 'whatsapp': 'faire-part-mariage-whatsapp', 'ceremonies': 'invitations-par-ceremonie',
-               'direct': 'mariage-en-direct', 'qr': 'qr-code-entree-mariage', 'mur': 'mur-photo-mariage'}
+               'direct': 'mariage-en-direct', 'qr': 'qr-code-entree-mariage', 'mur': 'mur-photo-mariage', 'jeux': 'escape-game-mariage'}
 
 ORN = '<svg class="orn" viewBox="0 0 120 14" aria-hidden="true"><path d="M0 7h50M70 7h50" stroke="currentColor" stroke-width=".8"/><path d="M60 1l6 6-6 6-6-6z" fill="none" stroke="currentColor" stroke-width=".8"/></svg>'
 
@@ -51,7 +51,7 @@ OPTIONS_MARIAGE = [
   ('deroule', 'Le jour J', 'Déroulé en direct', "Le programme de la journée sur le téléphone de chacun, avec des rappels.", 20, False),
   ('murphoto', 'Le jour J', 'Mur photo en direct', "Les invités ajoutent leurs photos sans application, elles s'affichent pendant la fête.", 30, False),
   ('livredor', 'Le jour J', "Livre d'or vidéo", "Des messages filmés pendant la fête, à revoir des années plus tard. Le livre d'or audio est déjà compris dans Signature.", 30, False),
-  ('jeux', 'Le jour J', 'Jeux des invités', "Quiz sur les mariés et pronostics, depuis le téléphone de chacun, puis révélation et classement.", 20, False),
+  ('jeux', 'Le jour J', 'Jeux des invités', "Un escape game sur votre histoire, des défis photo, « Qui a dit ça ? », un quiz et des pronostics. Chacun joue sur son téléphone.", 20, False),
   ('album', 'Après', 'Album partagé', "Les photos des invités et du photographe, réunies en haute définition.", 30, False),
   ('montage', 'Après', 'Film souvenir de 5 minutes', "Un film monté de votre journée. Avec le direct : les plus beaux plans filmés par vos proches, mis en musique. Sans le direct : vos photos et celles de vos invités prennent vie, avec un effet de profondeur. Livré sous 15 jours après le mariage.", 300, True),
   ('conservation', 'Après', 'Une année de plus en ligne', "Vos photos, vidéos et votre album restent en ligne 12 mois après la date. Gardez-les une année de plus, autant de fois que vous le souhaitez.", 29, False),

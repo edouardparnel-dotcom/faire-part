@@ -1,6 +1,6 @@
 // Traduction des scènes 3D : ce qui est gravé sur les objets (canevas) et l'interface. Chargé seulement si l'invité lit une autre langue que le français.
 // Ordre des colonnes : en es pt ht it de nl tr ar zh vi sw yo
-import { traduire, RTL } from './langues.js?v=15';
+import { traduire, RTL } from './langues.js?v=16';
 const COL = ['en', 'es', 'pt', 'ht', 'it', 'de', 'nl', 'tr', 'ar', 'zh', 'vi', 'sw', 'yo'];
 const D = {
   'Touchez pour ouvrir': ['Tap to open', 'Toque para abrir', 'Toque para abrir', 'Touche pou louvri', 'Toccate per aprire', 'Zum Öffnen tippen', 'Tik om te openen', 'Açmak için dokunun', 'المسوا للفتح', '点击打开', 'Chạm để mở', 'Gusa kufungua', 'Tẹ̀ ẹ́ láti ṣí i'],

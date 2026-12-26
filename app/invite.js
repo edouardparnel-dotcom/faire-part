@@ -6,13 +6,13 @@ import { auth, db, storage, $, esc, heure, majuscule, LOCAL, PRET, bandeau } fro
 import { signInAnonymously, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import { doc, getDoc, getDocs, setDoc, updateDoc, addDoc, deleteDoc, collection, query, where, onSnapshot, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import { ref, uploadBytes, getDownloadURL, deleteObject } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js';
-import { traduire, champ, LANGUES, LOCALES, RTL, langueChoisie, memoriserLangue, dateLangue } from './langues.js?v=15';
+import { traduire, champ, LANGUES, LOCALES, RTL, langueChoisie, memoriserLangue, dateLangue } from './langues.js?v=16';
 import { theme } from './themes.js?v=3';
 import { preparer, versBlob, appliquerRetouche } from './retouche.js?v=2';
 
 if (LOCAL) bandeau('Mode local · émulateurs Firebase, données de test');
 const vue = $('#vue'), p = new URLSearchParams(location.search), E = p.get('e'), T = p.get('g');
-let covoit = [], msgCovoit = '', cadeaux = [], msgMot = '', evt, inv, live = '', photos = [], mots = [], album = [], quiz = null, classement = null, mesJeux = null, tenues = null, L = 'fr';
+let covoit = [], msgCovoit = '', cadeaux = [], msgMot = '', evt, inv, live = '', photos = [], mots = [], album = [], quiz = null, classement = null, mesJeux = null, coffre = null, defis = null, dits = null, mesDits = null, defiVise = '', msgDefi = '', tenues = null, L = 'fr';
 const a = o => evt?.options?.includes(o) || (['deroule', 'guide', 'merci'].includes(o) && evt?.type === 'mariage' && evt?.formule === 'prestige');
 const t = x => traduire(L, x);
 const dateLongue = d => dateLangue(d, L);
@@ -57,13 +57,17 @@ async function demarrer() {
   onSnapshot(collection(db, `events/${E}/cadeaux`), s => { cadeaux = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((x, y) => (x.creeLe?.seconds || 0) - (y.creeLe?.seconds || 0)); rendre(); }, () => {});
   if (a('covoiturage')) onSnapshot(collection(db, `events/${E}/covoiturage`), s => { covoit = s.docs.map(d => ({ id: d.id, ...d.data() })); rendre(); }, () => {});
   if (a('direct')) { live = (await getDoc(doc(db, `events/${E}/prive/config`))).data()?.live || ''; rendre(); if (!live) monterDirect(); }
-  if (a('murphoto')) onSnapshot(query(collection(db, `events/${E}/photos`), where('visible', '==', true)), s => { photos = recents(s.docs.map(d => ({ id: d.id, ...d.data() }))); rendreGalerie(); });
+  if (a('murphoto') || a('jeux')) onSnapshot(query(collection(db, `events/${E}/photos`), where('visible', '==', true)), s => { photos = recents(s.docs.map(d => ({ id: d.id, ...d.data() }))); rendreGalerie(); rendreJeux(); });
   if (a('livredor') || a('livreaudio')) onSnapshot(query(collection(db, `events/${E}/livre`), where('visible', '==', true)), s => { mots = recents(s.docs.map(d => ({ id: d.id, ...d.data() }))); rendreMots(); });
   if (a('album')) onSnapshot(query(collection(db, `events/${E}/album`), where('visible', '==', true)), s => { album = recents(s.docs.map(d => ({ id: d.id, ...d.data() }))); rendreAlbum(); });
   if (a('jeux')) {
     onSnapshot(doc(db, `events/${E}/partage/quiz`), s => { quiz = s.data() || null; rendreJeux(); });
     onSnapshot(doc(db, `events/${E}/partage/classement`), s => { classement = s.data() || null; rendreJeux(); });
     onSnapshot(doc(db, `events/${E}/jeuxReponses/${T}`), s => { mesJeux = s.data() || null; rendreJeux(); }, () => {});
+    onSnapshot(doc(db, `events/${E}/partage/escape`), s => { coffre = s.data()?.ouvert ? s.data() : null; rendreJeux(); });
+    onSnapshot(doc(db, `events/${E}/partage/defis`), s => { defis = s.data()?.ouvert ? s.data() : null; rendreJeux(); });
+    onSnapshot(doc(db, `events/${E}/partage/dits`), s => { dits = s.data()?.ouvert ? s.data() : null; rendreJeux(); });
+    onSnapshot(doc(db, `events/${E}/ditsReponses/${T}`), s => { mesDits = s.data() || null; rendreJeux(); }, () => {});
   }
   if (a('tenues')) onSnapshot(doc(db, `events/${E}/partage/tenues`), s => { tenues = s.data() || null; rendre(); });
 }
@@ -72,7 +76,7 @@ const lienPerso = () => new URL(`invite.html?e=${encodeURIComponent(E)}&g=${enco
 const embed = u => { const m = u.match(/(?:youtu\.be\/|v=|embed\/|live\/)([\w-]{11})/); return m ? `https://www.youtube-nocookie.com/embed/${m[1]}` : u; };
 // Arrivée de loin (toutes formules, 26/12) : on recueille et on prévient le couple, rien d'autre. Les anciennes cases (hébergement, visa) valent « oui ».
 const besoinAide = v => !!(v?.aide || v?.hebergement || v?.visa), motAide = v => v?.mot || [v?.hebergement && t('Hébergement'), v?.visa && t('Lettre pour un visa')].filter(Boolean).join(', ');
-const enSaisie = () => document.activeElement?.closest('#f-reponse, #f-voyage, #f-mot, #f-jeux, #f-tenue') && document.activeElement.matches('input, textarea, select');
+const enSaisie = () => document.activeElement?.closest('#f-reponse, #f-voyage, #f-mot, #f-jeux, #f-dits, #f-tenue') && document.activeElement.matches('input, textarea, select');
 
 function rendre() {
   if (!inv || !evt) return;
@@ -115,7 +119,7 @@ function rendre() {
         <span><b>${/^https:\/\//.test(c.lien || '') ? `<a href="${esc(c.lien)}" target="_blank" rel="noopener">${esc(c.nom)}</a>` : esc(c.nom)}</b>${c.prix ? ` · ${euros(c.prix)}` : ''}</span>
         ${!c.reservePar ? `<button class="btn petit" data-reserver="${c.id}">${t("Je l'offre")}</button>` : c.reservePar === T ? `<button class="btn petit clair" data-liberer="${c.id}">${t('Annuler')}</button>` : `<span class="app-note">${t('Déjà offert')}</span>`}</li>`).join('')}</ul>
         <p class="app-note" style="margin-top:10px">${t("Réservez le cadeau que vous offrez : les autres invités le verront pris. Vous l'achetez où vous voulez.")}</p>` : ''}</div>` : ''}
-    ${a('jeux') ? `<div class="app-carte" id="jeux"></div>` : ''}
+    ${a('jeux') ? `<div id="jeux"></div>` : ''}
     ${a('direct') && live ? `<div class="app-carte"><h2>${t('Le direct')}</h2><p class="app-note" style="margin-bottom:12px">${t('Vous ne pouvez pas venir ? Suivez la cérémonie ici, en direct.')}</p><div class="video"><iframe src="${esc(embed(live))}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Direct"></iframe></div></div>` : ''}
     ${a('murphoto') ? `<div class="app-carte"><h2>${t('Le mur photo')}</h2><p class="app-note" style="margin-bottom:12px">${t("Partagez vos photos de la fête : elles s'affichent sur le mur.")}</p>
       <label class="btn clair" style="display:inline-block;cursor:pointer">${t('Ajouter des photos')}<input type="file" accept="image/*" multiple id="i-photo" hidden></label> <a class="btn clair" style="display:inline-block" href="mur.html?e=${encodeURIComponent(E)}&g=${encodeURIComponent(T)}" target="_blank" rel="noopener">${t('Voir le mur en grand')}</a><p class="ok-msg" id="m-photo"></p><div class="galerie" id="galerie" style="margin-top:14px"></div></div>` : ''}
@@ -183,15 +187,27 @@ function formTenue() {
 // ── Jeux : quiz sur les mariés et pronostics ; les réponses restent modifiables jusqu'à la révélation.
 function rendreJeux() {
   const z = $('#jeux'); if (!z || enSaisie()) return;
-  if (!quiz || (!quiz.ouvert && !quiz.revele)) { z.innerHTML = `<h2>${t('Les jeux')}</h2><p class="app-note">${t('Les jeux ouvrent bientôt.')}</p>`; return; }
+  const autres = cartesJeux();
+  if (!quiz || (!quiz.ouvert && !quiz.revele)) { z.innerHTML = autres || `<div class="app-carte"><h2>${t('Les jeux')}</h2><p class="app-note">${t('Les jeux ouvrent bientôt.')}</p></div>`; return; }
   const Q = quiz.questions || [], P = quiz.pronos || [], m = mesJeux || {};
   const choix = (nom, i, q, val, bonne) => `<div class="question"><p><b>${esc(champ(q, 'q', L))}</b></p><div class="choix-rep">${(q.choix || []).map((c, k) => `<label class="${val === k ? 'choisi' : ''} ${bonne === k ? 'bonne' : ''}"><input type="radio" name="${nom}${i}" value="${k}" ${val === k ? 'checked' : ''} ${quiz.revele ? 'disabled' : ''} hidden>${esc(c)}</label>`).join('')}</div></div>`;
   const score = quiz.revele ? Q.filter((q, i) => m.quiz?.[i] === q.bonne).length : null;
-  z.innerHTML = `<form id="f-jeux"><h2>${t('Les jeux')}</h2>${quiz.revele ? `<p class="ok-msg">${t('Les réponses sont révélées.')}${Q.length ? ` ${t('Votre score')} : <b>${score} / ${Q.length}</b>` : ''}</p>` : ''}
+  z.innerHTML = `${autres}<form class="app-carte" id="f-jeux"><h2>${t('Les jeux')}</h2>${quiz.revele ? `<p class="ok-msg">${t('Les réponses sont révélées.')}${Q.length ? ` ${t('Votre score')} : <b>${score} / ${Q.length}</b>` : ''}</p>` : ''}
     ${Q.length ? `<h3 class="serif" style="font-size:22px;margin:10px 0">${t('Le quiz')}</h3>${Q.map((q, i) => choix('q', i, q, m.quiz?.[i], quiz.revele ? q.bonne : -1)).join('')}` : ''}
     ${P.length ? `<h3 class="serif" style="font-size:22px;margin:16px 0 10px">${t('Les pronostics')}</h3>${P.map((q, i) => choix('p', i, q, m.pronos?.[i], -1) + (quiz.revele && classement?.pronos?.[i] ? `<p class="app-note">${q.choix.map((c, k) => `${esc(c)} : ${classement.pronos[i][k] || 0}`).join(' · ')}</p>` : '')).join('')}` : ''}
     ${quiz.revele ? '' : `<button class="btn clair" style="margin-top:12px">${t('Valider mes réponses')}</button>`}<p class="ok-msg" id="m-jeux">${mesJeux && !quiz.revele ? t('Réponses enregistrées. Vous pouvez les changer jusqu\'à la révélation.') : ''}</p>
     ${quiz.revele && classement?.quiz?.length ? `<h3 class="serif" style="font-size:22px;margin:16px 0 8px">${t('Le classement')}</h3><ol class="classement">${classement.quiz.slice(0, 10).map(x => `<li><span>${esc(x.prenom)}</span><b>${x.score} / ${x.sur}</b></li>`).join('')}</ol>` : ''}</form>`;
+}
+
+// Le coffre (page à part, coffre.html), les défis photo et « Qui a dit ça ? » : visibles seulement quand le couple les ouvre.
+function cartesJeux() {
+  const noms = dits?.choix || [], m = mesDits?.dits || {}, D = dits?.dits || [];
+  return `${coffre ? `<a class="app-carte carte-coffre" href="coffre.html?e=${encodeURIComponent(E)}&g=${encodeURIComponent(T)}"><img src="coffre/ferme.webp" alt=""><span><b>${t('Le secret des mariés')}</b>${t('Des énigmes à résoudre avec votre table, un coffre à ouvrir.')}<i class="btn">${t('Commencer')}</i></span></a>` : ''}
+    ${defis?.liste?.length ? `<div class="app-carte"><h2>${t('Les défis photo')}</h2><ul class="defis">${defis.liste.map((x, i) => { const p = photos.find(y => y.token === T && y.defi === x); return `<li>${p ? `<img src="${esc(p.url)}" alt="">` : ''}<span>${esc(x)}</span><label class="btn petit${p ? ' clair' : ''}">${t(p ? 'Refaire' : 'Ajouter ma photo')}<input type="file" accept="image/*" data-defi="${i}" hidden></label></li>`; }).join('')}</ul><p class="ok-msg" role="status">${esc(msgDefi)}</p></div>` : ''}
+    ${D.length ? `<form class="app-carte" id="f-dits"><h2>${t('Qui a dit ça ?')}</h2>${dits.revele ? `<p class="ok-msg">${t('Les réponses sont révélées.')} ${t('Votre score')} : <b>${D.filter((x, i) => m[i] === x.bonne).length} / ${D.length}</b></p>` : ''}
+      ${D.map((x, i) => `<div class="question"><p><b>« ${esc(x.q)} »</b></p><div class="choix-rep">${noms.map((n, k) => `<label class="${m[i] === k ? 'choisi' : ''} ${dits.revele && x.bonne === k ? 'bonne' : ''}"><input type="radio" name="d${i}" value="${k}" ${m[i] === k ? 'checked' : ''} ${dits.revele ? 'disabled' : ''} hidden>${esc(k === 2 ? t('Tous les deux') : n)}</label>`).join('')}</div></div>`).join('')}
+      ${dits.revele ? '' : `<button class="btn clair" style="margin-top:12px">${t('Valider mes réponses')}</button>`}<p class="ok-msg" id="m-dits">${mesDits && !dits.revele ? t('Réponses enregistrées. Vous pouvez les changer jusqu\'à la révélation.') : ''}</p>
+      ${dits.revele && dits.classement?.length ? `<h3 class="serif" style="font-size:22px;margin:16px 0 8px">${t('Le classement')}</h3><ol class="classement">${dits.classement.slice(0, 10).map(x => `<li><span>${esc(x.prenom)}</span><b>${x.score} / ${x.sur}</b></li>`).join('')}</ol>` : ''}</form>` : ''}`;
 }
 
 // ── Galeries ────────────────────────────────────────────────────────────────
@@ -330,6 +346,11 @@ document.addEventListener('submit', async ev => {
     try { await setDoc(doc(db, `events/${E}/jeuxReponses/${T}`), { prenom: inv.nom.split(' ')[0], quiz: lire('q', quiz.questions?.length || 0), pronos: lire('p', quiz.pronos?.length || 0), majLe: serverTimestamp() }); $('#m-jeux').textContent = t('Réponses enregistrées. Vous pouvez les changer jusqu\'à la révélation.'); }
     catch (e) { console.error('Jeux', e); }
   }
+  if (id === 'f-dits') {
+    const r = Object.fromEntries((dits?.dits || []).map((_, i) => [i, f.get('d' + i)]).filter(([, v]) => v !== null).map(([i, v]) => [i, +v]));
+    document.activeElement?.blur();
+    try { await setDoc(doc(db, `events/${E}/ditsReponses/${T}`), { prenom: inv.nom.split(' ')[0].slice(0, 60), dits: r, majLe: serverTimestamp() }); } catch (e) { console.error('Qui a dit ça', e); }
+  }
   if (id === 'f-tenue') {
     document.activeElement?.blur();
     await updateDoc(doc(db, `events/${E}/invites/${T}`), { tenue: { tissu: f.get('tissu'), qte: Math.max(1, +f.get('qte') || 1), taille: f.get('taille') || '', note: (f.get('note') || '').slice(0, 200), paye: !!inv.tenue?.paye, majLe: new Date().toISOString() } });
@@ -339,6 +360,18 @@ document.addEventListener('submit', async ev => {
 document.addEventListener('change', async ev => {
   const id = ev.target.id;
   if (id === 'i-media' && ev.target.files[0]) { const fi = ev.target.files[0]; if (fi.size > 60 * 1024 * 1024) { $('#m-mot').className = 'app-erreur'; $('#m-mot').textContent = '60 Mo max.'; return; } if (fi.type.startsWith('video') && !a('livredor')) { $('#m-mot').className = 'app-erreur'; $('#m-mot').textContent = t("Laisser un message vocal"); return; } return envoyerMedia(fi, fi.type.startsWith('video') ? 'video' : 'audio'); }
+  if (ev.target.dataset.defi !== undefined && ev.target.files[0]) {
+    const defi = defis?.liste?.[+ev.target.dataset.defi], fi = ev.target.files[0], uid = auth.currentUser.uid; if (!defi) return;
+    msgDefi = '…'; rendreJeux();
+    try {
+      const chemin = `events/${E}/photos/${uid}/${Date.now()}-defi.jpg`, r = ref(storage, chemin), avant = photos.find(x => x.token === T && x.defi === defi);
+      await uploadBytes(r, await versBlob(await preparer(fi)), { contentType: 'image/jpeg' });
+      await addDoc(collection(db, `events/${E}/photos`), { token: T, auteur: inv.nom.split(' ')[0], chemin, url: await getDownloadURL(r), creeLe: serverTimestamp(), visible: true, defi });
+      if (avant) { await deleteObject(ref(storage, avant.chemin)).catch(() => {}); await deleteDoc(doc(db, `events/${E}/photos/${avant.id}`)).catch(() => {}); }   // « Refaire » remplace la photo du même défi
+      msgDefi = t('Photo partagée, merci !');
+    } catch (e) { console.error('Défi photo', e); msgDefi = t('La photo n’a pas pu être envoyée. Réessayez.'); }
+    return rendreJeux();
+  }
   if (id !== 'i-photo' && id !== 'i-album') return;
   const versAlbum = id === 'i-album', fichiers = [...ev.target.files], msg = $(versAlbum ? '#m-album' : '#m-photo'), uid = auth.currentUser.uid;
   msg.className = 'ok-msg';

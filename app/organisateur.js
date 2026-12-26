@@ -6,7 +6,8 @@ import { auth, db, storage, fonctions, $, esc, dateLongue, heure, majuscule, jet
 import { collection, doc, query, where, getDocs, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp, getDoc, writeBatch, increment, deleteField } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import { ref, deleteObject, uploadBytes, getDownloadURL } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js';
 import { httpsCallable } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-functions.js';
-import { LANGUES, dateLangue } from './langues.js?v=14';
+import { LANGUES, dateLangue } from './langues.js?v=16';
+import { espaceJeux } from './jeux-espace.js?v=1';
 import { pageTraditions, momentVide, lireTraditions, pagePortrait, validerPortrait, retirerPortrait } from './traditions.js?v=1';
 import { STYLES, appliquerRetouche } from './retouche.js?v=2';
 import { lireCSV, invitesDepuisCSV, telephone, telechargerCSV, personnes, declineTout, prenom, MESSAGES, remplir, planningType, POSTES, METIERS, STATUTS, euros, LIENS, DISTANCE, infractions, MESSAGES_LANGUES, proposerPlacement } from './espace.js?v=4';
@@ -48,6 +49,7 @@ const TYPES = { mariage: 'Mariage', anniversaire: 'Anniversaire', bapteme: 'Bapt
 const ROLES = { coorganisateur: 'Co-organisateur', planner: 'Wedding planner' };
 let user, E = null, evt = null, proprio = false, onglet = Q.get('onglet') || 'accueil', abonnements = [];
 let invites = [], photos = [], presences = [], livre = [], tables = [], budget = [], prestataires = [], taches = [], equipe = [], acces = [], outils = {};
+let equipesEscape = [], ditsRep = [], jeuxE = null;
 let album = [], jeuxRep = [], partage = {}, cadeaux = [], photoPour = null, msgOption = '', cameras = [], camerasCles = [];
 const MAX_CAMERAS = 3;   // direct : trois téléphones au plus par mariage
 let usageDirect = {};    // direct/compteur (secondes filmées) et direct/stats (connexions)
@@ -147,7 +149,8 @@ function ouvrir(id) {
       for (const k of ['compteur', 'stats']) abonnements.push(onSnapshot(doc(db, `events/${E}/direct/${k}`), x => { usageDirect[k] = x.data() || {}; if (onglet === 'direct') rendre(); }, () => {}));
       abonnements.push(onSnapshot(collection(db, `events/${E}/camerasCles`), x => { camerasCles = x.docs.map(d => ({ id: d.id, ...d.data() })).sort((p, q) => p.nom.localeCompare(q.nom, 'fr', { numeric: true })); if (onglet === 'direct') rendre(); }, () => {}));
       suivre('cadeaux', l => cadeaux = recents(l).reverse());
-      suivre('album', l => album = recents(l)); suivre('jeuxReponses', l => jeuxRep = l);
+      suivre('album', l => album = recents(l)); suivre('jeuxReponses', l => jeuxRep = l); suivre('escape', l => equipesEscape = l); suivre('ditsReponses', l => ditsRep = l);
+      jeuxE = espaceJeux({ E, a, evt: () => evt, outils: () => outils, partage: () => partage, tables: () => tables, equipes: () => equipesEscape, photos: () => photos, dits: () => ditsRep, rendre, note: noteOption, reduire: reduirePhoto });
       suivre('partage', l => partage = Object.fromEntries(l.map(d => [d.id, d])));
       suivre('outils', l => outils = Object.fromEntries(l.map(d => [d.id, d])));
       if (proprio) suivre('acces', l => acces = recents(l));
@@ -247,7 +250,7 @@ const PAGES = {
   film: ['Le film souvenir', 'film', 'Cinq minutes montées pour vous.', () => evt.film?.url ? 'Il est prêt' : '', 'film vidéo montage souvenir', null, 'montage'],
   mur: ['Le mur photo', 'ecran', 'Les photos défilent sur grand écran pendant la fête.', '', 'mur photo écran projecteur soirée', null, 'murphoto'],
   direct: ['Le direct', 'film', 'Pour ceux qui sont loin : la fête, en direct.', '', 'direct live vidéo caméra filmer loin rediffusion', null, 'direct'],
-  jeux: ['Quiz et pronostics', 'jeux', 'Pour faire connaissance entre invités.', () => jeuxRep.length ? pl(jeuxRep.length, 'participant') : '', 'jeux quiz pronostics', null, 'jeux'],
+  jeux: ['Les jeux', 'jeux', 'Escape game, défis photo, qui a dit ça, quiz.', () => { const n = Object.values(partage).filter(x => x.ouvert).length; return n ? `${n} ${n > 1 ? 'jeux' : 'jeu'} en cours` : ''; }, 'jeux quiz pronostics escape game coffre énigme défi photo qui a dit', null, 'jeux'],
   merci: ['Les remerciements', 'merci', 'Une carte avec photo pour chacun.', '', 'merci remerciement carte après', null, 'merci'],
   duree: ['Garder mes souvenirs', 'heure', 'Jusqu’à quand ils restent en ligne.', '', 'conservation durée supprimer prolonger année'],
   paiement: ['Ma formule', 'etoile', 'Votre formule, vos options, vos factures.', () => evt.formule === 'essai' ? 'À valider quand vous voulez' : nomFormule(evt.formule), 'prix payer formule option facture signature prestige'],
@@ -716,11 +719,12 @@ return { film: film || '<div class="app-carte"><p class="app-note">Avec l’opti
   photos() { return this.blocsSouvenirs().photos; }, livredor() { return this.blocsSouvenirs().livredor; }, presences() { return this.blocsSouvenirs().presences; }, album() { return this.blocsSouvenirs().album || noteOption('album'); },
   mur() { return this.blocsSouvenirs().mur || `<div class="app-carte"><p class="app-note">Avec l’option « Mur photo », les photos de vos invités défilent sur grand écran pendant la fête. <button type="button" class="lien-btn" data-onglet="paiement">Voir les options</button></p></div>`; }, film() { return this.blocsSouvenirs().film; }, duree() { return this.blocsSouvenirs().duree; },
 
-  // ── Jeux : quiz sur les mariés et pronostics, ouverture, révélation, classement ──
-  jeux() {
+  // ── Jeux : quatre cartes (jeux-espace.js), dont le quiz et les pronostics ──
+  jeux() { return jeuxE ? jeuxE.vue(() => this.quiz()) : ''; },
+  quiz() {
     const q = partage.quiz || {}, brouillon = outils.quiz || {}, Q = lireQuestions(brouillon.quiz ?? MODELE_QUIZ), P = lireQuestions((brouillon.pronos ?? MODELE_PRONOS).replace(/^(?!\*)/gm, '')).map(x => ({ ...x, bonne: undefined }));
     const scores = jeuxRep.map(r => ({ prenom: r.prenom, score: (q.questions || Q).filter((x, i) => r.quiz?.[i] === x.bonne).length })).sort((x, y) => y.score - x.score);
-    return `<div class="app-carte"><h2>Jeux des invités</h2>${noteOption('jeux')}
+    return `<div class="app-carte"><h2>Le quiz et les pronostics</h2>${noteOption('jeux')}
         <p class="app-note" style="margin-bottom:12px">Un quiz sur vous (avec les bonnes réponses) et des pronostics (sans bonne réponse : l'heure du premier slow, le prénom du premier enfant…). Ouvrez les jeux quand vous voulez ; les invités répondent depuis leur page, puis vous révélez les réponses et le classement.</p>
         <p><b>État :</b> ${q.revele ? 'réponses révélées' : q.ouvert ? 'ouverts aux invités' : 'pas encore ouverts'} · ${jeuxRep.length} invité${jeuxRep.length > 1 ? 's ont' : ' a'} joué</p>
         <div class="puces" style="margin-top:12px">${!q.ouvert && !q.revele ? '<button class="btn petit" data-jeux="ouvrir">Ouvrir les jeux</button>' : ''}${q.ouvert && !q.revele ? '<button class="btn petit" data-jeux="reveler">Révéler les réponses et le classement</button><button class="btn petit clair" data-jeux="fermer">Fermer sans révéler</button>' : ''}${q.revele ? '<button class="btn petit clair" data-jeux="rouvrir">Rouvrir (efface la révélation)</button>' : ''}</div>
@@ -986,6 +990,7 @@ document.addEventListener('click', async ev => {
   if (img && E && photoPour) { const id = photoPour; photoPour = null; return updateDoc(doc(db, `events/${E}/invites/${id}`), { 'merci.photo': img.dataset.photoMerci }); }
   const t = ev.target.closest('button, a'); if (!t || !E) return;
   const d = t.dataset, C = evt.ceremonies || [];
+  if (jeuxE && await jeuxE.clic(d)) return;
   if (d.imageLieu) {
     const lien = ($('#i-lien-lieu')?.value || '').trim(), m = $('#m-lieu');
     if (!/^https?:\/\//i.test(lien)) { if (m) m.textContent = 'Collez un lien qui commence par https://'; return; }
@@ -1145,6 +1150,7 @@ document.addEventListener('click', async ev => {
 // Champs modifiés sur place : data-maj="collection/id/champ" (nombres convertis), cases à cocher, plan de table.
 document.addEventListener('change', async ev => {
   const t = ev.target; if (!E) return;
+  if (jeuxE && await jeuxE.change(t)) return;
   if (t.dataset.maj) { const [col, id, champ] = t.dataset.maj.split('/'), v = t.type === 'number' ? (t.value === '' ? 0 : +t.value) : t.value; return setDoc(doc(db, `events/${E}/${col}/${id}`), { [champ]: v }, { merge: true }); }
   if (t.dataset.choixFormule) { choixFormule = t.dataset.choixFormule; msgPaiement = ''; return rendre(); }
   if (t.dataset.choixOption) { t.checked ? choixOptions.add(t.dataset.choixOption) : choixOptions.delete(t.dataset.choixOption); msgPaiement = ''; return rendre(); }
@@ -1260,6 +1266,7 @@ document.addEventListener('drop', ev => { const z = ev.target.closest?.('[data-d
 document.addEventListener('submit', async ev => {
   if (!E) return; ev.preventDefault();
   const f = Object.fromEntries(new FormData(ev.target)), C = evt.ceremonies || [], id = ev.target.id;
+  if (jeuxE && await jeuxE.envoi(id)) return;
   if (id === 'f-invite') {
     document.activeElement?.blur(); setTimeout(() => { $('#f-invite')?.nom.focus({ preventScroll: true }); }, 700);   // la liste se met à jour, puis on enchaîne sur le suivant
     const choisies = C.length > 1 && a('ceremonies') ? C.filter(c => f['c_' + c.cle]).map(c => c.cle) : C.map(c => c.cle);

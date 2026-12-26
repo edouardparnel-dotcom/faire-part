@@ -15,10 +15,10 @@ FR = {
       ('Pour vous', ['Le plan de table', 'Le budget : ce qui est prévu, ce qui est payé', 'Les tâches dans l’ordre, jusqu’au grand jour', 'Vos prestataires, leurs devis et leurs contacts', 'Votre liste de cadeaux et votre cagnotte', 'Un merci avec photo pour chaque invité', 'Le livre d’or audio : leurs voix, à réécouter'])],
       resume=['12 modèles de cartes papier, au nom de chacun', 'Plan de table, budget, tâches, prestataires', 'Le site, la cagnotte, deux langues', 'Les photos sur grand écran, les mercis, le livre d’or audio']),
   'Prestige': dict(nom='Prestige', comprend='Les formules Sérénité et Signature sont incluses', besoin='Vivre ce jour avec tous ceux que vous aimez', phrase='Même ceux qui sont loin. Et tout garder après.', groupes=[
-      ('Et en plus, le jour J', ['La cérémonie en direct pour la famille au loin (2 heures, 100 connexions), à revoir pendant 30 jours', 'Des entrées fluides : chaque invité montre son QR code', 'Des jeux entre invités : un quiz sur vous deux et des pronostics, avec le classement']),
+      ('Et en plus, le jour J', ['La cérémonie en direct pour la famille au loin (2 heures, 100 connexions), à revoir pendant 30 jours', 'Des entrées fluides : chaque invité montre son QR code', 'Un escape game sur votre histoire : chaque table cherche à ouvrir le coffre', 'Les défis photo, « Qui a dit ça ? » et le quiz sur vous deux']),
       ('Vos souvenirs', ['Le livre d’or vidéo : leurs voix, leurs visages, leurs mots']),
       ('Votre tranquillité', ['Un code : seuls vos proches ouvrent l’invitation', 'Trois langues incluses, pour que chacun lise dans la sienne'])],
-      resume=['Le direct pour ceux qui sont loin', 'Le livre d’or vidéo', 'Trois langues, le QR code à l’entrée, les jeux']),
+      resume=['Le direct pour ceux qui sont loin', 'Le livre d’or vidéo', 'Trois langues, le QR code à l’entrée, l’escape game']),
 }
 EN = {
   'Faire-part': dict(nom='Serenity', besoin='Invite, and know who’s coming', phrase='You already have a plan. You just need a beautiful way to invite.', groupes=[
@@ -52,7 +52,7 @@ COMPARER = [
   (('Le jour J', 'On the day'), [
     ('Le direct pour ceux qui sont loin (2 heures)', 'Live stream for those far away (2 hours)', 'direct'), ('Le direct toute la journée (3 heures de plus)', 'Live all day (3 more hours)', 'directplus'),
     ('Le QR code à l’entrée', 'QR code at the door', 'qr'), ('Les photos des invités sur grand écran', 'Guests’ photos on the big screen', 'murphoto'),
-    ('Le programme du jour sur leur téléphone', 'The day’s schedule on their phones', 0), ('Les jeux entre invités : quiz sur vous deux et pronostics', 'Guest games: a quiz about the two of you and predictions', 'jeux')]),
+    ('Le programme du jour sur leur téléphone', 'The day’s schedule on their phones', 0), ('Les jeux : escape game, défis photo, « Qui a dit ça ? », quiz', 'Games: escape game, photo challenges, “Who said that?”, quiz', 'jeux')]),
   (('Après la fête', 'Afterwards'), [
     ('Le livre d’or audio : leurs mots, leurs voix', 'The audio guest book: their words, their voices', 1), ('Le livre d’or vidéo', 'The video guest book', 'livredor'), ('Toutes les photos au même endroit', 'All the photos in one place', 0),
     ('Un merci avec photo pour chacun', 'A thank-you with a photo for each guest', 'merci'), ('Le film souvenir de 5 minutes', 'The five-minute keepsake film', 'montage'),
@@ -64,7 +64,7 @@ NOMS = {
   'savethedate': 'La date annoncée à l’avance (save-the-date)', 'ceremonies': 'Une invitation par cérémonie', 'guide': 'Vos traditions, avec vos mots', 'covoiturage': 'Covoiturage entre invités',
   'etranger': 'Savoir qui arrive, quand, et qui a besoin d’aide', 'portrait': 'Votre portrait à l’aquarelle', 'tenues': 'Les tenues de la famille', 'code': 'Un code pour ouvrir l’invitation',
   'langue': 'Une langue de plus', 'qr': 'Le QR code à l’entrée', 'direct': 'La fête en direct pour ceux qui sont loin', 'directplus': 'Le direct toute la journée (5 h, 200 connexions)',
-  'deroule': 'Le programme du jour sur leur téléphone', 'murphoto': 'Les photos des invités sur grand écran', 'livredor': 'Le livre d’or vidéo', 'livreaudio': 'Le livre d’or audio', 'jeux': 'Les jeux : quiz sur vous deux et pronostics',
+  'deroule': 'Le programme du jour sur leur téléphone', 'murphoto': 'Les photos des invités sur grand écran', 'livredor': 'Le livre d’or vidéo', 'livreaudio': 'Le livre d’or audio', 'jeux': 'Les jeux : escape game, défis photo, « Qui a dit ça ? », quiz',
   'album': 'Toutes les photos au même endroit', 'montage': 'Le film souvenir de 5 minutes', 'conservation': 'Vos souvenirs une année de plus', 'merci': 'Un merci avec photo pour chacun', 'livre': 'Le livre souvenir imprimé',
 }
 

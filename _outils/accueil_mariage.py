@@ -226,7 +226,7 @@ def corps(site, pre, creer):
              ('qr', 'Le jour J', 'Le QR code à l’entrée', 'Chaque invité montre son code. Plus de liste papier à parcourir devant la porte.', S.PAGE_OPTION['qr']),
              ('murphoto', 'Le jour J', 'Le mur photo', 'Les photos de vos invités s’affichent pendant la fête, sans application.', S.PAGE_OPTION['mur']),
              ('livredor', 'Le jour J', 'Le livre d’or en vidéo', 'Des voix et des visages à revoir dans dix ans.', None),
-             ('album', 'Après', 'L’album partagé', 'Les photos de tout le monde au même endroit, en haute définition.', None)]
+             ('jeux', 'Le jour J', 'L’escape game à table', 'Chaque table résout vos énigmes pour ouvrir un coffre. Dedans, votre secret.', S.PAGE_OPTION['jeux'])]
     cartes_o = '\n'.join(f'    <a href="{pre + page + "/" if page else creer + '&amp;options=' + k}"><small>{e(m)}</small><h3>{e(t)}</h3><span>{e(d)}</span><b>{tarif(k)}</b><i>{"Voir la démonstration" if page else "L’ajouter"} →</i></a>'
                          for k, m, t, d, page in choix)
     lancement = f'<p class="lance">Lancement, pour les 50 premiers couples : {S.texte_lancement()} sur toutes les formules et les options.</p>' if S.palier() else ''

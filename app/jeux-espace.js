@@ -1,0 +1,118 @@
+// Les jeux dans l'espace du couple : l'escape game des tables, les défis photo, « Qui a dit ça ? » (le quiz et les pronostics restent dans organisateur.js).
+import { db, storage, $, esc } from './commun.js?v=6';
+import { doc, setDoc, updateDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+import { ref, uploadBytes, getDownloadURL } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js';
+import { TYPES, manques, sceller, jouer } from './escape.js?v=1';
+
+const pl = (n, m) => `${n} ${m}${n > 1 ? 's' : ''}`;
+const DEFIS = ['Une photo de toute votre table', 'Un fou rire', 'Trois générations sur la même photo', 'Quelqu’un que vous ne connaissiez pas ce matin', 'Les mariés sans qu’ils vous voient', 'Le plus beau pas de danse'];
+
+// c : le contexte de l'espace (lu à chaque appel : evt, outils, partage, tables, equipes, photos, dits, rendre, note, reduire)
+export function espaceJeux(c) {
+  let ouvert = '', msg = '', occupe = false;
+  const E = c.E, D = n => doc(db, `events/${E}/${n}`), noms = () => { const [x, y] = (c.evt().titre || '').split(/\s+(?:&|et)\s+/); return [x || 'La mariée', y || 'Le marié', 'Tous les deux']; };
+  const defautEscape = () => { const [a] = noms(), d = String(c.evt().date || ''); return { secret: '', enigmes: [
+    { type: 'cadenas', q: 'Le jour et le mois de notre mariage', r: d.length >= 10 ? d.slice(8, 10) + d.slice(5, 7) : '', indice: 'Regardez votre invitation.' },
+    { type: 'lettres', q: 'Remettez les lettres en ordre : vous connaissez bien cette personne.', r: a.split(' ')[0], indice: '' },
+    { type: 'photo', q: 'Remettez la photo en ordre.', r: '', photo: c.evt().perso?.photo || '', indice: '' },
+    { type: 'mot', q: 'Dans quelle ville nous sommes-nous rencontrés ?', r: '', indice: '' },
+    { type: 'code', q: 'Un message de nous deux, à déchiffrer', r: 'Merci d’être là ce soir', indice: 'Partagez-vous les mots.' }] }; };
+  const jeu = () => c.outils().escape || defautEscape(), publie = () => c.partage().escape || {};
+  const defis = () => c.outils().defis?.liste || DEFIS, dits = () => c.outils().dits?.liste || [{ q: '', bonne: 0 }, { q: '', bonne: 1 }, { q: '', bonne: 2 }];
+  const etat = o => o?.revele ? 'Réponses révélées' : o?.ouvert ? 'Ouvert aux invités' : 'Pas encore ouvert';
+  const retour = `<button type="button" class="lien-btn" data-jeu="">← Tous les jeux</button>`, info = () => `<p class="ok-msg" role="status" style="white-space:pre-line">${esc(msg)}</p>`;
+
+  const CARTES = { escape: ['Le secret des mariés', 'Chaque table résout vos énigmes pour ouvrir un coffre.', () => etat(publie())], defis: ['Les défis photo', 'Une liste de photos à prendre pendant la fête.', () => etat(c.partage().defis)],
+    dits: ['Qui a dit ça ?', 'Vos phrases fétiches : à qui sont-elles ?', () => etat(c.partage().dits)], quiz: ['Le quiz et les pronostics', 'Des questions sur vous deux, et des paris sur la soirée.', () => etat(c.partage().quiz)] };
+  const menu = () => `${c.note('jeux')}<div class="jeux-cartes">${Object.entries(CARTES).map(([k, [n, d, s]]) => `<button type="button" data-jeu="${k}"><b>${n}</b><span>${d}</span><i>${s()}</i></button>`).join('')}</div>`;
+
+  function vueEscape() {
+    const p = publie(), j = jeu(), eq = c.equipes().filter(x => x.partie === p.partie), n = p.enigmes?.length || 0, temps = x => x.finiLe && x.debutLe ? x.finiLe.toMillis() - x.debutLe.toMillis() : Infinity;
+    const liste = eq.sort((x, y) => temps(x) - temps(y) || Object.keys(y.trouves || {}).length - Object.keys(x.trouves || {}).length);
+    const suivi = p.partie ? `<div class="app-carte"><h2>${p.ouvert ? 'La partie en cours' : 'La dernière partie'}</h2>${liste.length ? `<ol class="classement">${liste.map(x => `<li><span>${esc(x.nom)}</span><b>${x.finiLe ? `Coffre ouvert en ${Math.max(1, Math.round(temps(x) / 60000))} min` : `${Object.keys(x.trouves || {}).length} / ${n}`}</b></li>`).join('')}</ol>` : '<p class="app-note">Les tables apparaîtront ici dès qu’elles commencent.</p>'}</div>` : '';
+    return `<div class="app-carte"><h2>Le secret des mariés</h2>${c.note('jeux')}<p class="app-note">Vos énigmes ouvrent un coffre. Dedans, un secret que vous écrivez. Chaque table joue ensemble, chacun sur son téléphone.</p>
+      <div class="puces" style="margin-top:14px"><button class="btn petit clair" data-escape="essayer">Essayer</button>${p.ouvert ? '<button class="btn petit" data-escape="fermer">Fermer le jeu</button>' : `<button class="btn petit" data-escape="ouvrir">${eq.length ? 'Ouvrir une nouvelle partie' : 'Ouvrir aux invités'}</button>${eq.length ? '<button class="btn petit clair" data-escape="reprendre">Reprendre la partie</button>' : ''}`}</div>${info()}</div>
+      ${suivi}${p.ouvert ? '<p class="app-note">Fermez le jeu pour changer les énigmes.</p>' : `<form class="app-carte" id="f-escape"><h2>Vos énigmes</h2>
+      ${j.enigmes.map((e, i) => `<details class="enigme" ${manques({ secret: 'x', enigmes: [e] }).length ? 'open' : ''}><summary><b>${i + 1}</b><span>${esc(e.q || 'Nouvelle énigme')}<small>${TYPES[e.type]}${manques({ secret: 'x', enigmes: [e] }).length ? ' · à compléter' : ''}</small></span></summary><div class="enigme-champs"><label>Le genre<select name="type${i}" data-escape-type>${Object.entries(TYPES).map(([k, v]) => `<option value="${k}" ${k === e.type ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
+        <label>${e.type === 'photo' ? 'La consigne' : 'La question'}<input name="q${i}" maxlength="160" value="${esc(e.q)}"></label>
+        ${e.type === 'photo' ? `<input type="hidden" name="photo${i}" value="${esc(e.photo || '')}"><div class="enigme-photo">${e.photo ? `<img src="${esc(e.photo)}" alt="">` : ''}<label class="btn petit clair" style="cursor:pointer">${e.photo ? 'Changer la photo' : 'Choisir une photo'}<input type="file" accept="image/*" data-escape-photo="${i}" hidden></label></div>` : `<label>${e.type === 'code' ? 'Le message à déchiffrer' : e.type === 'cadenas' ? 'La réponse, en chiffres' : 'La réponse'}<input name="r${i}" maxlength="${e.type === 'code' ? 40 : 80}" value="${esc(e.r)}" ${e.type === 'cadenas' ? 'inputmode="numeric"' : ''} ${e.type === 'mot' ? 'placeholder="Plusieurs réponses possibles : Paris / à Paris"' : ''}></label>`}
+        <label>Un indice, si vous voulez<input name="indice${i}" maxlength="160" value="${esc(e.indice || '')}"></label>${j.enigmes.length > 1 ? `<button type="button" class="lien-btn" data-escape-retirer="${i}">Retirer cette énigme</button>` : ''}</div></details>`).join('')}
+      ${j.enigmes.length < 8 ? '<button type="button" class="btn petit clair" data-escape="ajouter">Ajouter une énigme</button>' : ''}
+      <label style="margin-top:22px">Le secret caché dans le coffre<textarea name="secret" rows="4" maxlength="600" placeholder="Une surprise, un souvenir, un rendez-vous…">${esc(j.secret)}</textarea></label><button class="btn" style="margin-top:12px">Enregistrer</button></form>`}`;
+  }
+  function vueDefis() {
+    const p = c.partage().defis || {}, ph = c.photos().filter(x => x.defi);
+    return `<div class="app-carte"><h2>Les défis photo</h2>${c.note('jeux')}<p class="app-note">Vos invités relèvent les défis avec leur téléphone. Leurs photos arrivent ici${c.a('murphoto') ? ' et sur le grand écran' : ''}.</p><div class="puces" style="margin-top:14px"><button class="btn petit" data-defis="${p.ouvert ? 'fermer' : 'ouvrir'}">${p.ouvert ? 'Fermer les défis' : 'Ouvrir aux invités'}</button></div>${info()}</div>
+      <form class="app-carte" id="f-defis"><h2>Votre liste</h2><label>Un défi par ligne, vingt au plus<textarea name="liste" rows="9" maxlength="3000">${esc(defis().join('\n'))}</textarea></label><button class="btn" style="margin-top:12px">Enregistrer</button></form>
+      ${ph.length ? `<div class="app-carte"><h2>${pl(ph.length, 'photo')}</h2><div class="galerie">${ph.map(x => `<figure><img class="retouchee" src="${esc(x.url)}" alt="" loading="lazy"><figcaption>${esc(x.auteur)} · ${esc(x.defi)}</figcaption></figure>`).join('')}</div></div>` : ''}`;
+  }
+  function vueDits() {
+    const p = c.partage().dits || {}, l = dits(), N = noms(), rep = c.dits();
+    return `<div class="app-carte"><h2>Qui a dit ça ?</h2>${c.note('jeux')}<p class="app-note">Écrivez vos phrases fétiches. Vos invités devinent de qui elles viennent.</p><div class="puces" style="margin-top:14px">${!p.ouvert && !p.revele ? '<button class="btn petit" data-dits="ouvrir">Ouvrir aux invités</button>' : ''}${p.ouvert && !p.revele ? '<button class="btn petit" data-dits="reveler">Révéler les réponses</button><button class="btn petit clair" data-dits="fermer">Fermer</button>' : ''}${p.revele ? '<button class="btn petit clair" data-dits="ouvrir">Rejouer</button>' : ''}</div>${rep.length ? `<p class="app-note" style="margin-top:10px">${pl(rep.length, 'participant')}</p>` : ''}${info()}</div>
+      <form class="app-carte" id="f-dits"><h2>Vos phrases</h2>${p.ouvert && !p.revele ? '<p class="app-note">Fermez le jeu pour changer les phrases.</p>' : `${l.map((x, i) => `<div class="dit"><label>Phrase ${i + 1}<input name="q${i}" maxlength="200" value="${esc(x.q)}"></label><label>Dite par<select name="b${i}">${N.map((n, k) => `<option value="${k}" ${k === x.bonne ? 'selected' : ''}>${esc(n)}</option>`).join('')}</select></label></div>`).join('')}
+      <div class="puces" style="margin-top:14px"><button class="btn">Enregistrer</button>${l.length < 20 ? '<button type="button" class="btn clair" data-dits="ajouter">Ajouter une phrase</button>' : ''}</div>`}</form>`;
+  }
+
+  const lireEscape = () => { const f = $('#f-escape'); if (!f) return jeu(); const v = n => f.elements[n]?.value ?? '';
+    return { secret: v('secret').trim(), enigmes: jeu().enigmes.map((e, i) => ({ type: v('type' + i) || e.type, q: v('q' + i).trim(), r: f.elements['r' + i] ? v('r' + i).trim() : e.r || '', indice: v('indice' + i).trim(), photo: f.elements['photo' + i] ? v('photo' + i) : e.photo || '' })) }; };
+  const garder = async j => { document.activeElement?.blur(); await setDoc(D('outils/escape'), j); };
+  const lireDits = () => { const f = $('#f-dits'); return dits().map((x, i) => f?.elements['q' + i] ? { q: f.elements['q' + i].value.trim(), bonne: +f.elements['b' + i].value } : x); };
+  const lireDefis = () => { const z = $('#f-defis textarea'); return z ? z.value.split('\n').map(x => x.trim().slice(0, 160)).filter(Boolean).slice(0, 20) : defis(); };
+
+  function essai(j) {
+    document.querySelector('dialog.eg-dialogue')?.remove();
+    const d = document.createElement('dialog'); d.className = 'eg-dialogue'; d.innerHTML = '<div></div>'; document.body.append(d);
+    if (!document.querySelector('link[href*="escape.css"]')) document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="escape.css?v=1">');
+    const t = {}, debut = Date.now(); let fin = null; const p = jouer(d.firstElementChild, j, { equipe: 'Essai', quitter: 'Fermer l’essai', etat: () => ({ trouves: t, debut, fin }), trouver: (i, x) => { t[i] = x; }, finir: () => { fin = Date.now(); } });
+    d.addEventListener('click', ev => { if (ev.target === d || ev.target.closest('[data-quitter]')) d.close(); }); d.addEventListener('close', () => { p.fin(); d.remove(); }); d.showModal();
+  }
+
+  return {
+    vue: quiz => !ouvert ? menu() : `<p style="margin:0 0 12px">${retour}</p>${ouvert === 'escape' ? vueEscape() : ouvert === 'defis' ? vueDefis() : ouvert === 'dits' ? vueDits() : quiz()}`,
+    async clic(d) {
+      if ('jeu' in d) { ouvert = d.jeu; msg = ''; c.rendre(); scrollTo(0, 0); return true; }
+      if (!(d.escape || d.defis || d.dits || 'escapeRetirer' in d)) return false;
+      if (occupe) return true; occupe = true;
+      try {
+        if ('escapeRetirer' in d) { const j = lireEscape(); j.enigmes.splice(+d.escapeRetirer, 1); await garder(j); }
+        if (d.escape === 'ajouter') { const j = lireEscape(); j.enigmes.push({ type: 'mot', q: '', r: '', indice: '', photo: '' }); await garder(j); }
+        if (d.escape === 'essayer' || d.escape === 'ouvrir') {
+          const j = lireEscape(), m = manques(j); if ($('#f-escape')) await garder(j);
+          if (m.length) msg = 'Encore un peu de préparation :\n' + m.join('\n');
+          else if (d.escape === 'essayer') { msg = ''; essai(await sceller(j, { titre: c.evt().titre })); }
+          else { await setDoc(D('partage/escape'), await sceller(j, { titre: c.evt().titre || '', ouvert: true, partie: Date.now().toString(36), equipes: [...new Set(c.tables().map(x => x.nom))] })); msg = 'Le jeu est ouvert : vos invités le voient sur leur invitation.'; }
+        }
+        if (d.escape === 'fermer') { await updateDoc(D('partage/escape'), { ouvert: false }); msg = 'Jeu fermé. Le temps et les réponses des tables sont gardés.'; }
+        if (d.escape === 'reprendre') { await updateDoc(D('partage/escape'), { ouvert: true }); msg = 'La partie reprend.'; }
+        if (d.defis) { const l = lireDefis(); if (!l.length) msg = 'Écrivez au moins un défi.'; else { await setDoc(D('outils/defis'), { liste: l }); await setDoc(D('partage/defis'), { ouvert: d.defis === 'ouvrir', liste: l }); msg = d.defis === 'ouvrir' ? 'Les défis sont ouverts : vos invités les voient sur leur invitation.' : 'Défis fermés. Les photos restent.'; } }
+        if (d.dits) {
+          const l = lireDits(), pleines = l.filter(x => x.q), choix = noms();
+          if (d.dits === 'ajouter') await setDoc(D('outils/dits'), { liste: [...l, { q: '', bonne: 0 }] });
+          else if (!pleines.length) msg = 'Écrivez au moins une phrase.';
+          else if (d.dits === 'reveler') { const cl = c.dits().map(r => ({ prenom: r.prenom, score: pleines.filter((x, i) => r.dits?.[i] === x.bonne).length, sur: pleines.length })).sort((x, y) => y.score - x.score).slice(0, 20); await setDoc(D('partage/dits'), { ouvert: true, revele: true, choix, dits: pleines, classement: cl }); msg = 'Les réponses sont révélées.'; }
+          else { document.activeElement?.blur(); await setDoc(D('outils/dits'), { liste: pleines }); if (d.dits === 'ouvrir') for (const r of c.dits()) await deleteDoc(D(`ditsReponses/${r.id}`)); await setDoc(D('partage/dits'), { ouvert: d.dits === 'ouvrir', revele: false, choix, dits: pleines.map(({ q }) => ({ q })) }); msg = d.dits === 'ouvrir' ? 'Le jeu est ouvert : vos invités le voient sur leur invitation.' : 'Jeu fermé.'; }
+        }
+      } catch (e) { console.error('Jeux', e); msg = 'L’enregistrement n’a pas abouti. Réessayez dans un instant.'; }
+      occupe = false; c.rendre(); return true;
+    },
+    async envoi(id) {
+      if (!['f-escape', 'f-defis', 'f-dits'].includes(id)) return false;
+      try {
+        if (id === 'f-escape') { const j = lireEscape(), m = manques(j); await garder(j); msg = m.length ? 'Enregistré. Il manque encore :\n' + m.join('\n') : 'Enregistré. Le jeu est prêt.'; }
+        if (id === 'f-defis') { const l = lireDefis(); document.activeElement?.blur(); await setDoc(D('outils/defis'), { liste: l }); if (c.partage().defis?.ouvert) await setDoc(D('partage/defis'), { ouvert: true, liste: l }); msg = 'Défis enregistrés.'; }
+        if (id === 'f-dits') { const l = lireDits(); document.activeElement?.blur(); await setDoc(D('outils/dits'), { liste: l }); msg = 'Phrases enregistrées.'; }
+      } catch (e) { console.error('Jeux', e); msg = 'L’enregistrement n’a pas abouti. Réessayez dans un instant.'; }
+      c.rendre(); scrollTo(0, 0); return true;
+    },
+    async change(t) {
+      if ('escapeType' in t.dataset) { await garder(lireEscape()); c.rendre(); return true; }
+      if ('escapePhoto' in t.dataset && t.files[0]) {
+        const i = +t.dataset.escapePhoto, r = ref(storage, `events/${E}/design/enigme-${Date.now()}.jpg`); t.disabled = true;
+        try { const f = await c.reduire(t.files[0], 900).catch(() => t.files[0]); await uploadBytes(r, f, { contentType: f.type || 'image/jpeg' }); const j = lireEscape(); j.enigmes[i].photo = await getDownloadURL(r); await garder(j); msg = ''; }
+        catch (e) { console.error(e); msg = 'La photo n’a pas pu être envoyée. Réessayez.'; }
+        c.rendre(); return true;
+      }
+      return false;
+    }
+  };
+}
