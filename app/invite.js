@@ -58,7 +58,7 @@ async function demarrer() {
   if (a('covoiturage')) onSnapshot(collection(db, `events/${E}/covoiturage`), s => { covoit = s.docs.map(d => ({ id: d.id, ...d.data() })); rendre(); }, () => {});
   if (a('direct')) { live = (await getDoc(doc(db, `events/${E}/prive/config`))).data()?.live || ''; rendre(); if (!live) monterDirect(); }
   if (a('murphoto')) onSnapshot(query(collection(db, `events/${E}/photos`), where('visible', '==', true)), s => { photos = recents(s.docs.map(d => ({ id: d.id, ...d.data() }))); rendreGalerie(); });
-  if (a('livredor')) onSnapshot(query(collection(db, `events/${E}/livre`), where('visible', '==', true)), s => { mots = recents(s.docs.map(d => ({ id: d.id, ...d.data() }))); rendreMots(); });
+  if (a('livredor') || a('livreaudio')) onSnapshot(query(collection(db, `events/${E}/livre`), where('visible', '==', true)), s => { mots = recents(s.docs.map(d => ({ id: d.id, ...d.data() }))); rendreMots(); });
   if (a('album')) onSnapshot(query(collection(db, `events/${E}/album`), where('visible', '==', true)), s => { album = recents(s.docs.map(d => ({ id: d.id, ...d.data() }))); rendreAlbum(); });
   if (a('jeux')) {
     onSnapshot(doc(db, `events/${E}/partage/quiz`), s => { quiz = s.data() || null; rendreJeux(); });
@@ -118,10 +118,10 @@ function rendre() {
       <label class="btn clair" style="display:inline-block;cursor:pointer">${t('Ajouter des photos')}<input type="file" accept="image/*" multiple id="i-photo" hidden></label> <a class="btn clair" style="display:inline-block" href="mur.html?e=${encodeURIComponent(E)}&g=${encodeURIComponent(T)}" target="_blank" rel="noopener">${t('Voir le mur en grand')}</a><p class="ok-msg" id="m-photo"></p><div class="galerie" id="galerie" style="margin-top:14px"></div></div>` : ''}
     ${a('album') ? `<div class="app-carte"><h2>${t("L'album")}</h2><p class="app-note" style="margin-bottom:12px">${t('Les photos de la fête, en haute définition. Ajoutez les vôtres en qualité originale.')}</p>
       <label class="btn clair" style="display:inline-block;cursor:pointer">${t("Ajouter à l'album")}<input type="file" accept="image/*" multiple id="i-album" hidden></label><p class="ok-msg" id="m-album"></p><div class="galerie" id="album" style="margin-top:14px"></div></div>` : ''}
-    ${a('livredor') ? `<form class="app-carte" id="f-mot"><h2>${t("Le livre d'or")}</h2><label>${t('Votre prénom')}<input name="de" maxlength="60" required value="${esc(prenom)}"></label>
+    ${a('livredor') || a('livreaudio') ? `<form class="app-carte" id="f-mot"><h2>${t("Le livre d'or")}</h2><label>${t('Votre prénom')}<input name="de" maxlength="60" required value="${esc(prenom)}"></label>
       <label style="margin-top:10px">${t('Votre message')}<textarea name="texte" rows="3" maxlength="1000"></textarea></label><button class="btn clair" style="margin-top:12px">${t("Signer le livre d'or")}</button>
-      <div class="enregistreur" id="enregistreur"><button type="button" class="btn petit clair" data-enregistrer="audio">${t('Laisser un message vocal')}</button><button type="button" class="btn petit clair" data-enregistrer="video">${t('Laisser une vidéo')}</button>
-        <label class="lien-or" style="cursor:pointer">${t('ou choisir un fichier')}<input type="file" accept="audio/*,video/*" id="i-media" hidden></label></div>
+      <div class="enregistreur" id="enregistreur"><button type="button" class="btn petit clair" data-enregistrer="audio">${t('Laisser un message vocal')}</button>${a('livredor') ? `<button type="button" class="btn petit clair" data-enregistrer="video">${t('Laisser une vidéo')}</button>` : ''}
+        <label class="lien-or" style="cursor:pointer">${t('ou choisir un fichier')}<input type="file" accept="${a('livredor') ? 'audio/*,video/*' : 'audio/*'}" id="i-media" hidden></label></div>
       <p class="ok-msg" id="m-mot">${esc(msgMot)}</p><div id="mots" style="margin-top:14px"></div></form>` : ''}`;
   // Le pass contient le lien personnel : l'appareil photo de n'importe quel téléphone l'ouvre, et le scanner de l'entrée le reconnaît.
   if (a('qr') && window.qrcode) { const q = qrcode(0, 'M'); q.addData(lienPerso()); q.make(); $('#qr').innerHTML = q.createImgTag(5, 8, "Pass d'entrée"); }
@@ -335,7 +335,7 @@ document.addEventListener('submit', async ev => {
 });
 document.addEventListener('change', async ev => {
   const id = ev.target.id;
-  if (id === 'i-media' && ev.target.files[0]) { const fi = ev.target.files[0]; if (fi.size > 60 * 1024 * 1024) { $('#m-mot').className = 'app-erreur'; $('#m-mot').textContent = '60 Mo max.'; return; } return envoyerMedia(fi, fi.type.startsWith('video') ? 'video' : 'audio'); }
+  if (id === 'i-media' && ev.target.files[0]) { const fi = ev.target.files[0]; if (fi.size > 60 * 1024 * 1024) { $('#m-mot').className = 'app-erreur'; $('#m-mot').textContent = '60 Mo max.'; return; } if (fi.type.startsWith('video') && !a('livredor')) { $('#m-mot').className = 'app-erreur'; $('#m-mot').textContent = t("Laisser un message vocal"); return; } return envoyerMedia(fi, fi.type.startsWith('video') ? 'video' : 'audio'); }
   if (id !== 'i-photo' && id !== 'i-album') return;
   const versAlbum = id === 'i-album', fichiers = [...ev.target.files], msg = $(versAlbum ? '#m-album' : '#m-photo'), uid = auth.currentUser.uid;
   msg.className = 'ok-msg';

@@ -237,11 +237,18 @@ def page():
     <p class="etq">From the invitation to the keepsake film</p>
     <h1>Your guests live your wedding, from the first message to the last memory.</h1>
     <p class="sous">Each guest sees the ceremonies they are invited to, in their own language. Those far away follow the celebration live. And you never have to chase a reply.</p>
-    <div class="actions"><a class="btn-or" href="#value">See what your guests experience</a><a class="btn-ligne" href="{demo}">Try the 3D invitation</a></div>
+    <div class="actions"><a class="btn-or" href="{creer}&amp;std=1">Create my free save-the-date</a><a class="btn-ligne" href="{demo}">Try the 3D invitation</a></div>
     <p class="petit">On your guests’ phones, with no app to install. Free until you publish: you only pay when you send the link.</p>
   </div>
   <div class="diapo" id="diapo"><div class="tel">{videos}</div><div class="onglets" role="tablist" aria-label="What your guests experience">{onglets}</div><p class="legende" aria-live="polite"></p></div>
 </section>
+
+<section class="mv-std"><div class="lg">
+  <div><p class="etq">Free, right now</p><h2>Start with the date.</h2>
+    <p>Choose a venue, add your names and the day. Share your save-the-date on WhatsApp: your family can plan ahead.</p>
+    <p class="petit">No card, no payment. A small “made with Maison Vivat” note sits at the bottom until you choose a plan.</p></div>
+  <div class="actions"><a class="btn-or" href="{creer}&amp;std=1">Create my free save-the-date</a><a class="lien" href="../riad-3d/faire-part.html?f=std">See an example →</a></div>
+</div></section>
 
 <section id="value" class="mv-valeur"><div class="lg">
   <div class="intro"><p class="etq">What your guests experience</p><h2>One wedding. For each guest, their own.</h2>

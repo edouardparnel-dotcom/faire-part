@@ -5,7 +5,9 @@
    "faire-part": {
     "nom": "Sérénité",
     "prix": 125,
-    "inclus": [],
+    "inclus": [
+     "savethedate"
+    ],
     "besoin": "Inviter, et savoir qui vient",
     "resume": [
      "Votre invitation en 3D, à vos prénoms",
@@ -41,15 +43,16 @@
      "guide",
      "covoiturage",
      "deroule",
-     "merci"
+     "merci",
+     "livreaudio"
     ],
     "besoin": "Tout préparer au même endroit",
     "comprend": "Toute la formule Sérénité est incluse",
     "resume": [
-     "Le faire-part papier, au nom de chacun",
+     "12 modèles de cartes papier, au nom de chacun",
      "Plan de table, budget, tâches, prestataires",
      "Le site, la cagnotte, deux langues",
-     "Le programme du jour, le covoiturage, les mercis"
+     "Le programme du jour, les mercis, le livre d’or audio"
     ],
     "lancement": {
      "prix": 140,
@@ -88,13 +91,15 @@
      "code",
      "guide",
      "deroule",
-     "merci"
+     "merci",
+     "livreaudio"
     ],
     "besoin": "Vivre ce jour avec tous ceux que vous aimez",
     "comprend": "Les formules Sérénité et Signature sont incluses",
     "resume": [
      "Le direct pour ceux qui sont loin",
-     "QR code, photos sur écran, livre d’or, album"
+     "Le livre d’or vidéo, les photos sur écran, l’album",
+     "Trois langues incluses, le QR code à l’entrée"
     ],
     "lancement": {
      "prix": 347,
@@ -118,10 +123,6 @@
    }
   },
   "options": {
-   "savethedate": {
-    "nom": "La date annoncée à l’avance (save-the-date)",
-    "prix": 30
-   },
    "ceremonies": {
     "nom": "Une invitation par cérémonie",
     "prix": 40
@@ -175,7 +176,7 @@
     "prix": 30
    },
    "livredor": {
-    "nom": "Le livre d’or en voix et en vidéo",
+    "nom": "Le livre d’or vidéo",
     "prix": 30
    },
    "jeux": {

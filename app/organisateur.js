@@ -89,7 +89,7 @@ async function liste() {
   const carte = (id, d, role) => `<a class="app-carte" style="display:block;text-decoration:none" href="?e=${id}"><span class="etq">${esc(TYPES[d.type] || '')}${d.formule ? ` · formule ${esc(nomFormule(d.formule))}` : ''}${role ? ` · ${esc(ROLES[role])}` : ''}</span>
       <h2 style="margin-top:6px">${esc(d.titre)}</h2>${d.date ? `<p class="app-note">${esc(majuscule(dateLongue(d.date)))}</p>` : ''}</a>`;
   const nouveau = Q.get('nouveau'), dateQ = Q.get('date') ? Q.get('date') + 'T15:00' : '';
-  const form = `<form class="app-carte ${nouveau ? 'nouvel-espace' : ''}" id="f-evt"><h2>${nouveau ? 'Dernière vérification, et votre espace est prêt' : 'Créer un événement'}</h2>${nouveau ? '<p class="app-note" style="margin-bottom:12px">Vous préparez tout gratuitement, vous voyez votre faire-part, puis vous validez votre formule quand il vous plaît.</p>' : ''}
+  const form = `<form class="app-carte ${nouveau ? 'nouvel-espace' : ''}" id="f-evt"><h2>${Q.has('std') ? 'Dernière vérification, et votre save-the-date est prêt' : nouveau ? 'Dernière vérification, et votre espace est prêt' : 'Créer un événement'}</h2>${nouveau ? '<p class="app-note" style="margin-bottom:12px">Vous préparez tout gratuitement, vous voyez votre faire-part, puis vous validez votre formule quand il vous plaît.</p>' : ''}
       <div class="app-grille">
         <label>Type<select name="type">${Object.entries(TYPES).map(([k, v]) => `<option value="${k}" ${nouveau === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
         <label>Prénoms ou titre<input name="titre" required maxlength="120" placeholder="Awa et Thomas" value="${esc(Q.get('noms') || '')}"></label>
@@ -104,7 +104,7 @@ async function liste() {
     ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target));
     const r = await addDoc(collection(db, 'events'), { owner: user.uid, type: f.type, titre: f.titre, date: f.date, lieu: f.lieu, modele: Q.get('modele') || '',
       formule: 'essai', options: [], ceremonies: [{ cle: 'principale', nom: f.type === 'mariage' ? 'Cérémonie' : 'La fête', date: f.date, lieu: f.lieu }], creeLe: serverTimestamp() });
-    location.href = `?e=${r.id}` + (Q.get('nouveau') ? `&formule=${encodeURIComponent(Q.get('formule') || '')}&options=${encodeURIComponent(Q.get('options') || '')}` : '');
+    location.href = `?e=${r.id}` + (Q.has('std') ? '&onglet=envois' : Q.get('nouveau') ? `&formule=${encodeURIComponent(Q.get('formule') || '')}&options=${encodeURIComponent(Q.get('options') || '')}` : '');
   });
 }
 
@@ -151,7 +151,7 @@ function ouvrir(id) {
       suivre('outils', l => outils = Object.fromEntries(l.map(d => [d.id, d])));
       if (proprio) suivre('acces', l => acces = recents(l));
       suivre('paiements', l => paiements = recents(l));
-      fetch('tarifs.json?v=3').then(r => r.json()).then(t => { tarifs = t; rendre(); }).catch(() => {});
+      fetch('tarifs.json?v=4').then(r => r.json()).then(t => { tarifs = t; rendre(); }).catch(() => {});
     }
     rendre();
   }, () => { vue.innerHTML = '<p class="app-note">Événement introuvable, ou votre accès a été retiré.</p>'; }));
@@ -263,7 +263,7 @@ const permis = k => evt.formule !== 'faire-part' || [...FAIRE_PART, 'fairepart',
 const rubriqueDe = o => RUBRIQUES[o] ? o : Object.keys(RUBRIQUES).find(k => [...RUBRIQUES[k][3], ...RUBRIQUES[k][4]].includes(o)) || 'accueil';
 const lienVers = (k, contenu, classe) => { const at = PAGES[k][5]; return at?.href ? `<a class="${classe}" href="${at.href()}">${contenu}</a>` : `<button type="button" class="${classe}" ${at ? Object.entries(at).map(([n, v]) => `${n}="${v}"`).join(' ') : `data-onglet="${k}"`}>${contenu}</button>`; };
 function tuile(k) {
-  const [nom, ic, aide, etat, , , option] = PAGES[k], verrou = option && !a(option) && evt.formule !== 'essai', e = verrou ? 'En option' : typeof etat === 'function' ? etat() : etat;
+  const [nom, ic, aide, etat, , , option] = PAGES[k], verrou = option && !a(option) && !(option === 'livredor' && a('livreaudio')) && evt.formule !== 'essai', e = verrou ? 'En option' : typeof etat === 'function' ? etat() : etat;
   return lienVers(k, `<i>${ico(ICO[ic])}</i><b>${nom}</b><small>${aide}</small>${e ? `<em>${esc(e)}</em>` : ''}`, 'tuile');
 }
 function pageRubrique(r) {
@@ -697,7 +697,7 @@ return { film: film || '<div class="app-carte"><p class="app-note">Avec l’opti
       <div class="galerie" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px">${presences.map(p => `<figure><a href="${esc(p.url)}" target="_blank" rel="noopener" title="Voir en grand"><img src="${esc(p.url)}" alt="Photo de ${esc(p.auteur)}" loading="lazy" style="aspect-ratio:4/5"></a><figcaption>${esc(p.auteur)}<span class="puces" style="margin-top:4px"><a class="btn petit clair" href="${esc(p.url)}" target="_blank" rel="noopener" download>Télécharger</a><button class="btn petit clair" data-suppr-presence="${p.id}">Supprimer</button></span></figcaption></figure>`).join('')}</div></div>`,
       photos: `<div class="app-carte">${!photos.length ? '<p class="app-note">Dès la première photo prise par un invité, elle s’affiche ici.</p>' : a('murphoto') ? '<p class="app-note" style="margin-bottom:10px">« Masquer » retire la photo du mur et de la galerie des invités, réversible ; « Supprimer » l\'efface définitivement.</p>' : '<p class="app-note">Option « Mur photo » non activée.</p>'}
       <div class="galerie">${photos.map(p => `<figure class="${p.visible ? '' : 'masquee'}"><img class="retouchee" src="${esc(p.url)}" alt="" loading="lazy"><figcaption>${esc(p.auteur)}${p.visible ? '' : ' · masquée'}<span class="puces" style="margin-top:4px"><button class="btn petit clair" data-visible-photo="${p.id}">${p.visible ? 'Masquer' : 'Afficher'}</button><button class="btn petit clair" data-suppr-photo="${p.id}">Supprimer</button></span></figcaption></figure>`).join('')}</div></div>`,
-      livredor: `<div class="app-carte">${livre.length ? '' : '<p class="app-note">Dès le premier mot laissé par un invité, il s’affiche ici.</p>'}${a('livredor') ? '' : '<p class="app-note">Option « Livre d\'or » non activée.</p>'}
+      livredor: `<div class="app-carte">${livre.length ? '' : '<p class="app-note">Dès le premier mot laissé par un invité, il s’affiche ici.</p>'}${a('livredor') ? '' : a('livreaudio') ? '<p class="app-note">Vos invités laissent un mot ou un message vocal. La vidéo est comprise dans Prestige, ou s’ajoute en option.</p>' : '<p class="app-note">Option « Livre d\'or » non activée.</p>'}
       ${livre.map(m => `<div class="mot" style="${m.visible ? '' : 'opacity:.4'}">${m.media ? (m.media.type === 'video' ? `<video src="${esc(m.media.url)}" controls playsinline preload="metadata"></video>` : `<audio src="${esc(m.media.url)}" controls preload="metadata"></audio>`) : ''}${m.texte ? `<p>« ${esc(m.texte)} »</p>` : ''}<span>${esc(m.de)} · <a href="#" data-visible-mot="${m.id}">${m.visible ? 'masquer' : 'afficher'}</a> · <a href="#" data-suppr-mot="${m.id}">supprimer</a></span></div>`).join('')}</div>`,
       album: `${voirOption('album') ? `<div class="app-carte">${noteOption('album')}<p class="app-note" style="margin-bottom:12px">Les photos du photographe et celles que vos invités ajoutent en qualité originale. Vous pouvez tout télécharger d'un coup.</p>
         <div class="puces"><label class="btn petit" style="cursor:pointer">Ajouter les photos du photographe<input type="file" accept="image/*" multiple id="i-album-photographe" hidden></label>${album.length ? `<button class="btn petit clair" data-zip="1">Tout télécharger (${album.length} photos, .zip)</button>` : ''}</div><p class="ok-msg" id="m-album">${esc(msgOption)}</p>

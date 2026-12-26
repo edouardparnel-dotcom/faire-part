@@ -33,7 +33,7 @@ ORN = '<svg class="orn" viewBox="0 0 120 14" aria-hidden="true"><path d="M0 7h50
 # Options : clé, moment, nom, description, prix (None = inclus, 'devis' = sur devis), pensé pour la diaspora
 OPTIONS_MARIAGE = [
   ('fairepart', 'Avant', "L'invitation", "Cinquante collections réalistes, chacune avec son ouverture, sa mise en page et sa musique : invitation, save-the-date et site, à vos couleurs.", None, False),
-  ('savethedate', 'Avant', 'Save-the-date animé', "L'annonce envoyée des mois avant, pour que chacun bloque la date.", 30, False),
+  ('savethedate', 'Avant', 'Save-the-date animé', "L'annonce envoyée des mois avant, pour que chacun bloque la date. Offerte dès maintenant, sans rien payer.", None, False),
   ('musique', 'Avant', 'Musique au choix', "Incluse dans toutes les formules : la musique de la collection, une autre de notre bibliothèque, ou votre propre morceau (composition, enregistrement de famille, musique libre de droits). Vos invités l'activent d'un geste.", None, False),
   ('ceremonies', 'Avant', 'Invitations par cérémonie', "Coutumier ou dot, mairie, église, soirée : chaque invité ne reçoit que ce à quoi il est convié.", 40, True),
   ('guide', 'Avant', 'Guide de la cérémonie', "La dot, le coutumier, les rites expliqués aux invités d'une autre culture.", 30, True),
@@ -48,7 +48,7 @@ OPTIONS_MARIAGE = [
   ('directplus', 'Le jour J', 'Direct étendu : 5 heures et 200 connexions', "Pour filmer toute la journée, de la cérémonie à la soirée, et pour une famille nombreuse : le direct passe à 5 heures et 200 connexions. S'ajoute au direct privé (300 € les deux).", 150, True),
   ('deroule', 'Le jour J', 'Déroulé en direct', "Le programme de la journée sur le téléphone de chacun, avec des rappels.", 20, False),
   ('murphoto', 'Le jour J', 'Mur photo en direct', "Les invités ajoutent leurs photos sans application, elles s'affichent pendant la fête.", 30, False),
-  ('livredor', 'Le jour J', "Livre d'or vidéo et audio", "Des messages enregistrés pendant la fête, à réécouter des années plus tard.", 30, False),
+  ('livredor', 'Le jour J', "Livre d'or vidéo", "Des messages filmés pendant la fête, à revoir des années plus tard. Le livre d'or audio est déjà compris dans Signature.", 30, False),
   ('jeux', 'Le jour J', 'Jeux des invités', "Quiz sur les mariés et pronostics, depuis le téléphone de chacun, puis révélation et classement.", 20, False),
   ('album', 'Après', 'Album partagé', "Les photos des invités et du photographe, réunies en haute définition.", 30, False),
   ('montage', 'Après', 'Film souvenir de 5 minutes', "Un film monté de votre journée. Avec le direct : les plus beaux plans filmés par vos proches, mis en musique. Sans le direct : vos photos et celles de vos invités prennent vie, avec un effet de profondeur. Livré sous 15 jours après le mariage.", 300, True),
@@ -104,10 +104,10 @@ def lancement(n, p):
                 texte=f"{avec_remise(p, pl['remise'])} € pour les 50 premiers couples, jusqu’au {pl['fin']}, puis {p} €")
 FORMULES_MARIAGE = [
   # contenu dit avec les mots des mariés : besoins.py
-  ('Faire-part', 125, [], besoins.lignes('Faire-part')),
+  ('Faire-part', 125, ['savethedate'], besoins.lignes('Faire-part')),
   # Signature : la plus avantageuse (Parnel, 26/12) ; elle prend tout ce qui coûte peu, la vidéo et les photos restent à Prestige
-  ('Signature', 199, ['ceremonies', 'savethedate', 'guide', 'covoiturage', 'deroule', 'merci'], [besoins.FR["Signature"]["comprend"]] + besoins.lignes('Signature')),
-  ('Prestige', 495, ['ceremonies', 'savethedate', 'qr', 'murphoto', 'livredor', 'album', 'langue', 'direct', 'covoiturage', 'musique', 'code', 'guide', 'deroule', 'merci'], [besoins.FR["Prestige"]["comprend"]] + besoins.lignes('Prestige')),
+  ('Signature', 199, ['ceremonies', 'savethedate', 'guide', 'covoiturage', 'deroule', 'merci', 'livreaudio'], [besoins.FR["Signature"]["comprend"]] + besoins.lignes('Signature')),
+  ('Prestige', 495, ['ceremonies', 'savethedate', 'qr', 'murphoto', 'livredor', 'album', 'langue', 'direct', 'covoiturage', 'musique', 'code', 'guide', 'deroule', 'merci', 'livreaudio'], [besoins.FR["Prestige"]["comprend"]] + besoins.lignes('Prestige')),
 ]
 FORMULES_EVENEMENT = [
   ('Essentiel', 49, [], ["L'invitation de la collection, à vos couleurs", "La page de l'événement et les réponses", "Envois et rappels aux invités, en un geste"]),
@@ -581,7 +581,7 @@ def page(site, modeles):
     # L'accueil ne montre que quelques options phares ; la liste complète se déplie, et reste sur la page de commande.
     # Dans cet ordre : le film souvenir puis le direct en tête (demande de Parnel, 18/11).
     par_cle = {o[0]: o for o in site['options']}
-    phares = [par_cle[k] for k in ('montage', 'direct', 'savethedate', 'qr', 'murphoto', 'album') if k in par_cle][:4]
+    phares = [par_cle[k] for k in ('montage', 'direct', 'qr', 'murphoto', 'album') if k in par_cle][:4]
     selection = '\n'.join(f"""        <div class="phare-opt revele"><span class="etq">{e(mo)}</span><h4>{e(n)}</h4><p>{e(t)}</p><span class="tarif">{tarif(p)}</span></div>"""
                           for k, mo, n, t, p, d in phares)
     PRINCIPALES = ('Faire-part', 'Signature', 'Prestige')
@@ -735,11 +735,12 @@ def page_creer(modeles):
   <a class="marque" id="retour" href="../index.html"><b>""" + escape(MARQUE) + """</b><span id="evt-nom">Mariage</span></a>
   <nav class="nav" aria-label="Événement" id="evts"></nav>
 </div></header>
+<style>.std-offert :is(#formules,#options,.total,h2:has(+ #formules),h2:has(+ #options),.case:has(#c-debut)){display:none}</style>
 <main class="conteneur creer">
   <div class="colonne">
     <span class="etq">Composer</span>
     <h1 class="serif">Votre <em id="h-objet">espace</em>, en quelques minutes</h1>
-    <p class="doux">Le prix s'affiche au fur et à mesure. Vous validerez l'aperçu avant toute mise en ligne.</p>
+    <p class="doux" id="intro">Le prix s'affiche au fur et à mesure. Vous validerez l'aperçu avant toute mise en ligne.</p>
 
     <h2 class="etape-titre"><span>I</span> La collection</h2>
     <div class="filtres" id="familles" role="group" aria-label="Familles de lieux"></div>
@@ -868,7 +869,7 @@ $('f-partenaire').addEventListener('change', e => { e.target.value = window.rete
 // Vers l'espace : création du compte et de l'événement, puis paiement avec la formule et les options choisies.
 $('b-payer').addEventListener('click', () => {
   const E2 = D[evt], F = E2.formules[choix.formule], opts = [...choix.options].filter(o => !F.inclus.includes(o));
-  location.href = `../app/organisateur.html?nouveau=${evt}&formule=${encodeURIComponent(F.cle)}&options=${encodeURIComponent(opts.join(','))}&modele=${encodeURIComponent(E2.modeles[choix.modele]?.slug || '')}` + ['noms', 'date', 'lieu'].map(k => `&${k}=${encodeURIComponent($('f-' + k).value.trim())}`).join('');
+  location.href = `../app/organisateur.html?nouveau=${evt}${STD ? '&std=1' : ''}&formule=${encodeURIComponent(F.cle)}&options=${encodeURIComponent(opts.join(','))}&modele=${encodeURIComponent(E2.modeles[choix.modele]?.slug || '')}` + ['noms', 'date', 'lieu'].map(k => `&${k}=${encodeURIComponent($('f-' + k).value.trim())}`).join('');
 });
 changerEvt(evt);
 const ARCHIVES = """ + json.dumps(ARCHIVES) + """;   // une ancienne collection 2D mène à sa scène 3D
@@ -877,7 +878,16 @@ if (depart > 0) { choix.modele = depart; rendre(); }
 // Options proposées par l'assistante du site (?options=direct,montage) : cochées d'avance, le couple reste libre.
 const proposees = (q.get('options') || '').split(',').filter(o => D[evt].options.some(x => x.cle === o && !x.devis));
 if (proposees.length) { proposees.forEach(o => { choix.options.add(o); ouverts.add(D[evt].options.find(x => x.cle === o).moment); }); rendre(); }
-history.replaceState(null, '', `?evt=${evt}` + (choix.formule ? `&formule=${choix.formule}` : ''));
+// Save-the-date offert (?std=1) : trois choses à dire, ni formule, ni option, ni prix.
+const STD = q.has('std') && evt === 'mariage';
+if (STD) {
+  document.body.classList.add('std-offert');
+  document.querySelector('.creer h1').textContent = 'Votre save-the-date, offert';
+  $('intro').textContent = 'Un lieu, vos prénoms, la date. Vous le partagez ensuite sur WhatsApp, sans rien payer.';
+  $('b-payer').textContent = 'Créer mon save-the-date gratuit';
+  document.querySelector('.recap .rassure').textContent = 'Sans carte bancaire. Vous choisirez une formule plus tard, si vous voulez inviter avec Maison Vivat.';
+}
+history.replaceState(null, '', `?evt=${evt}` + (STD ? '&std=1' : '') + (choix.formule ? `&formule=${choix.formule}` : ''));
 </script>
 </body>
 </html>

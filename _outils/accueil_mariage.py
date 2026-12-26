@@ -38,6 +38,14 @@ body{background:#16130F}
 .mv-ouv .actions{display:flex;flex-wrap:wrap;gap:14px}
 .mv-ouv .petit{font-size:14px;color:#A99E8C;line-height:1.6}
 .mv-ouv .lance{font-size:14px;color:#C9A86A;line-height:1.6}
+/* save-the-date offert */
+.mv-std{padding:0 clamp(24px,5vw,80px) 90px}
+.mv-std>.lg{background:#F6F1E7;color:#2A241C;border-radius:22px;padding:clamp(30px,4vw,56px);display:flex;flex-wrap:wrap;gap:28px 60px;align-items:center;justify-content:space-between}
+.mv-std>.lg>div:first-child{flex:1 1 460px;display:flex;flex-direction:column;gap:12px}
+.mv-std .etq{color:#8A6A36}.mv-std h2{font-size:clamp(34px,4vw,46px);line-height:1.12;color:#2A241C}
+.mv-std p{font-size:18px;line-height:1.55;color:#4E453A;max-width:620px}.mv-std .petit{font-size:14.5px;color:#6B6052}
+.mv-std .actions{display:flex;flex-direction:column;gap:16px;align-items:center}.mv-std .lien{color:#5E4520;font-weight:600}
+@media (max-width:760px){.mv-std{padding:0 22px 60px}.mv-std>.lg{padding:30px 24px}.mv-std .actions{width:100%}.mv-std .btn-or{width:100%;text-align:center;box-sizing:border-box}}
 /* diaporama de 3 vidéos dans un téléphone */
 .diapo{flex:1 1 380px;display:flex;flex-direction:column;align-items:center;gap:20px}
 .diapo .tel{position:relative;width:clamp(260px,22vw,340px);aspect-ratio:9/16;border-radius:38px;border:9px solid #2B251E;overflow:hidden;background:#0d0b09;box-shadow:0 30px 80px rgba(0,0,0,.55)}
@@ -216,7 +224,7 @@ def corps(site, pre, creer):
              ('langue', 'Avant', 'Une langue de plus', 'Quatorze langues, dont le créole, l’anglais et l’arabe. On lit et on répond dans la sienne.', S.PAGE_OPTION['langue']),
              ('qr', 'Le jour J', 'Le QR code à l’entrée', 'Chaque invité montre son code. Plus de liste papier à parcourir devant la porte.', S.PAGE_OPTION['qr']),
              ('murphoto', 'Le jour J', 'Le mur photo', 'Les photos de vos invités s’affichent pendant la fête, sans application.', S.PAGE_OPTION['mur']),
-             ('livredor', 'Le jour J', 'Le livre d’or en vidéo', 'Des voix et des visages à réécouter dans dix ans.', None),
+             ('livredor', 'Le jour J', 'Le livre d’or en vidéo', 'Des voix et des visages à revoir dans dix ans.', None),
              ('album', 'Après', 'L’album partagé', 'Les photos de tout le monde au même endroit, en haute définition.', None)]
     cartes_o = '\n'.join(f'    <a href="{pre + page + "/" if page else creer}"><small>{e(m)}</small><h3>{e(t)}</h3><span>{e(d)}</span><b>{tarif(k)}</b><i>{"Voir la démonstration" if page else "L’ajouter"} →</i></a>'
                          for k, m, t, d, page in choix)
@@ -244,7 +252,7 @@ def corps(site, pre, creer):
     <p class="etq">De l’invitation au film souvenir</p>
     <h1>Vos invités vivent votre mariage, du premier message au dernier souvenir.</h1>
     <p class="sous">Chacun voit les cérémonies où il est attendu, dans sa langue. Ceux qui sont loin suivent la fête en direct. Et vous, vous ne relancez personne.</p>
-    <div class="actions"><a class="btn-or" href="#valeur">Voir ce que vivent vos invités</a><a class="btn-ligne" href="{demo}">Essayer l’invitation en 3D</a></div>
+    <div class="actions"><a class="btn-or" href="{creer}&amp;std=1">Créer mon save-the-date gratuit</a><a class="btn-ligne" href="{demo}">Essayer l’invitation en 3D</a></div>
     <p class="petit">Sur le téléphone de vos invités, sans application à installer. Gratuit jusqu’à la publication : vous ne payez qu’au moment d’envoyer le lien.</p>
     {lancement}
   </div>
@@ -255,9 +263,16 @@ def corps(site, pre, creer):
   </div>
 </section>
 
+<section class="mv-std"><div class="lg">
+  <div><p class="etq">Offert, dès maintenant</p><h2>Commencez par la date.</h2>
+    <p>Choisissez un lieu, mettez vos prénoms et le jour. Partagez votre save-the-date sur WhatsApp : votre famille peut s’organiser.</p>
+    <p class="petit">Sans carte bancaire. Une petite mention « Maison Vivat » figure en bas, jusqu’à ce que vous choisissiez une formule.</p></div>
+  <div class="actions"><a class="btn-or" href="{creer}&amp;std=1">Créer mon save-the-date gratuit</a><a class="lien" href="{pre}riad-3d/faire-part.html?f=std">Voir un exemple →</a></div>
+</div></section>
+
 <section id="valeur" class="mv-valeur"><div class="lg">
   <div class="intro"><p class="etq">Ce que vivent vos invités</p><h2>Un seul mariage. Pour chacun, le sien.</h2>
-    <p>Votre cousine, votre collègue et votre grand-père n’attendent pas la même chose de vous. Chacun reçoit ce qui la concerne.</p></div>
+    <p>Votre cousine, votre collègue et votre grand-père n’attendent pas la même chose de vous. Chacun reçoit ce qui le concerne.</p></div>
   <div class="valeurs">
     <a href="{pre}{S.PAGE_OPTION['ceremonies']}/"><video data-src="{pre}accueil/valeur-ceremonies.mp4" poster="{pre}accueil/valeur-ceremonies.jpg" muted loop playsinline preload="none" aria-label="La cousine voit trois cérémonies, la collègue seulement la soirée"></video>
       <span class="t"><h3>À chacun ses cérémonies</h3><span>La dot en famille, l’église avec les proches, la soirée avec tout le monde. Chaque invité voit seulement celles où il est attendu.</span><b>Voir la démonstration →</b></span></a>
