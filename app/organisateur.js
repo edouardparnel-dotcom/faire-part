@@ -13,6 +13,7 @@ import { lireCSV, invitesDepuisCSV, telephone, telechargerCSV, personnes, declin
 // Idées de surprise : les couples ne savent pas quelle image choisir ; des exemples concrets pour se projeter (Parnel, 21/12)
 // Collections avec une scène 3D
 const SCENES_3D = ['bali-3d', 'come-3d', 'cyclades-3d', 'emeraude-3d', 'sape-3d', 'porcelaine-3d', 'classique-3d', 'monogramme-3d', 'ivoire-3d', 'adinkra-3d', 'karabela-3d', 'faubourg-3d', 'bazin-3d', 'toghu-3d', 'orangerie-3d', 'kita-3d', 'madras-3d', 'soie-3d', 'liputa-3d', 'kanaval-3d', 'nocturne-3d', 'owambe-3d', 'tibeb-3d', 'kanchipuram-3d', 'keswa-3d', 'imbali-3d', 'bordeaux-3d', 'champetre-3d', 'celeste-3d', 'bindalli-3d', 'versailles-3d', 'ndop-3d', 'kente-3d', 'huipil-3d', 'hanbok-3d', 'marine-3d', 'heritage-3d', 'qunkwa-3d', 'grand-hotel-3d', 'teranga-3d', 'aodai-3d', 'karakou-3d', 'opera-3d', 'chapelle-3d', 'shiromuku-3d', 'kreyol-3d', 'lehenga-3d', 'gatsby-3d', 'segou-3d', 'paris-3d', 'verriere-3d', 'chalet-3d', 'plage-3d', 'provence-3d', 'riad-3d', 'lakou-3d', 'fond-marin', 'chateau', 'citadelle-3d', 'lanternes-celestes'];
+const SANS_LIEU = ['fond-marin', 'chateau', 'citadelle-3d', 'lanternes-celestes'];
 const IDEES_SURPRISE = `<details class="idees-surprise"><summary>Des idées de surprise</summary><ul>${[
   ['enfants', 'Vous deux enfants', 'Deux photos d’enfance côte à côte : vos invités cherchent qui est qui.'],
   ['premiere-photo', 'Votre toute première photo ensemble', 'Même floue, même ancienne : c’est elle qui fait sourire.'],
@@ -51,9 +52,9 @@ const MAX_CAMERAS = 3;   // direct : trois téléphones au plus par mariage
 let usageDirect = {};    // direct/compteur (secondes filmées) et direct/stats (connexions)
 const lienCamera = k => new URL(`filmer.html?e=${encodeURIComponent(E)}&k=${encodeURIComponent(k)}`, location.href).href;
 let tarifs = null, paiements = [], choixFormule = Q.get('formule') || '', choixOptions = new Set((Q.get('options') || '').split(',').filter(Boolean)), msgPaiement = '', msgPublier = '';
-let COLLECTIONS = [], choisirCollection = false, NUANCIERS = {};
+let COLLECTIONS = [], choisirCollection = false, familleLieux = '', NUANCIERS = {};
 fetch('../_commun/nuanciers.json?v=3').then(r => r.json()).then(l => { NUANCIERS = l; rendre(); }).catch(() => {});
-fetch('collections.json?v=3').then(r => r.json()).then(l => { COLLECTIONS = l; rendre(); }).catch(() => {});
+fetch('collections.json?v=4').then(r => r.json()).then(l => { COLLECTIONS = l; rendre(); }).catch(() => {});
 let filtreEnvoi = 'aenvoyer', apercuImport = null, msgImport = '', avantPlacement = null, msgPlacement = '', recherche = '', enAttente = false;
 
 // Le lien partagé ouvre le faire-part personnel (fp.html) ; son bouton « Répondre » mène à la page invité.
@@ -126,11 +127,12 @@ function ouvrir(id) {
   abonnements.push(onSnapshot(doc(db, 'events', E), s => {
     evt = s.data();
     appliquerRetouche(evt?.perso?.retouche);
+    if (!evt && s.metadata.fromCache) return;   // réseau lent : la vraie réponse arrive
     if (!evt) { vue.innerHTML = '<p class="app-note">Événement introuvable.</p>'; return; }
     proprio = evt.owner === user.uid;
     if (premiere) {
       premiere = false;
-      suivre('invites', l => invites = l.sort((x, y) => x.nom.localeCompare(y.nom)));
+      suivre('invites', l => { invitesLus = true; invites = l.sort((x, y) => x.nom.localeCompare(y.nom)); });
       suivre('cartes', l => cartes = recents(l)); suivre('photos', l => photos = recents(l)); suivre('presences', l => presences = recents(l)); suivre('livre', l => livre = recents(l));
       suivre('tables', l => tables = l.sort((x, y) => (x.ordre ?? 0) - (y.ordre ?? 0) || x.nom.localeCompare(y.nom, 'fr', { numeric: true })));
       suivre('budget', l => budget = l.sort((x, y) => POSTES.indexOf(x.poste) - POSTES.indexOf(y.poste)));
@@ -171,13 +173,8 @@ function reponsesCartes() {
 function rendre() {
   if (!evt) return;
   if (enSaisie()) { enAttente = true; return; }
-  const C = evt.ceremonies || [], oui = c => invites.filter(i => i.reponses?.[c.cle] === 'oui').reduce((s, i) => s + 1 + (i.accompagnants || 0), 0);
-  const entrees = invites.filter(i => i.entree).length, repondu = invites.filter(i => i.reponduLe).length;
-  const onglets = { accueil: 'Vue d\'ensemble', fairepart: 'Mon faire-part', invites: cartes.length ? `Invités (${cartes.length} à valider)` : 'Invités', envois: 'Envois et relances', table: 'Plan de table', ceremonies: C.length > 1 ? 'Cérémonies et déroulé' : 'Programme et déroulé',
-    budget: 'Budget', prestataires: 'Prestataires', planning: 'Planning', cadeaux: 'Liste et cagnotte', souvenirs: a('album') ? "Photos, livre d'or et album" : "Photos et livre d'or",
-    ...(voirOption('jeux') ? { jeux: 'Jeux' } : {}), ...(voirOption('direct') ? { direct: 'Le direct' } : {}), ...(voirOption('tenues') ? { tenues: 'Tenues' } : {}), ...(voirOption('merci') ? { merci: 'Remerciements' } : {}),
-    paiement: evt.formule === 'essai' ? 'Valider ma formule' : 'Formule et options', equipe: 'Équipe', reglages: 'Réglages et exports' };
-  if (evt.formule === 'faire-part') { const garder = [...FAIRE_PART, 'fairepart']; for (const k of Object.keys(onglets)) if (!garder.includes(k)) delete onglets[k]; onglets.paiement = 'Passer à Signature ou Prestige'; if (!onglets[onglet]) onglet = 'accueil'; }
+  if (!VUES[onglet] && !RUBRIQUES[onglet] || !permis(onglet)) onglet = 'accueil';
+  document.body.classList.add('dans');
   const y = scrollY;
   // Saisies pas encore enregistrées (prénoms, lieu…) : une mise à jour arrivée entre-temps (photo envoyée, image du lieu
   // récupérée) redessine la page ; on les remet en place, tant que la valeur enregistrée n'a pas changé (Parnel 15/11)
@@ -186,19 +183,10 @@ function rendre() {
     .map(c => ({ f: c.form.id, n: c.name || c.id, coche: c.type === 'checkbox', v: c.type === 'checkbox' ? c.checked : c.value, d: c.type === 'checkbox' ? c.defaultChecked : c.defaultValue }));
   const ancien = document.querySelector('.fp-perso-apercu iframe'), garde = ancien && document.body.moveBefore ? document.createElement('div') : null;
   if (garde) { garde.hidden = true; document.body.append(garde); garde.moveBefore(ancien, null); }
-  vue.innerHTML = `<div class="app-haut"><div><a class="app-note" href="organisateur.html">← Vos événements</a>
-      <span class="etq" style="display:block;margin-top:12px">${esc(TYPES[evt.type])} · formule ${esc(evt.formule)}${proprio ? '' : ` · ${esc(ROLES[equipe.find(m => m.id === user.uid)?.role] || 'équipe')}`}</span><h1 class="serif">${esc(evt.titre)}</h1>
-      <p class="app-note">${esc(majuscule(dateLongue(evt.date)))} · ${esc(evt.lieu)}</p></div>
-    <div class="puces"><button class="btn petit voir" data-apercu="fp">Voir mon faire-part</button><button class="btn petit clair" data-personnaliser="1">Personnaliser</button><a class="btn petit clair" href="imprimer.html?e=${E}" target="_blank" rel="noopener">Cartes à imprimer</a><button class="btn petit clair" data-apercu="site">Voir le site</button>${a('qr') ? `<a class="btn petit clair" href="entree.html?e=${E}">Contrôle d'entrée</a>` : ''}${a('murphoto') ? `<a class="btn petit clair" href="mur.html?e=${E}" target="_blank">Mur photo</a>` : ''}</div></div>
-    ${onglet === 'invites' ? `<div class="app-grille">
-      <div class="app-stat"><b>${invites.length}</b><span>Invitations</span></div>
-      <div class="app-stat"><b>${repondu}</b><span>Ont répondu</span></div>
-      ${C.map(c => `<div class="app-stat"><b>${oui(c)}</b><span>${esc(c.nom)} : présents</span></div>`).join('')}
-      ${a('qr') ? `<div class="app-stat"><b>${entrees}</b><span>Entrées validées</span></div>` : ''}
-    </div>` : ''}
-    ${Q.get('paiement') === 'ok' ? `<div class="app-carte bandeau-paiement ok">${evt.formule === 'essai' ? 'Paiement reçu, merci. Vos options s\'activent dans quelques secondes ; la facture arrive par courriel.' : `Paiement reçu, merci : formule ${esc(evt.formule)} active. La facture arrive par courriel.`}</div>` : Q.get('paiement') === 'annule' ? '<div class="app-carte bandeau-paiement">Paiement annulé : rien n\'a été débité.</div>' : ''}
-    ${navigation(onglets)}
-    <div id="contenu" class="rub-${rubriqueDe(onglet)}">${VUES[onglet]()}</div>`;
+  vue.innerHTML = `${barreHaut()}
+    ${Q.get('paiement') === 'ok' ? `<div class="app-carte bandeau-paiement ok">${evt.formule === 'essai' ? 'Paiement reçu, merci. Vos options s\'activent dans quelques secondes ; la facture arrive par courriel.' : `Paiement reçu, merci : formule ${esc(evt.formule)} active. La facture arrive par courriel.`}</div>` : Q.get('paiement') === 'annule' && onglet === 'paiement' ? '<div class="app-carte bandeau-paiement">Paiement annulé : rien n\'a été débité.</div>' : ''}
+    ${entetePage()}<div id="contenu">${RUBRIQUES[onglet] ? pageRubrique(onglet) : VUES[onglet]()}</div>`;
+  plier();
   for (const x of brouillon) {
     const c = [...(document.getElementById(x.f)?.elements || [])].find(e => (e.name || e.id) === x.n);
     if (!c || (x.coche ? c.defaultChecked : c.defaultValue) !== x.d) continue;
@@ -215,29 +203,109 @@ function rendre() {
 
 let photo3D = null;   // dernière photo d'invitation montrée dans l'aperçu 3D
 
-// Navigation en rubriques : on ne montre que la rubrique ouverte et ses pages (les informations arrivent quand on en a besoin).
-const RUBRIQUES = [['accueil', 'Accueil', ['accueil']], ['fairepart', 'Mon faire-part', ['fairepart']], ['invites', 'Invités', ['invites', 'envois', 'table']], ['jour', 'Le jour J', ['ceremonies', 'souvenirs', 'jeux', 'direct']],
-  ['organisation', 'Organisation', ['planning', 'budget', 'prestataires', 'cadeaux', 'tenues', 'merci']], ['compte', 'Formule et compte', ['paiement', 'equipe', 'reglages']]];
-function navigation(onglets) {
-  const rubs = RUBRIQUES.map(([k, nom, pages]) => [k, nom, pages.filter(p => onglets[p])]).filter(([, , p]) => p.length);
-  const ici = rubs.find(([, , p]) => p.includes(onglet)) || rubs[0];
-  return `<div class="app-onglets rubriques">${rubs.map(([k, nom, p]) => `<button data-onglet="${p[0]}" class="rub-${k} ${k === ici[0] ? 'actif' : ''}">${nom}${p.includes('invites') && cartes.length ? ` (${cartes.length})` : ''}</button>`).join('')}</div>`
-    + (ici[2].length > 1 ? `<div class="app-sous-onglets rub-${ici[0]}">${ici[2].map(p => `<button data-onglet="${p}" class="${p === onglet ? 'actif' : ''}">${onglets[p]}</button>`).join('')}</div>` : '');
+// Navigation par besoin (Parnel, 26/12) : cinq entrées ; chaque rubrique montre l'essentiel en tuiles, le reste attend dans « Aller plus loin ».
+const ico = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICO = {
+  accueil: '<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>', invitation: '<rect x="3" y="6" width="18" height="13" rx="1.5"/><path d="m3.5 7 8.5 6.5L20.5 7"/>',
+  gens: '<circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6M15.5 5.300a3.5 3.5 0 0 1 0 6.400M18 14.5c2 .8 3.200 2.600 3.5 5.5"/>', liste: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5h6V4M8.5 10h7M8.5 14h7M8.5 18h4"/>',
+  coeur: '<path d="M12 20S4 15 4 9.200A4.200 4.200 0 0 1 12 7a4.200 4.200 0 0 1 8 2.200C20 15 12 20 12 20z"/>', plume: '<path d="M4 20c4-9 8-14 16-16-1 7-5 12-13 13M4 20l5-6"/>', oeil: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
+  carte: '<rect x="4" y="3" width="11" height="16" rx="1"/><path d="M15 6l4.5 1.200-3.400 13L9 18.800M7 8h5M7 11h5"/>', heure: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>', lieu: '<path d="M12 21s7-6.5 7-11.5a7 7 0 0 0-14 0C5 14.5 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  site: '<rect x="3" y="4" width="18" height="14" rx="1.5"/><path d="M3 8h18M9 21h6"/>', envoyer: '<path d="M21 3 3 10.5l7 3 3 7z"/><path d="m21 3-11 10.5"/>', table: '<circle cx="12" cy="12" r="5"/><circle cx="12" cy="3.5" r="1.5"/><circle cx="12" cy="20.5" r="1.5"/><circle cx="3.5" cy="12" r="1.5"/><circle cx="20.5" cy="12" r="1.5"/>',
+  entree: '<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 19v1"/>', date: '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/>', budget: '<path d="M4 7h15a1 1 0 0 1 1 1v11H5a1 1 0 0 1-1-1V6a2 2 0 0 1 2-2h11v3"/><circle cx="16" cy="13.5" r="1.200"/>',
+  mains: '<path d="M3 8h4l5-2 5 2h4v8h-3l-5 4-6-4H3zM12 6l-3 5c1.5 1.5 3 1 4-.5l5 5"/>', cadeau: '<path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7S11 3 8.5 3 6.5 7 12 7s6-4 3.5-4S12 7 12 7z"/>', tenue: '<path d="m9 3-5 3 2 5 2-1-1 11h10L16 10l2 1 2-5-5-3-3 3z"/>',
+  photo: '<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.5"/>', livre: '<path d="M12 6c-2-1.5-5-2-9-2v14c4 0 7 .5 9 2 2-1.5 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/>', visage: '<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7.5 18c.5-2.5 2-3.5 4.5-3.5s4 1 4.5 3.5"/>',
+  album: '<rect x="6" y="3" width="15" height="13" rx="1.5"/><path d="M3 7v13.5h15M9 13l3-4 2.5 3 1.5-1.5 2.5 2.5"/>', film: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>', jeux: '<path d="M9 9a3 3 0 1 1 4.5 2.600c-1 .6-1.5 1.200-1.5 2.400M12 17.5v.1"/><circle cx="12" cy="12" r="9"/>', ecran: '<rect x="2.5" y="4" width="19" height="12.5" rx="1.5"/><path d="M8 20.5h8M12 16.5v4"/>',
+  merci: '<path d="M4 5h16v11H11l-5 4v-4H4z"/><path d="M12 13s-3-1.700-3-3.700A1.600 1.600 0 0 1 12 8.5a1.600 1.600 0 0 1 3 .8c0 2-3 3.700-3 3.700z"/>', cle: '<circle cx="8" cy="15" r="4.5"/><path d="m11 12 9-9M16 7l3 3"/>', reglage: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>', etoile: '<path d="m12 3 2.600 5.700 6.200.6-4.700 4.100 1.400 6.100L12 16.300l-5.5 3.200 1.400-6.100-4.700-4.100 6.200-.6z"/>' };
+const pl = (n, un, des = un + 's') => `${n} ${n > 1 ? des : un}`;
+// Une page : nom, icône, ce qu'on y fait, l'état en direct, et les mots que les mariés tapent pour la trouver.
+const PAGES = {
+  fairepart: ['Personnaliser', 'plume', 'Vos prénoms, vos textes, vos photos, la musique.', '', 'modifier texte photo musique prénoms couleurs langue surprise phrase tenue date lieu hébergement histoire'],
+  voir: ['Voir mon invitation', 'oeil', 'Exactement comme vos invités la recevront.', '', 'aperçu faire-part regarder', { 'data-apercu': 'fp' }],
+  papier: ['Cartes à imprimer', 'carte', 'Douze modèles sur votre lieu, avec QR code.', '', 'papier imprimer pdf carton qr code imprimeur', { href: () => `imprimer.html?e=${E}` }],
+  ceremonies: ['Le programme', 'heure', 'Vos cérémonies, les horaires et les lieux.', () => (evt.ceremonies || []).length > 1 ? pl(evt.ceremonies.length, 'cérémonie') : '', 'cérémonie déroulé horaires mairie église dot henné soirée jour j'],
+  collection: ['Changer de collection', 'lieu', 'Un autre lieu, une autre ambiance ; vos textes vous suivent.', () => COLLECTIONS.find(x => x.slug === evt.modele)?.nom || '', 'modèle thème décor collection lieu 3d'],
+  site: ['Le site du mariage', 'site', 'La page à garder : programme, accès, hébergement.', '', 'site internet page accès hôtel', { 'data-apercu': 'site' }],
+  invites: ['La liste', 'gens', 'Ajouter vos proches, voir qui vient.', () => invites.length ? pl(invites.length, 'invitation') : 'À commencer', 'invité liste importer excel réponses présents régime allergie accompagnant'],
+  envois: ['Envoyer et relancer', 'envoyer', 'Un message personnel par invité, depuis votre téléphone.', () => { const n = invites.filter(i => !i.envoi).length, r = invites.filter(i => i.envoi && !i.reponduLe).length; return n ? `${n} à envoyer` : r ? `${r} sans réponse` : invites.length ? 'Tout est parti' : ''; }, 'whatsapp sms mail courriel message relance save the date partager lien'],
+  table: ['Plan de table', 'table', 'Placez chacun d’un geste.', () => tables.length ? pl(tables.length, 'table') : '', 'plan de table placement chaises'],
+  entree: ['Accueil à l’entrée', 'entree', 'Le jour venu, un téléphone suffit pour pointer les arrivées.', '', 'contrôle entrée qr scanner sécurité pointage', { href: () => `entree.html?e=${E}` }, 'qr'],
+  planning: ['Ce qu’il reste à faire', 'date', 'Vos tâches, dans l’ordre, jusqu’au grand jour.', () => { const r = taches.filter(t => !t.fait), k = r.filter(t => t.echeance && t.echeance < aujourdhui()).length; return !taches.length ? 'À créer en un clic' : k ? `${k} en retard` : r.length ? pl(r.length, 'tâche') : 'Tout est fait'; }, 'planning tâches rétroplanning agenda calendrier liste'],
+  budget: ['Le budget', 'budget', 'Ce qui est prévu, ce qui est payé.', () => { const v = budget.reduce((t, b) => t + (+b.prevu || 0), 0); return v ? `${euros(budget.reduce((t, b) => t + (+b.paye || 0), 0))} payés sur ${euros(v)}` : ''; }, 'budget argent dépenses coût acompte'],
+  prestataires: ['Les prestataires', 'mains', 'Contacts, devis et rendez-vous au même endroit.', () => prestataires.length ? pl(prestataires.length, 'contact') : '', 'traiteur photographe dj fleuriste salle devis contrat'],
+  cadeaux: ['Liste et cagnotte', 'cadeau', 'Vos liens et vos souhaits de cadeaux.', '', 'cadeau cagnotte liste de mariage voyage de noces'],
+  tenues: ['Tenues coordonnées', 'tenue', 'Tissus, tailles et commandes de la famille.', '', 'tenue tissu pagne aso ebi couleur commande', null, 'tenues'],
+  photos: ['Les photos des invités', 'photo', 'Tout ce qu’ils ont pris pendant la fête.', () => photos.length ? pl(photos.length, 'photo') : 'Elles arriveront ici', 'photo galerie image mur retouche', null, 'murphoto'],
+  livredor: ['Le livre d’or', 'livre', 'Leurs mots, leur voix, leurs vidéos.', () => livre.length ? pl(livre.length, 'message') : 'Les messages arriveront ici', 'livre d or message mot vidéo audio souvenir', null, 'livredor'],
+  presences: ['« J’y serai »', 'visage', 'Les portraits envoyés avec leur réponse.', () => presences.length ? pl(presences.length, 'portrait') : '', 'j y serai portrait photo présence'],
+  album: ['L’album du photographe', 'album', 'En haute définition, à télécharger d’un coup.', () => album.length ? pl(album.length, 'photo') : '', 'album photographe hd télécharger zip', null, 'album'],
+  film: ['Le film souvenir', 'film', 'Cinq minutes montées pour vous.', () => evt.film?.url ? 'Il est prêt' : '', 'film vidéo montage souvenir', null, 'montage'],
+  mur: ['Le mur photo', 'ecran', 'Les photos défilent sur grand écran pendant la fête.', '', 'mur photo écran projecteur soirée', null, 'murphoto'],
+  direct: ['Le direct', 'film', 'Pour ceux qui sont loin : la fête, en direct.', '', 'direct live vidéo caméra filmer loin rediffusion', null, 'direct'],
+  jeux: ['Quiz et pronostics', 'jeux', 'Pour faire connaissance entre invités.', () => jeuxRep.length ? pl(jeuxRep.length, 'participant') : '', 'jeux quiz pronostics', null, 'jeux'],
+  merci: ['Les remerciements', 'merci', 'Une carte avec photo pour chacun.', '', 'merci remerciement carte après', null, 'merci'],
+  duree: ['Garder mes souvenirs', 'heure', 'Jusqu’à quand ils restent en ligne.', '', 'conservation durée supprimer prolonger année'],
+  paiement: ['Ma formule', 'etoile', 'Votre formule, vos options, vos factures.', () => evt.formule === 'essai' ? 'À valider quand vous voulez' : majuscule(evt.formule), 'prix payer formule option facture signature prestige'],
+  equipe: ['Les personnes qui m’aident', 'gens', 'Votre moitié, un témoin, votre wedding planner.', () => equipe.length ? pl(equipe.length, 'personne') : '', 'équipe témoin wedding planner accès partager'],
+  reglages: ['Réglages et exports', 'reglage', 'Date, langues, téléchargements.', '', 'réglages langue export excel supprimer date code']
+};
+const RUBRIQUES = {
+  invitation: ['Mon invitation', 'invitation', 'Ce que vos invités reçoivent.', ['fairepart', 'voir', 'papier', 'ceremonies'], ['collection', 'site']],
+  gens: ['Mes invités', 'gens', 'Qui vient, avec qui, et à quelle table.', ['invites', 'envois', 'table'], ['entree']],
+  preparatifs: ['Préparatifs', 'liste', 'Tout ce qu’il faut prévoir, au même endroit.', ['planning', 'budget', 'prestataires'], ['cadeaux', 'tenues']],
+  souvenirs: ['Souvenirs', 'coeur', 'Ce que vos proches vous laissent, pendant et après la fête.', ['photos', 'livredor', 'presences', 'album'], ['mur', 'direct', 'jeux', 'merci', 'film', 'duree']],
+  compte: ['Mon compte', 'cle', '', ['paiement', 'equipe', 'reglages'], []]
+};
+// Formule Faire-part : l'invitation, les invités et les envois ; la suite se découvre depuis « Ma formule ».
+const permis = k => evt.formule !== 'faire-part' || [...FAIRE_PART, 'fairepart', 'voir', 'papier', 'collection', 'site', 'invitation', 'gens', 'compte'].includes(k) ;
+const rubriqueDe = o => RUBRIQUES[o] ? o : Object.keys(RUBRIQUES).find(k => [...RUBRIQUES[k][3], ...RUBRIQUES[k][4]].includes(o)) || 'accueil';
+const lienVers = (k, contenu, classe) => { const at = PAGES[k][5]; return at?.href ? `<a class="${classe}" href="${at.href()}">${contenu}</a>` : `<button type="button" class="${classe}" ${at ? Object.entries(at).map(([n, v]) => `${n}="${v}"`).join(' ') : `data-onglet="${k}"`}>${contenu}</button>`; };
+function tuile(k) {
+  const [nom, ic, aide, etat, , , option] = PAGES[k], verrou = option && !a(option) && evt.formule !== 'essai', e = verrou ? 'En option' : typeof etat === 'function' ? etat() : etat;
+  return lienVers(k, `<i>${ico(ICO[ic])}</i><b>${nom}</b><small>${aide}</small>${e ? `<em>${esc(e)}</em>` : ''}`, 'tuile');
 }
-const rubriqueDe = o => (RUBRIQUES.find(([, , p]) => p.includes(o)) || RUBRIQUES[0])[0];
-
-// Le parcours du couple, du choix de la collection au partage : l'étape en cours est mise en avant, les autres attendent.
-function parcours() {
-  const etapes = [
-    ['Choisir la collection', !!evt.modele, 'Choisir', 'data-changer-collection="1"'],
-    ['Personnaliser', !!(evt.design || evt.perso), 'Personnaliser', 'data-personnaliser="1"'],
-    ['Voir mon faire-part', !!(evt.design || evt.perso), 'Voir', 'data-apercu="fp"'],
-    ['Valider ma formule', evt.formule !== 'essai', 'Valider', 'data-onglet="paiement"'],
-    ['Partager avec un message', invites.some(i => i.envoi), 'Partager', 'data-onglet="envois"'],
-  ], ici = etapes.findIndex(e => !e[1]);
-  return `<div class="parcours">${etapes.map(([t, fait, b, attr], k) => `<div class="pas ${fait ? 'fait' : k === ici ? 'ici' : ''}"><span class="num">${fait ? '✓' : k + 1}</span><b>${t}</b>
-    <button class="btn petit ${k === ici ? '' : 'clair'}" ${attr}>${fait && k !== 2 ? 'Modifier' : b}</button></div>`).join('')}</div>`;
+function pageRubrique(r) {
+  const [nom, , aide, voici, plus] = RUBRIQUES[r], P = voici.filter(permis), Q2 = plus.filter(permis);
+  const bande = r === 'souvenirs' ? [...photos.filter(p => p.visible), ...presences].slice(0, 10) : [];
+  return `<div class="titre-page"><h1>${nom}</h1>${aide ? `<p>${aide}</p>` : ''}</div>${bande.length ? `<div class="apercu-souvenirs">${bande.map(p => `<img src="${esc(p.url)}" alt="" loading="lazy">`).join('')}</div>` : ''}
+    <div class="tuiles">${P.map(tuile).join('')}</div>
+    ${Q2.length ? `<details class="plus-loin" data-cle="plus-${r}"><summary>Aller plus loin</summary><div class="tuiles">${Q2.map(tuile).join('')}</div></details>` : ''}
+    ${r === 'compte' ? '<div class="actions-page" style="margin-top:30px"><a class="btn clair" href="organisateur.html">Mes autres événements</a><button type="button" class="btn clair" data-sortir="1">Se déconnecter</button></div>' : ''}`;
 }
+function barreHaut() {
+  const ici = rubriqueDe(onglet), n = cartes.length;
+  return `<div class="barre-haut"><a class="marque-e" href="organisateur.html" aria-label="Maison Vivat, vos événements"></a>
+    <nav class="entrees" aria-label="Votre espace">${[['accueil', 'Accueil', 'accueil'], ['invitation', 'Invitation', 'invitation'], ['gens', 'Invités', 'gens'], ['preparatifs', 'Préparatifs', 'liste'], ['souvenirs', 'Souvenirs', 'coeur']].filter(([k]) => k === 'accueil' || permis(k))
+      .map(([k, nom, ic]) => `<button type="button" data-onglet="${k}" class="${k === ici ? 'actif' : ''}" ${k === ici ? 'aria-current="page"' : ''}>${ico(ICO[ic])}${nom}${k === 'gens' && n ? `<em aria-label="${n} à valider">${n}</em>` : ''}</button>`).join('')}</nav>
+    <button type="button" class="mon-compte ${ici === 'compte' ? 'actif' : ''}" data-onglet="compte">Mon compte</button></div>`;
+}
+function entetePage() {
+  if (onglet === 'accueil' || RUBRIQUES[onglet]) return '';
+  const r = rubriqueDe(onglet), [nom, , aide] = PAGES[onglet] || [''];
+  return `<div class="titre-page"><button type="button" class="retour" data-onglet="${r}">← ${RUBRIQUES[r]?.[0] || 'Accueil'}</button><h1>${nom}</h1>${aide ? `<p>${aide}</p>` : ''}</div>`;
+}
+// « Que cherchez-vous ? » : on tape un mot, la bonne page se propose.
+const sansAccents = t => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function trouvailles(q) {
+  const m = sansAccents(q).split(/[^a-z0-9]+/).filter(x => x.length > 1), L = Object.keys(PAGES).filter(permis);
+  const T = m.length ? L.map(k => { const nom = sansAccents(PAGES[k][0]), tout = sansAccents(PAGES[k].slice(0, 5).filter(x => typeof x === 'string').join(' ')); return [k, m.reduce((n, x) => n + (nom.includes(x) ? 3 : tout.includes(x) ? 1 : -2), 0)]; }).filter(x => x[1] > 0).sort((x, y) => y[1] - x[1]).slice(0, 5).map(x => x[0])
+    : ['envois', 'livredor', 'papier', 'ceremonies'].filter(permis);
+  return T.map(k => lienVers(k, PAGES[k][0], '')).join('') || '<p class="app-note">Rien à ce nom. Essayez un autre mot, par exemple « photo » ou « réponse ».</p>';
+}
+function aller(o) {
+  onglet = o; msgImport = ''; msgPlacement = ''; msgOption = ''; avantPlacement = null; photoPour = null; choisirCollection = o === 'collection';
+  const u = new URL(location.href); u.searchParams.set('onglet', o); u.searchParams.delete('paiement'); history.pushState({ o }, '', u); rendre(); scrollTo(0, 0);
+}
+addEventListener('popstate', () => { if (E && evt) { onglet = new URLSearchParams(location.search).get('onglet') || 'accueil'; rendre(); scrollTo(0, 0); } });
+// Ce que les mariés ont ouvert ou fermé reste ainsi quand la page se redessine.
+let invitesLus = false;
+const ouverts = new Map(), plis = new Map([['Vous', true]]);
+document.addEventListener('toggle', ev => { const k = ev.target.dataset?.cle; if (k) ouverts.set(k, ev.target.open); }, true);
+function plier() {
+  vue.querySelectorAll('details[data-cle]').forEach(x => { if (ouverts.has(x.dataset.cle)) x.open = ouverts.get(x.dataset.cle); });
+  vue.querySelectorAll('#f-perso fieldset').forEach(x => { const g = x.querySelector('legend'), nom = g.textContent; x.classList.toggle('plie', !plis.get(nom));
+    g.innerHTML = `<button type="button" data-pli="${esc(nom)}" aria-expanded="${!!plis.get(nom)}">${esc(nom)}</button>`; });
+}
+document.addEventListener('invalid', ev => { const x = ev.target.closest('fieldset.plie'); if (x) { x.classList.remove('plie'); plis.set(x.querySelector('[data-pli]').dataset.pli, true); } }, true);
 
 // Aperçu de l'invitation dans l'espace, dans un téléphone (hors de #vue : il survit aux mises à jour en direct).
 // Couleurs de tenue suggérées (Messieurs, Mesdames) : celles de la collection, lues une fois dans sa page, ou celles du couple
@@ -267,19 +335,19 @@ async function reduirePhoto(f, bord) {
   c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
   return new Promise((ok, ko) => c.toBlob(b => b ? ok(b) : ko(new Error('réduction')), 'image/jpeg', 0.87));
 }
-// Réglages propres à une cérémonie : ce que voit l'invité de cette cérémonie (la première reprend ceux de « Mon faire-part »)
+// Réglages propres à une cérémonie : ce que voit l'invité de cette cérémonie (la première reprend ceux de « Personnaliser »)
 function detailsCeremonie(c, k) {
-  if (!k) return `<p class="app-note" style="margin:-6px 0 10px">Image du lieu, date de réponse et couleurs de tenue : celles de « Mon faire-part ».</p>`;
+  if (!k) return `<p class="app-note" style="margin:-6px 0 10px">Image du lieu, date de réponse et couleurs de tenue : celles de « Personnaliser ».</p>`;
   const T = TENUES[evt.modele] || (couleursTenue(evt.modele, evt.perso || {}), TENUES[evt.modele]), P = evt.perso || {};
   const base = c.tenueCouleurs || P.tenueCouleurs || T || null;
   const pastilles = base ? ['h', 'f'].map(g => `<div class="couleurs-tenue"><b>${g === 'h' ? 'Messieurs' : 'Mesdames'}</b>${(base[g] || []).map((v, j) => `<input type="color" data-cer-couleur="${k}:${g}:${j}" value="${esc(v)}" aria-label="${g === 'h' ? 'Messieurs' : 'Mesdames'}, couleur ${j + 1}">`).join('')}</div>`).join('') : '';
   return `<details class="details-cer" ${c.photoLieu || c.reponse || c.tenueCouleurs ? 'open' : ''}><summary>Pour les invités de « ${esc(c.nom)} » : image du lieu, réponse, couleurs</summary>
-    <div class="app-grille"><label>Image du lieu<input type="file" accept="image/*" data-cer-photo="${k}"><small class="aide">${c.photoLieu ? 'Votre image est en place.' : 'Sinon, celle de « Mon faire-part ».'}</small></label>
+    <div class="app-grille"><label>Image du lieu<input type="file" accept="image/*" data-cer-photo="${k}"><small class="aide">${c.photoLieu ? 'Votre image est en place.' : 'Sinon, celle de « Personnaliser ».'}</small></label>
       <label>Répondre avant le<input type="date" data-cer="${k}:reponse" value="${esc(c.reponse || '')}"><small class="aide">Vide : un mois avant cette cérémonie.</small></label></div>
     ${c.photoLieu ? `<img class="vignette-perso large" src="${esc(c.photoLieu)}" alt="Lieu : ${esc(c.nom)}">` : ''}
     <div class="app-grille"><label>Tenue : titre<input data-cer="${k}:tenueTitre" value="${esc(c.tenueTitre || '')}" maxlength="60" placeholder="${esc(P.tenueTitre || T?.titre || '')}"></label>
-      <label>Tenue : conseils<textarea data-cer="${k}:tenue" rows="3" placeholder="${esc(P.tenue || T?.texte || '')}">${esc(c.tenue || '')}</textarea><small class="aide">Vide : ceux de « Mon faire-part ». Enregistré dès que vous quittez la case.</small></label></div>
-    ${pastilles ? `<div class="tenue-couleurs"><span class="app-note">Couleurs de tenue pour cette cérémonie :</span>${pastilles}${c.tenueCouleurs ? `<button type="button" class="lien-btn" data-cer-couleur-origine="${k}">Reprendre celles de « Mon faire-part »</button>` : ''}</div>` : ''}
+      <label>Tenue : conseils<textarea data-cer="${k}:tenue" rows="3" placeholder="${esc(P.tenue || T?.texte || '')}">${esc(c.tenue || '')}</textarea><small class="aide">Vide : ceux de « Personnaliser ». Enregistré dès que vous quittez la case.</small></label></div>
+    ${pastilles ? `<div class="tenue-couleurs"><span class="app-note">Couleurs de tenue pour cette cérémonie :</span>${pastilles}${c.tenueCouleurs ? `<button type="button" class="lien-btn" data-cer-couleur-origine="${k}">Reprendre celles de « Personnaliser »</button>` : ''}</div>` : ''}
     <p class="app-note">Le déroulé de cette cérémonie se règle plus bas, dans son tableau. <button type="button" class="lien-btn" data-ap-ceremonie="${esc(c.cle)}">Voir ce que reçoit un invité de « ${esc(c.nom)} »</button></p></details>`;
 }
 let apercuCer = '';   // aperçu « vu par un invité de telle cérémonie » (vide : invité à toutes)
@@ -302,12 +370,16 @@ function apercu(f) {
 // Carte « Votre collection » : la voir, la personnaliser, en changer ou la retirer.
 function carteCollection() {
   const c = COLLECTIONS.find(x => x.slug === evt.modele);
-  const choix = choisirCollection || !c ? `<div class="choix-collections">${COLLECTIONS.filter(x => !x.archive || x.slug === evt.modele).map(x => `<button class="vignette-col ${x.slug === evt.modele ? 'choisie' : ''}" data-collection="${esc(x.slug)}"><img src="${esc(x.img)}" alt="" loading="lazy"><b>${esc(x.nom)}</b><span>${esc(x.culture)}</span></button>`).join('')}</div>` : '';
+  // Un lieu par famille pour commencer, puis la famille touchée : jamais soixante choix d'un coup
+  const lieux = COLLECTIONS.filter(x => !x.archive), familles = [...new Set(lieux.map(x => x.famille).filter(Boolean))].sort((x, y) => x.localeCompare(y, 'fr'));
+  const liste = familleLieux ? lieux.filter(x => x.famille === familleLieux) : familles.length ? familles.map(f => lieux.find(x => x.famille === f)) : lieux;
+  const sans = t => (t || '').replace(/( ·)? en 3D$/, '');
+  const choix = choisirCollection || onglet === 'collection' || !c ? `<div class="puces familles" role="group" aria-label="Familles de lieux">${['', ...familles].map(f => `<button class="puce-famille ${f === familleLieux ? 'choisie' : ''}" data-famille-lieux="${esc(f || 'tous')}">${esc(f || 'Un aperçu')}</button>`).join('')}</div><div class="choix-collections">${liste.map(x => `<button class="vignette-col ${x.slug === evt.modele ? 'choisie' : ''}" data-collection="${esc(x.slug)}"><img src="${esc(x.img)}" alt="" loading="lazy"><b>${esc(sans(x.nom))}</b><span>${esc(sans(x.culture))}</span></button>`).join('')}</div>` : '';
   if (!COLLECTIONS.length) return '';
   if (!c) return `<div class="app-carte"><h2>Choisissez votre collection</h2><p class="app-note" style="margin-bottom:14px">Elle donne son ouverture, sa musique et sa mise en page à votre invitation ; vous pourrez en changer à tout moment.</p>${choix}</div>`;
-  return `<div class="app-carte carte-collection"><img src="${esc(c.img)}" alt=""><div><span class="etq">Votre collection</span><h2>${esc(c.nom)}</h2><p class="app-note">${esc(c.culture)}</p>
+  return `<div class="app-carte carte-collection"><img src="${esc(c.img)}" alt=""><div><span class="etq">Votre collection</span><h2>${esc(sans(c.nom))}</h2><p class="app-note">${esc(sans(c.culture))}</p>
     <div class="puces" style="margin-top:12px"><button class="btn petit" data-personnaliser="1">Personnaliser</button><a class="btn petit clair" href="../${esc(c.slug)}/faire-part.html" target="_blank" rel="noopener">Voir la démonstration</a>
-    <button class="btn petit clair" data-changer-collection="1">${choisirCollection ? 'Fermer' : 'Changer de collection'}</button><button class="btn petit clair" data-retirer-collection="1">Retirer</button></div></div></div>${choix ? `<div class="app-carte">${choix}</div>` : ''}`;
+    ${onglet === 'collection' ? '' : `<button class="btn petit clair" data-changer-collection="1">${choisirCollection ? 'Fermer' : 'Changer de collection'}</button>`}<button class="btn petit clair" data-retirer-collection="1">Retirer</button></div></div></div>${choix ? `<div class="app-carte">${choix}</div>` : ''}`;
 }
 
 // Onglet d'une option : visible si elle est active, ou pendant l'essai pour la découvrir.
@@ -346,7 +418,6 @@ const VUES = {
   accueil() {
     const j = jours(evt.date), attendus = invites.filter(i => !declineTout(i)), nbAttendus = attendus.reduce((s, i) => s + personnes(i), 0);
     const places = attendus.filter(i => i.table).reduce((s, i) => s + personnes(i), 0);
-    const prevu = budget.reduce((s, b) => s + (+b.prevu || 0), 0), paye = budget.reduce((s, b) => s + (+b.paye || 0), 0), cible = +outils.reglages?.budgetCible || 0;
     const restantes = taches.filter(t => !t.fait), retard = restantes.filter(t => t.echeance && t.echeance < aujourdhui());
     const nonEnvoyes = invites.filter(i => !i.envoi).length, sansReponse = invites.filter(i => i.envoi && !i.reponduLe).length;
     const conseils = [
@@ -358,34 +429,35 @@ const VUES = {
       !budget.length && ['Posez votre budget, poste par poste.', 'budget', 'Budget'],
       attendus.length && places < nbAttendus && j < 90 && [`${nbAttendus - places} personne${nbAttendus - places > 1 ? 's' : ''} sans table.`, 'table', 'Plan de table'],
     ].filter(Boolean);
-    const stats = [
-      `<div class="app-stat"><b>${j > 0 ? 'J-' + j : j === 0 ? 'Jour J' : 'Passé'}</b><span>${esc(dateLongue(evt.date))}</span></div>`,
-      invites.length && `<div class="app-stat"><b>${Math.round(100 * invites.filter(i => i.reponduLe).length / invites.length)} %</b><span>Réponses reçues</span>${barre(invites.filter(i => i.reponduLe).length, invites.length)}</div>`,
-      invites.length && `<div class="app-stat"><b>${nbAttendus}</b><span>Personnes attendues</span></div>`,
-      budget.length && `<div class="app-stat"><b>${euros(paye)}</b><span>Payé sur ${euros(prevu)} prévus${cible ? ` · budget ${euros(cible)}` : ''}</span>${barre(paye, prevu || cible, cible && prevu > cible)}</div>`,
-      taches.length && `<div class="app-stat"><b>${taches.length - restantes.length}/${taches.length}</b><span>Tâches faites${retard.length ? ` · ${retard.length} en retard` : ''}</span>${barre(taches.length - restantes.length, taches.length)}</div>`,
-      places && `<div class="app-stat"><b>${places}/${nbAttendus}</b><span>Personnes placées</span>${barre(places, nbAttendus)}</div>`,
-      // Raccourci vers les photos « J'y serai » (faire-part 3D) : un clic ouvre la rubrique
-      (presences.length || SCENES_3D.includes(evt.modele)) && `<button type="button" class="app-stat" data-onglet="souvenirs" data-vers="presences" style="text-align:left;cursor:pointer;font:inherit;color:inherit;width:100%"><b>${presences.length}</b><span>Photo${presences.length > 1 ? 's' : ''} « J’y serai » · voir →</span>${presences.length ? `<span style="display:flex;gap:4px;margin-top:10px">${presences.slice(0, 4).map(p => `<img src="${esc(p.url)}" alt="" style="width:34px;height:42px;object-fit:cover;border:1px solid var(--filet)">`).join('')}</span>` : ''}</button>`,
-    ].filter(Boolean);
-    const [prochaine, ...autres] = conseils, actives = Object.entries(NOMS_OPTIONS).filter(([k]) => a(k));
-    return `${parcours()}${carteCollection()}
-      <div class="app-grille stats-couleur">${stats.join('')}</div>
-      ${prochaine ? `<div class="app-carte"><span class="etq">Prochaine étape</span><div class="ligne-conseil" style="border:0;padding-top:6px"><span style="font-size:17px">${esc(prochaine[0])}</span><button class="btn petit" data-onglet="${prochaine[1]}">${esc(prochaine[2])}</button></div>
-        ${autres.length ? `<details style="margin-top:8px"><summary class="app-note" style="cursor:pointer">Voir ${autres.length} autre${autres.length > 1 ? 's' : ''} étape${autres.length > 1 ? 's' : ''}</summary>${autres.map(([t, o, b]) => `<div class="ligne-conseil"><span>${esc(t)}</span><button class="btn petit clair" data-onglet="${o}">${esc(b)}</button></div>`).join('')}</details>` : ''}</div>` : ''}
-      ${restantes.length ? `<div class="app-carte"><h2>Prochaines tâches</h2>${restantes.slice(0, 4).map(ligneTache).join('')}</div>` : ''}
-      <div class="app-carte"><span class="etq">Vos options</span><div class="puces" style="margin-top:10px">${actives.map(([, v]) => `<span class="puce-o">${esc(v)}</span>`).join('') || '<span class="app-note">Aucune option pour l\'instant.</span>'}<button class="btn petit clair" data-onglet="paiement">${evt.formule === 'essai' ? 'Valider ma formule' : 'Ajouter une option'}</button></div>
-        ${evt.formule === 'essai' ? `<p class="app-note" style="margin-top:12px">Gratuit tant que vous préparez${choixFormule ? ` (formule choisie : ${esc(choixFormule)})` : ''} : l'envoi à vos invités se débloque quand vous validez votre formule.</p>` : ''}</div>`;
+    const c = COLLECTIONS.find(x => x.slug === evt.modele), repondu = invites.filter(i => i.reponduLe).length, essai = evt.formule === 'essai';
+    // Une seule prochaine étape : le chemin de l'invitation d'abord, puis ce qui attend vraiment.
+    const [phrase, bouton, ou] = COLLECTIONS.length && !c ? ['Choisissez le lieu de votre invitation.', 'Choisir ma collection', 'data-onglet="collection"']
+      : !(evt.design || evt.perso) ? ['Mettez l’invitation à votre image : prénoms, photos, musique.', 'Personnaliser', 'data-onglet="fairepart"']
+      : cartes.length ? [`${pl(cartes.length, 'réponse')} par la carte à rattacher à votre liste.`, 'Regarder', 'data-onglet="invites"']
+      : !invites.length ? ['Qui sera là ? Commencez votre liste d’invités.', 'Ajouter mes invités', 'data-onglet="invites"']
+      : essai ? ['Tout est prêt : validez votre formule pour envoyer vos invitations.', 'Voir ma formule', 'data-onglet="paiement"']
+      : conseils.length ? [conseils[0][0], conseils[0][2], `data-onglet="${conseils[0][1]}"`] : ['Tout est à jour. Profitez.', 'Voir mon invitation', 'data-apercu="fp"'];
+    const besoin = (k, img, dit) => permis(k) ? `<button type="button" class="besoin" data-onglet="${k}"><img src="${esc(img)}" alt="" loading="lazy"><span><b>${RUBRIQUES[k][0]}</b><small>${esc(dit)}</small></span></button>` : '';
+    const S = '../_commun/surprises/', image = evt.perso?.photo || c?.img || S + 'idee-noces.webp', nbS = photos.length + livre.length + presences.length;
+    return `<div class="heros"><div class="dit"><span class="etq">${j > 1 ? `Dans ${j} jours` : j === 1 ? 'Demain' : j === 0 ? 'C’est aujourd’hui' : 'Un beau souvenir'}</span><h1>${esc(evt.titre)}</h1><p>${esc(majuscule(dateLongue(evt.date)))} · ${esc(evt.lieu)}</p>
+        <div class="suite"><p>${esc(phrase)}</p><button type="button" class="btn" ${ou}>${esc(bouton)}</button></div></div>
+        ${c ? `<button type="button" class="img" data-apercu="fp"><img src="${esc(image)}" alt="Votre invitation"><span>Voir mon invitation</span></button>` : `<button type="button" class="img" data-onglet="collection"><img src="${esc(image)}" alt=""><span>Choisir ma collection</span></button>`}</div>
+      <div class="besoins">${besoin('invitation', !c ? S + 'demande.webp' : SANS_LIEU.includes(c.slug) || !SCENES_3D.includes(c.slug) ? (evt.perso?.photo ? c.img : S + 'carte.webp') : `../${c.slug}/lieu.webp`, c ? c.nom : 'À choisir')}
+        ${besoin('gens', S + 'idee-brunch.webp', invites.length ? `${pl(repondu, 'réponse')} sur ${invites.length}${nbAttendus && repondu ? `, ${pl(nbAttendus, 'personne attendue', 'personnes attendues')}` : ''}` : 'Votre liste vous attend')}
+        ${besoin('preparatifs', S + 'idee-voiture.webp', retard.length ? `${pl(retard.length, 'tâche')} en retard` : restantes.length ? `${pl(restantes.length, 'tâche')} à venir` : 'Planning, budget, prestataires')}
+        ${besoin('souvenirs', S + 'idee-aines.webp', nbS ? [photos.length + presences.length && pl(photos.length + presences.length, 'photo'), livre.length && pl(livre.length, 'message')].filter(Boolean).join(', ') : 'Photos et livre d’or')}</div>
+      <div class="chercher"><h2>Que cherchez-vous ?</h2><input id="chercher" type="search" placeholder="Livre d’or, relance, plan de table…" aria-label="Que cherchez-vous ?" autocomplete="off"><div class="trouvailles" id="trouvailles" aria-live="polite">${trouvailles('')}</div></div>
+      ${essai ? '<p class="app-note essai-note">Vous préparez tout gratuitement. L’envoi aux invités s’ouvre quand vous validez votre formule.</p>' : ''}`;
   },
+  collection() { return carteCollection(); },
 
   // ── Mon faire-part : les textes et la photo du couple, sur la collection choisie, avec l'aperçu à côté ──
   fairepart() {
     const c = COLLECTIONS.find(x => x.slug === evt.modele), P = evt.perso || {};
-    if (!c) return `<div class="app-carte"><h2>Votre faire-part</h2><p class="app-note" style="margin-bottom:12px">Choisissez d'abord une collection dans l'accueil, ou composez le vôtre dans l'éditeur.</p><a class="btn petit" href="editeur.html?e=${E}">Ouvrir l'éditeur</a></div>`;
+    if (!c) return `<div class="app-carte"><h2>Votre faire-part</h2><p class="app-note" style="margin-bottom:12px">Choisissez d'abord une collection, ou composez le vôtre dans l'éditeur.</p><a class="btn petit" href="editeur.html?e=${E}">Ouvrir l'éditeur</a></div>`;
     const champ = (n, lib, v, aide = '', attrs = '') => `<label>${lib}<input name="${n}" value="${esc(v || '')}" ${attrs}>${aide ? `<small class="aide">${aide}</small>` : ''}</label>`;
     const zone = (n, lib, v, aide = '') => `<label>${lib}<textarea name="${n}" rows="3">${esc(v || '')}</textarea>${aide ? `<small class="aide">${aide}</small>` : ''}</label>`;
-    return `<div class="fp-perso"><form class="app-carte" id="f-perso"><span class="etq">Collection ${esc(c.nom)}</span><h2>Vos textes et votre photo</h2>
-        <p class="app-note" style="margin-bottom:14px">Laissez une case vide pour garder le texte de la collection. L'aperçu se met à jour à chaque enregistrement.</p>
+    return `<div class="fp-perso"><form class="app-carte" id="f-perso"><p class="app-note" style="margin-bottom:8px">Ouvrez ce que vous voulez changer. Une case vide garde le texte de la collection.</p>
         <fieldset><legend>Vous</legend>${champ('titre', 'Prénoms', evt.titre, 'Par exemple : Awa & Thomas', 'required maxlength="120"')}
           ${champ('date', 'Date et heure', evt.date, '', 'type="datetime-local" required')}${champ('lieu', 'Lieu', evt.lieu, '', 'required')}</fieldset>
         <fieldset><legend>Le lieu en image</legend>
@@ -443,7 +515,7 @@ const VUES = {
           ${couleursTenue(c.slug, P)}
           ${champ('reponse', 'Répondre avant le', P.reponse, 'Par défaut : un mois avant', 'type="date"')}${zone('merci', 'Mot de la fin', P.merci, 'En bas du faire-part')}</fieldset>
         <p class="app-note">Le programme reprend vos cérémonies et les moments « invités » du déroulé. <button type="button" class="lien-btn" data-onglet="ceremonies">Modifier le programme</button></p>
-        <button class="btn">Enregistrer</button><p class="ok-msg" id="m-perso"></p></form>
+        <div class="garder"><button class="btn">Enregistrer</button><p class="ok-msg" id="m-perso"></p></div></form>
       <div class="fp-perso-apercu"><div class="telephone"><iframe src="../${esc(c.slug)}/faire-part.html?e=${E}&ouvert&v=${encodeURIComponent(JSON.stringify({ ...P, photoInvitation: SCENES_3D.includes(c.slug) ? '' : P.photoInvitation, photoInvitationPos: 0, photoInvitationStyle: 0 }).length + (evt.titre || '') + evt.date + evt.lieu)}" title="Aperçu"></iframe></div>
         <div class="puces" style="justify-content:center;margin-top:10px"><button class="btn petit voir" data-apercu="fp">Voir en grand</button><button class="btn petit clair" data-apercu="site">Voir le site</button></div></div></div>`;
   },
@@ -451,29 +523,32 @@ const VUES = {
   // ── Invités : ajout, import, liste ─────────────────────────────────────────
   invites() {
     const C = evt.ceremonies || [];
-    return `${reponsesCartes()}<form class="app-carte" id="f-invite"><h2>Ajouter un invité</h2>
+    const repondu = invites.filter(i => i.reponduLe).length, viennent = invites.filter(i => Object.values(i.reponses || {}).includes('oui')).reduce((t, i) => t + 1 + (i.accompagnants || 0), 0);
+    const etat = i => { const r = C.filter(c => i.ceremonies?.includes(c.cle)).map(c => i.reponses?.[c.cle]), n = 1 + (i.accompagnants || 0); return r.includes('oui') ? `<span class="etat oui">${n > 1 ? `Viennent à ${n}` : 'Vient'}</span>` : i.reponduLe ? '<span class="etat non">Ne vient pas</span>' : i.envoi ? '<span class="etat">En attente</span>' : '<span class="etat">À inviter</span>'; };
+    return `${reponsesCartes()}${invites.length ? `<div class="compte-invites"><div><b>${invites.length}</b><span>${invites.length > 1 ? 'invitations' : 'invitation'}</span></div><div><b>${repondu}</b><span>${repondu > 1 ? 'ont répondu' : 'a répondu'}</span></div><div><b>${viennent}</b><span>${viennent > 1 ? 'personnes viennent' : 'personne vient'}</span></div></div>` : ''}
+      <div class="actions-page"><button type="button" class="btn" data-ouvrir="d-invite">Ajouter un invité</button><button type="button" class="btn clair" data-ouvrir="d-import">Importer une liste</button>${invites.length ? '<button type="button" class="btn clair" data-onglet="envois">Envoyer et relancer</button>' : ''}</div>
+      <details class="replie app-carte" id="d-invite" data-cle="d-invite" ${invitesLus && !invites.length ? 'open' : ''}><summary><h2 style="display:inline">Ajouter un invité</h2></summary><form id="f-invite" style="margin-top:14px">
       <div class="app-grille" style="margin-bottom:10px"><label>Nom<input name="nom" required maxlength="80"></label><label>Téléphone<input name="tel" type="tel" placeholder="06 12 34 56 78"></label>
         <label>E-mail<input name="email" type="email"></label><label>Groupe<input name="groupe" maxlength="60" placeholder="Famille de Naïka" list="groupes"></label><label>Accompagnants autorisés<input name="max" type="number" min="0" max="10" value="0"></label></div>
       <datalist id="groupes">${[...new Set(invites.map(i => i.groupe).filter(Boolean))].map(g => `<option value="${esc(g)}">`).join('')}</datalist>
       ${C.length > 1 ? `<div class="coches">${a('ceremonies') ? C.map(c => `<label><input type="checkbox" name="c_${esc(c.cle)}" checked>${esc(c.nom)}</label>`).join('') : '<span class="app-note">Invité à toutes les cérémonies. Avec l\'option « Invitations par cérémonie », vous choisissez pour chacun.</span>'}</div>` : ''}
       ${(evt.design?.langues || []).length > 1 ? `<label style="max-width:320px;margin-bottom:10px">Langue de l'invité<select name="langue"><option value="">Langue par défaut (${esc(LANGUES[evt.design.langueDefaut || 'fr'])})</option>${evt.design.langues.map(l => `<option value="${l}">${esc(LANGUES[l])}</option>`).join('')}</select></label>` : ''}
-      <button class="btn">Ajouter</button></form>
-    <details class="app-carte" ${apercuImport || msgImport ? 'open' : ''}><summary><h2 style="display:inline">Importer une liste</h2></summary>
+      <button class="btn">Ajouter</button></form></details>
+    <details class="replie app-carte" id="d-import" data-cle="d-import" ${apercuImport || msgImport ? 'open' : ''}><summary><h2 style="display:inline">Importer une liste</h2></summary>
       <p class="app-note" style="margin:10px 0">Collez les colonnes depuis Excel ou Google Sheets, ou choisissez un fichier .csv. Colonnes reconnues : nom, prénom, téléphone, e-mail, accompagnants, groupe, cérémonies. Sans en-tête : le nom d'abord.</p>
       <form id="f-import"><textarea name="texte" rows="6" placeholder="Nom;Téléphone;E-mail;Accompagnants;Groupe&#10;Rosa Joseph;06 12 34 56 78;rosa@exemple.fr;1;Famille de Naïka"></textarea>
         <div class="puces" style="margin-top:10px"><label class="btn petit clair" style="cursor:pointer">Choisir un fichier<input type="file" accept=".csv,.txt,text/csv" id="i-csv" hidden></label><button class="btn petit">Prévisualiser</button></div></form>
       ${apercuImport ? `<div style="margin-top:14px"><p><b>${apercuImport.length}</b> invité${apercuImport.length > 1 ? 's' : ''} reconnu${apercuImport.length > 1 ? 's' : ''}${apercuImport.length > 8 ? ' (8 premiers ci-dessous)' : ''} :</p>
         <table class="app-table"><thead><tr><th>Nom</th><th>Téléphone</th><th>E-mail</th><th>Accomp.</th><th>Groupe</th></tr></thead><tbody>${apercuImport.slice(0, 8).map(i => `<tr><td>${esc(i.nom)}</td><td>${esc(i.tel)}</td><td>${esc(i.email)}</td><td>${i.max}</td><td>${esc(i.groupe)}</td></tr>`).join('')}</tbody></table>
         <div class="puces" style="margin-top:12px"><button class="btn petit" data-importer="1">Importer ces ${apercuImport.length} invités</button><button class="btn petit clair" data-annuler-import="1">Annuler</button></div></div>` : ''}<p class="${msgImport.startsWith('Aucun') ? 'app-erreur' : 'ok-msg'}" id="m-import">${esc(msgImport)}</p></details>
-    <div class="app-carte table-defile"><div class="barre-outils"><input id="recherche" type="search" placeholder="Rechercher un invité, un groupe…" value="${esc(recherche)}"><button class="btn petit clair" data-export="invites">Exporter (Excel)</button></div>
-      <table class="app-table"><thead><tr><th>Invité</th>${C.map(c => `<th>${esc(c.nom)}</th>`).join('')}<th>Accomp.</th><th>Table</th><th>Régime, message</th>${a('etranger') ? '<th>Arrivée</th>' : ''}${a('qr') ? '<th>Entrée</th>' : ''}<th></th></tr></thead><tbody>
-      ${invites.map(i => `<tr data-texte="${esc([i.nom, i.groupe, i.email, i.tel, i.tableNom].join(' ').toLowerCase())}"><td><b>${esc(i.nom)}</b>${i.groupe ? `<br><span class="app-note">${esc(i.groupe)}</span>` : ''}${i.tel || i.email ? `<br><span class="app-note">${esc([i.tel, i.email].filter(Boolean).join(' · '))}</span>` : ''}</td>
-        ${C.map(c => `<td>${rep(i, c)}</td>`).join('')}<td>${i.accompagnants ?? 0} / ${i.max}</td><td>${esc(i.tableNom || '')}</td>
-        <td>${esc(i.regime || '')}${i.message ? `<br><span class="app-note">« ${esc(i.message)} »</span>` : ''}</td>
-        ${a('etranger') ? `<td>${i.arrivee ? esc([i.arrivee.date, i.arrivee.vol, i.arrivee.hebergement ? 'hébergement demandé' : '', i.arrivee.visa ? 'lettre pour le visa demandée' : ''].filter(Boolean).join(' · ')) : ''}</td>` : ''}
-        ${a('qr') ? `<td>${i.entree ? `<span class="ok">${heure(i.entree.toDate())}</span>` : ''}</td>` : ''}
-        <td style="white-space:nowrap">${(evt.design?.langues || []).length > 1 ? `<select data-maj="invites/${i.id}/langue" title="Langue de l'invité" style="margin-right:6px">${['', ...evt.design.langues].map(l => `<option value="${l}" ${(i.langue || '') === l ? 'selected' : ''}>${l ? esc(LANGUES[l]) : 'Langue par défaut'}</option>`).join('')}</select>` : ''}<button class="btn petit clair" data-copier="${i.id}">Copier le lien</button> <button class="btn petit clair" data-suppr-invite="${i.id}" title="Supprimer">✕</button></td></tr>`).join('')}
-    </tbody></table>${invites.length ? '' : '<p class="app-note">Ajoutez vos premiers invités : chacun reçoit un lien personnel.</p>'}<p class="ok-msg" id="m-copie"></p></div>`;
+    ${invites.length ? `<div class="app-carte"><div class="barre-outils"><input id="recherche" type="search" placeholder="Rechercher un invité, un groupe…" aria-label="Rechercher" value="${esc(recherche)}"><button type="button" class="lien-btn" data-export="invites">Télécharger pour Excel</button></div>
+      ${invites.map(i => `<details class="inv" data-cle="inv-${i.id}" data-texte="${esc([i.nom, i.groupe, i.email, i.tel, i.tableNom].join(' ').toLowerCase())}"><summary><span class="init">${esc(i.nom.split(/\s+/).map(x => x[0]).slice(0, 2).join('').toUpperCase())}</span><span><b>${esc(i.nom)}</b><small>${esc([i.groupe, i.tableNom, i.regime].filter(Boolean).join(' · '))}</small></span>${etat(i)}</summary>
+        <div class="suite-inv">${C.length > 1 ? `<p>${C.filter(c => i.ceremonies?.includes(c.cle)).map(c => `${esc(c.nom)} : ${rep(i, c)}`).join(' &nbsp; ')}</p>` : ''}
+          ${i.tel || i.email ? `<p>${esc([i.tel, i.email].filter(Boolean).join(' · '))}</p>` : ''}<p>Accompagnants : ${i.accompagnants ?? 0} sur ${i.max} possible${i.max > 1 ? 's' : ''}</p>${i.message ? `<p>« ${esc(i.message)} »</p>` : ''}
+          ${a('etranger') && i.arrivee ? `<p>Arrivée : ${esc([i.arrivee.date, i.arrivee.vol, i.arrivee.hebergement ? 'hébergement demandé' : '', i.arrivee.visa ? 'lettre pour le visa demandée' : ''].filter(Boolean).join(' · '))}</p>` : ''}
+          ${a('qr') && i.entree ? `<p class="ok">Entrée validée à ${heure(i.entree.toDate())}</p>` : ''}
+          ${(evt.design?.langues || []).length > 1 ? `<label>Langue<select data-maj="invites/${i.id}/langue">${['', ...evt.design.langues].map(l => `<option value="${l}" ${(i.langue || '') === l ? 'selected' : ''}>${l ? esc(LANGUES[l]) : 'Langue par défaut'}</option>`).join('')}</select></label>` : ''}
+          <div class="puces"><button type="button" class="btn petit clair" data-copier="${i.id}">Copier son lien</button><button type="button" class="btn petit clair" data-suppr-invite="${i.id}">Retirer de la liste</button></div></div></details>`).join('')}</div>` : ''}<p class="ok-msg" id="m-copie"></p>`;
   },
 
   // ── Envois et relances : un message personnel par invité, WhatsApp, SMS ou e-mail ──
@@ -496,11 +571,11 @@ const VUES = {
           <td style="white-space:nowrap">${['WhatsApp', 'SMS', 'E-mail'].filter(c => c !== 'SMS' || i.tel).filter(c => c !== 'E-mail' || i.email).map(c => `<a class="btn petit clair" target="_blank" rel="noopener" data-envoi="${i.id}" data-canal="${c}" href="${lienEnvoi(i, c, relance)}">${c}</a>`).join(' ')}
             <button class="btn petit clair" data-copier-message="${i.id}">Copier le message</button></td></tr>`).join('')}
       </tbody></table><p class="ok-msg" id="m-copie"></p></div>
-      <form class="app-carte" id="f-messages"><h2>Vos messages</h2><p class="app-note" style="margin-bottom:10px">Repères remplacés pour chacun : {prenom}, {titre}, {date}, {lien}.</p>
+      <details class="app-carte" data-cle="messages"><summary><h2 style="display:inline">Modifier les messages</h2></summary><form id="f-messages" style="margin-top:14px"><p class="app-note" style="margin-bottom:10px">Repères remplacés pour chacun : {prenom}, {titre}, {date}, {lien}.</p>
         <div class="app-grille"><label>Invitation${(evt.design?.langues || []).length > 1 ? ' (français)' : ''}<textarea name="invitation" rows="8">${esc(m.invitation)}</textarea></label><label>Relance${(evt.design?.langues || []).length > 1 ? ' (français)' : ''}<textarea name="relance" rows="8">${esc(m.relance)}</textarea></label></div>
         ${(evt.design?.langues || []).filter(l => l !== 'fr').map(l => `<details style="margin-top:10px"><summary>${esc(LANGUES[l])} : les invités qui reçoivent dans cette langue</summary>
           <div class="app-grille" style="margin-top:8px"><label>Invitation<textarea name="invitation@${l}" rows="8">${esc(outils.messages?.[`invitation@${l}`] || MESSAGES_LANGUES[l]?.invitation || '')}</textarea></label><label>Relance<textarea name="relance@${l}" rows="8">${esc(outils.messages?.[`relance@${l}`] || MESSAGES_LANGUES[l]?.relance || '')}</textarea></label></div></details>`).join('')}
-        <button class="btn" style="margin-top:10px">Enregistrer les messages</button><p class="ok-msg" id="m-messages"></p></form>`;
+        <button class="btn" style="margin-top:10px">Enregistrer les messages</button><p class="ok-msg" id="m-messages"></p></form></details>`;
   },
 
   // ── Plan de table : glisser-déposer, ou choisir la table dans la liste ─────
@@ -515,20 +590,20 @@ const VUES = {
     return `<div class="app-carte"><div class="barre-outils" style="justify-content:space-between"><p class="app-note">${total} personnes attendues · ${places} places sur ${tables.length} tables · ${sans.reduce((s, i) => s + personnes(i), 0)} sans table. Les invités qui ont décliné n'apparaissent pas.</p>
         <label class="coche"><input type="checkbox" data-tables-visibles ${evt.tablesVisibles ? 'checked' : ''}> Chaque invité voit sa table sur son invitation</label></div>
         <form id="f-table" class="form-ligne" style="grid-template-columns:2fr 1fr auto auto"><label>Nom de la table<input name="nom" required maxlength="40" placeholder="Baobab, Table 1, Famille…"></label><label>Places<input name="places" type="number" min="1" max="40" value="10"></label><button class="btn">Ajouter</button>${tables.length ? '' : '<button class="btn clair" type="button" data-tables-type="1">Créer 10 tables de 10</button>'}</form></div>
-      <div class="app-carte"><h2>Qui avec qui</h2>
+      <details class="app-carte" data-cle="quiavecqui" ${liens.length || msgPlacement ? 'open' : ''}><summary><h2 style="display:inline">Qui avec qui, placement automatique</h2></summary>
         <p class="app-note" style="margin-bottom:12px">Indiquez qui doit être ensemble, qui doit être à des tables séparées, et qui doit être éloigné dans la salle (au moins ${DISTANCE} tables d'écart, dans l'ordre des tables). Les invités d'un même groupe sont rapprochés d'eux-mêmes.</p>
         <form id="f-lien" class="form-ligne" style="grid-template-columns:2fr 1.4fr 2fr auto"><label>Invité${choixInvite('a')}</label><label>Doit être<select name="type">${Object.entries(LIENS).map(([k, v]) => `<option value="${k}">${v.toLowerCase()}</option>`).join('')}</select></label><label>de, avec${choixInvite('b')}</label><button class="btn">Ajouter</button></form>
         ${liens.length ? `<div style="margin-top:12px">${liens.map((l, k) => `<div class="ligne-conseil"><span><b>${esc(nom(l.a))}</b> · ${esc(LIENS[l.type].toLowerCase())} · <b>${esc(nom(l.b))}</b></span><button class="icone" data-suppr-lien="${k}" title="Retirer">✕</button></div>`).join('')}</div>` : ''}
         ${fautes.length ? `<div class="alertes">${fautes.map(f => `<p>⚠ ${esc(f.texte)}</p>`).join('')}</div>` : liens.length && attendus.some(i => i.table) ? '<p class="ok-msg" style="margin-top:10px">Toutes les contraintes sont respectées.</p>' : ''}
         <div class="puces" style="margin-top:14px"><button class="btn petit" data-proposer="garder" ${tables.length ? '' : 'disabled'}>Placer les invités sans table</button><button class="btn petit clair" data-proposer="tout" ${tables.length ? '' : 'disabled'}>Tout replacer</button>${avantPlacement ? '<button class="btn petit clair" data-annuler-placement="1">Annuler le placement</button>' : ''}</div>
-        ${msgPlacement ? `<p class="${msgPlacement.startsWith('⚠') ? 'app-erreur' : 'ok-msg'}" style="margin-top:10px">${esc(msgPlacement)}</p>` : ''}</div>
+        ${msgPlacement ? `<p class="${msgPlacement.startsWith('⚠') ? 'app-erreur' : 'ok-msg'}" style="margin-top:10px">${esc(msgPlacement)}</p>` : ''}</details>
       <div class="plan">
         <div class="table-plan sans" data-deposer=""><div class="table-tete"><h3>Sans table</h3><span>${sans.reduce((s, i) => s + personnes(i), 0)}</span></div>${sans.map(puce).join('') || '<p class="app-note">Tout le monde est placé.</p>'}</div>
         ${tables.map(t => { const ici = attendus.filter(i => i.table === t.id), n = ici.reduce((s, i) => s + personnes(i), 0), f = fautesDe(t.id); return `<div class="table-plan${f.length ? ' alerte' : ''}" data-deposer="${t.id}">
           <div class="table-tete"><input class="nom-table" data-renommer-table="${t.id}" value="${esc(t.nom)}" aria-label="Nom de la table"><span class="${n > t.places ? 'non' : ''}">${n}/<input type="number" min="1" max="40" data-maj="tables/${t.id}/places" value="${+t.places || 0}" aria-label="Places"></span><button class="icone" data-suppr-table="${t.id}" title="Supprimer la table">✕</button></div>
           ${f.map(x => `<p class="alerte-table">⚠ ${esc(x.texte)}</p>`).join('')}${ici.map(puce).join('') || '<p class="app-note">Déposez des invités ici.</p>'}</div>`; }).join('')}
       </div>
-      <div class="app-carte"><button class="btn petit clair" data-export="plan">Exporter le plan (Excel)</button> <button class="btn petit clair" onclick="print()">Imprimer</button></div>`;
+      <div class="puces"><button class="btn petit clair" onclick="print()">Imprimer le plan</button><button type="button" class="lien-btn" data-export="plan">Télécharger pour Excel</button></div>`;
   },
 
   // ── Cérémonies et déroulé du jour J ────────────────────────────────────────
@@ -582,7 +657,7 @@ const VUES = {
           <label>Montant${champ(`prestataires/${p.id}/montant`, p.montant, 'type="number" min="0" step="10"')}</label><label>Déjà versé${champ(`prestataires/${p.id}/verse`, p.verse, 'type="number" min="0" step="10"')}</label></div>
         <label>Notes (horaires, contact le jour J, ce qui est compris)<textarea data-maj="prestataires/${p.id}/notes" rows="2">${esc(p.notes || '')}</textarea></label>
         <div class="puces" style="margin-top:10px">${p.tel ? `<a class="btn petit clair" href="tel:${esc(telephone(p.tel))}">${esc(p.tel)}</a><a class="btn petit clair" target="_blank" rel="noopener" href="https://wa.me/${esc(telephone(p.tel).replace('+', ''))}">WhatsApp</a>` : ''}${p.email ? `<a class="btn petit clair" href="mailto:${esc(p.email)}">${esc(p.email)}</a>` : ''}${p.statut === 'reserve' && !budget.some(b => b.presta === p.id) ? `<button class="btn petit clair" data-presta-budget="${p.id}">Ajouter au budget</button>` : ''}</div></div>`).join('') || '<p class="app-note">Notez ici vos pistes, devis et réservations.</p>'}</div>
-      <div class="app-carte"><button class="btn petit clair" data-export="prestataires">Exporter (Excel)</button></div>`;
+      <p style="margin-top:8px"><button type="button" class="lien-btn" data-export="prestataires">Télécharger pour Excel</button></p>`;
   },
 
   // ── Planning ───────────────────────────────────────────────────────────────
@@ -593,10 +668,10 @@ const VUES = {
     return `<div class="app-carte"><div class="barre-outils" style="justify-content:space-between"><p><b>${faites.length}</b> tâche${faites.length > 1 ? 's' : ''} faite${faites.length > 1 ? 's' : ''} sur ${taches.length}</p>${taches.length ? '' : '<button class="btn petit" data-planning-type="1">Créer le planning type</button>'}</div>${barre(faites.length, taches.length)}
         <form id="f-tache" class="form-ligne" style="grid-template-columns:2fr 1fr auto;margin-top:14px"><label>Nouvelle tâche<input name="titre" required maxlength="120"></label><label>Pour le<input name="echeance" type="date"></label><button class="btn">Ajouter</button></form></div>
       ${groupes.map(([g, l]) => `<div class="app-carte"><h2>${g}</h2>${l.map(ligneTache).join('')}</div>`).join('')}
-      <div class="app-carte"><button class="btn petit clair" data-export="planning">Exporter (Excel)</button></div>`;
+      <p style="margin-top:8px"><button type="button" class="lien-btn" data-export="planning">Télécharger pour Excel</button></p>`;
   },
 
-  souvenirs() {
+  blocsSouvenirs() {
     // Film souvenir (option montage) : monté à la main par Maison Vivat, à partir du direct, ou des photos avec un effet de profondeur
     const film = a('montage') ? `<div class="app-carte" style="border-left:4px solid var(--accent, #A8834A)"><h2>Votre film souvenir</h2>
         <p class="app-note">${evt.film?.url ? 'Votre film est prêt : regardez-le ici et téléchargez-le pour le garder. ' : ''}Un film de 5 minutes, livré ici sous 15 jours après le mariage. ${a('direct') ? 'Nous le montons avec les plus beaux plans filmés par vos proches pendant le direct, mis en musique.' : 'Nous le montons avec vos photos et celles de vos invités : chacune prend vie, avec un effet de profondeur.'} Ajoutez dans l'album les photos que vous tenez à y voir, et dites-nous votre musique préférée en répondant à notre courriel.</p>
@@ -607,22 +682,26 @@ const VUES = {
     const duree = evt.date ? `<div class="app-carte"><h2>Combien de temps vos souvenirs restent en ligne</h2>
         <p class="app-note" style="margin-bottom:12px">Photos, album, livre d'or et vidéos restent en ligne jusqu'au <b>${esc(fin.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }))}</b>, puis ils sont supprimés. Nous vous prévenons par courriel un mois avant. Pensez à tout télécharger, ou gardez-les une année de plus.</p>
         <button class="btn petit clair" data-prolonger="1">Garder une année de plus (29 €)</button></div>` : '';
-    return `${film}${duree}${a('murphoto') ? `<div class="app-carte" style="border-left:4px solid var(--accent, #A8834A)"><h2>Le mur photo sur grand écran</h2>
+return { film: film || '<div class="app-carte"><p class="app-note">Avec l’option « Film souvenir », nous montons cinq minutes de votre journée, en musique. <button type="button" class="lien-btn" data-onglet="paiement">Voir les options</button></p></div>', duree,
+      mur: `${a('murphoto') ? `<div class="app-carte" style="border-left:4px solid var(--accent, #A8834A)"><h2>Le mur photo sur grand écran</h2>
         <p class="app-note" style="margin-bottom:12px">Le jour J, branchez un ordinateur sur un écran ou un vidéoprojecteur, ouvrez le mur et passez-le en plein écran : les photos de vos invités défilent en grand, et chaque nouvelle photo apparaît aussitôt. Vos invités le voient aussi sur leur téléphone, depuis leur page.</p>
         <a class="btn" href="mur.html?e=${E}" target="_blank" rel="noopener">Ouvrir le mur photo</a>
         <h3 style="margin:22px 0 4px">Retouche automatique des photos</h3>
         <p class="app-note" style="margin-bottom:10px">Choisissez un style : toutes les photos de vos invités prennent ce style, celles déjà envoyées comme les suivantes, pour un mur harmonieux. Vous pouvez en changer à tout moment, même pendant la fête. Les photos trop petites sont agrandies. L'album en haute définition garde les originaux.</p>
         <div class="puces">${Object.entries(STYLES).map(([k, st]) => `<button type="button" class="btn petit ${(evt.perso?.retouche || 'naturel') === k ? '' : 'clair'}" data-retouche="${k}" title="${esc(st.note)}">${esc(st.nom)}</button>`).join('')}</div>
-        <p class="app-note" style="margin-top:8px">${esc(STYLES[evt.perso?.retouche || 'naturel']?.note || '')}</p></div>` : ''}<div class="app-carte"><h2>Photos « J’y serai »</h2><p class="app-note" style="margin-bottom:10px">${presences.length ? `${presences.length} photo${presences.length > 1 ? 's' : ''} de vos invités dans le cadre de votre faire-part. Touchez une photo pour la voir en grand. Leur présence est notée dans la liste des invités.` : 'Quand un invité répond « Je serai présent·e » depuis son lien personnel, il peut ajouter sa photo dans le cadre de votre faire-part : elle arrive ici.'}</p>
-      <div class="galerie" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px">${presences.map(p => `<figure><a href="${esc(p.url)}" target="_blank" rel="noopener" title="Voir en grand"><img src="${esc(p.url)}" alt="Photo de ${esc(p.auteur)}" loading="lazy" style="aspect-ratio:4/5"></a><figcaption>${esc(p.auteur)}<span class="puces" style="margin-top:4px"><a class="btn petit clair" href="${esc(p.url)}" target="_blank" rel="noopener" download>Télécharger</a><button class="btn petit clair" data-suppr-presence="${p.id}">Supprimer</button></span></figcaption></figure>`).join('')}</div></div>
-      <div class="app-carte"><h2>Photos des invités</h2>${a('murphoto') ? '<p class="app-note" style="margin-bottom:10px">« Masquer » retire la photo du mur et de la galerie des invités, réversible ; « Supprimer » l\'efface définitivement.</p>' : '<p class="app-note">Option « Mur photo » non activée.</p>'}
-      <div class="galerie">${photos.map(p => `<figure class="${p.visible ? '' : 'masquee'}"><img class="retouchee" src="${esc(p.url)}" alt="" loading="lazy"><figcaption>${esc(p.auteur)}${p.visible ? '' : ' · masquée'}<span class="puces" style="margin-top:4px"><button class="btn petit clair" data-visible-photo="${p.id}">${p.visible ? 'Masquer' : 'Afficher'}</button><button class="btn petit clair" data-suppr-photo="${p.id}">Supprimer</button></span></figcaption></figure>`).join('')}</div></div>
-      <div class="app-carte"><h2>Livre d'or</h2>${a('livredor') ? '' : '<p class="app-note">Option « Livre d\'or » non activée.</p>'}
-      ${livre.map(m => `<div class="mot" style="${m.visible ? '' : 'opacity:.4'}">${m.media ? (m.media.type === 'video' ? `<video src="${esc(m.media.url)}" controls playsinline preload="metadata"></video>` : `<audio src="${esc(m.media.url)}" controls preload="metadata"></audio>`) : ''}${m.texte ? `<p>« ${esc(m.texte)} »</p>` : ''}<span>${esc(m.de)} · <a href="#" data-visible-mot="${m.id}">${m.visible ? 'masquer' : 'afficher'}</a> · <a href="#" data-suppr-mot="${m.id}">supprimer</a></span></div>`).join('')}</div>
-      ${voirOption('album') ? `<div class="app-carte"><h2>Album en haute définition</h2>${noteOption('album')}<p class="app-note" style="margin-bottom:12px">Les photos du photographe et celles que vos invités ajoutent en qualité originale. Vous pouvez tout télécharger d'un coup.</p>
+        <p class="app-note" style="margin-top:8px">${esc(STYLES[evt.perso?.retouche || 'naturel']?.note || '')}</p></div>` : ''}` || '',
+      presences: `<div class="app-carte"><p class="app-note" style="margin-bottom:10px">${presences.length ? `${presences.length} photo${presences.length > 1 ? 's' : ''} de vos invités dans le cadre de votre faire-part. Touchez une photo pour la voir en grand. Leur présence est notée dans la liste des invités.` : 'Quand un invité répond « Je serai présent·e » depuis son lien personnel, il peut ajouter sa photo dans le cadre de votre faire-part : elle arrive ici.'}</p>
+      <div class="galerie" style="grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px">${presences.map(p => `<figure><a href="${esc(p.url)}" target="_blank" rel="noopener" title="Voir en grand"><img src="${esc(p.url)}" alt="Photo de ${esc(p.auteur)}" loading="lazy" style="aspect-ratio:4/5"></a><figcaption>${esc(p.auteur)}<span class="puces" style="margin-top:4px"><a class="btn petit clair" href="${esc(p.url)}" target="_blank" rel="noopener" download>Télécharger</a><button class="btn petit clair" data-suppr-presence="${p.id}">Supprimer</button></span></figcaption></figure>`).join('')}</div></div>`,
+      photos: `<div class="app-carte">${!photos.length ? '<p class="app-note">Dès la première photo prise par un invité, elle s’affiche ici.</p>' : a('murphoto') ? '<p class="app-note" style="margin-bottom:10px">« Masquer » retire la photo du mur et de la galerie des invités, réversible ; « Supprimer » l\'efface définitivement.</p>' : '<p class="app-note">Option « Mur photo » non activée.</p>'}
+      <div class="galerie">${photos.map(p => `<figure class="${p.visible ? '' : 'masquee'}"><img class="retouchee" src="${esc(p.url)}" alt="" loading="lazy"><figcaption>${esc(p.auteur)}${p.visible ? '' : ' · masquée'}<span class="puces" style="margin-top:4px"><button class="btn petit clair" data-visible-photo="${p.id}">${p.visible ? 'Masquer' : 'Afficher'}</button><button class="btn petit clair" data-suppr-photo="${p.id}">Supprimer</button></span></figcaption></figure>`).join('')}</div></div>`,
+      livredor: `<div class="app-carte">${livre.length ? '' : '<p class="app-note">Dès le premier mot laissé par un invité, il s’affiche ici.</p>'}${a('livredor') ? '' : '<p class="app-note">Option « Livre d\'or » non activée.</p>'}
+      ${livre.map(m => `<div class="mot" style="${m.visible ? '' : 'opacity:.4'}">${m.media ? (m.media.type === 'video' ? `<video src="${esc(m.media.url)}" controls playsinline preload="metadata"></video>` : `<audio src="${esc(m.media.url)}" controls preload="metadata"></audio>`) : ''}${m.texte ? `<p>« ${esc(m.texte)} »</p>` : ''}<span>${esc(m.de)} · <a href="#" data-visible-mot="${m.id}">${m.visible ? 'masquer' : 'afficher'}</a> · <a href="#" data-suppr-mot="${m.id}">supprimer</a></span></div>`).join('')}</div>`,
+      album: `${voirOption('album') ? `<div class="app-carte">${noteOption('album')}<p class="app-note" style="margin-bottom:12px">Les photos du photographe et celles que vos invités ajoutent en qualité originale. Vous pouvez tout télécharger d'un coup.</p>
         <div class="puces"><label class="btn petit" style="cursor:pointer">Ajouter les photos du photographe<input type="file" accept="image/*" multiple id="i-album-photographe" hidden></label>${album.length ? `<button class="btn petit clair" data-zip="1">Tout télécharger (${album.length} photos, .zip)</button>` : ''}</div><p class="ok-msg" id="m-album">${esc(msgOption)}</p>
-        <div class="galerie" style="margin-top:12px">${album.map(p => `<figure class="${p.visible ? '' : 'masquee'}"><img src="${esc(p.apercu || p.url)}" alt="" loading="lazy"><figcaption>${esc(p.photographe ? 'Photographe' : p.auteur)}<span class="puces" style="margin-top:4px"><button class="btn petit clair" data-visible-album="${p.id}">${p.visible ? 'Masquer' : 'Afficher'}</button><button class="btn petit clair" data-suppr-album="${p.id}">Supprimer</button></span></figcaption></figure>`).join('')}</div></div>` : ''}`;
+        <div class="galerie" style="margin-top:12px">${album.map(p => `<figure class="${p.visible ? '' : 'masquee'}"><img src="${esc(p.apercu || p.url)}" alt="" loading="lazy"><figcaption>${esc(p.photographe ? 'Photographe' : p.auteur)}<span class="puces" style="margin-top:4px"><button class="btn petit clair" data-visible-album="${p.id}">${p.visible ? 'Masquer' : 'Afficher'}</button><button class="btn petit clair" data-suppr-album="${p.id}">Supprimer</button></span></figcaption></figure>`).join('')}</div></div>` : ''}` };
   },
+  photos() { return this.blocsSouvenirs().photos; }, livredor() { return this.blocsSouvenirs().livredor; }, presences() { return this.blocsSouvenirs().presences; }, album() { return this.blocsSouvenirs().album || noteOption('album'); },
+  mur() { return this.blocsSouvenirs().mur || `<div class="app-carte"><p class="app-note">Avec l’option « Mur photo », les photos de vos invités défilent sur grand écran pendant la fête. <button type="button" class="lien-btn" data-onglet="paiement">Voir les options</button></p></div>`; }, film() { return this.blocsSouvenirs().film; }, duree() { return this.blocsSouvenirs().duree; },
 
   // ── Jeux : quiz sur les mariés et pronostics, ouverture, révélation, classement ──
   jeux() {
@@ -789,7 +868,7 @@ function lienEnvoi(i, canal, relance) {
 
 function appliquerRecherche() {
   const r = recherche.trim().toLowerCase();
-  document.querySelectorAll('tr[data-texte]').forEach(tr => { tr.hidden = !!r && !tr.dataset.texte.includes(r); });
+  document.querySelectorAll('tr[data-texte], .inv').forEach(tr => { tr.hidden = !!r && !tr.dataset.texte.includes(r); });
 }
 
 // ── Exports ─────────────────────────────────────────────────────────────────
@@ -908,15 +987,17 @@ document.addEventListener('click', async ev => {
   if (d.tenueProposee) { const f = $('#f-perso'), T = TENUES[evt.modele] || {}; f.tenueTitre.value = T.titre || ''; f.tenue.value = T.texte || ''; f.tenue.focus(); return; }
   if (d.motSurprise) { const z = $('#f-perso').surpriseMot; z.value = d.motSurprise; z.focus(); return; }
   if (d.nuancier) return updateDoc(doc(db, 'events', E), { 'perso.nuancier': d.nuancier === '-' ? '' : d.nuancier });
-  if (d.personnaliser) { if (!COLLECTIONS.some(x => x.slug === evt.modele)) { location.href = `editeur.html?e=${E}`; return; } onglet = 'fairepart'; rendre(); scrollTo(0, 0); return; }
+  if (d.personnaliser) { if (!COLLECTIONS.some(x => x.slug === evt.modele)) { location.href = `editeur.html?e=${E}`; return; } return aller('fairepart'); }
+  if (d.sortir) { $('#b-sortir').click(); return; }
+  if (d.pli) { plis.set(d.pli, !plis.get(d.pli)); const x = t.closest('fieldset'); x.classList.toggle('plie', !plis.get(d.pli)); t.setAttribute('aria-expanded', plis.get(d.pli)); return; }
+  if (d.ouvrir) { const x = document.getElementById(d.ouvrir); x.open = !x.open; if (x.open) { x.scrollIntoView({ block: 'nearest' }); x.querySelector('input:not([type=hidden]), textarea')?.focus(); } return; }
   if (d.lien) { location.href = d.lien; return; }
+  if (d.familleLieux) { familleLieux = d.familleLieux === 'tous' ? '' : d.familleLieux; return rendre(); }
   if (d.changerCollection) { choisirCollection = !choisirCollection; return rendre(); }
-  if (d.collection) { choisirCollection = false; await updateDoc(doc(db, 'events', E), { modele: d.collection }); return; }
+  if (d.collection) { choisirCollection = false; await updateDoc(doc(db, 'events', E), { modele: d.collection }); return aller('fairepart'); }
   if (d.retirerCollection) { if (!confirm('Retirer cette collection ? Votre personnalisation est conservée ; vous en choisirez une autre.')) return; choisirCollection = false; await updateDoc(doc(db, 'events', E), { modele: '' }); return; }
-  if (d.prolonger) { choixOptions.add('conservation'); onglet = 'paiement'; msgPaiement = ''; rendre(); scrollTo(0, 0); return; }
-  // la page se dessine en plusieurs fois : on descend jusqu'aux photos quand elles sont là, et encore une fois après les images
-  if (d.onglet && d.vers === 'presences') { let n = 0; const aller = () => { const h = [...document.querySelectorAll('h2')].find(x => /J’y serai/.test(x.textContent)); if (h) scrollTo({ top: h.getBoundingClientRect().top + scrollY - 80, behavior: 'instant' }); if (++n < 6) setTimeout(aller, 250); }; setTimeout(aller, 150); }
-  if (d.onglet) { onglet = d.onglet; msgImport = ''; msgPlacement = ''; msgOption = ''; avantPlacement = null; photoPour = null; rendre(); scrollTo(0, 0); if (onglet === 'reglages' && a('direct')) { const c = await getDoc(doc(db, `events/${E}/prive/config`)); if ($('#i-live')) $('#i-live').value = c.data()?.live || ''; } return; }
+  if (d.prolonger) { choixOptions.add('conservation'); msgPaiement = ''; return aller('paiement'); }
+  if (d.onglet) { aller(d.onglet); if (onglet === 'reglages' && a('direct')) { const c = await getDoc(doc(db, `events/${E}/prive/config`)); if ($('#i-live')) $('#i-live').value = c.data()?.live || ''; } return; }
   if (d.copierTexte) { await navigator.clipboard?.writeText(d.copierTexte).catch(() => {}); t.textContent = 'Lien copié'; return; }
   // Direct : une caméra = un lien secret (camerasCles) et une fiche publique pour les invités (cameras)
   if (d.ajouterCamera !== undefined) {
@@ -936,9 +1017,9 @@ document.addEventListener('click', async ev => {
     $('#m-std').textContent = 'Lien copié : ' + l; return;
   }
   if ((d.copier || d.copierMessage || d.envoi) && evt.formule === 'essai') {   // gratuit jusqu'à la publication : l'envoi aux invités se débloque au paiement
-    ev.preventDefault(); onglet = 'paiement';
+    ev.preventDefault();
     msgPublier = 'Votre invitation est prête à partir. Validez votre formule pour l\'envoyer à vos invités : tout ce que vous avez préparé reste en place, rien n\'est à refaire.';
-    rendre(); scrollTo(0, 0); return;
+    aller('paiement'); return;
   }
   if (d.copier) { await navigator.clipboard?.writeText(lienInvite(d.copier)).catch(() => {}); $('#m-copie').textContent = 'Lien copié : ' + lienInvite(d.copier); return; }
   if (d.copierMessage) { const i = invites.find(x => x.id === d.copierMessage);
@@ -1124,6 +1205,7 @@ document.addEventListener('change', async ev => {
   if (t.id === 'i-csv' && t.files[0]) { const f = $('#f-import'); f.texte.value = await t.files[0].text(); f.requestSubmit(); }
 });
 document.addEventListener('input', ev => {
+  if (ev.target.id === 'chercher') { $('#trouvailles').innerHTML = trouvailles(ev.target.value); return; }
   if (ev.target.id === 'recherche') { recherche = ev.target.value; appliquerRecherche(); }
   if (ev.target.closest?.('#f-perso') && !ev.target.dataset.cadrage) {
     const f = Object.fromEntries(new FormData(ev.target.form)), w = document.querySelector('.fp-perso-apercu iframe')?.contentWindow;
@@ -1154,6 +1236,7 @@ document.addEventListener('submit', async ev => {
   if (!E) return; ev.preventDefault();
   const f = Object.fromEntries(new FormData(ev.target)), C = evt.ceremonies || [], id = ev.target.id;
   if (id === 'f-invite') {
+    document.activeElement?.blur(); setTimeout(() => { $('#f-invite')?.nom.focus({ preventScroll: true }); }, 700);   // la liste se met à jour, puis on enchaîne sur le suivant
     const choisies = C.length > 1 && a('ceremonies') ? C.filter(c => f['c_' + c.cle]).map(c => c.cle) : C.map(c => c.cle);
     ev.target.reset();
     await setDoc(doc(db, `events/${E}/invites/${jeton()}`), { nom: f.nom.trim(), max: Math.max(0, +f.max || 0), tel: telephone(f.tel), email: f.email.trim(), groupe: f.groupe.trim(), ceremonies: choisies, reponses: {}, ...(f.langue ? { langue: f.langue } : {}), creeLe: serverTimestamp() });

@@ -14,7 +14,7 @@
 .heros-visuel{position:relative;justify-self:center;width:min(420px,100%)}
 .heros-visuel .arche{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:220px 220px 18px 18px;border:2px solid rgba(201,168,106,.7);box-shadow:0 40px 90px rgba(0,0,0,.45)}
 .heros-visuel .pastille{position:absolute;left:-28px;bottom:36px;background:#FFFDF9;color:var(--encre);padding:14px 18px;border-radius:12px;box-shadow:0 18px 40px rgba(0,0,0,.3);font-size:14px;max-width:230px;animation:flotte 7s ease-in-out infinite}
-.heros-visuel .pastille b{display:block;font-family:'Bodoni Moda',serif;font-size:18px;font-weight:600}
+.heros-visuel .pastille b{display:block;font-family:var(--titre,'Bodoni Moda',serif);font-size:18px;font-weight:600}
 .heros .decor-paral .paral{filter:drop-shadow(0 20px 30px rgba(0,0,0,.45))}
 
 /* Sections en bandes alternées, sur toute la largeur */
@@ -30,7 +30,7 @@
 .cartes4 article{background:#FFFDF9;border:1px solid var(--filet);border-radius:14px;padding:26px 22px;box-shadow:0 10px 30px rgba(60,44,24,.06);transition:transform .3s,box-shadow .3s}
 .cartes4 article:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(60,44,24,.12)}
 .cartes4 article::before{content:"";display:block;width:34px;height:3px;background:var(--accent);margin-bottom:16px}
-.cartes4 h3{font-family:'Bodoni Moda',serif;font-weight:600;font-size:21px;line-height:1.25;margin-bottom:8px}
+.cartes4 h3{font-family:var(--titre,'Bodoni Moda',serif);font-weight:600;font-size:21px;line-height:1.25;margin-bottom:8px}
 .cartes4 p{color:var(--doux);font-size:15px}
 
 /* Questions : la FAQ à gauche, l'appel à l'action à droite */
@@ -39,7 +39,7 @@
 .faq-grille summary{cursor:pointer;font-weight:500;font-size:17px}
 .faq-grille details p{margin-top:8px;color:var(--doux)}
 .carte-cta{position:sticky;top:96px;background:linear-gradient(135deg,var(--nuit),var(--nuit2));color:#F6F0E6;border-radius:16px;padding:30px;box-shadow:0 24px 60px rgba(30,22,14,.25)}
-.carte-cta h3{font-family:'Bodoni Moda',serif;font-weight:600;font-size:26px;color:#FFF9EF;margin:6px 0 10px}
+.carte-cta h3{font-family:var(--titre,'Bodoni Moda',serif);font-weight:600;font-size:26px;color:#FFF9EF;margin:6px 0 10px}
 .carte-cta p{color:#E4DACB}.carte-cta .etq{color:var(--or)}
 .carte-cta .btn{background:var(--or);color:var(--nuit);border-color:var(--or);margin-top:16px}
 .liens-pages{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -68,7 +68,7 @@
 .journal-carte:hover{transform:translateY(-5px);box-shadow:0 22px 50px rgba(60,44,24,.14)}
 .journal-carte img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
 .journal-carte div{padding:20px 22px 24px}
-.journal-carte h3{font-family:'Bodoni Moda',serif;font-weight:600;font-size:22px;line-height:1.25;margin:6px 0 8px}
+.journal-carte h3{font-family:var(--titre,'Bodoni Moda',serif);font-weight:600;font-size:22px;line-height:1.25;margin:6px 0 8px}
 .journal-carte:hover h3{color:var(--accent)}
 .journal-carte p{color:var(--doux);font-size:15px}
 

@@ -10,7 +10,8 @@ from html import escape
 from emotions import EMOTIONS
 
 MARQUE = 'Maison Vivat'   # domaine maisonvivat.com (acheté le 08/11/2026)
-CSS_V = 27            # augmenter à chaque modification de _commun/maison.css (cache GitHub Pages)
+CHARTE_V = 1          # augmenter à chaque modification de _commun/charte.css
+CSS_V = 28            # augmenter à chaque modification de _commun/maison.css (cache GitHub Pages)
 # Package : la vidéo de chaque option s'ouvre au survol (souris), chargée seulement à la demande ; au clic, la page de l'option
 JS_VIDEOS_PACKAGE = """document.querySelectorAll('.a-video').forEach(a => {
     const v = a.querySelector('video');
@@ -323,12 +324,13 @@ def tete(site, pre, titre, desc):
 <meta property="og:title" content="{e(titre)}">
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="https://maisonvivat.com/{site['image']}">
-<meta name="theme-color" content="#F7F3EC">
+<meta name="theme-color" content="#16130F">
 <meta name="p:domain_verify" content="e429689e0f4edbe6245b75c5ab73d5c7">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Karla:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{pre}_commun/maison.css?v={CSS_V}">
 <style>:root{{--accent:{site['accent']}}}</style>
+<link rel="stylesheet" href="{pre}_commun/charte.css?v={CHARTE_V}">
 <script src="{pre}_commun/partenaire.js?v=1" defer></script>
 </head>
 <body>"""
@@ -714,11 +716,12 @@ def page_creer(modeles):
         slugs = [x for _, _, ls in s['groupes'] for x in ls]
         donnees[s['cle']] = dict(
             nom=s['nom'], accent=s['accent'], cta=s['cta'], retour=('../' + s['dossier'] + '/' if s['dossier'] else '../') + 'index.html',
-            modeles=[dict(slug=m['slug'], nom=m['modele'], culture=m['culture'], a=m['a'], b=m.get('b', ''), titre=m.get('titre_og', ''),
+            modeles=[dict(slug=m['slug'], nom=sans3d(m['modele']), famille=FAMILLE_DE.get(m['slug'], ''), culture=m['culture'], a=m['a'], b=m.get('b', ''), titre=m.get('titre_og', ''),
                           img=f"../{m['slug']}/{'miniature.jpg' if os.path.exists(os.path.join(RACINE_MINI, m['slug'], 'miniature.jpg')) else 'photo.jpg'}", voir=f"../{m['slug']}/index.html")
                      for sl in slugs for m in modeles if m['slug'] == sl]
                     + [dict(slug=t['id'], nom=t['nom'], culture=t['culture'], a='', b='', titre='', img=f"../collections/apercus/{t['id']}-fp.jpg", voir=f"../app/fp.html?demo={t['id']}", moteur=True)
                        for t in THEMES if t['evt'] == s['cle'] and not any(m['slug'] == sl for sl in slugs for m in modeles)],
+            familles=[f[1] for f in FAMILLES_LIEUX] if s['cle'] == 'mariage' else [],
             exemple={'mariage': 'Awa et Thomas', 'anniversaire': 'Les 40 ans de Nadia', 'bapteme': 'Gabriel', 'gender': 'Fille ou garçon ?', 'naissance': 'Léo'}[s['cle']],
             formules=[dict(nom=n, prix=p, inclus=inc, lignes=l, **({'lancement': lancement(n, p)} if s['cle'] == 'mariage' and lancement(n, p) else {})) for n, p, inc, l in s['formules']],
             options=[dict(cle=k, moment=mo, nom=n, texte=t, prix=p if isinstance(p, int) else 0, devis=p == 'devis') for k, mo, n, t, p, d in s['options'] if p is not None])
@@ -735,7 +738,9 @@ def page_creer(modeles):
     <p class="doux">Le prix s'affiche au fur et à mesure. Vous validerez l'aperçu avant toute mise en ligne.</p>
 
     <h2 class="etape-titre"><span>I</span> La collection</h2>
+    <div class="filtres" id="familles" role="group" aria-label="Familles de lieux"></div>
     <div class="vignettes" id="modeles"></div>
+    <button type="button" class="btn clair" id="plus-lieux" hidden>Voir plus</button>
 
     <h2 class="etape-titre"><span>II</span> Vos informations</h2>
     <div class="champs">
@@ -781,6 +786,7 @@ def page_creer(modeles):
 <script>
 const D = """ + js + """;
 const q = new URLSearchParams(location.search);
+let famille = '', toutVoir = false; const ouverts = new Set();   // options repliées par moment
 let evt = D[q.get('evt')] ? q.get('evt') : 'mariage', choix = { modele: 0, formule: q.has('formule') ? +q.get('formule') : -1, options: new Set() };
 const palierF = f => f.lancement ? (f.lancement.paliers || [f.lancement]).find(p => Date.now() < Date.parse(p.jusqu)) : null;
 const prixF = f => palierF(f)?.prix ?? f.prix;
@@ -790,7 +796,7 @@ const $ = id => document.getElementById(id), eur = n => n.toLocaleString('fr-FR'
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 function changerEvt(k) {
-  evt = k; const E = D[evt]; choix.modele = 0; choix.options.clear();
+  evt = k; const E = D[evt]; choix.modele = 0; famille = ''; toutVoir = false; choix.options.clear();
   if (choix.formule < 0 || choix.formule >= E.formules.length) choix.formule = Math.max(0, E.formules.findIndex(f => f.nom === 'Signature'));
   document.documentElement.style.setProperty('--accent', E.accent);
   $('evt-nom').textContent = E.nom; $('retour').href = E.retour; $('h-objet').textContent = evt === 'mariage' ? 'espace' : evt === 'naissance' ? 'faire-part' : 'invitation';
@@ -801,13 +807,22 @@ function changerEvt(k) {
 }
 function rendre() {
   const E = D[evt], F = E.formules[choix.formule], m = E.modeles[choix.modele];
-  $('modeles').innerHTML = E.modeles.map((x, i) => `<button type="button" class="vignette ${i === choix.modele ? 'choisie' : ''}" data-modele="${i}"><img src="${x.img}" alt="" loading="lazy"><span>${esc(x.nom)}</span></button>`).join('');
+  // Peu de choix à la fois : un lieu par famille pour commencer, puis la famille touchée, le reste derrière « Voir plus »
+  $('familles').hidden = !E.familles.length;
+  $('familles').innerHTML = ['', ...E.familles].map(f => `<button type="button" class="${f === famille ? 'actif' : ''}" data-famille="${esc(f)}">${esc(f || 'Un aperçu')}</button>`).join('');
+  let liste = E.modeles.map((x, i) => [x, i]);
+  if (E.familles.length) { liste = famille ? liste.filter(([x]) => x.famille === famille) : E.familles.map(f => liste.find(([x]) => x.famille === f)).filter(Boolean); }
+  $('plus-lieux').hidden = toutVoir || liste.length <= 8;
+  if (!toutVoir) { liste = liste.slice(0, 8); }
+  if (!liste.some(([, i]) => i === choix.modele)) { liste.unshift([m, choix.modele]); }
+  $('modeles').innerHTML = liste.map(([x, i]) => `<button type="button" class="vignette ${i === choix.modele ? 'choisie' : ''}" data-modele="${i}"><img src="${x.img}" alt="" loading="lazy"><span>${esc(x.nom)}</span></button>`).join('');
   $('formules').innerHTML = E.formules.map((f, i) => `<button type="button" class="choix-formule ${i === choix.formule ? 'choisie' : ''}" data-formule="${i}"><b>${esc(f.nom)}</b><span>${eur(prixF(f))}${prixF(f) < f.prix ? ` <em class="lancement">puis ${eur(f.prix)}</em>` : ''}</span><small>${esc(f.lignes.slice(0, 3).join(' · '))}</small></button>`).join('');
   const moments = [...new Set(E.options.map(o => o.moment))];
-  $('options').innerHTML = moments.map(mo => `<h3 class="moment-titre">${esc(mo)}</h3>` + E.options.filter(o => o.moment === mo).map(o => {
+  $('options').innerHTML = moments.map(mo => { const os = E.options.filter(o => o.moment === mo), pris = os.filter(o => F.inclus.includes(o.cle) || choix.options.has(o.cle)).length;
+    return `<details class="bloc-options" data-moment="${esc(mo)}" ${ouverts.has(mo) ? 'open' : ''}><summary>${esc({ Avant: 'Avant la fête', 'Après': 'Après la fête' }[mo] || mo)}<small>${pris ? pris + (pris > 1 ? ' choisies' : ' choisie') + ' sur ' : ''}${os.length} options</small></summary>` + os.map(o => {
     const inclus = F.inclus.includes(o.cle), coche = inclus || choix.options.has(o.cle);
     return `<label class="choix-option ${inclus ? 'inclus' : ''}"><input type="checkbox" data-option="${o.cle}" ${coche ? 'checked' : ''} ${inclus || o.devis ? 'disabled' : ''}><span><b>${esc(o.nom)}</b><small>${esc(o.texte)}</small></span><em>${inclus ? 'Inclus' : o.devis ? 'Sur devis' : '+ ' + eur(prixO(o, F)) + (prixO(o, F) < o.prix ? `<small class="lancement"> puis ${eur(o.prix)}</small>` : '')}</em></label>`;
-  }).join('')).join('');
+  }).join('') + '</details>'; }).join('');
   // Aperçu : la photo de la collection, vos prénoms, votre date, votre lieu
   const noms = $('f-noms').value.trim() || $('f-noms').placeholder, d = $('f-date').value;
   $('ap-img').style.backgroundImage = `url('${m.img}')`;
@@ -835,10 +850,13 @@ function rendre() {
 document.addEventListener('click', ev => {
   const e2 = ev.target.closest('[data-evt]'); if (e2) { ev.preventDefault(); return changerEvt(e2.dataset.evt); }
   const mo = ev.target.closest('[data-modele]'); if (mo) { choix.modele = +mo.dataset.modele; return rendre(); }
+  const fa = ev.target.closest('[data-famille]'); if (fa) { famille = fa.dataset.famille; toutVoir = false; return rendre(); }
+  if (ev.target.closest('#plus-lieux')) { toutVoir = true; return rendre(); }
   const fo = ev.target.closest('[data-formule]'); if (fo) { choix.formule = +fo.dataset.formule; return rendre(); }
   const de = ev.target.closest('[data-demo]'); if (de) $(de.dataset.demo).style.display = 'block';
 });
 document.addEventListener('change', ev => { const o = ev.target.closest('[data-option]'); if (o) { o.checked ? choix.options.add(o.dataset.option) : choix.options.delete(o.dataset.option); rendre(); } });
+document.addEventListener('toggle', ev => { const d = ev.target; if (d.dataset?.moment) { if (d.open) { ouverts.add(d.dataset.moment); } else { ouverts.delete(d.dataset.moment); } } }, true);
 ['f-noms', 'f-date', 'f-lieu'].forEach(id => $(id).addEventListener('input', rendre));
 // Le paiement n'est possible qu'après acceptation des CGV (la seconde case est facultative : sans elle, la réalisation attend la fin du délai de rétractation).
 $('c-cgv').addEventListener('change', e => $('b-payer').disabled = !e.target.checked);
@@ -854,7 +872,7 @@ const depart = D[evt].modeles.findIndex(x => x.slug === (ARCHIVES[q.get('modele'
 if (depart > 0) { choix.modele = depart; rendre(); }
 // Options proposées par l'assistante du site (?options=direct,montage) : cochées d'avance, le couple reste libre.
 const proposees = (q.get('options') || '').split(',').filter(o => D[evt].options.some(x => x.cle === o && !x.devis));
-if (proposees.length) { proposees.forEach(o => choix.options.add(o)); rendre(); }
+if (proposees.length) { proposees.forEach(o => { choix.options.add(o); ouverts.add(D[evt].options.find(x => x.cle === o).moment); }); rendre(); }
 history.replaceState(null, '', `?evt=${evt}` + (choix.formule ? `&formule=${choix.formule}` : ''));
 </script>
 </body>
@@ -975,16 +993,16 @@ def page_planners(lang='fr'):
 .planners-filtres button{{font:inherit;font-size:13px;padding:8px 14px;border:1px solid var(--filet);background:transparent;color:var(--encre);cursor:pointer}}
 .planners-filtres button.actif{{background:var(--encre);color:var(--ivoire);border-color:var(--encre)}}
 .planners{{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}}
-.planners-zone{{grid-column:1/-1;font-family:'Bodoni Moda',serif;font-weight:500;font-size:26px;border-bottom:1px solid var(--encre);padding-bottom:8px;margin-top:12px}}
+.planners-zone{{grid-column:1/-1;font-family:var(--titre,serif);font-weight:500;font-size:26px;border-bottom:1px solid var(--encre);padding-bottom:8px;margin-top:12px}}
 .planner{{border:1px solid var(--filet);display:flex;flex-direction:column}}
 .planner-corps{{padding:20px 22px 22px}}
 .planner-logo{{height:120px;display:flex;align-items:center;justify-content:center;background:#FFFDF8;border-bottom:1px solid var(--filet);padding:16px}}
 .planner-logo.sombre{{background:#1E1B18}}
 .planner-logo img{{max-height:88px;max-width:80%;object-fit:contain}}
-.planner-initiales{{font-family:'Bodoni Moda',serif;font-size:40px;font-style:italic;color:var(--accent);letter-spacing:.04em}}
+.planner-initiales{{font-family:var(--titre,serif);font-size:40px;font-style:italic;color:var(--accent);letter-spacing:.04em}}
 .planner-liens{{display:flex;gap:18px;flex-wrap:wrap;align-items:baseline}}
 .planner-insta{{font-size:14px;color:var(--doux);text-decoration:none}}
-.planner h4{{font-family:'Bodoni Moda',serif;font-weight:600;font-size:22px}}
+.planner h4{{font-family:var(--titre,serif);font-weight:600;font-size:22px}}
 .planner p{{color:var(--doux);font-size:15px;margin:8px 0}}
 .planner .planner-ville{{font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}}
 .planner-trad{{display:inline-block;font-size:12px;border:1px solid var(--accent);color:var(--encre);padding:3px 9px;margin:0 6px 6px 0}}
@@ -1060,6 +1078,24 @@ def page_planners(lang='fr'):
         html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>', 1)
     return html
 
+# Les lieux rangés par famille (Parnel, 26/12) : quatre à la fois, le reste derrière « Voir tous ».
+FAMILLES_LIEUX = [
+    ('antilles', 'Antilles', 'Une case sur la baie, un lakou, une terrasse à Jacmel.', ['kreyol-3d', 'lakou-3d', 'madras-3d', 'karabela-3d', 'kanaval-3d']),
+    ('afrique', 'Afrique', 'De la lagune de Lagos aux hauts plateaux du Cameroun.', ['ndop-3d', 'teranga-3d', 'kita-3d', 'owambe-3d', 'segou-3d', 'kente-3d', 'tibeb-3d', 'liputa-3d', 'imbali-3d', 'toghu-3d', 'adinkra-3d', 'heritage-3d', 'bazin-3d', 'sape-3d']),
+    ('mediterranee', 'Maghreb et Méditerranée', 'Un riad, une villa face à la mer, un balcon des Cyclades.', ['riad-3d', 'come-3d', 'karakou-3d', 'cyclades-3d', 'keswa-3d', 'bindalli-3d', 'chapelle-3d']),
+    ('asie', 'Asie', 'Un jardin de Kyoto, un palais sur le lac, des rizières à l’aube.', ['shiromuku-3d', 'lehenga-3d', 'bali-3d', 'aodai-3d', 'hanbok-3d', 'kanchipuram-3d', 'qunkwa-3d']),
+    ('chateaux', 'Châteaux et palais', 'Des grilles qui s’ouvrent, un parc, un bal.', ['chateau', 'citadelle-3d', 'versailles-3d', 'grand-hotel-3d', 'bordeaux-3d', 'ivoire-3d', 'monogramme-3d', 'classique-3d', 'faubourg-3d']),
+    ('jardins', 'Jardins et campagne', 'Un moulin, la lavande, une verrière au crépuscule.', ['champetre-3d', 'provence-3d', 'verriere-3d', 'orangerie-3d', 'huipil-3d', 'emeraude-3d', 'porcelaine-3d']),
+    ('evasion', 'Mer, neige et étoiles', 'Sous les vagues, devant la cheminée, sous les lanternes.', ['fond-marin', 'plage-3d', 'chalet-3d', 'lanternes-celestes', 'celeste-3d', 'marine-3d']),
+    ('soirees', 'Villes et grandes soirées', 'Les toits de Paris, un théâtre, les années folles.', ['paris-3d', 'gatsby-3d', 'opera-3d', 'nocturne-3d', 'soie-3d']),
+]
+sans3d = lambda t: re.sub(r'( ·)? (en|in) 3D$', '', t)
+# L'endroit, en quelques mots, quand l'étiquette de la collection ne le dit pas
+ENDROITS = {'riad-3d': 'Fès, Maroc', 'lakou-3d': 'Domaine créole', 'provence-3d': 'Un mas et ses lavandes', 'chateau': 'Un parc au coucher du soleil', 'citadelle-3d': 'Une forteresse au clair de lune',
+            'fond-marin': 'Sous les vagues', 'lanternes-celestes': 'Un lac, la nuit', 'paris-3d': 'Une terrasse sur les toits', 'plage-3d': 'Les pieds dans le sable', 'chalet-3d': 'La montagne en hiver'}
+FAMILLE_DE = {x: f[1] for f in FAMILLES_LIEUX for x in f[3]}
+
+
 def page_collections(modeles=()):
     """Catalogue : d'abord les collections faites main (Grand Hôtel et Héritage en tête), puis toutes les directions
     artistiques du moteur, lues depuis app/themes.js : trois formats, filtres par famille."""
@@ -1083,25 +1119,25 @@ def page_collections(modeles=()):
                 f"""data-fp="../{slug}/faire-part.html" data-std="../{slug}/faire-part.html?f=std" data-site="../{slug}/{'site.html' if site_ok else 'index.html'}" """
                 f"""data-img-fp="{aper(slug, 'vignette.webp')}" data-img-std="{aper(slug, 'save-the-date.webp')}" data-img-site="{aper(slug, 'site.webp')}">{badge}
         <span class="cadre-cat"><img src="{aper(slug, 'vignette.webp')}" alt="Collection {e(m['modele'])}" loading="lazy">{survol}</span>
-        <span class="etq">{e(m['culture'])}</span><b>{e(m['modele'])}</b><small>{e(m['da'])}</small></a>""")
+        <b>{e(sans3d(m['modele']))}</b><span class="etq">{e(ENDROITS.get(slug) or sans3d(m['culture']))}</span><small>{e(m['da'])}</small></a>""")
 
-    vus, cartes, groupes_vus = set(), [], []
-    for titre, texte, slugs in SITES[0]['groupes']:
-        slugs = [g for g in slugs if g in par_slug and g not in vus]
-        if not slugs:
-            continue
-        vus.update(slugs); groupes_vus.append((titre, len(slugs)))
-        cartes += [carte(g, titre, titre == 'À la une') for g in slugs]
-    nb_main = len(vus)
-    filtres = ''.join(f'<button data-groupe="{e(t)}">{e(t)} ({k})</button>' for t, k in groupes_vus)
-    faites_main = f"""  <div class="titre-section" style="text-align:left;margin-left:0"><span class="etq">Mariage</span><h2>Les collections de mariage</h2></div>
-  <div class="filtres" id="filtres-main"><button data-groupe="tous" class="actif">Toutes ({nb_main})</button>{filtres}</div>
-  <div class="bascule" id="bascule-main"><button data-fmt="fp" class="actif">Faire-part</button><button data-fmt="std">Save-the-date</button><button data-fmt="site">Site</button></div>
-  <div class="catalogue" id="catalogue-main">
-{chr(10).join(cartes)}
+    lieux = [x for _, _, slugs in SITES[0]['groupes'] for x in slugs if x in par_slug]
+    lieux = list(dict.fromkeys(lieux)); ranges = {x for f in FAMILLES_LIEUX for x in f[3]}
+    oublies = [x for x in lieux if x not in ranges]
+    assert not oublies, f'à ranger dans FAMILLES_LIEUX : {oublies}'
+    nb_main = len(lieux)
+    familles = [(k, t, d, [x for x in l if x in par_slug and x in lieux]) for k, t, d, l in FAMILLES_LIEUX]
+    acces = ''.join(f'<a href="#{k}">{e(t)}</a>' for k, t, _, _ in familles)
+    blocs = chr(10).join(f"""  <section class="famille" id="{k}"><div class="famille-tete"><h2>{e(t)}</h2><p>{e(d)}</p></div>
+  <div class="catalogue">
+{chr(10).join(carte(g, k, False) for g in l)}
+  </div>{f'<button type="button" class="voir-tout" aria-expanded="false" data-tous="Voir les {len(l)} lieux">Voir les {len(l)} lieux</button>' if len(l) > 4 else ''}</section>""" for k, t, d, l in familles if l)
+    faites_main = f"""  <nav class="filtres" aria-label="Familles de lieux" style="margin-bottom:22px">{acces}</nav>
+  <div class="bascule" id="bascule-main" role="group" aria-label="Aperçu"><button data-fmt="fp" class="actif">Invitation</button><button data-fmt="std">Save-the-date</button><button data-fmt="site">Site</button></div>
+  <div id="catalogue-main">
+{blocs}
   </div>
-  <div style="height:72px"></div>
-""" if cartes else ""
+"""
     nav = ''.join(f'<a href="../{x["dossier"] + "/" if x["dossier"] else ""}index.html">{escape(x["nom"])}</a>' for x in SITES)
     return tete(site, '../', f'{MARQUE} · Collections', f"{nb_main} collections de mariage, chacune en faire-part, save-the-date et site, et des invitations pour les autres fêtes de la vie.") + f"""
 <header class="entete"><div class="conteneur">
@@ -1109,11 +1145,11 @@ def page_collections(modeles=()):
   <nav class="nav" aria-label="Sites">{nav}<a class="rdv" href="../creer/index.html">Créer</a></nav>
 </div></header>
 <main id="haut">
-  {ouverture_page('../', 'Mariage · ' + str(nb_main) + ' collections', f'{nb_main} collections <em>signées</em>',
-                   "Dessinées une à une, avec leur ouverture animée, leur musique, leur site, leur plan de table, leur mur photo et leur livre d'or. Toutes existent en faire-part, en save-the-date et en site.",
-                   'lakay/photo.jpg', '<div class="actions"><a class="btn" href="../creer/index.html">Créer mon espace</a><a class="btn clair" href="#catalogue-main">Voir les collections</a></div>')}
-<div class="conteneur" style="padding-bottom:96px">
-<style>.banque-groupe{{font-family:'Bodoni Moda',serif;font-weight:400;font-size:30px;margin:48px 0 22px}}
+  {ouverture_page('../', 'Les invitations', 'Dans quel lieu les emmenez-vous&nbsp;?',
+                   "Chaque invitation est un lieu où vos invités se promènent, sur leur téléphone. Commencez par une envie : la mer, un château, le pays de vos parents.",
+                   'accueil/lieu-chateau.webp', '<div class="actions"><a class="btn" href="#antilles">Parcourir les lieux</a><a class="btn clair" href="../creer/index.html">Créer mon espace</a></div>')}
+<div class="conteneur" style="padding-top:56px;padding-bottom:96px">
+<style>.banque-groupe{{font-family:var(--titre,serif);font-weight:400;font-size:30px;margin:48px 0 22px}}
 .vignette-cat.main{{position:relative}}.vignette-cat.main small{{display:block;margin-top:6px}}
 .vignette-cat.reelle img{{aspect-ratio:420/700;object-position:top}}
 .cadre-cat{{position:relative;display:block;overflow:hidden}}.cadre-cat video.survol{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s;pointer-events:none}}.reelle.joue video.survol{{opacity:1}}
@@ -1137,16 +1173,12 @@ def page_collections(modeles=()):
     const ouvrir = o => {{ s.classList.toggle('replie', !o); b.setAttribute('aria-expanded', o); b.textContent = o ? 'Replier les autres fêtes' : 'Voir les invitations des autres fêtes'; }};
     b.addEventListener('click', () => ouvrir(s.classList.contains('replie')));
     if (location.hash === '#autres-fetes') ouvrir(true); }})();
-  // Collections de mariage : filtre par famille, et bascule du format (aperçu et page)
-  let groupe = 'tous', fmt = 'fp';
+  // Chaque famille montre quatre lieux ; le bouton déplie les autres
+  let fmt = 'fp';
   function majMain() {{
-    document.querySelectorAll('#catalogue-main .reelle').forEach(a => {{
-      a.style.display = groupe === 'tous' || a.dataset.groupe === groupe ? '' : 'none';
-      a.href = a.dataset[fmt]; a.querySelector('img').src = a.dataset['img' + fmt[0].toUpperCase() + fmt.slice(1)];
-    }});
+    document.querySelectorAll('#catalogue-main .reelle').forEach(a => {{ a.href = a.dataset[fmt]; a.querySelector('img').src = a.dataset['img' + fmt[0].toUpperCase() + fmt.slice(1)]; }});
   }}
-  document.getElementById('filtres-main')?.addEventListener('click', ev => {{ const b = ev.target.closest('button'); if (!b) return; groupe = b.dataset.groupe;
-    document.querySelectorAll('#filtres-main button').forEach(x => x.classList.toggle('actif', x === b)); majMain(); }});
+  document.querySelectorAll('.voir-tout').forEach(b => {{ b.addEventListener('click', () => {{ const o = b.closest('.famille').classList.toggle('tout'); b.setAttribute('aria-expanded', o); b.textContent = o ? 'Réduire' : b.dataset.tous; if (!o) {{ b.closest('.famille').scrollIntoView({{ block: 'start' }}); }} }}); }});
   document.getElementById('bascule-main')?.addEventListener('click', ev => {{ const b = ev.target.closest('button'); if (!b) return; fmt = b.dataset.fmt;
     document.querySelectorAll('#bascule-main button').forEach(x => x.classList.toggle('actif', x === b)); majMain(); }});
 </script>
@@ -1296,7 +1328,7 @@ def construire_sites(modeles, racine):
     grille = json.dumps(tarifs(), ensure_ascii=False, indent=1)
     (racine / 'app' / 'tarifs.json').write_text(grille, encoding='utf-8')
     # Collections proposées dans l'espace du couple (choisir, changer de collection) : nom, culture, aperçu.
-    cols = [dict(slug=m['slug'], nom=m['modele'], culture=m['culture'],
+    cols = [dict(slug=m['slug'], nom=m['modele'], culture=m['culture'], famille=FAMILLE_DE.get(m['slug'], ''),
                  img=next((f"../{m['slug']}/apercus/{n}" for n in ('vignette.webp', 'faire-part.webp') if (racine / m['slug'] / 'apercus' / n).exists()), f"../{m['slug']}/photo.jpg"))
             for _, _, slugs in SITES[0]['groupes'] for m in visibles if m['slug'] in slugs]
     # les archivées restent connues de l'espace (un couple qui en a choisi une la garde), sans être proposées

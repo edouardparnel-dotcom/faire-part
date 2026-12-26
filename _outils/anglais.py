@@ -119,104 +119,251 @@ COLLECTIONS_EN = {
     'boheme': ('Bohème', 'Timeless · Provence', 'Pampas curtain, natural linen and late-summer light'),
     'champetre': ('Champêtre', 'Timeless · countryside', 'Linen envelope tied with lavender, by the old mill'),
 }
-FORMULES_EN = {
-    'Essentiel': ['Your complete space: wedding website, RSVPs, guest list, seating plan, budget, planning', 'One invitation from the collections, in your colours', 'Two languages'],
-    'Signature': ['Everything in Essentiel', 'Animated save-the-date and invitations per ceremony', 'QR-code entry control', 'Live photo wall, guestbook and album', 'Three languages'],
-    'Prestige': ['Everything in Signature', 'Private live stream for family abroad', 'Guests from abroad and a guide to your ceremony', 'Live schedule and personalised thank-you cards',
-                 'Music of your choice', 'Opening reworked around your story'],
+# ---- Accueil et lieux en anglais : même charte et même déroulé que l'accueil français (26/12) ----
+FAMILLES_EN = {
+    'antilles': ('Caribbean', 'A house on the bay, a Creole estate, a terrace in Jacmel.'),
+    'afrique': ('Africa', 'From the Lagos lagoon to the highlands of Cameroon.'),
+    'mediterranee': ('Maghreb and Mediterranean', 'A riad, a villa facing the sea, a balcony in the Cyclades.'),
+    'asie': ('Asia', 'A garden in Kyoto, a palace on the lake, rice terraces at dawn.'),
+    'chateaux': ('Castles and palaces', 'Gates that open, a park, a ball.'),
+    'jardins': ('Gardens and countryside', 'A mill, fields of lavender, a glasshouse at dusk.'),
+    'evasion': ('Sea, snow and stars', 'Under the waves, by the fire, beneath the lanterns.'),
+    'soirees': ('Cities and grand evenings', 'The rooftops of Paris, a theatre, the Roaring Twenties.'),
 }
+ENDROITS_EN = {'riad-3d': 'Fez, Morocco', 'lakou-3d': 'A Creole estate', 'provence-3d': 'A farmhouse and its lavender', 'chateau': 'A park at sunset', 'citadelle-3d': 'A fortress by moonlight',
+               'fond-marin': 'Beneath the waves', 'lanternes-celestes': 'A lake at night', 'paris-3d': 'A terrace above the rooftops', 'plage-3d': 'Feet in the sand', 'chalet-3d': 'The mountains in winter'}
+FORMULES_EN = {
+    'Faire-part': ('Invitation', 'They receive it, they reply', ['The animated invitation of your venue, with your names', 'All your guests’ replies in one place', 'Twelve printable cards drawn from your venue, with a QR code',
+                                                                  'Upgrade at any time by paying the difference']),
+    'Signature': ('Signature', '+ the whole wedding, organised', ['Everything in Invitation', 'Wedding website, gift list and cash fund', 'Save-the-date and invitations per ceremony', 'Seating plan, budget, schedule and suppliers', 'Two languages']),
+    'Prestige': ('Prestige', '+ nobody misses a thing', ['Everything in Signature', 'QR code check-in at the door', 'Access code', 'Photo wall, guest book and shared album', 'Private live stream (2 hours, 100 connections) for loved ones who cannot come',
+                                                         'Guest carpooling and the music of your choice', 'Three languages']),
+}
+OPTIONS_EN = [('direct', 'On the day', 'Private live stream', 'Three loved ones film with their phones. Family far away watches, and writes to you.'),
+              ('montage', 'Afterwards', 'The keepsake film', 'Five minutes, edited and set to music, to watch again as a family.'),
+              ('ceremonies', 'Before', 'Ceremonies for each guest', 'Your cousin sees the town hall, the church and the party. Your colleague, only the party.'),
+              ('langue', 'Before', 'One more language', 'Fourteen languages, including Creole, French and Arabic. Guests read and reply in their own.'),
+              ('qr', 'On the day', 'QR code at the door', 'Each guest shows their code. No more paper list to go through at the entrance.'),
+              ('murphoto', 'On the day', 'The photo wall', 'Your guests’ photos appear during the party, with no app.'),
+              ('livredor', 'On the day', 'The video guest book', 'Voices and faces to hear again ten years from now.'),
+              ('album', 'Afterwards', 'The shared album', 'Everyone’s photos in one place, in high definition.')]
+FAQ_EN = [('Is there an app to install?', 'No. Your guests touch the link and the invitation opens on their phone.'),
+          ('Can my guests read it in English?', 'Yes. The invitation, the website and the replies exist in fourteen languages. Each plan says how many are included, and you can add more.'),
+          ('Do you print the cards?', 'No. You download twelve card designs drawn from your venue, with your names, and print them at home or with the printer of your choice.'),
+          ('Does the price depend on the number of guests?', 'No. You pay once per wedding, whatever the number of guests.'),
+          ('When do I pay?', 'Only when you publish, to send the link to your guests. Preparing everything is free.'),
+          ('Is it private?', 'Each guest has a personal link, and you can protect the general page with an access code.'),
+          ('Is my own space in English?', 'Your guests get everything in English. The space where you prepare the wedding is in French for now: write to us in English whenever you need a hand, we reply within 24 hours.')]
+eur = lambda n: f'€{n:,}'
+demo_en = lambda slug, pre: f'{pre}{slug}/faire-part.html?lang=en'
 
 
-def page():
-    groupes = next(s for s in sites.SITES if s['cle'] == 'mariage')['groupes']
-    titres = {'À la une': 'Signature collections', 'Héritages': 'Heritage', 'Intemporels': 'Timeless'}
-    blocs = []
-    for titre, _, slugs in groupes:
-        cartes = ''.join(f'''<div class="revele"><a class="oeuvre" href="../{s}/index.html"><div class="cadre"><img src="../{s}/photo.jpg" alt="{e(COLLECTIONS_EN[s][0])}" loading="lazy"></div>
-          <span class="etq">{e(COLLECTIONS_EN[s][1])}</span><h4>{e(COLLECTIONS_EN[s][0])}</h4><p>{e(COLLECTIONS_EN[s][2])}</p><span class="ouvrir">Open the invitation</span></a></div>''' for s in slugs if s in COLLECTIONS_EN)
-        blocs.append(f'<div class="groupe"><div class="groupe-tete"><h3>{e(titres.get(titre, titre))}</h3></div><div class="oeuvres">{cartes}</div></div>')
-    formules = ''.join(f'''<article class="formule revele"><h3>{e(n)}</h3><p class="prix">{p:,} €</p><ul>{''.join(f"<li>{e(x)}</li>" for x in FORMULES_EN.get(n, []))}</ul>
-        <a class="btn" href="../creer/?evt=mariage">Choose {e(n)}</a></article>'''.replace(',', ' ') for n, p, _, _ in sites.FORMULES_MARIAGE)
+def date_en(iso):
+    """Dernier jour du prix de lancement (la borne est le lendemain à minuit)."""
+    import datetime as dt
+    d = dt.date.fromisoformat(iso[:10]) - dt.timedelta(days=1)
+    return f"{d.day} {['January','February','March','April','May','June','July','August','September','October','November','December'][d.month - 1]}"
+
+
+def prix_option(k):
+    p = {o[0]: o[4] for o in sites.SITES[0]['options']}[k]
+    return f'{eur(sites.opt_lancement(p))}, then {eur(p)}' if sites.palier() else eur(p)
+
+
+def tete_en(titre, desc, url, fr, pre, extra=''):
     return f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<title>Maison Vivat · Weddings</title>
-<meta name="description" content="Realistic animated wedding invitations, a wedding website, RSVPs, seating plan, QR entry and live photos: every guest welcomed, from the first announcement to the last memory.">
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>{e(titre)}</title>
+<meta name="description" content="{e(desc)}">
+<meta property="og:title" content="{e(titre)}">
+<meta property="og:description" content="{e(desc)}">
 <meta property="og:image" content="https://maisonvivat.com/grand-hotel/photo.jpg">
-<link rel="alternate" hreflang="fr" href="https://maisonvivat.com/"><link rel="alternate" hreflang="en" href="https://maisonvivat.com/en/">
+<meta name="theme-color" content="#16130F">
+<link rel="canonical" href="https://maisonvivat.com/{url}">
+<link rel="alternate" hreflang="fr" href="https://maisonvivat.com/{fr}"><link rel="alternate" hreflang="en" href="https://maisonvivat.com/{url}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../_commun/maison.css?v={sites.CSS_V}">
-<style>:root{{--accent:#A8834A}} .formules{{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}} .formule{{padding:26px;background:#fff;border:1px solid rgba(168,131,74,.35)}}
-.formule .prix{{font-family:'Cormorant Garamond',serif;font-size:40px;margin:6px 0 10px}} .formule ul{{margin:0 0 18px 18px;line-height:1.7}} .faq dt{{font-weight:500;margin-top:16px}} .faq dd{{margin:4px 0 0}}</style>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Karla:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{pre}_commun/maison.css?v={sites.CSS_V}">
+<link rel="stylesheet" href="{pre}_commun/charte.css?v={sites.CHARTE_V}">
+{extra}<script src="{pre}_commun/partenaire.js?v=1" defer></script>
 </head>
-<body>
-<header class="entete"><div class="conteneur">
-  <a class="marque" href="#haut"><b>Maison Vivat</b><span>Weddings</span></a>
-  <nav class="nav" aria-label="Sections"><a href="#collections">Collections</a><a href="#space">Your space</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="espace" href="../app/organisateur.html">My space</a><a class="langue" href="../" lang="fr" aria-label="Version française">FR</a><a class="rdv" href="../creer/?evt=mariage">Start for free</a></nav>
-</div></header>
+<body>'''
+
+
+def pied_en(pre):
+    return f'''<footer class="pied"><div class="conteneur">
+  <div><b>Maison Vivat</b><p>The art of hosting, from the invitation on. Everything happens online; we reply in writing within 24 hours.</p></div>
+  <div><h4>Discover</h4><ul><li><a href="{pre}en/">Weddings</a></li><li><a href="{pre}en/collections/">All the venues</a></li><li><a href="{pre}en/#pricing">Pricing</a></li><li><a href="{pre}en/planners/">Wedding planners</a></li></ul></div>
+  <div><h4>For you</h4><ul><li><a href="{pre}creer/?evt=mariage">Prepare my wedding</a></li><li><a href="{pre}app/organisateur.html">My space</a></li><li><a href="mailto:contact@maisonvivat.com">contact@maisonvivat.com</a></li><li><a href="{pre}" lang="fr">Version française</a></li></ul></div>
+  <p class="mention"><a href="{pre}mentions-legales/index.html">Legal notice</a> · <a href="{pre}confidentialite/index.html">Privacy</a> · <a href="{pre}cgv/index.html">Terms of sale</a> (in French) · demonstrations: fictional people and places, photos Pexels</p>
+</div></footer>'''
+
+
+def page():
+    import accueil_mariage as A
+    site, creer = sites.SITES[0], '../creer/?evt=mariage'
+    demo = demo_en('citadelle-3d', '../')
+    diapos = [('direct', 'Live', 'On the day, family far away follows the ceremony on their phones, and writes to you.'),
+              ('film', 'The film', 'The next day, the film of your wedding arrives, ready to share with all your guests.'),
+              ('faire-part', '3D invitation', 'Your guests step into the venue, find three hidden objects, and your names appear.')]
+    videos = ''.join(f'<video src="../accueil/diapo-{k}.mp4" poster="../accueil/diapo-{k}.jpg" muted playsinline preload="{"auto" if n == 0 else "metadata"}" aria-label="{e(t)}"></video>' for n, (k, t, l) in enumerate(diapos))
+    onglets = ''.join(f'<button type="button" role="tab" aria-selected="{str(n == 0).lower()}" data-legende="{e(l)}">{e(t)}</button>' for n, (k, t, l) in enumerate(diapos))
+    cartes_f = []
+    for k, (n, p, _, _) in enumerate(site['formules']):
+        if n not in FORMULES_EN:
+            continue
+        nom, acc, lignes = FORMULES_EN[n]
+        lc = sites.lancement(n, p) if sites.palier() else None
+        cartes_f.append(f"""      <div class="{'reco' if n == 'Signature' else 'sombre' if n == 'Prestige' else ''}">{'<p class="badge">Our recommendation</p>' if n == 'Signature' else ''}
+        <h3>{e(nom)}</h3><p class="acc">{e(acc)}</p>
+        <p class="prix">{eur(lc['prix'] if lc else p)}</p>{f'<p class="lance">Launch price for the first 50 couples, until {date_en(lc["jusqu"])}. Regular price: {eur(p)}</p>' if lc else ''}
+        <ul>{''.join(f'<li>{e(x)}</li>' for x in lignes)}</ul>
+        <a class="choisir" href="{creer}&amp;formule={k}">Choose {e(nom)}</a></div>""")
+    options = '\n'.join(f'    <a href="{creer}"><small>{e(m)}</small><h3>{e(t)}</h3><span>{e(d)}</span><b>{prix_option(k)}</b><i>Add it →</i></a>' for k, m, t, d in OPTIONS_EN)
+    lieux = [('chateau', 'lieu-chateau', 'The château', 'A park at sunset'), ('citadelle-3d', 'lieu-citadelle', 'The citadel', 'A fortress by moonlight'), ('fond-marin', 'lieu-fond-marin', 'Under the sea', 'A shell opens beneath the waves')]
+    return tete_en('Maison Vivat · 3D wedding invitations, live stream and keepsake film', 'Wedding invitations your guests walk through on their phones, in fourteen languages, with replies, seating plan, private live stream and printable cards.', 'en/', '', '../') + f"""
+<style>{A.CSS}</style>
+<div class="mv">
+<header class="mv-haut lg">
+  <a class="mv-marque" href="../en/"><span class="et" aria-hidden="true">✦</span><span class="nom">MAISON VIVAT</span><span class="dev">THE ART OF HOSTING</span></a>
+  <nav class="mv-nav" aria-label="Sections">
+    <a class="masque" href="#journey">How it works</a><a class="masque" href="#options">Options</a><a class="masque" href="collections/">Invitations</a><a class="masque" href="#pricing">Pricing</a>
+    <a href="../app/organisateur.html">My space</a><a class="langue" href="../" lang="fr" aria-label="Version française">FR</a>
+    <a class="cta" href="{creer}">Prepare my wedding</a>
+  </nav>
+</header>
 <main id="haut">
-  <div class="conteneur ouverture">
-    <div class="revele">
-      <span class="etq">The art of hosting · Weddings</span>
-      <h1>Several ceremonies, guests from everywhere: <em>one link</em></h1>
-      <p>An invitation that opens like a real envelope, with music. Each guest only receives the ceremonies they are invited to, in their own language, and replies in one tap. No ads.</p>
-      <div class="actions"><a class="btn" href="../creer/?evt=mariage">Start for free</a><a class="btn clair" href="#collections">See the collections</a></div>
-      <p class="rassure">Build everything for free. You only pay when you publish and send the link to your guests.</p>
-    </div>
-    <div class="arche revele"><img src="../grand-hotel/photo.jpg" alt="" fetchpriority="high"></div>
+<section class="mv-ouv lg">
+  <div class="txt">
+    <p class="etq">From the invitation to the keepsake film</p>
+    <h1>Your guests live your wedding, from the first message to the last memory.</h1>
+    <p class="sous">Each guest sees the ceremonies they are invited to, in their own language. Those far away follow the celebration live. And you never have to chase a reply.</p>
+    <div class="actions"><a class="btn-or" href="#value">See what your guests experience</a><a class="btn-ligne" href="{demo}">Try the 3D invitation</a></div>
+    <p class="petit">On your guests’ phones, with no app to install. Free until you publish: you only pay when you send the link.</p>
   </div>
+  <div class="diapo" id="diapo"><div class="tel">{videos}</div><div class="onglets" role="tablist" aria-label="What your guests experience">{onglets}</div><p class="legende" aria-live="polite"></p></div>
+</section>
 
-  <section id="collections"><div class="conteneur">
-    <div class="titre-section revele"><span class="etq">Collections</span><h2>Forty-one collections, as many ways to host</h2>
-      <p>Each one has its own opening (envelope, doors, curtain), its own layout, its own music and the couple's photo. Your guests read it in their language: English, French, Creole, Wolof, Lingala, Twi and more.</p></div>
-    {''.join(blocs)}
-  </div></section>
+<section id="value" class="mv-valeur"><div class="lg">
+  <div class="intro"><p class="etq">What your guests experience</p><h2>One wedding. For each guest, their own.</h2>
+    <p>Your cousin, your colleague and your grandfather are not expecting the same thing. Each receives what matters to them.</p></div>
+  <div class="valeurs">
+    <a href="{demo}"><video data-src="../accueil/valeur-ceremonies.mp4" poster="../accueil/valeur-ceremonies.jpg" muted loop playsinline preload="none" aria-label="The cousin sees three ceremonies, the colleague only the party"></video>
+      <span class="t"><h3>Their own ceremonies</h3><span>The traditional wedding with family, the church with loved ones, the party with everyone. Each guest only sees where they are expected.</span><b>Open an invitation →</b></span></a>
+    <a href="{demo_en('riad-3d', '../')}"><video data-src="../accueil/valeur-langue.mp4" poster="../accueil/valeur-langue.jpg" muted loop playsinline preload="none" aria-label="The same invitation in Creole, English and French"></video>
+      <span class="t"><h3>Their own language</h3><span>Grandpa in Creole, Marc in English, Naomi in French: everyone reads and replies in theirs. One invitation, and nobody has to ask for a translation.</span><b>Open it in English →</b></span></a>
+  </div>
+</div></section>
 
-  <section id="space"><div class="conteneur">
-    <div class="titre-section revele"><span class="etq">Your space</span><h2>Designed for weddings that bring people together</h2></div>
-    <div class="fonctions">
-      <article class="revele"><h3>An invitation that opens</h3><p>Envelope, doors, rising curtain: the opening, music and art direction of your collection, with your names.</p></article>
-      <article class="revele"><h3>Each ceremony, its guests</h3><p>Traditional, civil, church, party: each guest only receives what they are invited to, and replies for each moment.</p></article>
-      <article class="revele"><h3>In everyone's language</h3><p>Fourteen languages, from French, English and Spanish to Arabic, Chinese and Swahili: the invitation and website in up to three languages.</p></article>
-      <article class="revele"><h3>Guests from far away</h3><p>Arrival dates, accommodation and visa-letter requests from each guest, carpooling from home, and a private live stream for those who cannot come.</p></article>
-      <article class="revele"><h3>A smooth wedding day</h3><p>QR code entry, live photo wall and video guest book, with no app to install.</p></article>
-      <article class="revele"><h3>And the planning, as a bonus</h3><p>RSVPs, seating plan, budget, planning, gift list and cash fund are included at no extra cost. We never touch the money.</p></article>
-    </div>
-  </div></section>
+<section id="live" class="mv-loin"><div class="lg">
+  <div class="vid"><video id="video-loin" data-src="../options/accueil-loin.mp4" poster="../options/accueil-loin.jpg" muted loop playsinline preload="none" aria-label="A grandmother follows the wedding live on her phone"></video></div>
+  <div class="txt"><p class="etq">Those who are far away</p><h2>Grandmother, back home, sees the rings exchanged. Live, on her phone.</h2>
+    <p>A private link, just for the family. No account, no app: she touches the link, and she is with you.</p><p class="fin">Nobody misses your wedding.</p></div>
+</div></section>
 
-  <section class="tarifs" id="pricing"><div class="conteneur">
-    <div class="titre-section revele"><span class="etq">Pricing</span><h2>Three plans, one payment per wedding</h2><p>Free while you prepare. You pay once, when you publish. Access lasts until 12 months after your wedding.</p></div>
-    <div class="formules">{formules}</div>
-  </div></section>
+<section id="journey" class="mv-clair"><div class="lg">
+  <div class="intro"><p class="etq">Your guests’ journey</p><h2>The invitation is only the beginning.</h2><p>Maison Vivat looks after each guest, from the invitation to the memories.</p></div>
+  <div class="etapes4">
+    <div><p class="n">1 · THEY RECEIVE</p><h3>An invitation they will remember</h3><p>A small 3D world to walk through: follow the arrow, find three hidden objects, and your names appear.</p></div>
+    <div><p class="n">2 · THEY REPLY</p><h3>In one tap, ceremony by ceremony</h3><p>Town hall, church, reception: each guest says where they will be. You see it all in your space, with no spreadsheet to keep.</p></div>
+    <div><p class="n">3 · THEY ARE THERE</p><h3>Even those far away</h3><p>On the day: the QR code at the door, their seat at the table, and the ceremony live for family back home.</p></div>
+    <div><p class="n">4 · THEY KEEP</p><h3>A memory to share</h3><p>Your guests’ photos, their words in the guest book, and the film of the day.</p></div>
+  </div>
+</div></section>
 
-  <section id="faq"><div class="conteneur mesure">
-    <div class="titre-section revele"><span class="etq">FAQ</span><h2>Good to know</h2></div>
-    <dl class="faq revele">
-      <dt>Do I need an appointment?</dt><dd>No. Everything happens online: you compose your invitation and see the result live.</dd>
-      <dt>Can my guests read it in English?</dt><dd>Yes. Each plan includes two or three languages, and more can be added.</dd>
-      <dt>Does the price depend on the number of guests?</dt><dd>No. Each plan is a single payment per wedding, whatever the number of guests.</dd>
-      <dt>Is my website private?</dt><dd>Personal links open directly for each guest, and you can protect the general page with an access code.</dd>
-      <dt>Can I change my mind?</dt><dd>Yes, within the 14-day withdrawal period described in our <a href="../cgv/index.html">terms of sale</a>.</dd>
-    </dl>
-    <p class="note revele">The ordering space is currently in French; write to us from your space if you need help in English.</p>
-  </div></section>
+<section id="venues" class="mv-lieux"><div class="lg">
+  <div class="tete"><div><p class="etq">The invitation</p><h2>You don’t read it. You walk through it.</h2></div><p>An estate, a riad, a château: the mood comes from the place. Your own touch (a flower, a language, a colour) comes on top.</p></div>
+  <div class="cartes3">
+{''.join(f'''    <a href="{demo_en(s, '../')}"><img src="../accueil/{i}.webp" alt="{e(t)}, 3D invitation"><span class="t"><b>{e(t)}</b><small>{e(d)}</small></span></a>
+''' for s, i, t, d in lieux)}  </div>
+  <div class="pastilles">{''.join(f'<a href="collections/#{k}">{e(t)}</a>' for k, (t, _) in FAMILLES_EN.items())}<a class="tout" href="collections/">All the venues →</a></div>
+</div></section>
+
+<section id="paper" class="mv-clair" style="padding-bottom:0"><div class="lg">
+  <div class="intro"><p class="etq">And on paper</p><h2>A card to keep, the same place to explore.</h2>
+    <p>Some guests love receiving a card. Each venue has its own: watercolour, ink, gold, toile de Jouy. On the back: the guest’s name, a word for them, and the QR code that opens the invitation.</p></div>
+  <div class="papiers">
+{''.join(f'''    <a href="{demo_en(s, '../')}"><img src="../accueil/carte-{i}.webp" width="520" height="738" loading="lazy" alt="Printed wedding card, {e(a)}"></a>
+''' for (s, i, _), a in zip(A.PAPIERS, ['watercolour of a riad in Fez', 'back of the card with the guest’s name and QR code', 'golden frame, a palace in Udaipur', 'engraving of a mill in Burgundy', 'night scene on the Lagos lagoon', 'flowers and a Creole house in Martinique']))}  </div>
+  <p class="note">Twelve designs per venue, with your names, included in every plan. Print them at home or with the printer of your choice.</p>
+</div></section>
+
+<section id="pricing" class="mv-clair"><div class="lg">
+  <div class="intro"><p class="etq">Pricing</p><h2>Choose how far you go with your guests.</h2><p>One payment, when you publish, whatever the number of guests. Access for up to 12 months after the date.</p></div>
+  <div class="formules3">
+{chr(10).join(cartes_f)}
+  </div>
+  <p class="note">Secure online payment in euros · 14-day right of withdrawal, see our <a href="../cgv/index.html">terms of sale</a> (in French).</p>
+</div></section>
+
+<section id="options" class="mv-clair" style="padding-top:0"><div class="lg">
+  <div class="intro"><p class="etq">Options</p><h2>Add what matters to you.</h2><p>Several options are already included in the plans. All of them can be added one by one.</p></div>
+  <div class="opts">
+{options}
+  </div>
+</div></section>
+
+<section id="faq" class="mv-clair" style="padding-top:0"><div class="lg">
+  <div class="intro"><p class="etq">Good to know</p><h2>Your questions</h2></div>
+  <style>.faq-en{{margin-top:36px;max-width:980px}}.faq-en details{{border-bottom:1px solid #E5DCCB}}.faq-en summary{{cursor:pointer;padding:22px 0;font-family:'Cormorant Garamond',serif;font-weight:500;font-size:25px;list-style:none;display:flex;justify-content:space-between;gap:20px}}.faq-en summary::after{{content:'+';color:#8A6A36}}.faq-en details[open] summary::after{{content:'–'}}.faq-en p{{padding:0 0 24px;font-size:17px;line-height:1.65;color:#5C5246;max-width:760px}}</style>
+  <div class="faq-en">{''.join(f'<details><summary>{e(q)}</summary><p>{e(r)}</p></details>' for q, r in FAQ_EN)}</div>
+</div></section>
+
+<section class="mv-essai"><div class="lg">
+  <span style="color:#C9A86A;font-size:18px" aria-hidden="true">✦</span>
+  <h2>Put yourself in a guest’s shoes.</h2><p>Open the demonstration on your phone: one minute, an arrow to follow, and you will know.</p>
+  <a class="btn-or" href="{demo}">Experience the 3D invitation</a>
+</div></section>
 </main>
-<footer class="pied"><div class="conteneur"><p>Maison Vivat · The art of hosting · <a href="planners/">Recommended wedding planners</a> · <a href="../">Version française</a></p></div></footer>
+</div>
+{pied_en('../')}
+<script>{A.JS}</script>
+</body>
+</html>
+"""
+
+
+def page_lieux():
+    """Tous les lieux en anglais, par famille, quatre à la fois."""
+    actuels = {x for _, _, l in sites.SITES[0]['groupes'] for x in l}
+    def carte(s):
+        nom, ou, desc = COLLECTIONS_EN[s]
+        img = 'vignette.webp' if (V / s / 'apercus' / 'vignette.webp').exists() else 'faire-part.webp'
+        return f"""      <a class="vignette-cat main reelle" href="{demo_en(s, '../../')}"><span class="cadre-cat"><img src="../../{s}/apercus/{img}" alt="{e(desc)}" loading="lazy"></span><b>{e(sites.sans3d(nom))}</b><span class="etq">{e(ENDROITS_EN.get(s) or sites.sans3d(ou))}</span></a>"""
+    blocs = ''
+    for k, _, _, l in sites.FAMILLES_LIEUX:
+        l = [x for x in l if x in actuels and x in COLLECTIONS_EN]
+        t, d = FAMILLES_EN[k]
+        plus = f'<button type="button" class="voir-tout" aria-expanded="false" data-tous="See all {len(l)} venues">See all {len(l)} venues</button>' if len(l) > 4 else ''
+        blocs += f'  <section class="famille" id="{k}"><div class="famille-tete"><h2>{e(t)}</h2><p>{e(d)}</p></div>\n  <div class="catalogue">\n' + '\n'.join(carte(x) for x in l) + f'\n  </div>{plus}</section>\n'
+    return tete_en('Maison Vivat · Wedding invitation venues in 3D', 'Pick the place your guests will walk through: the Caribbean, Africa, the Mediterranean, Asia, castles, gardens, the sea or a grand evening.', 'en/collections/', 'collections/', '../../',
+                   '<style>.vignette-cat{display:block;text-decoration:none;color:inherit}.vignette-cat img{display:block;width:100%;aspect-ratio:420/700;object-fit:cover;object-position:top}.catalogue{display:grid}.vignette-cat b{display:block}</style>\n') + f"""
+<header class="entete"><div class="conteneur"><a class="marque" href="../"><b>Maison Vivat</b><span>Venues</span></a>
+  <nav class="nav" aria-label="Sections"><a href="../#journey">How it works</a><a href="../#pricing">Pricing</a><a class="espace" href="../../app/organisateur.html">My space</a><a class="langue" href="../../collections/" lang="fr" aria-label="Version française">FR</a><a class="rdv" href="../../creer/?evt=mariage">Prepare my wedding</a></nav></div></header>
+<main id="haut">
+  {sites.ouverture_page('../../', 'The invitations', 'Where will you take them?', 'Each invitation is a place your guests walk through, on their phones. Start with a wish: the sea, a castle, your parents’ country.', 'accueil/lieu-chateau.webp',
+                        '<div class="actions"><a class="btn" href="#antilles">Browse the venues</a><a class="btn clair" href="../../creer/?evt=mariage">Prepare my wedding</a></div>')}
+  <div class="conteneur" style="padding-top:56px;padding-bottom:60px">
+  <nav class="filtres" aria-label="Venue families" style="margin-bottom:40px">{''.join(f'<a href="#{k}">{e(t)}</a>' for k, (t, _) in FAMILLES_EN.items())}</nav>
+{blocs}  </div>
+</main>
+{pied_en('../../')}
 <script>
-  const vu = new IntersectionObserver(es => es.forEach(x => {{ if (x.isIntersecting) {{ x.target.classList.add('vu'); vu.unobserve(x.target); }} }}), {{ threshold: .12 }});
-  document.querySelectorAll('.revele').forEach(el => vu.observe(el));
+  document.querySelectorAll('.revele').forEach(x => {{ x.classList.add('vu'); }});
+  document.querySelectorAll('.voir-tout').forEach(b => {{ b.addEventListener('click', () => {{ const o = b.closest('.famille').classList.toggle('tout'); b.setAttribute('aria-expanded', o); b.textContent = o ? 'Show fewer' : b.dataset.tous; if (!o) {{ b.closest('.famille').scrollIntoView({{ block: 'start' }}); }} }}); }});
 </script>
 </body>
 </html>
-'''
+"""
 
 
 def construire():
-    (V / 'en').mkdir(exist_ok=True)
+    (V / 'en' / 'collections').mkdir(parents=True, exist_ok=True)
     (V / 'en' / 'index.html').write_text(page(), encoding='utf-8')
+    (V / 'en' / 'collections' / 'index.html').write_text(page_lieux(), encoding='utf-8')
     print('anglais ok')
 
 
