@@ -74,3 +74,5 @@ body .planners-filtres button{font-size:15.5px;border:0;border-radius:999px;back
 
 /* Créer : les formules dites en besoins */
 .choix-formule{align-content:start}.choix-formule .nomf{font-style:normal;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#8A6A36;font-weight:600}.choix-formule b{line-height:1.12;margin-bottom:4px}.choix-formule small{padding-left:18px;position:relative;line-height:1.4}.choix-formule small::before{content:"✓";position:absolute;left:0;color:#A8834A}
+
+.choix-formule small.comprend{padding:9px 12px 9px 32px;margin:6px 0 4px;position:relative;border-radius:11px;background:#F3EADA;color:#5E4520;font-weight:600;line-height:1.35}.choix-formule small.comprend::before{left:12px}

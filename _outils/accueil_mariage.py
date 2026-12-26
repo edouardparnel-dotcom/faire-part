@@ -194,12 +194,12 @@ def corps(site, pre, creer):
             continue
         lc = S.lancement(n, p) if S.palier() else None
         classe = 'reco' if n == 'Signature' else 'sombre' if n == 'Prestige' else ''
-        tete_f, groupes_f = B.carte_html(B.FR[n], e, n)
+        tete_f, groupes_f = B.carte_html(B.FR[n], e, B.nom(n))
         cartes_f.append(f"""      <div class="{classe}">{'<p class="badge">Notre recommandation</p>' if n == 'Signature' else ''}
         {tete_f}
         <p class="prix">{S.prix(lc['prix']) if lc else S.prix(p)}</p>{f'<p class="lance">Prix de lancement : {e(lc["texte"])}</p>' if lc else ''}
         {groupes_f}
-        <a class="choisir" href="{creer}&amp;formule={k}">Choisir {e(n)}</a></div>""")
+        <a class="choisir" href="{creer}&amp;formule={k}">Choisir {e(B.nom(n))}</a></div>""")
     film = next((o for o in site['options'] if o[0] == 'montage'), None)
     prix_film = ''
     if film and isinstance(film[4], int):

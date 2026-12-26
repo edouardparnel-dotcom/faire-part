@@ -115,3 +115,5 @@ body.dans .entete{display:none}
 .choix-collections{max-height:none;overflow:visible;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}.vignette-col.choisie{border:2px solid #A8834A}
 
 .formule-paie{align-content:start}.formule-paie b{line-height:1.12}.formule-paie .nomf{font-style:normal;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#8A6A36;font-weight:600}.formule-paie .besoin-l{padding-left:18px;position:relative;line-height:1.4;margin-top:4px}.formule-paie .besoin-l::before{content:"✓";position:absolute;left:0;color:#A8834A}
+
+.formule-paie small.comprend{padding:9px 12px 9px 32px;margin:6px 0 4px;position:relative;border-radius:11px;background:#F3EADA;color:#5E4520;font-weight:600;line-height:1.35}.formule-paie small.comprend::before{content:"✓";position:absolute;left:12px}

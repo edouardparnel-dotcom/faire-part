@@ -3,7 +3,7 @@
  "mariage": {
   "formules": {
    "faire-part": {
-    "nom": "Faire-part",
+    "nom": "Ensemble",
     "prix": 125,
     "inclus": [],
     "besoin": "Inviter, et savoir qui vient",
@@ -40,8 +40,8 @@
      "savethedate"
     ],
     "besoin": "Tout préparer au même endroit",
+    "comprend": "Toute la formule Ensemble est incluse",
     "resume": [
-     "Tout le Faire-part",
      "Plan de table, budget, tâches, prestataires",
      "Le site, la cagnotte, deux langues"
     ],
@@ -82,8 +82,8 @@
      "code"
     ],
     "besoin": "Vivre ce jour avec tous ceux que vous aimez",
+    "comprend": "Les formules Ensemble et Signature sont incluses",
     "resume": [
-     "Tout le Signature",
      "Le direct pour ceux qui sont loin",
      "QR code, photos sur écran, livre d’or, album"
     ],

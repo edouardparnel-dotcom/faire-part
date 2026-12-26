@@ -67,7 +67,9 @@ const palierF = f => f.lancement ? (f.lancement.paliers || [f.lancement]).find(p
 const prixF = f => palierF(f)?.prix ?? f.prix;
 // Options prises avec une formule au prix de lancement : même remise (premier paiement seulement, comme le serveur).
 const prixO = (o, f, actuelle) => !actuelle && prixF(f) < f.prix && palierF(f)?.options ? Math.ceil(o.prix * palierF(f).options - 1e-9) : o.prix;
-// Formule Faire-part : l'invitation, les invités, les envois et les réponses ; le reste de l'espace s'ouvre en passant à une formule complète.
+// Nom affiché d'une formule (la clé « faire-part » s'affiche « Ensemble » depuis le 26/12/2026)
+const nomFormule = k => k === 'faire-part' ? 'Ensemble' : k ? k[0].toUpperCase() + k.slice(1) : '';
+// Formule Ensemble (clé faire-part) : l'invitation, les invités, les envois et les réponses ; le reste de l'espace s'ouvre en passant à une formule complète.
 const FAIRE_PART = ['accueil', 'invites', 'envois', 'paiement', 'equipe', 'reglages'];
 const jours = d => Math.ceil((new Date(d) - Date.now()) / 864e5);
 const aujourdhui = () => new Date().toISOString().slice(0, 10);
@@ -83,7 +85,7 @@ $('#b-sortir').addEventListener('click', ev => { ev.preventDefault(); deconnecte
 async function liste() {
   abonnements.forEach(f => f()); abonnements = []; E = null;
   const [miens, autres] = await Promise.all([getDocs(query(collection(db, 'events'), where('owner', '==', user.uid))), getDocs(collection(db, `utilisateurs/${user.uid}/acces`))]);
-  const carte = (id, d, role) => `<a class="app-carte" style="display:block;text-decoration:none" href="?e=${id}"><span class="etq">${esc(TYPES[d.type] || '')}${d.formule ? ` · formule ${esc(d.formule)}` : ''}${role ? ` · ${esc(ROLES[role])}` : ''}</span>
+  const carte = (id, d, role) => `<a class="app-carte" style="display:block;text-decoration:none" href="?e=${id}"><span class="etq">${esc(TYPES[d.type] || '')}${d.formule ? ` · formule ${esc(nomFormule(d.formule))}` : ''}${role ? ` · ${esc(ROLES[role])}` : ''}</span>
       <h2 style="margin-top:6px">${esc(d.titre)}</h2>${d.date ? `<p class="app-note">${esc(majuscule(dateLongue(d.date)))}</p>` : ''}</a>`;
   const nouveau = Q.get('nouveau'), dateQ = Q.get('date') ? Q.get('date') + 'T15:00' : '';
   const form = `<form class="app-carte ${nouveau ? 'nouvel-espace' : ''}" id="f-evt"><h2>${nouveau ? 'Dernière vérification, et votre espace est prêt' : 'Créer un événement'}</h2>${nouveau ? '<p class="app-note" style="margin-bottom:12px">Vous préparez tout gratuitement, vous voyez votre faire-part, puis vous validez votre formule quand il vous plaît.</p>' : ''}
@@ -148,7 +150,7 @@ function ouvrir(id) {
       suivre('outils', l => outils = Object.fromEntries(l.map(d => [d.id, d])));
       if (proprio) suivre('acces', l => acces = recents(l));
       suivre('paiements', l => paiements = recents(l));
-      fetch('tarifs.json?v=1').then(r => r.json()).then(t => { tarifs = t; rendre(); }).catch(() => {});
+      fetch('tarifs.json?v=2').then(r => r.json()).then(t => { tarifs = t; rendre(); }).catch(() => {});
     }
     rendre();
   }, () => { vue.innerHTML = '<p class="app-note">Événement introuvable, ou votre accès a été retiré.</p>'; }));
@@ -184,7 +186,7 @@ function rendre() {
   const ancien = document.querySelector('.fp-perso-apercu iframe'), garde = ancien && document.body.moveBefore ? document.createElement('div') : null;
   if (garde) { garde.hidden = true; document.body.append(garde); garde.moveBefore(ancien, null); }
   vue.innerHTML = `${barreHaut()}
-    ${Q.get('paiement') === 'ok' ? `<div class="app-carte bandeau-paiement ok">${evt.formule === 'essai' ? 'Paiement reçu, merci. Vos options s\'activent dans quelques secondes ; la facture arrive par courriel.' : `Paiement reçu, merci : formule ${esc(evt.formule)} active. La facture arrive par courriel.`}</div>` : Q.get('paiement') === 'annule' && onglet === 'paiement' ? '<div class="app-carte bandeau-paiement">Paiement annulé : rien n\'a été débité.</div>' : ''}
+    ${Q.get('paiement') === 'ok' ? `<div class="app-carte bandeau-paiement ok">${evt.formule === 'essai' ? 'Paiement reçu, merci. Vos options s\'activent dans quelques secondes ; la facture arrive par courriel.' : `Paiement reçu, merci : formule ${esc(nomFormule(evt.formule))} active. La facture arrive par courriel.`}</div>` : Q.get('paiement') === 'annule' && onglet === 'paiement' ? '<div class="app-carte bandeau-paiement">Paiement annulé : rien n\'a été débité.</div>' : ''}
     ${entetePage()}<div id="contenu">${RUBRIQUES[onglet] ? pageRubrique(onglet) : VUES[onglet]()}</div>`;
   plier();
   for (const x of brouillon) {
@@ -244,7 +246,7 @@ const PAGES = {
   jeux: ['Quiz et pronostics', 'jeux', 'Pour faire connaissance entre invités.', () => jeuxRep.length ? pl(jeuxRep.length, 'participant') : '', 'jeux quiz pronostics', null, 'jeux'],
   merci: ['Les remerciements', 'merci', 'Une carte avec photo pour chacun.', '', 'merci remerciement carte après', null, 'merci'],
   duree: ['Garder mes souvenirs', 'heure', 'Jusqu’à quand ils restent en ligne.', '', 'conservation durée supprimer prolonger année'],
-  paiement: ['Ma formule', 'etoile', 'Votre formule, vos options, vos factures.', () => evt.formule === 'essai' ? 'À valider quand vous voulez' : majuscule(evt.formule), 'prix payer formule option facture signature prestige'],
+  paiement: ['Ma formule', 'etoile', 'Votre formule, vos options, vos factures.', () => evt.formule === 'essai' ? 'À valider quand vous voulez' : nomFormule(evt.formule), 'prix payer formule option facture signature prestige'],
   equipe: ['Les personnes qui m’aident', 'gens', 'Votre moitié, un témoin, votre wedding planner.', () => equipe.length ? pl(equipe.length, 'personne') : '', 'équipe témoin wedding planner accès partager'],
   reglages: ['Réglages et exports', 'reglage', 'Date, langues, téléchargements.', '', 'réglages langue export excel supprimer date code']
 };
@@ -769,7 +771,7 @@ return { film: film || '<div class="app-carte"><p class="app-note">Avec l’opti
     const remise = fondateur ? Math.max(0, total) - plein / 2 : codeP ? Math.round(Math.max(0, total) * 0.1) : 0;
     return `${msgPublier && !actuelle ? `<div class="app-carte bandeau-paiement ok">${esc(msgPublier)}</div>` : ''}<div class="app-carte"><h2>${actuelle ? `Votre formule : ${esc(g.formules[actuelle].nom)}` : 'De quoi avez-vous besoin ?'}</h2>
         <p class="app-note" style="margin-bottom:14px">${actuelle ? 'Vous pouvez passer à une formule supérieure (vous ne payez que la différence) ou ajouter des options.' : 'Tout est gratuit tant que vous préparez : invitation, site, invités, plan de table, budget. Vous validez votre formule quand votre invitation vous plaît : le lien part alors à vos invités, avec votre message.'}</p>
-        <div class="choix-formules">${Object.entries(g.formules).map(([k, f]) => { const bloquee = actuelle && f.prix < g.formules[actuelle].prix; return `<label class="formule-paie ${k === cible ? 'choisie' : ''} ${bloquee ? 'bloquee' : ''}"><input type="radio" name="formule" value="${k}" data-choix-formule="${k}" ${k === cible ? 'checked' : ''} ${bloquee ? 'disabled' : ''}>${f.besoin ? `<i class="nomf">${esc(f.nom)}</i>` : ''}<b>${esc(f.besoin || f.nom)}</b><span>${euros(actuelle ? f.prix : prixF(f))}</span>${(f.resume || []).map(l => `<small class="besoin-l">${esc(l)}</small>`).join('')}${!actuelle && prixF(f) < f.prix ? `<small>Prix de lancement, puis ${euros(f.prix)}</small>` : ''}<small>${k === actuelle ? 'Votre formule' : actuelle && !bloquee ? `+ ${euros(f.prix - g.formules[actuelle].prix)}` : f.besoin ? '' : `${f.inclus.length} option${f.inclus.length > 1 ? 's' : ''} incluse${f.inclus.length > 1 ? 's' : ''}`}</small></label>`; }).join('')}</div></div>
+        <div class="choix-formules">${Object.entries(g.formules).map(([k, f]) => { const bloquee = actuelle && f.prix < g.formules[actuelle].prix; return `<label class="formule-paie ${k === cible ? 'choisie' : ''} ${bloquee ? 'bloquee' : ''}"><input type="radio" name="formule" value="${k}" data-choix-formule="${k}" ${k === cible ? 'checked' : ''} ${bloquee ? 'disabled' : ''}>${f.besoin ? `<i class="nomf">${esc(f.nom)}</i>` : ''}<b>${esc(f.besoin || f.nom)}</b><span>${euros(actuelle ? f.prix : prixF(f))}</span>${f.comprend ? `<small class="comprend">${esc(f.comprend)}</small>` : ''}${(f.resume || []).map(l => `<small class="besoin-l">${esc(l)}</small>`).join('')}${!actuelle && prixF(f) < f.prix ? `<small>Prix de lancement, puis ${euros(f.prix)}</small>` : ''}<small>${k === actuelle ? 'Votre formule' : actuelle && !bloquee ? `+ ${euros(f.prix - g.formules[actuelle].prix)}` : f.besoin ? '' : `${f.inclus.length} option${f.inclus.length > 1 ? 's' : ''} incluse${f.inclus.length > 1 ? 's' : ''}`}</small></label>`; }).join('')}</div></div>
       <div class="app-carte"><h2>Envie d’un peu plus ?</h2><div class="options-paie">${Object.entries(g.options).map(([k, o]) => { const deja = acquises.has(k); return `<label class="coche ${deja ? 'deja' : ''}"><input type="checkbox" data-choix-option="${k}" ${deja || choixOptions.has(k) ? 'checked' : ''} ${deja ? 'disabled' : ''}><span>${esc(o.nom)}</span><em>${deja ? ((evt.options || []).includes(k) ? 'Active' : 'Incluse') : '+ ' + euros(prixO(o, g.formules[cible], actuelle)) + (prixO(o, g.formules[cible], actuelle) < o.prix ? ` <small>puis ${euros(o.prix)}</small>` : '')}</em></label>`; }).join('')}</div></div>
       <div class="app-carte total-paie">${remise ? `<div class="ligne-conseil"><span>${fondateur ? 'Offre couples fondateurs (-50 %)' : (codeP.startsWith('MV-') ? `Code invité ${esc(codeP)} (-10 %)` : `Remise partenaire ${esc(codeP)}`)}</span><b>− ${euros(remise)}</b></div>` : ''}<div class="ligne-conseil"><span>Total à payer</span><b>${euros(Math.max(0, total) - remise)}</b></div>
         ${proprio ? `<label class="coche"><input type="checkbox" id="c-cgv-paie"> J'accepte les <a href="../cgv/index.html" target="_blank" rel="noopener">conditions générales de vente</a>.</label>
