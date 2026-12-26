@@ -10,8 +10,9 @@ from html import escape
 from emotions import EMOTIONS
 
 MARQUE = 'Maison Vivat'   # domaine maisonvivat.com (acheté le 08/11/2026)
-CHARTE_V = 4          # augmenter à chaque modification de _commun/charte.css
+CHARTE_V = 5          # augmenter à chaque modification de _commun/charte.css
 import besoins
+import mots_lieux
 CSS_V = 28            # augmenter à chaque modification de _commun/maison.css (cache GitHub Pages)
 # Package : la vidéo de chaque option s'ouvre au survol (souris), chargée seulement à la demande ; au clic, la page de l'option
 JS_VIDEOS_PACKAGE = """document.querySelectorAll('.a-video').forEach(a => {
@@ -1105,7 +1106,7 @@ FAMILLES_LIEUX = [
 ]
 sans3d = lambda t: re.sub(r'( ·)? (en|in) 3D$', '', t)
 # L'endroit, en quelques mots, quand l'étiquette de la collection ne le dit pas
-ENDROITS = {'riad-3d': 'Fès, Maroc', 'lakou-3d': 'Domaine créole', 'provence-3d': 'Un mas et ses lavandes', 'chateau': 'Un parc au coucher du soleil', 'citadelle-3d': 'Une forteresse au clair de lune',
+ENDROITS = {'riad-3d': 'Fès, Maroc', 'come-3d': 'Lac de Côme, Italie', 'lakou-3d': 'Domaine créole', 'provence-3d': 'Un mas et ses lavandes', 'chateau': 'Un parc au coucher du soleil', 'citadelle-3d': 'Une forteresse au clair de lune',
             'fond-marin': 'Sous les vagues', 'lanternes-celestes': 'Un lac, la nuit', 'paris-3d': 'Une terrasse sur les toits', 'plage-3d': 'Les pieds dans le sable', 'chalet-3d': 'La montagne en hiver'}
 FAMILLE_DE = {x: f[1] for f in FAMILLES_LIEUX for x in f[3]}
 
@@ -1129,7 +1130,7 @@ def page_collections(modeles=()):
         site_ok = os.path.exists(os.path.join(RACINE_MINI, slug, 'site.html'))
         film = 'ouverture-3d.mp4' if os.path.exists(os.path.join(RACINE_MINI, slug, 'ouverture-3d.mp4')) else 'ouverture.mp4'
         survol = f'<video class="survol" data-src="../{slug}/{film}" muted loop playsinline preload="none" aria-hidden="true"></video>' if os.path.exists(os.path.join(RACINE_MINI, slug, film)) else ''
-        return (f"""      <a class="vignette-cat main reelle" data-groupe="{e(groupe)}" href="../{slug}/faire-part.html" """
+        return (f"""      <a class="vignette-cat main reelle" data-groupe="{e(groupe)}"{mots_lieux.attribut(slug, groupe, sans3d(m['modele']), ENDROITS.get(slug, ''), sans3d(m['culture']))} href="../{slug}/faire-part.html" """
                 f"""data-fp="../{slug}/faire-part.html" data-std="../{slug}/faire-part.html?f=std" data-site="../{slug}/{'site.html' if site_ok else 'index.html'}" """
                 f"""data-img-fp="{aper(slug, 'vignette.webp')}" data-img-std="{aper(slug, 'save-the-date.webp')}" data-img-site="{aper(slug, 'site.webp')}">{badge}
         <span class="cadre-cat"><img src="{aper(slug, 'vignette.webp')}" alt="Collection {e(m['modele'])}" loading="lazy">{survol}</span>
@@ -1146,7 +1147,7 @@ def page_collections(modeles=()):
   <div class="catalogue">
 {chr(10).join(carte(g, k, False) for g in l)}
   </div>{f'<button type="button" class="voir-tout" aria-expanded="false" data-tous="Voir les {len(l)} lieux">Voir les {len(l)} lieux</button>' if len(l) > 4 else ''}</section>""" for k, t, d, l in familles if l)
-    faites_main = f"""  <nav class="filtres" aria-label="Familles de lieux" style="margin-bottom:22px">{acces}</nav>
+    faites_main = mots_lieux.barre() + f"""  <nav class="filtres" aria-label="Familles de lieux" style="margin-bottom:22px">{acces}</nav>
   <div class="bascule" id="bascule-main" role="group" aria-label="Aperçu"><button data-fmt="fp" class="actif">Invitation</button><button data-fmt="std">Save-the-date</button><button data-fmt="site">Site</button></div>
   <div id="catalogue-main">
 {blocs}
@@ -1161,7 +1162,7 @@ def page_collections(modeles=()):
 <main id="haut">
   {ouverture_page('../', 'Les invitations', 'Dans quel lieu les emmenez-vous&nbsp;?',
                    "Chaque invitation est un lieu où vos invités se promènent, sur leur téléphone. Commencez par une envie : la mer, un château, le pays de vos parents.",
-                   'accueil/lieu-lavande.webp', '<div class="actions"><a class="btn" href="#antilles">Parcourir les lieux</a><a class="btn clair" href="../creer/index.html">Créer mon espace</a></div>')}
+                   'accueil/lieu-lavande.webp', '<div class="actions"><a class="btn" href="#lieux">Parcourir les lieux</a><a class="btn clair" href="../creer/index.html">Créer mon espace</a></div>')}
 <div class="conteneur" style="padding-top:56px;padding-bottom:96px">
 <style>.banque-groupe{{font-family:var(--titre,serif);font-weight:400;font-size:30px;margin:48px 0 22px}}
 .vignette-cat.main{{position:relative}}.vignette-cat.main small{{display:block;margin-top:6px}}
@@ -1169,7 +1170,7 @@ def page_collections(modeles=()):
 .cadre-cat{{position:relative;display:block;overflow:hidden}}.cadre-cat video.survol{{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s;pointer-events:none}}.reelle.joue video.survol{{opacity:1}}
 .autres-fetes.replie .autres-contenu{{display:none}}
 .deplier{{margin-top:18px;font:inherit;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:12px 22px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer}}
-.deplier:hover{{background:#1E1B18;color:#F7F3EC}}
+.deplier:hover{{background:#1E1B18!important;color:#F7F3EC!important}}
 .badge-une{{position:absolute;top:12px;left:12px;z-index:1;background:#A8834A;color:#fff;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:6px 10px}}</style>
 {faites_main}  <section class="autres-fetes replie" id="autres-fetes"><div class="titre-section"><span class="etq">Les autres fêtes</span><h2>Anniversaires, baptêmes, naissances</h2>
     <p>Des invitations pour les autres grands moments : chacune a sa propre structure et existe en faire-part, en save-the-date et en site ; couleurs, polices, photo et parties se changent ensuite dans votre espace, avec un aperçu en direct.</p>
@@ -1196,6 +1197,7 @@ def page_collections(modeles=()):
   document.getElementById('bascule-main')?.addEventListener('click', ev => {{ const b = ev.target.closest('button'); if (!b) return; fmt = b.dataset.fmt;
     document.querySelectorAll('#bascule-main button').forEach(x => x.classList.toggle('actif', x === b)); majMain(); }});
 </script>
+<script src="../_commun/chercher.js?v=1"></script>
 <script type="module">
   import {{ THEMES, FAMILLES, FAMILLES_DE, COUVERTURES, PROGRAMMES }} from '../app/themes.js?v=3';
   // le moteur ne sert plus que les autres fêtes : les directions de mariage sont remplacées par les collections ci-dessus

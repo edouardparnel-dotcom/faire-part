@@ -4,6 +4,7 @@ from html import escape as e
 from pathlib import Path
 import sites
 import besoins as B
+import mots_lieux
 
 V = Path(__file__).resolve().parent.parent
 
@@ -131,7 +132,7 @@ FAMILLES_EN = {
     'evasion': ('Sea, snow and stars', 'Under the waves, by the fire, beneath the lanterns.'),
     'soirees': ('Cities and grand evenings', 'The rooftops of Paris, a theatre, the Roaring Twenties.'),
 }
-ENDROITS_EN = {'riad-3d': 'Fez, Morocco', 'lakou-3d': 'A Creole estate', 'provence-3d': 'A farmhouse and its lavender', 'chateau': 'A park at sunset', 'citadelle-3d': 'A fortress by moonlight',
+ENDROITS_EN = {'riad-3d': 'Fez, Morocco', 'come-3d': 'Lake Como, Italy', 'lakou-3d': 'A Creole estate', 'provence-3d': 'A farmhouse and its lavender', 'chateau': 'A park at sunset', 'citadelle-3d': 'A fortress by moonlight',
                'fond-marin': 'Beneath the waves', 'lanternes-celestes': 'A lake at night', 'paris-3d': 'A terrace above the rooftops', 'plage-3d': 'Feet in the sand', 'chalet-3d': 'The mountains in winter'}
 FORMULES_EN = B.EN   # besoins.py : une seule source
 OPTIONS_EN = [('direct', 'On the day', 'Private live stream', 'Three loved ones film with their phones. Family far away watches, and writes to you.'),
@@ -335,32 +336,35 @@ def page():
 def page_lieux():
     """Tous les lieux en anglais, par famille, quatre à la fois."""
     actuels = {x for _, _, l in sites.SITES[0]['groupes'] for x in l}
-    def carte(s):
+    def carte(s, k):
         nom, ou, desc = COLLECTIONS_EN[s]
         img = 'vignette.webp' if (V / s / 'apercus' / 'vignette.webp').exists() else 'faire-part.webp'
-        return f"""      <a class="vignette-cat main reelle" href="{demo_en(s, '../../')}"><span class="cadre-cat"><img src="../../{s}/apercus/{img}" alt="{e(desc)}" loading="lazy"></span><b>{e(sites.sans3d(nom))}</b><span class="etq">{e(ENDROITS_EN.get(s) or sites.sans3d(ou))}</span></a>"""
+        return f"""      <a class="vignette-cat main reelle"{mots_lieux.attribut(s, k, sites.sans3d(nom), ENDROITS_EN.get(s, ''), sites.sans3d(ou))} href="{demo_en(s, '../../')}"><span class="cadre-cat"><img src="../../{s}/apercus/{img}" alt="{e(desc)}" loading="lazy"></span><b>{e(sites.sans3d(nom))}</b><span class="etq">{e(ENDROITS_EN.get(s) or sites.sans3d(ou))}</span></a>"""
     blocs = ''
     for k, _, _, l in sites.FAMILLES_LIEUX:
         l = [x for x in l if x in actuels and x in COLLECTIONS_EN]
         t, d = FAMILLES_EN[k]
         plus = f'<button type="button" class="voir-tout" aria-expanded="false" data-tous="See all {len(l)} venues">See all {len(l)} venues</button>' if len(l) > 4 else ''
-        blocs += f'  <section class="famille" id="{k}"><div class="famille-tete"><h2>{e(t)}</h2><p>{e(d)}</p></div>\n  <div class="catalogue">\n' + '\n'.join(carte(x) for x in l) + f'\n  </div>{plus}</section>\n'
+        blocs += f'  <section class="famille" id="{k}"><div class="famille-tete"><h2>{e(t)}</h2><p>{e(d)}</p></div>\n  <div class="catalogue">\n' + '\n'.join(carte(x, k) for x in l) + f'\n  </div>{plus}</section>\n'
     return tete_en('Maison Vivat · Wedding invitation venues in 3D', 'Pick the place your guests will walk through: the Caribbean, Africa, the Mediterranean, Asia, castles, gardens, the sea or a grand evening.', 'en/collections/', 'collections/', '../../',
                    '<style>.vignette-cat{display:block;text-decoration:none;color:inherit}.vignette-cat img{display:block;width:100%;aspect-ratio:420/700;object-fit:cover;object-position:top}.catalogue{display:grid}.vignette-cat b{display:block}</style>\n') + f"""
 <header class="entete"><div class="conteneur"><a class="marque" href="../"><b>Maison Vivat</b><span>Venues</span></a>
   <nav class="nav" aria-label="Sections"><a href="../#journey">How it works</a><a href="../#pricing">Pricing</a><a class="espace" href="../../app/organisateur.html">My space</a><a class="langue" href="../../collections/" lang="fr" aria-label="Version française">FR</a><a class="rdv" href="../../creer/?evt=mariage">Prepare my wedding</a></nav></div></header>
 <main id="haut">
   {sites.ouverture_page('../../', 'The invitations', 'Where will you take them?', 'Each invitation is a place your guests walk through, on their phones. Start with a wish: the sea, a castle, your parents’ country.', 'accueil/lieu-lavande.webp',
-                        '<div class="actions"><a class="btn" href="#antilles">Browse the venues</a><a class="btn clair" href="../../creer/?evt=mariage">Prepare my wedding</a></div>')}
+                        '<div class="actions"><a class="btn" href="#lieux">Browse the venues</a><a class="btn clair" href="../../creer/?evt=mariage">Prepare my wedding</a></div>')}
   <div class="conteneur" style="padding-top:56px;padding-bottom:60px">
-  <nav class="filtres" aria-label="Venue families" style="margin-bottom:40px">{''.join(f'<a href="#{k}">{e(t)}</a>' for k, (t, _) in FAMILLES_EN.items())}</nav>
-{blocs}  </div>
+{mots_lieux.barre(True)}  <nav class="filtres" aria-label="Venue families" style="margin-bottom:40px">{''.join(f'<a href="#{k}">{e(t)}</a>' for k, (t, _) in FAMILLES_EN.items())}</nav>
+<div id="catalogue-main">
+{blocs}</div>
+  </div>
 </main>
 {pied_en('../../')}
 <script>
   document.querySelectorAll('.revele').forEach(x => {{ x.classList.add('vu'); }});
   document.querySelectorAll('.voir-tout').forEach(b => {{ b.addEventListener('click', () => {{ const o = b.closest('.famille').classList.toggle('tout'); b.setAttribute('aria-expanded', o); b.textContent = o ? 'Show fewer' : b.dataset.tous; if (!o) {{ b.closest('.famille').scrollIntoView({{ block: 'start' }}); }} }}); }});
 </script>
+<script src="../../_commun/chercher.js?v=1"></script>
 </body>
 </html>
 """
