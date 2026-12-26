@@ -145,7 +145,7 @@ OPTIONS_EN = [('direct', 'On the day', 'Private live stream', 'Three loved ones 
               ('album', 'Afterwards', 'The shared album', 'Everyone’s photos in one place, in high definition.')]
 FAQ_EN = [('Is there an app to install?', 'No. Your guests touch the link and the invitation opens on their phone.'),
           ('Can my guests read it in English?', 'Yes. The invitation, the website and the replies exist in fourteen languages. Each plan says how many are included, and you can add more.'),
-          ('Do you print the cards?', 'No. From the Signature plan, you download twelve card designs drawn from your venue, with your names, and print them at home or with the printer of your choice.'),
+          ('Do you print the cards?', 'No. From the Signature plan, you download fourteen card designs drawn from your venue, with your names, and print them at home or with the printer of your choice.'),
           ('Does the price depend on the number of guests?', 'No. You pay once per wedding, whatever the number of guests.'),
           ('When do I pay?', 'Only when you publish, to send the link to your guests. Preparing everything is free.'),
           ('Is it private?', 'Each guest has a personal link, and you can protect the general page with an access code.'),

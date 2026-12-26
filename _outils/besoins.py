@@ -10,10 +10,10 @@ FR = {
       ('Vous deux', ['Un accès partagé avec votre moitié, un témoin ou votre wedding planner', 'Toutes les photos de la fête au même endroit, en haute définition'])],
       resume=['Votre invitation en 3D, à vos prénoms', 'Qui vient, avec qui, les allergies', 'Le programme du jour sur leur téléphone', 'Toutes les photos de la fête au même endroit']),
   'Signature': dict(nom='Signature', comprend='Toute la formule Sérénité est incluse', besoin='Tout préparer au même endroit', phrase='Plusieurs cérémonies, deux familles, cent choses à penser : tout est réuni.', groupes=[
-      ('Et en plus, pour vos invités', ['Le faire-part papier : 12 modèles de cartes à imprimer, avec le nom de chacun et son QR code', 'Chacun ne voit que les cérémonies où il est attendu', 'Un site avec le programme, l’accès et l’hébergement', 'Deux langues et vos traditions, avec vos mots, pour que les deux familles comprennent']),
+      ('Et en plus, pour vos invités', ['Le faire-part papier : 14 modèles de cartes à imprimer, avec le nom de chacun et son QR code', 'Chacun ne voit que les cérémonies où il est attendu', 'Un site avec le programme, l’accès et l’hébergement', 'Deux langues et vos traditions, avec vos mots, pour que les deux familles comprennent']),
       ('Le jour J', ['Les photos de vos invités sur grand écran pendant la fête', 'Le covoiturage entre invités']),
       ('Pour vous', ['Le plan de table', 'Le budget : ce qui est prévu, ce qui est payé', 'Les tâches dans l’ordre, jusqu’au grand jour', 'Vos prestataires, leurs devis et leurs contacts', 'Votre liste de cadeaux et votre cagnotte', 'Un merci avec photo pour chaque invité', 'Le livre d’or audio : leurs voix, à réécouter'])],
-      resume=['12 modèles de cartes papier, au nom de chacun', 'Plan de table, budget, tâches, prestataires', 'Le site, la cagnotte, deux langues', 'Les photos sur grand écran, les mercis, le livre d’or audio']),
+      resume=['14 modèles de cartes papier, au nom de chacun', 'Plan de table, budget, tâches, prestataires', 'Le site, la cagnotte, deux langues', 'Les photos sur grand écran, les mercis, le livre d’or audio']),
   'Prestige': dict(nom='Prestige', comprend='Les formules Sérénité et Signature sont incluses', besoin='Vivre ce jour avec tous ceux que vous aimez', phrase='Même ceux qui sont loin. Et tout garder après.', groupes=[
       ('Et en plus, le jour J', ['La cérémonie en direct pour la famille au loin (2 heures, 100 connexions), à revoir pendant 30 jours', 'Des entrées fluides : chaque invité montre son QR code', 'Un escape game sur votre histoire : chaque table cherche à ouvrir le coffre', 'Les défis photo, « Qui a dit ça ? » et le quiz sur vous deux']),
       ('Vos souvenirs', ['Le livre d’or vidéo : leurs voix, leurs visages, leurs mots']),
@@ -26,7 +26,7 @@ EN = {
       ('Your guests', ['A personal message for each: WhatsApp, text or email', 'Who’s coming, with whom, and allergies for the caterer', 'A gentle reminder in one tap for those who haven’t replied', 'Who arrives, when, and who needs help', 'On the day, the schedule on their phones']),
       ('The two of you', ['Shared access with your partner, a witness or your planner', 'All the photos of the day in one place, in high definition'])]),
   'Signature': dict(nom='Signature', comprend='Everything in Serenity is included', besoin='Plan everything in one place', phrase='Several ceremonies, two families, a hundred things to think of: all together.', groupes=[
-      ('Plus, for your guests', ['Paper invitations: 12 card designs to print, with each guest’s name and QR code', 'Each guest sees only the ceremonies they are invited to', 'A website with schedule, directions and places to stay', 'Two languages, and your traditions in your own words, so both families understand']),
+      ('Plus, for your guests', ['Paper invitations: 14 card designs to print, with each guest’s name and QR code', 'Each guest sees only the ceremonies they are invited to', 'A website with schedule, directions and places to stay', 'Two languages, and your traditions in your own words, so both families understand']),
       ('On the day', ['Your guests’ photos on the big screen during the party', 'Carpooling between guests']),
       ('For you', ['The seating plan', 'The budget: what is planned, what is paid', 'Your tasks in order, up to the big day', 'Your suppliers, their quotes and contacts', 'Your gift list and cash fund', 'A thank-you with a photo for each guest', 'The audio guest book: their voices, to hear again'])]),
   'Prestige': dict(nom='Prestige', comprend='Everything in Serenity and Signature is included', besoin='Share the day with everyone you love', phrase='Even those far away. And keep it all afterwards.', groupes=[
@@ -38,7 +38,7 @@ EN = {
 # Tout comparer, besoin par besoin. Règle : 0, 1, 2 = compris dès cette formule ; une clé = l'option (comprise ou à ajouter, au prix du tarif).
 COMPARER = [
   (('Inviter', 'Inviting'), [
-    ('L’invitation en 3D, votre photo, votre musique', 'The 3D invitation, your photo, your music', 0), ('Le faire-part papier : 12 modèles de cartes à imprimer', 'Paper invitations: 12 card designs to print', 1),
+    ('L’invitation en 3D, votre photo, votre musique', 'The 3D invitation, your photo, your music', 0), ('Le faire-part papier : 14 modèles de cartes à imprimer', 'Paper invitations: 14 card designs to print', 1),
     ('Le save-the-date en 3D, offert', 'The 3D save-the-date, free', 0), ('Une invitation par cérémonie', 'One invitation per ceremony', 'ceremonies'),
     ('Le site du mariage', 'The wedding website', 1), ('Une langue de plus', 'One more language', 'langue'),
     ('Vos traditions, écrites et validées par vous', 'Your traditions, written and approved by you', 'guide'), ('Votre portrait à l’aquarelle, d’après votre photo', 'Your watercolour portrait, from your photo', 'portrait'),

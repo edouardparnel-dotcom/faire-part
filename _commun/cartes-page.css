@@ -10,7 +10,7 @@
 .papier-page .vue{position:relative;overflow:hidden;aspect-ratio:154/216;background:#fff;box-shadow:0 22px 44px -22px rgba(42,30,16,.55)}
 .papier-page .vue>.ci{position:absolute;left:0;top:0;transform-origin:0 0}
 .papier-modeles{margin-top:84px}.papier-modeles h2{margin-bottom:28px}
-#p-modeles{display:grid;grid-template-columns:repeat(6,1fr);gap:30px 22px}
+#p-modeles{display:grid;grid-template-columns:repeat(7,1fr);align-items:start;gap:30px 20px}
 #p-modeles button{font:inherit;color:inherit;text-align:left;background:none;border:0;padding:0;cursor:pointer}
 #p-modeles b,#p-modeles span{display:block}#p-modeles b{margin-top:12px}#p-modeles span{font-size:14px;opacity:.8}
 #p-modeles [aria-pressed=true] .vue{outline:2px solid var(--accent);outline-offset:5px}

@@ -228,7 +228,7 @@ const pl = (n, un, des = un + 's') => `${n} ${n > 1 ? des : un}`;
 const PAGES = {
   fairepart: ['Personnaliser', 'plume', 'Vos prénoms, vos textes, vos photos, la musique.', '', 'modifier texte photo musique prénoms couleurs langue jeu sans jeu surprise phrase tenue date lieu hébergement histoire'],
   voir: ['Voir mon invitation', 'oeil', 'Exactement comme vos invités la recevront.', '', 'aperçu faire-part regarder', { 'data-apercu': 'fp' }],
-  papier: ['Cartes à imprimer', 'carte', 'Douze modèles sur votre lieu, avec QR code.', '', 'papier imprimer pdf carton qr code imprimeur', { href: () => `imprimer.html?e=${E}` }],
+  papier: ['Cartes à imprimer', 'carte', 'Quatorze modèles sur votre lieu, avec QR code.', '', 'papier imprimer pdf carton qr code imprimeur', { href: () => `imprimer.html?e=${E}` }],
   traditions: ['Nos traditions', 'coeur', 'Vos rites, expliqués avec vos mots. Rien ne part sans votre accord.', () => evt.guide?.valide ? 'Validé par vous' : evt.guide?.texte ? 'Brouillon à valider' : '', 'tradition rite coutume dot henné religion famille expliquer guide cérémonie', null, 'guide'],
   portrait: ['Notre portrait', 'visage', 'Vous deux à l’aquarelle, d’après votre photo.', () => evt.portrait?.url && !evt.portrait.choix ? 'À valider' : evt.portrait?.choix === 'valide' ? 'Validé par vous' : evt.portrait?.photo ? 'En préparation' : '', 'portrait aquarelle dessin peinture illustration', null, 'portrait'],
   ceremonies: ['Le programme', 'heure', 'Vos cérémonies, les horaires et les lieux.', () => (evt.ceremonies || []).length > 1 ? pl(evt.ceremonies.length, 'cérémonie') : '', 'cérémonie déroulé horaires mairie église dot henné soirée jour j'],

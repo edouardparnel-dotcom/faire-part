@@ -182,7 +182,7 @@ JS = """
 
 
 PAPIERS = [('riad-3d', 'lavis', 'Carte de mariage à l’aquarelle, un riad de Fès'), ('riad-3d', 'lavis-dos', 'Le dos de la carte : le nom de l’invitée, un mot pour elle, le programme et le QR code'),
-           ('lehenga-3d', 'couronne', 'Carte de mariage à cadre doré, un palais d’Udaipur'), ('champetre-3d', 'estampe', 'Carte de mariage gravée, un moulin en Bourgogne'),
+           ('lehenga-3d', 'couronne', 'Carte de mariage à cadre doré, un palais d’Udaipur'), ('versailles-3d', 'deco', 'Carte de mariage Art déco noir et or, un château à la française'),
            ('owambe-3d', 'nuit', 'Carte de mariage de nuit, un pavillon sur la lagune de Lagos'), ('kreyol-3d', 'roses', 'Carte de mariage fleurie, une maison créole de Martinique')]
 
 def corps(site, pre, creer):
@@ -328,7 +328,7 @@ def corps(site, pre, creer):
   <div class="papiers">
 {''.join(f'''    <a href="{pre}cartes-a-imprimer/?lieu={slug}&amp;modele={img.replace('-dos', '')}"><img src="{pre}accueil/carte-{img}.webp" width="520" height="738" loading="lazy" alt="{e(alt)}"></a>
 ''' for slug, img, alt in PAPIERS)}  </div>
-  <p class="note">Douze modèles par lieu, à vos prénoms, compris dès la formule Signature. Vous les imprimez chez vous ou chez l’imprimeur de votre choix. <a class="lien-or" href="{pre}cartes-a-imprimer/">Voir les douze modèles →</a></p>
+  <p class="note">Quatorze modèles par lieu, à vos prénoms, compris dès la formule Signature. Vous les imprimez chez vous ou chez l’imprimeur de votre choix. <a class="lien-or" href="{pre}cartes-a-imprimer/">Voir les quatorze modèles →</a></p>
 </div></section>
 
 <section id="formules" class="mv-clair"><div class="lg">

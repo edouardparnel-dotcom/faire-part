@@ -1,13 +1,13 @@
-// Cartes à imprimer : le couple choisit un modèle parmi douze, dessinés sur le lieu de sa collection, corrige les textes,
+// Cartes à imprimer : le couple choisit un modèle parmi quatorze, dessinés sur le lieu de sa collection, corrige les textes,
 // puis imprime la même carte pour tous ou une carte par invité (son nom, un mot pour lui et son lien personnel au dos).
 import { db, $, esc, dateLongue, majuscule, exigerOrganisateur } from './commun.js?v=6';
 import { doc, getDoc, getDocs, setDoc, collection } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
-import { MODELES, POLICES, recto, verso, ajuster } from './cartes.js?v=2';
+import { MODELES, trouver, POLICES, recto, verso, ajuster } from './cartes.js?v=3';
 document.head.insertAdjacentHTML('beforeend', `<link rel="stylesheet" href="${POLICES}">`);
 
 const E = new URLSearchParams(location.search).get('e'), vue = $('#vue');
 let evt, invites = [], c, photo = '', vu = 0, minuteur;
-const modele = () => MODELES.find(m => m.id === c.modele) || MODELES[0];
+const modele = () => trouver(c.modele);
 const page = (nom, plus = '') => new URL(`${nom}.html?e=${encodeURIComponent(E)}${plus}`, location.href).href;
 const heureCourte = d => { const x = new Date(d); return isNaN(x) ? '' : `${x.getHours()} h${x.getMinutes() ? ' ' + String(x.getMinutes()).padStart(2, '0') : ''}`; };
 const jour = d => String(d || '').slice(0, 10);
@@ -46,8 +46,8 @@ function garder() { clearTimeout(minuteur); $('#etat').textContent = 'Enregistre
 const champ = (n, lib, plus = '') => `<label>${lib}<input name="${n}" value="${esc(c[n])}" maxlength="80" ${plus}></label>`;
 function page_() {
   vue.innerHTML = `<div class="app-haut"><div><a class="app-note" href="organisateur.html?e=${encodeURIComponent(E)}">← Votre espace</a><h1 class="serif" style="margin-top:12px">Vos cartes à imprimer</h1>
-      <p class="app-note">Douze modèles dessinés autour de votre lieu. Touchez celui qui vous plaît, tout le reste se modifie dessous.</p></div></div>
-    <div class="modeles">${MODELES.map(m => `<button type="button" class="modele" data-modele="${m.id}" aria-pressed="${m.id === c.modele}"><div class="vue" style="aspect-ratio:154/216"></div><b>${esc(m.nom)}</b><span>${esc(m.desc)}</span></button>`).join('')}</div>
+      <p class="app-note">Quatorze modèles dessinés autour de votre lieu. Touchez celui qui vous plaît, tout le reste se modifie dessous.</p></div></div>
+    <div class="modeles">${MODELES.map(m => `<button type="button" class="modele" data-modele="${m.id}" aria-pressed="${m.id === modele().id}"><div class="vue" style="aspect-ratio:154/216"></div><b>${esc(m.nom)}</b><span>${esc(m.desc)}</span></button>`).join('')}</div>
     <div class="atelier"><div class="faces"><div><p>L’avant</p><div class="vue" id="face-r" style="aspect-ratio:154/216"></div></div><div><p>Le dos</p><div class="vue" id="face-v" style="aspect-ratio:154/216"></div></div></div>
     <form id="f-carte" autocomplete="off">
       <fieldset><legend>L’avant</legend><div class="deux">${champ('a', 'Premier prénom')}${champ('b', 'Second prénom')}</div>${champ('phrase', 'Phrase', `placeholder="${esc(modele().ti)}"`)}${champ('date', 'Date')}<div class="deux">${champ('lieu', 'Lieu')}${champ('ville', 'Ville')}</div>

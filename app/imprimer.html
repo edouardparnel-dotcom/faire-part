@@ -9,10 +9,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../_commun/maison.css?v=11">
 <link rel="stylesheet" href="app.css?v=4b">
-<link rel="stylesheet" href="cartes.css?v=1">
+<link rel="stylesheet" href="cartes.css?v=2">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <style>
-.modeles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px;margin:18px 0 34px;align-items:start}[hidden]{display:none!important}
+.modeles{display:grid;grid-template-columns:repeat(7,1fr);gap:18px 16px;margin:18px 0 34px;align-items:start}[hidden]{display:none!important}
 .modele{font:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left;color:var(--encre)}
 .modele b{display:block;font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;margin-top:9px}.modele span{font-size:13px;color:var(--doux)}
 .modele[aria-pressed=true] .vue{outline:2px solid var(--accent);outline-offset:4px}
@@ -33,6 +33,7 @@
 .sortie{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 #impression{display:none}
 @media (max-width:860px){.atelier{grid-template-columns:1fr}.faces{position:static}}
+@media (max-width:1000px){.modeles{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
 @media (max-width:480px){.modeles{grid-template-columns:1fr 1fr;gap:14px}.faces{gap:10px}}
 @media print{body{background:#fff;margin:0}body>*:not(#impression){display:none!important}#impression{display:block}
 .feuille{position:relative;overflow:hidden;break-after:page;break-inside:avoid}.feuille:last-child{break-after:auto}.feuille>.ci{position:absolute}}
@@ -41,6 +42,6 @@
 <body>
 <main class="app" id="vue"><p class="app-note">Chargement de vos cartes…</p></main>
 <div id="impression"></div>
-<script type="module" src="imprimer.js?v=3"></script>
+<script type="module" src="imprimer.js?v=4"></script>
 </body>
 </html>
