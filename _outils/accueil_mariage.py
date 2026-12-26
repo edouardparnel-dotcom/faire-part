@@ -226,7 +226,7 @@ def corps(site, pre, creer):
              ('murphoto', 'Le jour J', 'Le mur photo', 'Les photos de vos invités s’affichent pendant la fête, sans application.', S.PAGE_OPTION['mur']),
              ('livredor', 'Le jour J', 'Le livre d’or en vidéo', 'Des voix et des visages à revoir dans dix ans.', None),
              ('album', 'Après', 'L’album partagé', 'Les photos de tout le monde au même endroit, en haute définition.', None)]
-    cartes_o = '\n'.join(f'    <a href="{pre + page + "/" if page else creer}"><small>{e(m)}</small><h3>{e(t)}</h3><span>{e(d)}</span><b>{tarif(k)}</b><i>{"Voir la démonstration" if page else "L’ajouter"} →</i></a>'
+    cartes_o = '\n'.join(f'    <a href="{pre + page + "/" if page else creer + '&amp;options=' + k}"><small>{e(m)}</small><h3>{e(t)}</h3><span>{e(d)}</span><b>{tarif(k)}</b><i>{"Voir la démonstration" if page else "L’ajouter"} →</i></a>'
                          for k, m, t, d, page in choix)
     lancement = f'<p class="lance">Lancement, pour les 50 premiers couples : {S.texte_lancement()} sur toutes les formules et les options.</p>' if S.palier() else ''
     lieux3d = [('chateau', 'lieu-chateau', 'Le château', 'Un parc au coucher du soleil · en 3D'),
@@ -335,8 +335,9 @@ def corps(site, pre, creer):
   <div class="formules3">
 {chr(10).join(cartes_f)}
   </div>
+  {B.film_html(pre, creer, prix_film, e) if prix_film else ''}
   {B.comparer_html(site['formules'], lambda k: S.prix(S.opt_lancement(tarifs[k])), e)}
-  <p class="note">{f'Le film souvenir de la journée s’ajoute en option à toute formule : {prix_film}. ' if prix_film else ''}Toutes les options se prennent aussi à l’unité. <a href="{creer}">Voir toutes les options →</a><br>Paiement en ligne sécurisé · droit de rétractation de 14 jours · TVA non applicable, art. 293 B du CGI.</p>
+  <p class="note">Toutes les options se prennent aussi à l’unité. <a href="{creer}">Voir toutes les options →</a><br>Paiement en ligne sécurisé · droit de rétractation de 14 jours · TVA non applicable, art. 293 B du CGI.</p>
 </div></section>
 
 <section class="mv-essai"><div class="lg">

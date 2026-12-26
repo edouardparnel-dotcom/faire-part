@@ -299,6 +299,7 @@ def page():
   <div class="formules3">
 {chr(10).join(cartes_f)}
   </div>
+  {B.film_html('../', creer, prix_option('montage'), e, en=True)}
   {B.comparer_html(site['formules'], lambda k: eur(sites.opt_lancement({o[0]: o[4] for o in site['options']}[k])), e, en=True)}
   <p class="note">Secure online payment in euros · 14-day right of withdrawal, see our <a href="../cgv/index.html">terms of sale</a> (in French).</p>
 </div></section>

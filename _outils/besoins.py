@@ -86,6 +86,12 @@ def valeur_html(val, prix, e, en=False):
     """Signature : ce que vaudraient ses options prises une à une, au prix du moment."""
     return f'<p class="vaut">{e(f"{prix(val)} of extras included" if en else f"{prix(val)} d’options comprises")}</p>' if val else ''
 
+def film_html(pre, creer, prix, e, en=False):
+    """Sous les trois formules : le film souvenir, à ajouter à n'importe laquelle (Parnel, 26/12)."""
+    return f"""<a class="film-plus" href="{creer}&amp;options=montage"><video data-src="{pre}accueil/diapo-film.mp4" poster="{pre}accueil/diapo-film.jpg" muted loop playsinline preload="none" aria-label="{'The keepsake film on a phone' if en else 'Le film souvenir sur un téléphone'}"></video>
+    <span class="t"><small>{'With any plan' if en else 'Avec chaque formule, si vous le souhaitez'}</small><strong>{'The keepsake film' if en else 'Le film souvenir'}</strong><span>{'Five minutes of your day, edited and set to music. Delivered within 15 days of the wedding.' if en else 'Cinq minutes de votre journée, montées et mises en musique. Livré sous 15 jours après le mariage.'}</span></span>
+    <span class="p"><b>{e(prix)}</b><i>{'Add the film' if en else 'Ajouter le film'} →</i></span></a>"""
+
 def comparer_html(formules, prix_de, e, en=False):
     """Le tableau dépliable. prix_de(clé) -> prix affiché de l'option."""
     n = 1 if en else 0
@@ -109,6 +115,11 @@ CSS = """
 .formules3 .vaut{font-weight:600;color:#5E4520;font-size:17px;margin:0}
 .formules3 .comprend{margin:8px 0 0;padding:13px 16px 13px 40px;position:relative;border-radius:14px;background:#F3EADA;color:#5E4520;font-weight:600;font-size:16px;line-height:1.35}.formules3 .comprend::before{content:"✓";position:absolute;left:16px}.formules3 .sombre .comprend{background:#3A3026;color:#E9D3A4}.formules3 .comprend+.gr{border-top:0;padding-top:4px}
 .formules3 .choisir{margin-top:auto}.formules3 ul:last-of-type{margin-bottom:14px}
+.film-plus{display:flex;align-items:center;gap:34px;margin-top:24px;padding:24px 34px 24px 24px;background:#FFFDF8;border:1px solid #E5DCCB;border-radius:20px;color:#2A241C;text-decoration:none}.film-plus:hover{border-color:#A8834A}
+.film-plus video{flex:none;width:118px;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:#221C16}.film-plus .t{flex:1;display:flex;flex-direction:column;gap:8px;font-size:17px;line-height:1.5;color:#4E453A}
+.film-plus small{font-size:14px;color:#8A6A36;font-weight:600}.film-plus strong{font-family:'Vivat Trait','Italiana',serif;font-weight:400;font-size:34px;line-height:1.1;color:#2A241C}
+.film-plus .p{display:flex;flex-direction:column;gap:10px;align-items:flex-end;text-align:right}.mv .film-plus .p b{font-size:22px;font-weight:600;color:#5E4520}.film-plus .p i{font-style:normal;font-weight:600;color:#5E4520}
+@media (max-width:760px){.film-plus{flex-wrap:wrap;gap:20px;padding:22px}.film-plus video{width:92px}.film-plus .t{flex:1 1 170px;font-size:16px}.film-plus strong{font-size:28px}.film-plus .p{flex:1 1 100%;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:baseline}.mv .film-plus .p b{font-size:19px}}
 .comparer{margin-top:32px;border:1px solid #E5DCCB;border-radius:20px;background:#FFFDF8;overflow:hidden}.comparer summary{cursor:pointer;padding:22px 26px;font-weight:600;font-size:18px;color:#5E4520;list-style:none;display:flex;justify-content:space-between;gap:16px}.comparer summary::-webkit-details-marker{display:none}.comparer summary::after{content:"+";font-size:26px;line-height:1}.comparer[open] summary::after{content:"–"}
 .comparer table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.4}.comparer th,.comparer td{padding:12px 14px;border-top:1px solid #EFE7D8;text-align:center;font-weight:400;color:#4E453A}.comparer th[scope=row]{text-align:left;padding-left:26px;color:#2A241C}.comparer thead th{font-weight:600;color:#2A241C;border-top:0}.comparer .tg th{text-align:left;padding:22px 26px 10px;font-weight:600;font-size:18px;color:#8A6A36;background:#FBF6EC}
 .comparer .oui{color:#8A6A36;font-weight:700;font-size:18px}.comparer .non{color:#6B6052}.comparer td{white-space:nowrap;width:17%}.comparer .note{padding:0 26px 22px;margin-top:18px!important}
