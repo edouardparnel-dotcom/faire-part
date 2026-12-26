@@ -117,6 +117,11 @@ body{background:#16130F}
 .valeurs h3{font-size:clamp(27px,2.3vw,36px);line-height:1.12}
 .valeurs .t>span{font-size:17px;line-height:1.6;color:#CFC5B5}
 .valeurs .t>b{font-weight:500;font-size:16px;color:#C9A86A}
+/* cartes à imprimer : elles défilent sur téléphone */
+.papiers{display:grid;grid-template-columns:repeat(6,1fr);gap:22px;margin-top:48px}
+.papiers a{display:block;transition:transform .25s}.papiers a:hover{transform:translateY(-6px)}
+.papiers img{display:block;width:100%;height:auto;box-shadow:0 22px 44px -22px rgba(42,30,16,.55)}
+@media (max-width:1000px){.papiers{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-22px;padding:4px 22px 34px;gap:16px}.papiers a{flex:0 0 66%;max-width:300px;scroll-snap-align:center}}
 /* options : la carte entière est cliquable */
 .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px;margin-top:48px}
 .mv .opts a{display:flex;flex-direction:column;gap:10px;background:#FFFDF8;border:1px solid #E5DCCB;border-radius:18px;padding:28px;text-decoration:none;color:#2A241C;transition:border-color .25s,transform .25s}
@@ -165,6 +170,10 @@ JS = """
 })();
 """
 
+
+PAPIERS = [('riad-3d', 'lavis', 'Carte de mariage à l’aquarelle, un riad de Fès'), ('riad-3d', 'lavis-dos', 'Le dos de la carte : le nom de l’invitée, un mot pour elle, le programme et le QR code'),
+           ('lehenga-3d', 'couronne', 'Carte de mariage à cadre doré, un palais d’Udaipur'), ('champetre-3d', 'estampe', 'Carte de mariage gravée, un moulin en Bourgogne'),
+           ('owambe-3d', 'nuit', 'Carte de mariage de nuit, un pavillon sur la lagune de Lagos'), ('kreyol-3d', 'roses', 'Carte de mariage fleurie, une maison créole de Martinique')]
 
 def corps(site, pre, creer):
     import sites as S
@@ -292,6 +301,15 @@ def corps(site, pre, creer):
 {''.join(f'''    <a href="{pre}{slug}/faire-part.html"><img src="{pre}accueil/{img}.webp" alt="{e(t)}, invitation en 3D"><span class="t"><b>{e(t)}</b><small>{e(d)}</small></span></a>
 ''' for slug, img, t, d in lieux3d)}  </div>
   <div class="pastilles">{''.join(f'<a href="{pre}{S.ARCHIVES.get(s, s)}/index.html">{e(t)}</a>' for s, t in pastilles)}<a class="tout" href="{pre}collections/index.html">Tous les lieux →</a></div>
+</div></section>
+
+<section id="papier" class="mv-clair" style="padding-bottom:0"><div class="lg">
+  <div class="intro"><p class="etq">Et sur le papier</p><h2>Une carte à garder, le même lieu à parcourir.</h2>
+    <p>Certains invités aiment recevoir une carte. Chaque lieu a les siennes : aquarelle, trait d’encre, or, toile de Jouy. Au dos, le nom de l’invité, un mot pour lui, et le QR code qui ouvre l’invitation.</p></div>
+  <div class="papiers">
+{''.join(f'''    <a href="{pre}{slug}/faire-part.html"><img src="{pre}accueil/carte-{img}.webp" width="520" height="738" loading="lazy" alt="{e(alt)}"></a>
+''' for slug, img, alt in PAPIERS)}  </div>
+  <p class="note">Douze modèles par lieu, à vos prénoms, compris dans toutes les formules. Vous les imprimez chez vous ou chez l’imprimeur de votre choix.</p>
 </div></section>
 
 <section id="formules" class="mv-clair"><div class="lg">

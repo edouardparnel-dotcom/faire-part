@@ -133,6 +133,11 @@ body{background:#16130F}
 .valeurs h3{font-size:clamp(27px,2.3vw,36px);line-height:1.12}
 .valeurs .t>span{font-size:17px;line-height:1.6;color:#CFC5B5}
 .valeurs .t>b{font-weight:500;font-size:16px;color:#C9A86A}
+/* cartes à imprimer : elles défilent sur téléphone */
+.papiers{display:grid;grid-template-columns:repeat(6,1fr);gap:22px;margin-top:48px}
+.papiers a{display:block;transition:transform .25s}.papiers a:hover{transform:translateY(-6px)}
+.papiers img{display:block;width:100%;height:auto;box-shadow:0 22px 44px -22px rgba(42,30,16,.55)}
+@media (max-width:1000px){.papiers{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-22px;padding:4px 22px 34px;gap:16px}.papiers a{flex:0 0 66%;max-width:300px;scroll-snap-align:center}}
 /* options : la carte entière est cliquable */
 .opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px;margin-top:48px}
 .mv .opts a{display:flex;flex-direction:column;gap:10px;background:#FFFDF8;border:1px solid #E5DCCB;border-radius:18px;padding:28px;text-decoration:none;color:#2A241C;transition:border-color .25s,transform .25s}
@@ -241,6 +246,20 @@ body{background:#16130F}
   <div class="pastilles"><a href="lanternes-celestes/index.html">Sous les lanternes · en 3D</a><a href="grand-hotel-3d/index.html">Le grand hôtel</a><a href="orangerie-3d/index.html">L’orangerie</a><a href="chapelle-3d/index.html">La chapelle au bord de mer</a><a href="bordeaux-3d/index.html">Le vignoble</a><a href="champetre-3d/index.html">La campagne</a><a href="versailles-3d/index.html">Le palais</a><a class="tout" href="collections/index.html">Tous les lieux →</a></div>
 </div></section>
 
+<section id="papier" class="mv-clair" style="padding-bottom:0"><div class="lg">
+  <div class="intro"><p class="etq">Et sur le papier</p><h2>Une carte à garder, le même lieu à parcourir.</h2>
+    <p>Certains invités aiment recevoir une carte. Chaque lieu a les siennes : aquarelle, trait d’encre, or, toile de Jouy. Au dos, le nom de l’invité, un mot pour lui, et le QR code qui ouvre l’invitation.</p></div>
+  <div class="papiers">
+    <a href="riad-3d/faire-part.html"><img src="accueil/carte-lavis.webp" width="520" height="738" loading="lazy" alt="Carte de mariage à l’aquarelle, un riad de Fès"></a>
+    <a href="riad-3d/faire-part.html"><img src="accueil/carte-lavis-dos.webp" width="520" height="738" loading="lazy" alt="Le dos de la carte : le nom de l’invitée, un mot pour elle, le programme et le QR code"></a>
+    <a href="lehenga-3d/faire-part.html"><img src="accueil/carte-couronne.webp" width="520" height="738" loading="lazy" alt="Carte de mariage à cadre doré, un palais d’Udaipur"></a>
+    <a href="champetre-3d/faire-part.html"><img src="accueil/carte-estampe.webp" width="520" height="738" loading="lazy" alt="Carte de mariage gravée, un moulin en Bourgogne"></a>
+    <a href="owambe-3d/faire-part.html"><img src="accueil/carte-nuit.webp" width="520" height="738" loading="lazy" alt="Carte de mariage de nuit, un pavillon sur la lagune de Lagos"></a>
+    <a href="kreyol-3d/faire-part.html"><img src="accueil/carte-roses.webp" width="520" height="738" loading="lazy" alt="Carte de mariage fleurie, une maison créole de Martinique"></a>
+  </div>
+  <p class="note">Douze modèles par lieu, à vos prénoms, compris dans toutes les formules. Vous les imprimez chez vous ou chez l’imprimeur de votre choix.</p>
+</div></section>
+
 <section id="formules" class="mv-clair"><div class="lg">
   <div class="intro"><p class="etq">Formules</p><h2>Choisissez jusqu’où vous accompagnez vos invités.</h2>
     <p>Paiement unique au moment de publier, quel que soit le nombre d’invités. Accès jusqu’à 12 mois après la date.</p></div>
@@ -248,7 +267,7 @@ body{background:#16130F}
       <div class="">
         <h3>Faire-part</h3><p class="acc">Ils reçoivent, ils répondent</p>
         <p class="prix">88 €</p><p class="lance">Prix de lancement : 88 € pour les 50 premiers couples, jusqu’au 31 décembre, puis 125 €</p>
-        <ul><li>L&#x27;invitation animée de la collection, à vos prénoms</li><li>Les réponses de vos invités, réunies pour vous</li><li>La version à imprimer incluse</li><li>Passage à une formule supérieure à tout moment, en payant la différence</li></ul>
+        <ul><li>L&#x27;invitation animée de la collection, à vos prénoms</li><li>Les réponses de vos invités, réunies pour vous</li><li>Douze cartes à imprimer, dessinées sur votre lieu, avec QR code</li><li>Passage à une formule supérieure à tout moment, en payant la différence</li></ul>
         <a class="choisir" href="creer/?evt=mariage&amp;formule=0">Choisir Faire-part</a></div>
       <div class="reco"><p class="badge">Notre recommandation</p>
         <h3>Signature</h3><p class="acc">+ tout le mariage s’organise</p>

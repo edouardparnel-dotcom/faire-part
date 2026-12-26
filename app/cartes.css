@@ -1,0 +1,22 @@
+/* Cartes à imprimer (cartes.js) : 154 × 216 mm, fonds perdus compris */
+.ci,.ci *{box-sizing:border-box;margin:0}
+.ci{position:relative;width:154mm;height:216mm;overflow:hidden;background:#fff;text-align:center;font-variant-numeric:lining-nums;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ci>img,.ci>.aplat,.ci .portrait{position:absolute;display:block;max-width:none}
+.ci .portrait{left:31mm;right:31mm;top:17mm;height:94mm;overflow:hidden;border-radius:46mm 46mm 2mm 2mm}.ci .arc{position:absolute;left:27.6mm;right:27.6mm;top:13.6mm;height:100.8mm;border:.45mm solid #C39A52;border-radius:49.4mm 49.4mm 4mm 4mm;outline:.2mm solid #D9BC83;outline-offset:1mm}.ci .bl .nm.tasse{margin:2.5mm 0 3mm;line-height:1.15}.ci .nm.tasse i{display:inline;margin:0 .35em;font-size:.6em}.ci-photo .da{margin-top:2mm!important}.ci-photo .li{margin-top:.5mm!important}.ci .portrait img{display:block}
+.ci .bl{position:absolute;line-height:calc(1.6*var(--z,1))}
+.ci .bl .nm{font-family:var(--n);font-size:var(--t);line-height:var(--s);letter-spacing:0;text-transform:none;margin:calc(5mm*var(--z,1)) 0 calc(6mm*var(--z,1));white-space:nowrap;font-weight:400}
+.ci .nm.it{font-style:italic}.ci .nm i{display:block;font-style:normal;font-size:.42em;line-height:1.45}
+.ci .bl .nm:first-child{margin-top:0}.ci .da{margin-top:calc(6mm*var(--z,1))}.ci .li{margin-top:calc(3mm*var(--z,1))}.ci p.ti{overflow-wrap:anywhere}
+.ci-fil .ti{margin-bottom:8mm}.ci-gaufrage .nm{letter-spacing:.06em!important}.ci-jouy .bl .nm{margin-bottom:2mm}.ci-jouy .bl .da{margin-top:3mm}.ci-jouy .bl .li{margin-top:.5mm;line-height:1.3}
+.ci .medaillon{position:absolute;left:27mm;right:27mm;top:64mm;height:88mm;border-radius:50%;background:#F8F3E8;outline:.3mm solid;outline-offset:-2.4mm}
+.ci .medaillon.grand{inset:25mm;height:auto;border-radius:52mm}
+.ci.vv .zone{position:absolute;display:flex;flex-direction:column;justify-content:space-between;gap:calc(5mm*var(--z,1));line-height:1.4;text-align:left;}
+.ci.vv .zone p{font-size:calc(1em*var(--z,1))}
+.ci.vv .zone .gt,.ci.vv .zone .pour{font-family:var(--n);font-size:calc(var(--k)*var(--z,1));font-style:var(--i,normal);line-height:1.15;font-weight:400;margin-bottom:calc(4mm*var(--z,1))}
+.ci.vv .zone .pour{margin-bottom:2mm}
+.ci.vv .mt{font-style:italic;white-space:pre-line;font-size:calc(1.06em*var(--z,1))!important}
+.ci.vv .et{margin-bottom:calc(2.6mm*var(--z,1))}.ci.vv .et b{display:block;font-weight:inherit;font-size:.94em}
+.ci.vv .rp{display:flex;align-items:flex-end;justify-content:space-between;gap:6mm}.ci.vv .rt{min-width:0}
+.ci.vv .qq{flex:none;width:27mm}.ci .cq{display:block;width:100%;height:auto}
+.ci.etroit .zone{text-align:center}.ci.etroit .rp{flex-direction:column;align-items:center;gap:2.5mm}.ci>.aplat{left:0;top:0;width:100%;height:100%}.ci.etroit .qq{width:25mm}.ci-couronne.vv .qq{width:28mm}.ci-nuit.vv .qq{width:30mm}.ci.etroit .rt .gt{margin-bottom:1mm!important}.ci.etroit .et{margin-bottom:calc(1.4mm*var(--z,1))}.ci.etroit .et b{display:inline;margin-right:.55em;font-size:1em}.ci .mt,.ci .ti,.ci .li{text-wrap:balance}
+

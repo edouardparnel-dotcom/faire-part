@@ -131,7 +131,7 @@ function ouvrir(id) {
     if (premiere) {
       premiere = false;
       suivre('invites', l => invites = l.sort((x, y) => x.nom.localeCompare(y.nom)));
-      suivre('photos', l => photos = recents(l)); suivre('presences', l => presences = recents(l)); suivre('livre', l => livre = recents(l));
+      suivre('cartes', l => cartes = recents(l)); suivre('photos', l => photos = recents(l)); suivre('presences', l => presences = recents(l)); suivre('livre', l => livre = recents(l));
       suivre('tables', l => tables = l.sort((x, y) => (x.ordre ?? 0) - (y.ordre ?? 0) || x.nom.localeCompare(y.nom, 'fr', { numeric: true })));
       suivre('budget', l => budget = l.sort((x, y) => POSTES.indexOf(x.poste) - POSTES.indexOf(y.poste)));
       suivre('prestataires', l => prestataires = l.sort((x, y) => METIERS.indexOf(x.metier) - METIERS.indexOf(y.metier)));
@@ -156,12 +156,24 @@ function ouvrir(id) {
 const enSaisie = () => { const el = document.activeElement; return el?.matches('input:not([type=checkbox]):not([type=radio]):not([type=file]), textarea, select') && el.closest('#vue'); };
 document.addEventListener('focusout', () => setTimeout(() => { if (enAttente && !enSaisie()) { enAttente = false; rendre(); } }, 350));
 
+// Réponses venues du QR code commun des cartes imprimées, quand le nom n'a pas été reconnu : les mariés décident.
+let cartes = [];
+const reponseCarte = (r, cles) => ({ reponses: Object.fromEntries((cles || []).map(c => [c, r.present ? 'oui' : 'non'])), accompagnants: Math.max(0, r.personnes - 1), regime: r.regime || '', message: r.message || '', parCarte: true });
+const mots = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter(x => x.length > 1);
+function reponsesCartes() {
+  if (!cartes.length) return '';
+  return `<div class="app-carte"><h2>${cartes.length > 1 ? `${cartes.length} réponses reçues` : 'Une réponse reçue'} par la carte</h2><p class="app-note" style="margin-bottom:6px">Le nom écrit ne correspond pas exactement à votre liste. Dites-nous de qui il s’agit.</p>
+    ${cartes.map(r => { const m = mots(r.nom), note = i => mots(i.nom).filter(x => m.includes(x)).length, L = [...invites].sort((x, y) => note(y) - note(x));
+      return `<div class="ceremonie" style="grid-template-columns:minmax(0,1fr)"><div><h3>${esc(r.nom)}</h3><p>${r.present ? `Présent · ${r.personnes} personne${r.personnes > 1 ? 's' : ''}` : 'Ne pourra pas venir'}${r.regime ? ` · ${esc(r.regime)}` : ''}${r.message ? `<br>« ${esc(r.message)} »` : ''}</p></div>
+        <div class="puces" style="align-items:center">${L.length ? `<select id="lier-${r.id}" aria-label="Invité correspondant" style="width:auto;max-width:100%">${L.map(i => `<option value="${i.id}">${esc(i.nom)}${i.reponduLe ? ' (a déjà répondu)' : ''}</option>`).join('')}</select><button type="button" class="btn petit" data-carte-lier="${r.id}">C’est cette personne</button>` : ''}<button type="button" class="btn petit clair" data-carte-ajouter="${r.id}">Ajouter à ma liste</button><button type="button" class="btn petit clair" data-carte-oter="${r.id}">Écarter</button></div></div>`; }).join('')}</div>`;
+}
+
 function rendre() {
   if (!evt) return;
   if (enSaisie()) { enAttente = true; return; }
   const C = evt.ceremonies || [], oui = c => invites.filter(i => i.reponses?.[c.cle] === 'oui').reduce((s, i) => s + 1 + (i.accompagnants || 0), 0);
   const entrees = invites.filter(i => i.entree).length, repondu = invites.filter(i => i.reponduLe).length;
-  const onglets = { accueil: 'Vue d\'ensemble', fairepart: 'Mon faire-part', invites: 'Invités', envois: 'Envois et relances', table: 'Plan de table', ceremonies: C.length > 1 ? 'Cérémonies et déroulé' : 'Programme et déroulé',
+  const onglets = { accueil: 'Vue d\'ensemble', fairepart: 'Mon faire-part', invites: cartes.length ? `Invités (${cartes.length} à valider)` : 'Invités', envois: 'Envois et relances', table: 'Plan de table', ceremonies: C.length > 1 ? 'Cérémonies et déroulé' : 'Programme et déroulé',
     budget: 'Budget', prestataires: 'Prestataires', planning: 'Planning', cadeaux: 'Liste et cagnotte', souvenirs: a('album') ? "Photos, livre d'or et album" : "Photos et livre d'or",
     ...(voirOption('jeux') ? { jeux: 'Jeux' } : {}), ...(voirOption('direct') ? { direct: 'Le direct' } : {}), ...(voirOption('tenues') ? { tenues: 'Tenues' } : {}), ...(voirOption('merci') ? { merci: 'Remerciements' } : {}),
     paiement: evt.formule === 'essai' ? 'Valider ma formule' : 'Formule et options', equipe: 'Équipe', reglages: 'Réglages et exports' };
@@ -177,7 +189,7 @@ function rendre() {
   vue.innerHTML = `<div class="app-haut"><div><a class="app-note" href="organisateur.html">← Vos événements</a>
       <span class="etq" style="display:block;margin-top:12px">${esc(TYPES[evt.type])} · formule ${esc(evt.formule)}${proprio ? '' : ` · ${esc(ROLES[equipe.find(m => m.id === user.uid)?.role] || 'équipe')}`}</span><h1 class="serif">${esc(evt.titre)}</h1>
       <p class="app-note">${esc(majuscule(dateLongue(evt.date)))} · ${esc(evt.lieu)}</p></div>
-    <div class="puces"><button class="btn petit voir" data-apercu="fp">Voir mon faire-part</button><button class="btn petit clair" data-personnaliser="1">Personnaliser</button><a class="btn petit clair" href="imprimer.html?e=${E}" target="_blank" rel="noopener">Version à imprimer</a><button class="btn petit clair" data-apercu="site">Voir le site</button>${a('qr') ? `<a class="btn petit clair" href="entree.html?e=${E}">Contrôle d'entrée</a>` : ''}${a('murphoto') ? `<a class="btn petit clair" href="mur.html?e=${E}" target="_blank">Mur photo</a>` : ''}</div></div>
+    <div class="puces"><button class="btn petit voir" data-apercu="fp">Voir mon faire-part</button><button class="btn petit clair" data-personnaliser="1">Personnaliser</button><a class="btn petit clair" href="imprimer.html?e=${E}" target="_blank" rel="noopener">Cartes à imprimer</a><button class="btn petit clair" data-apercu="site">Voir le site</button>${a('qr') ? `<a class="btn petit clair" href="entree.html?e=${E}">Contrôle d'entrée</a>` : ''}${a('murphoto') ? `<a class="btn petit clair" href="mur.html?e=${E}" target="_blank">Mur photo</a>` : ''}</div></div>
     ${onglet === 'invites' ? `<div class="app-grille">
       <div class="app-stat"><b>${invites.length}</b><span>Invitations</span></div>
       <div class="app-stat"><b>${repondu}</b><span>Ont répondu</span></div>
@@ -209,7 +221,7 @@ const RUBRIQUES = [['accueil', 'Accueil', ['accueil']], ['fairepart', 'Mon faire
 function navigation(onglets) {
   const rubs = RUBRIQUES.map(([k, nom, pages]) => [k, nom, pages.filter(p => onglets[p])]).filter(([, , p]) => p.length);
   const ici = rubs.find(([, , p]) => p.includes(onglet)) || rubs[0];
-  return `<div class="app-onglets rubriques">${rubs.map(([k, nom, p]) => `<button data-onglet="${p[0]}" class="rub-${k} ${k === ici[0] ? 'actif' : ''}">${nom}</button>`).join('')}</div>`
+  return `<div class="app-onglets rubriques">${rubs.map(([k, nom, p]) => `<button data-onglet="${p[0]}" class="rub-${k} ${k === ici[0] ? 'actif' : ''}">${nom}${p.includes('invites') && cartes.length ? ` (${cartes.length})` : ''}</button>`).join('')}</div>`
     + (ici[2].length > 1 ? `<div class="app-sous-onglets rub-${ici[0]}">${ici[2].map(p => `<button data-onglet="${p}" class="${p === onglet ? 'actif' : ''}">${onglets[p]}</button>`).join('')}</div>` : '');
 }
 const rubriqueDe = o => (RUBRIQUES.find(([, , p]) => p.includes(o)) || RUBRIQUES[0])[0];
@@ -439,7 +451,7 @@ const VUES = {
   // ── Invités : ajout, import, liste ─────────────────────────────────────────
   invites() {
     const C = evt.ceremonies || [];
-    return `<form class="app-carte" id="f-invite"><h2>Ajouter un invité</h2>
+    return `${reponsesCartes()}<form class="app-carte" id="f-invite"><h2>Ajouter un invité</h2>
       <div class="app-grille" style="margin-bottom:10px"><label>Nom<input name="nom" required maxlength="80"></label><label>Téléphone<input name="tel" type="tel" placeholder="06 12 34 56 78"></label>
         <label>E-mail<input name="email" type="email"></label><label>Groupe<input name="groupe" maxlength="60" placeholder="Famille de Naïka" list="groupes"></label><label>Accompagnants autorisés<input name="max" type="number" min="0" max="10" value="0"></label></div>
       <datalist id="groupes">${[...new Set(invites.map(i => i.groupe).filter(Boolean))].map(g => `<option value="${esc(g)}">`).join('')}</datalist>
@@ -937,6 +949,17 @@ document.addEventListener('click', async ev => {
     const i = invites.find(x => x.id === d.envoi), champ = filtreEnvoi === 'relance' && i.envoi ? 'relance' : 'envoi';
     return updateDoc(doc(db, `events/${E}/invites/${i.id}`), champ === 'relance' ? { relance: { le: serverTimestamp(), n: (i.relance?.n || 0) + 1, canal: d.canal } } : { envoi: { le: serverTimestamp(), canal: d.canal } });
   }
+  if (d.carteLier) {   // réponse reçue par la carte imprimée : elle rejoint la fiche choisie
+    const r = cartes.find(x => x.id === d.carteLier), i = invites.find(x => x.id === $(`#lier-${d.carteLier}`)?.value); if (!r || !i) return;
+    await updateDoc(doc(db, `events/${E}/invites/${i.id}`), { ...reponseCarte(r, i.ceremonies), max: Math.max(i.max || 0, r.personnes - 1), reponduLe: serverTimestamp() });
+    return deleteDoc(doc(db, `events/${E}/cartes/${r.id}`));
+  }
+  if (d.carteAjouter) {
+    const r = cartes.find(x => x.id === d.carteAjouter); if (!r) return; const cles = C.map(c => c.cle);
+    await setDoc(doc(db, `events/${E}/invites/${jeton()}`), { nom: r.nom, max: Math.max(0, r.personnes - 1), tel: '', email: '', groupe: '', ceremonies: cles, ...reponseCarte(r, cles), reponduLe: serverTimestamp(), creeLe: serverTimestamp() });
+    return deleteDoc(doc(db, `events/${E}/cartes/${r.id}`));
+  }
+  if (d.carteOter) return deleteDoc(doc(db, `events/${E}/cartes/${d.carteOter}`));
   if (d.supprInvite) return deleteDoc(doc(db, `events/${E}/invites/${d.supprInvite}`));
   if (d.supprCer) { const L = [...C]; L.splice(+d.supprCer, 1); return updateDoc(doc(db, 'events', E), { ceremonies: L }); }
   if (d.supprPresence) { const p = presences.find(x => x.id === d.supprPresence); if (!p) return; await deleteObject(ref(storage, p.chemin)).catch(() => {}); return deleteDoc(doc(db, `events/${E}/presences/${p.id}`)); }

@@ -100,7 +100,7 @@ def lancement(n, p):
                 paliers=[dict(jusqu=x['jusqu'], prix=avec_remise(p, x['remise']), options=(100 - x['remise']) / 100) for x in LANCEMENT['paliers']],
                 texte=f"{avec_remise(p, pl['remise'])} € pour les 50 premiers couples, jusqu’au {pl['fin']}, puis {p} €")
 FORMULES_MARIAGE = [
-  ('Faire-part', 125, [], ["L'invitation animée de la collection, à vos prénoms", "Les réponses de vos invités, réunies pour vous", "La version à imprimer incluse", "Passage à une formule supérieure à tout moment, en payant la différence"]),
+  ('Faire-part', 125, [], ["L'invitation animée de la collection, à vos prénoms", "Les réponses de vos invités, réunies pour vous", "Douze cartes à imprimer, dessinées sur votre lieu, avec QR code", "Passage à une formule supérieure à tout moment, en payant la différence"]),
   ('Signature', 199, ['ceremonies', 'savethedate'], ["Tout le Faire-part", "Le site du mariage, liste de cadeaux et cagnotte", "Save-the-date et invitations par cérémonie", "Plan de table, budget, planning et prestataires", "Deux langues"]),
   ('Prestige', 495, ['ceremonies', 'savethedate', 'qr', 'murphoto', 'livredor', 'album', 'langue', 'direct', 'covoiturage', 'musique', 'code'], ["Tout le Signature", "Contrôle d'entrée par QR code", "Accès par code", "Mur photo, livre d'or et album", "Direct privé (2 h, 100 connexions) pour les proches qui ne peuvent pas venir", "Covoiturage entre invités et musique au choix", "Trois langues"]),
 ]

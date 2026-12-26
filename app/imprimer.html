@@ -4,78 +4,43 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Maison Vivat · Version à imprimer</title>
+<title>Maison Vivat · Vos cartes à imprimer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_commun/maison.css?v=11">
+<link rel="stylesheet" href="app.css?v=4">
+<link rel="stylesheet" href="cartes.css?v=1">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <style>
-/* Carte A5 à imprimer ou à enregistrer en PDF : la couverture du faire-part en ligne, dans la direction artistique de sa collection
-   (polices, couleurs, ornements, prénoms du couple), sans animation. Collection inconnue : carte simple aux informations du jour. */
-@page{size:A5 portrait;margin:0}
-*{box-sizing:border-box}
-body{margin:0;background:#EDE7DD;font-family:'Inter',system-ui,sans-serif;color:#2B2620}
-.barre{max-width:600px;margin:24px auto 16px;padding:0 16px;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.barre p{margin:0;font-size:13px;color:#6B6359}
-.barre button{padding:12px 20px;border:0;background:#2B2620;color:#fff;font:500 12px/1 'Inter';letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
-.cadre{width:148mm;height:210mm;margin:0 auto 32px;box-shadow:0 20px 50px -24px rgba(0,0,0,.4);background:#fff;overflow:hidden}
-.cadre iframe{width:148mm;height:210mm;border:0;display:block}
-@media (max-width:600px){.cadre{transform:scale(calc((100vw - 32px) / 560px));transform-origin:top left;margin-left:16px;margin-bottom:calc(32px - 210mm * (1 - (100vw - 32px) / 560px))}}
-.carte{width:148mm;height:210mm;margin:0 auto 32px;background:#FBF8F2;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px -24px rgba(0,0,0,.4)}
-.visuel{height:92mm;background:#E7DED0 center/cover no-repeat}
-.texte{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10mm 14mm;gap:3mm}
-.chapeau{font-size:8.5pt;letter-spacing:.32em;text-transform:uppercase;color:#8A7A62}
-.noms{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:30pt;line-height:1.05;margin:2mm 0}
-.date{font-family:'Cormorant Garamond',serif;font-size:15pt;letter-spacing:.06em}
-.lieu{font-size:9pt;letter-spacing:.2em;text-transform:uppercase;color:#6B6359}
-.filet{width:30mm;height:1px;background:#B98A3E;margin:2mm 0}
-.reponse{font-size:8.5pt;color:#6B6359;line-height:1.5}
-.erreur{max-width:560px;margin:60px auto;padding:0 16px;text-align:center}
-@media print{body{background:#fff}.barre{display:none}.carte,.cadre{margin:0;box-shadow:none}}
+.modeles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px;margin:18px 0 34px;align-items:start}[hidden]{display:none!important}
+.modele{font:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left;color:var(--encre)}
+.modele b{display:block;font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;margin-top:9px}.modele span{font-size:13px;color:var(--doux)}
+.modele[aria-pressed=true] .vue{outline:2px solid var(--accent);outline-offset:4px}
+.vue{overflow:hidden;box-shadow:0 14px 34px -18px rgba(0,0,0,.45);background:#fff;position:relative}
+.vue>.ci{transform-origin:0 0;position:absolute;left:0;top:0}
+.atelier{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);gap:28px;align-items:start}
+.faces{display:grid;grid-template-columns:1fr 1fr;gap:16px;position:sticky;top:16px}
+.faces>div>p{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--doux);margin:0 0 8px}
+.atelier form{display:grid;gap:14px}.atelier fieldset{border:1px solid var(--filet);background:var(--papier);padding:18px;display:grid;gap:12px;margin:0;min-width:0}
+.atelier legend{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;padding:0 6px}
+.deux{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ligne{display:grid;grid-template-columns:auto 112px 1fr;gap:8px;align-items:center}
+.app .choix{display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:15px;color:var(--encre);border:1px solid var(--filet);padding:14px;cursor:pointer;background:#fff}
+.app .choix:has(:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}.choix input{margin-top:4px}.choix small{display:block;color:var(--doux);font-size:13px;margin-top:2px}
+.liste-inv{max-height:420px;overflow:auto;display:grid;gap:10px;padding-right:4px}
+.inv{border:1px solid var(--filet);background:#fff;padding:10px 12px;display:grid;gap:8px}.inv.vu{border-color:var(--accent)}
+.app .inv>label{display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:15px;color:var(--encre);cursor:pointer}
+.sortie{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#impression{display:none}
+@media (max-width:860px){.atelier{grid-template-columns:1fr}.faces{position:static}}
+@media (max-width:480px){.modeles{grid-template-columns:1fr 1fr;gap:14px}.faces{gap:10px}}
+@media print{body{background:#fff;margin:0}body>*:not(#impression){display:none!important}#impression{display:block}
+.feuille{position:relative;overflow:hidden;break-after:page;break-inside:avoid}.feuille:last-child{break-after:auto}.feuille>.ci{position:absolute}}
 </style>
 </head>
 <body>
-<div class="barre" id="barre" hidden><p>Format A5. Choisissez « Enregistrer au format PDF » pour garder le fichier, ou imprimez directement.</p><button type="button" id="b-imprimer">Imprimer ou enregistrer en PDF</button></div>
-<main id="vue"><p class="erreur">Chargement…</p></main>
-<script type="module">
-import { db, $, esc, dateLongue, heure, majuscule, exigerOrganisateur } from './commun.js?v=6';
-import { doc, getDoc } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
-const E = new URLSearchParams(location.search).get('e');
-
-// Dans la page de la collection : seule la couverture, à la taille de la carte, figée, couleurs imprimées telles quelles
-const IMPRESSION = `@page{size:A5 portrait;margin:0}
-html,body{margin:0!important;padding:0!important;width:148mm!important;height:210mm!important;overflow:hidden!important}
-body>*:not(.suite-couv){display:none!important}
-body *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.suite-couv{width:148mm!important;height:210mm!important;min-height:0!important;margin:0!important;box-shadow:none!important;overflow:hidden!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.suite-couv .std-seul,.suite-couv .pour-invite,.suite-couv a,.suite-couv button{display:none!important}
-.suite-couv *,.suite-couv{animation-play-state:paused!important;animation-delay:-2.5s!important;transition:none!important}
-.apparait{opacity:1!important;transform:none!important}`;
-
-exigerOrganisateur($('#vue'), async () => {
-  const s = E ? await getDoc(doc(db, 'events', E)).catch(() => null) : null;
-  if (!s?.exists()) { $('#vue').innerHTML = '<p class="erreur">Événement introuvable.</p>'; return; }
-  const e = s.data(), modele = /^[a-z-]{2,30}$/.test(e.modele || '') ? e.modele : '';
-  const page = modele && (await fetch(`../${modele}/faire-part.html`, { method: 'HEAD' }).catch(() => null))?.ok;
-  $('#barre').hidden = false;
-  if (page) {
-    $('#vue').innerHTML = `<div class="cadre"><iframe id="carte" title="Carte à imprimer" src="../${modele}/faire-part.html?e=${encodeURIComponent(E)}&ouvert"></iframe></div>`;
-    const f = $('#carte');
-    f.addEventListener('load', () => {
-      const d = f.contentDocument; if (!d) return;
-      const st = d.createElement('style'); st.textContent = IMPRESSION; d.head.appendChild(st);
-      d.querySelectorAll('.suite-couv video, audio').forEach(m => m.pause?.());
-    });
-    $('#b-imprimer').onclick = () => { try { f.contentWindow.focus(); f.contentWindow.print(); } catch { print(); } };
-    return;
-  }
-  const visuel = modele ? `background-image:url('../${modele}/photo.jpg')` : '';
-  const chapeau = e.type === 'mariage' ? 'Ont la joie de vous inviter à leur mariage' : 'Vous invitent';
-  $('#b-imprimer').onclick = () => print();
-  $('#vue').innerHTML = `<article class="carte"><div class="visuel" style="${visuel}"></div><div class="texte">
-    <span class="chapeau">${esc(chapeau)}</span><h1 class="noms">${esc(e.titre)}</h1><div class="filet"></div>
-    <p class="date">${esc(majuscule(dateLongue(e.date)))}${heure(e.date) ? ' · ' + esc(heure(e.date)) : ''}</p>
-    <p class="lieu">${esc(e.lieu)}</p>
-    <p class="reponse">Merci de répondre avec le lien personnel reçu par message.</p></div></article>`;
-});
-</script>
+<main class="app" id="vue"><p class="app-note">Chargement de vos cartes…</p></main>
+<div id="impression"></div>
+<script type="module" src="imprimer.js?v=1"></script>
 </body>
 </html>
