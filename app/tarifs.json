@@ -6,6 +6,7 @@
     "nom": "Sérénité",
     "prix": 125,
     "inclus": [
+     "etranger",
      "savethedate",
      "deroule",
      "album"
@@ -41,6 +42,7 @@
     "nom": "Signature",
     "prix": 199,
     "inclus": [
+     "etranger",
      "ceremonies",
      "savethedate",
      "guide",
@@ -83,6 +85,7 @@
     "nom": "Prestige",
     "prix": 495,
     "inclus": [
+     "etranger",
      "ceremonies",
      "savethedate",
      "qr",
@@ -142,7 +145,7 @@
     "prix": 15
    },
    "etranger": {
-    "nom": "Accueillir ceux qui viennent de loin",
+    "nom": "Savoir qui arrive, quand, et qui a besoin d’aide",
     "prix": 40
    },
    "portrait": {

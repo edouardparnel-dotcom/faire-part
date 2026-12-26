@@ -2,7 +2,7 @@
 import { db, fonctions, $, esc, heure, majuscule } from './commun.js?v=6';
 import { doc, getDoc } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import { httpsCallable } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-functions.js';
-import { traduire, langueChoisie, dateLangue, LANGUES, RTL, memoriserLangue } from './langues.js?v=14';
+import { traduire, langueChoisie, dateLangue, LANGUES, RTL, memoriserLangue } from './langues.js?v=15';
 
 const NEUF = {
   en: { ouvrir: "Open the invitation", nom: "Your first and last name", non: "I cannot come", combien: "How many of you, including you?", merci: "Thank you, your reply has reached the couple.", attente: "This invitation is still being prepared. Please come back very soon.", erreur: "Your reply could not be sent. Please try again.", nomDeux: "Please write your first and last name.", suite: "Will you be joining us?" },

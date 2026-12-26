@@ -11,6 +11,7 @@ export const LOCALES = { fr: 'fr-FR', en: 'en-GB', es: 'es-ES', pt: 'pt-PT', ht:
 const T = {
   fr: {},
   en: {
+    "Dites-nous quand vous arrivez, et si vous avez besoin d'aide.": "Tell us when you arrive, and if you need any help.", "Besoin d'aide ?": "Do you need help?", "Oui": "Yes", "Non": "No", "Dites-nous en un mot": "Tell us in a few words", "Un logement, un trajet, une lettre pour un visa…": "A place to stay, a lift, a letter for a visa…", "Hébergement": "Accommodation", "Lettre pour un visa": "Visa letter",
     "Liste et cagnotte": "Gift list and cash fund",
     "Votre présence est notre plus beau cadeau. Pour ceux qui le souhaitent :": "Your presence is our most beautiful gift. For those who wish:",
     "Participer à la cagnotte": "Contribute to the cash fund",
@@ -66,6 +67,7 @@ const T = {
     'Votre invitation personnelle': 'Your personal invitation',
   },
   es: {
+    "Dites-nous quand vous arrivez, et si vous avez besoin d'aide.": "Díganos cuándo llega y si necesita ayuda.", "Besoin d'aide ?": "¿Necesita ayuda?", "Oui": "Sí", "Non": "No", "Dites-nous en un mot": "Cuéntenos en pocas palabras", "Un logement, un trajet, une lettre pour un visa…": "Un alojamiento, un trayecto, una carta para un visado…", "Hébergement": "Alojamiento", "Lettre pour un visa": "Carta para un visado",
     "Liste et cagnotte": "Lista de regalos y aportación",
     "Votre présence est notre plus beau cadeau. Pour ceux qui le souhaitent :": "Tu presencia es nuestro mejor regalo. Para quien lo desee:",
     "Participer à la cagnotte": "Contribuir con una aportación",
@@ -121,6 +123,7 @@ const T = {
     'Votre invitation personnelle': 'Su invitación personal',
   },
   pt: {
+    "Dites-nous quand vous arrivez, et si vous avez besoin d'aide.": "Diga-nos quando chega e se precisa de ajuda.", "Besoin d'aide ?": "Precisa de ajuda?", "Oui": "Sim", "Non": "Não", "Dites-nous en un mot": "Diga-nos em poucas palavras", "Un logement, un trajet, une lettre pour un visa…": "Um alojamento, uma boleia, uma carta para um visto…", "Hébergement": "Alojamento", "Lettre pour un visa": "Carta para um visto",
     "Liste et cagnotte": "Lista de presentes e contribuição",
     "Votre présence est notre plus beau cadeau. Pour ceux qui le souhaitent :": "A sua presença é o nosso melhor presente. Para quem desejar:",
     "Participer à la cagnotte": "Contribuir",
@@ -176,6 +179,7 @@ const T = {
     'Votre invitation personnelle': 'O seu convite pessoal',
   },
   ht: {
+    "Dites-nous quand vous arrivez, et si vous avez besoin d'aide.": "Di nou ki lè w ap rive, epi si w bezwen èd.", "Besoin d'aide ?": "Ou bezwen èd ?", "Oui": "Wi", "Non": "Non", "Dites-nous en un mot": "Di nou sa an de mo", "Un logement, un trajet, une lettre pour un visa…": "Yon kote pou w dòmi, yon transpò, yon lèt pou yon viza…", "Hébergement": "Kote pou dòmi", "Lettre pour un visa": "Lèt pou yon viza",
     "Liste et cagnotte": "Lis kado ak kotizasyon",
     "Votre présence est notre plus beau cadeau. Pour ceux qui le souhaitent :": "Prezans ou se pi bèl kado pou nou. Pou moun ki vle:",
     "Participer à la cagnotte": "Patisipe nan kotizasyon an",
@@ -231,6 +235,7 @@ const T = {
     'Votre invitation personnelle': 'Envitasyon pèsonèl ou',
   },
   it: {
+    "Dites-nous quand vous arrivez, et si vous avez besoin d'aide.": "Dicci quando arrivi e se hai bisogno di aiuto.", "Besoin d'aide ?": "Hai bisogno di aiuto?", "Oui": "Sì", "Non": "No", "Dites-nous en un mot": "Diccelo in poche parole", "Un logement, un trajet, une lettre pour un visa…": "Un alloggio, un passaggio, una lettera per un visto…", "Hébergement": "Alloggio", "Lettre pour un visa": "Lettera per un visto",
     "Répondre": "Rispondi",
     "jours": "giorni",
     "heures": "ore",
@@ -363,6 +368,7 @@ const T = {
     "places": "posti"
   },
   de: {
+    "Dites-nous quand vous arrivez, et si vous avez besoin d'aide.": "Sag uns, wann du ankommst und ob du Hilfe brauchst.", "Besoin d'aide ?": "Brauchst du Hilfe?", "Oui": "Ja", "Non": "Nein", "Dites-nous en un mot": "Sag es uns in wenigen Worten", "Un logement, un trajet, une lettre pour un visa…": "Eine Unterkunft, eine Fahrt, ein Schreiben für ein Visum…", "Hébergement": "Unterkunft", "Lettre pour un visa": "Schreiben für ein Visum",
     "Répondre": "Antworten",
     "jours": "Tage",
     "heures": "Stunden",
@@ -495,6 +501,7 @@ const T = {
     "places": "Plätze"
   },
   nl: {
+    "Dites-nous quand vous arrivez, et si vous avez besoin d'aide.": "Laat ons weten wanneer je aankomt en of je hulp nodig hebt.", "Besoin d'aide ?": "Hulp nodig?", "Oui": "Ja", "Non": "Nee", "Dites-nous en un mot": "Vertel het ons in een paar woorden", "Un logement, un trajet, une lettre pour un visa…": "Onderdak, een rit, een brief voor een visum…", "Hébergement": "Onderdak", "Lettre pour un visa": "Brief voor een visum",
     "Répondre": "Antwoorden",
     "jours": "dagen",
     "heures": "uur",
@@ -627,6 +634,7 @@ const T = {
     "places": "plaatsen"
   },
   tr: {
+    "Dites-nous quand vous arrivez, et si vous avez besoin d'aide.": "Ne zaman geleceğinizi ve yardıma ihtiyacınız olup olmadığını bize bildirin.", "Besoin d'aide ?": "Yardıma ihtiyacınız var mı?", "Oui": "Evet", "Non": "Hayır", "Dites-nous en un mot": "Birkaç kelimeyle anlatın", "Un logement, un trajet, une lettre pour un visa…": "Konaklama, ulaşım, vize için bir mektup…", "Hébergement": "Konaklama", "Lettre pour un visa": "Vize için mektup",
     "Répondre": "Yanıtla",
     "jours": "gün",
     "heures": "saat",
@@ -759,6 +767,7 @@ const T = {
     "places": "yer"
   },
   ar: {
+    "Dites-nous quand vous arrivez, et si vous avez besoin d'aide.": "أخبرونا بموعد وصولكم وإن كنتم بحاجة إلى مساعدة.", "Besoin d'aide ?": "هل تحتاجون إلى مساعدة؟", "Oui": "نعم", "Non": "لا", "Dites-nous en un mot": "أخبرونا بكلمات قليلة", "Un logement, un trajet, une lettre pour un visa…": "سكن، تنقّل، رسالة من أجل التأشيرة…", "Hébergement": "السكن", "Lettre pour un visa": "رسالة من أجل التأشيرة",
     "Répondre": "الرد",
     "jours": "أيام",
     "heures": "ساعات",
@@ -891,6 +900,7 @@ const T = {
     "places": "مقاعد"
   },
   zh: {
+    "Dites-nous quand vous arrivez, et si vous avez besoin d'aide.": "请告诉我们您何时到达，以及是否需要帮助。", "Besoin d'aide ?": "需要帮助吗？", "Oui": "是", "Non": "否", "Dites-nous en un mot": "请简单说明", "Un logement, un trajet, une lettre pour un visa…": "住宿、接送、签证邀请函……", "Hébergement": "住宿", "Lettre pour un visa": "签证邀请函",
     "Répondre": "回复",
     "jours": "天",
     "heures": "小时",
@@ -1023,6 +1033,7 @@ const T = {
     "places": "个座位"
   },
   vi: {
+    "Dites-nous quand vous arrivez, et si vous avez besoin d'aide.": "Hãy cho chúng tôi biết khi nào bạn đến và bạn có cần giúp đỡ không.", "Besoin d'aide ?": "Bạn có cần giúp đỡ không?", "Oui": "Có", "Non": "Không", "Dites-nous en un mot": "Hãy cho chúng tôi biết vài lời", "Un logement, un trajet, une lettre pour un visa…": "Chỗ ở, đi lại, thư mời xin thị thực…", "Hébergement": "Chỗ ở", "Lettre pour un visa": "Thư xin thị thực",
     "Répondre": "Trả lời",
     "jours": "ngày",
     "heures": "giờ",
@@ -1155,6 +1166,7 @@ const T = {
     "places": "chỗ"
   },
   sw: {
+    "Dites-nous quand vous arrivez, et si vous avez besoin d'aide.": "Tuambie utafika lini, na kama unahitaji msaada.", "Besoin d'aide ?": "Unahitaji msaada?", "Oui": "Ndiyo", "Non": "Hapana", "Dites-nous en un mot": "Tuambie kwa maneno machache", "Un logement, un trajet, une lettre pour un visa…": "Malazi, usafiri, barua ya viza…", "Hébergement": "Malazi", "Lettre pour un visa": "Barua ya viza",
     "Répondre": "Jibu",
     "jours": "siku",
     "heures": "saa",
@@ -1287,6 +1299,7 @@ const T = {
     "places": "nafasi"
   },
   yo: {
+    "Dites-nous quand vous arrivez, et si vous avez besoin d'aide.": "Ẹ sọ fún wa ìgbà tí ẹ máa dé, àti bí ẹ bá nílò ìrànlọ́wọ́.", "Besoin d'aide ?": "Ṣé ẹ nílò ìrànlọ́wọ́?", "Oui": "Bẹ́ẹ̀ ni", "Non": "Bẹ́ẹ̀ kọ́", "Dites-nous en un mot": "Ẹ sọ ọ́ fún wa ní ṣókí", "Un logement, un trajet, une lettre pour un visa…": "Ibùgbé, ìrìnnà, lẹ́tà fún físà…", "Hébergement": "Ibùgbé", "Lettre pour un visa": "Lẹ́tà fún físà",
     "Répondre": "Dáhùn",
     "jours": "ọjọ́",
     "heures": "wákàtí",

@@ -39,7 +39,7 @@ OPTIONS_MARIAGE = [
   ('ceremonies', 'Avant', 'Invitations par cérémonie', "Coutumier ou dot, mairie, église, soirée : chaque invité ne reçoit que ce à quoi il est convié.", 40, True),
   ('guide', 'Avant', 'Vos traditions, avec vos mots', "Vous expliquez vos rites à ceux qui les découvrent. Nous n'écrivons rien à votre place, et vos invités ne voient que ce que vous avez validé.", 30, True),
   ('covoiturage', 'Avant', 'Covoiturage entre invités', "Qui a de la place, qui en cherche : chaque invité indique son point de départ et voit d'abord les trajets qui partent près de chez lui.", 15, False),
-  ('etranger', 'Avant', "Invités venus de l'étranger", "Chaque invité indique sa date d'arrivée, son vol ou son train, et s'il a besoin d'un hébergement ou d'une lettre pour son visa : vous voyez tout dans votre liste.", 40, True),
+  ('etranger', 'Avant', "Invités venus de l'étranger", "Chaque invité indique sa date d'arrivée, son vol ou son train, et s'il a besoin d'aide, avec un mot. Vous êtes prévenus par courriel, et vous vous arrangez directement avec lui.", 40, True),
   ('portrait', 'Avant', 'Portrait illustré du couple', "D'après votre photo, vous deux peints à l'aquarelle. Vous validez le portrait avant qu'il apparaisse sur l'invitation et le site. Une retouche incluse.", 60, True),
   # en pause (Parnel, 26/12 : « trop compliqué ») ; tout le code reste, remettre cette ligne pour rouvrir
   # ('tenues', 'Avant', 'Tenues coordonnées', "Aso ebi, pagne de famille : qui porte quel tissu, les tailles, qui a réglé.", 40, True),
@@ -106,10 +106,10 @@ def lancement(n, p):
                 texte=f"{avec_remise(p, pl['remise'])} € pour les 50 premiers couples, jusqu’au {pl['fin']}, puis {p} €")
 FORMULES_MARIAGE = [
   # contenu dit avec les mots des mariés : besoins.py
-  ('Faire-part', 125, ['savethedate', 'deroule', 'album'], besoins.lignes('Faire-part')),
+  ('Faire-part', 125, ['etranger', 'savethedate', 'deroule', 'album'], besoins.lignes('Faire-part')),
   # Signature : la plus avantageuse (Parnel, 26/12) ; elle prend tout ce qui coûte peu, la vidéo et le direct restent à Prestige (26/12 : mur photo dans Signature ; album et programme du jour partout)
-  ('Signature', 199, ['ceremonies', 'savethedate', 'guide', 'covoiturage', 'deroule', 'murphoto', 'album', 'merci', 'livreaudio'], [besoins.FR["Signature"]["comprend"]] + besoins.lignes('Signature')),
-  ('Prestige', 495, ['ceremonies', 'savethedate', 'qr', 'murphoto', 'livredor', 'album', 'jeux', 'langue', 'direct', 'covoiturage', 'musique', 'code', 'guide', 'deroule', 'merci', 'livreaudio'], [besoins.FR["Prestige"]["comprend"]] + besoins.lignes('Prestige')),
+  ('Signature', 199, ['etranger', 'ceremonies', 'savethedate', 'guide', 'covoiturage', 'deroule', 'murphoto', 'album', 'merci', 'livreaudio'], [besoins.FR["Signature"]["comprend"]] + besoins.lignes('Signature')),
+  ('Prestige', 495, ['etranger', 'ceremonies', 'savethedate', 'qr', 'murphoto', 'livredor', 'album', 'jeux', 'langue', 'direct', 'covoiturage', 'musique', 'code', 'guide', 'deroule', 'merci', 'livreaudio'], [besoins.FR["Prestige"]["comprend"]] + besoins.lignes('Prestige')),
 ]
 FORMULES_EVENEMENT = [
   ('Essentiel', 49, [], ["L'invitation de la collection, à vos couleurs", "La page de l'événement et les réponses", "Envois et rappels aux invités, en un geste"]),
@@ -129,7 +129,7 @@ SITES = [
     espace=[('Une invitation qui s\'ouvre', "Enveloppe, portes, rideau qui se lève : l'ouverture, la musique et la direction artistique de votre collection, à vos prénoms."),
             ('Chaque cérémonie, ses invités', "Dot, coutumier, mairie, église, soirée : chacun ne reçoit que ce à quoi il est convié, et répond pour chaque moment."),
             ('Dans la langue de chacun', "Français, anglais, espagnol, portugais, italien, allemand, néerlandais, turc, arabe, chinois, vietnamien, swahili, yoruba, créole haïtien : chaque invité répond dans sa langue, jusqu'à trois par mariage."),
-            ('Les invités venus de loin', "Dates d'arrivée, besoins d'hébergement ou de lettre pour le visa signalés par chacun, covoiturage depuis chez eux, et un direct privé pour ceux qui ne peuvent pas venir."),
+            ('Les invités venus de loin', "Qui arrive, quand, et qui a besoin d'aide ; covoiturage depuis chez eux, et un direct privé pour ceux qui ne peuvent pas venir."),
             ('Le jour J, fluide', "Contrôle d'entrée par QR code, mur photo et livre d'or vidéo, sans application à installer."),
             ('Envoyé par vous, au prénom de chacun', "Chaque invitation et chaque relance part de votre WhatsApp, de vos SMS ou de votre messagerie. Aucune publicité, ni pour vous ni pour vos invités."),
             ('Et l\'organisation, en prime', "Réponses, plan de table, budget, planning, liste et cagnotte sont inclus, sans supplément. Maison Vivat ne touche jamais l'argent.")],

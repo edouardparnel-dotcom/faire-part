@@ -270,3 +270,5 @@
 .idees-surprise li img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:6px;margin-bottom:6px}
 .styles-photo{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}.styles-photo label{display:block;text-align:center;cursor:pointer;border:2px solid var(--filet);padding:6px;background:#fff}.styles-photo label:has(input:checked){border-color:var(--rub)}.styles-photo input{position:absolute;opacity:0;width:1px;height:1px}.styles-photo label:focus-within{outline:2px solid var(--rub);outline-offset:2px}.styles-photo img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover}.styles-photo b,.styles-photo small{display:block;margin-top:4px;font-size:13px}.styles-photo small{font-size:11.5px;margin-top:0;opacity:.75}
 .mots-surprise{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.mots-surprise .btn{text-transform:none;letter-spacing:0;font-size:13px}
+.aide-voyage{border:0;padding:0;margin:14px 0 0}.aide-voyage legend{font-weight:600;padding:0}.mot-aide{display:none}.aide-voyage:has([value=oui]:checked) .mot-aide{display:block;margin-bottom:14px}
+.inv small.besoin-aide{color:#9A3412;font-weight:600}

@@ -6,7 +6,7 @@ mais elle s'affiche « Sérénité » : le besoin comblé, pas l'objet (Parnel, 
 FR = {
   'Faire-part': dict(nom='Sérénité', besoin='Inviter, et savoir qui vient', phrase='Vous avez déjà votre organisation. Il vous manque une belle façon d’inviter.', groupes=[
       ('Votre invitation', ['Un lieu en 3D à parcourir, à vos prénoms', 'Votre photo et votre musique', 'Le save-the-date en 3D, offert dès maintenant']),
-      ('Vos invités', ['Un message personnel pour chacun : WhatsApp, SMS ou courriel', 'Qui vient, avec qui, et les allergies à signaler au traiteur', 'Ceux qui n’ont pas répondu, relancés d’un geste', 'Le jour J, le programme de la journée sur leur téléphone']),
+      ('Vos invités', ['Un message personnel pour chacun : WhatsApp, SMS ou courriel', 'Qui vient, avec qui, et les allergies à signaler au traiteur', 'Ceux qui n’ont pas répondu, relancés d’un geste', 'Qui arrive, quand, et qui a besoin d’aide', 'Le jour J, le programme de la journée sur leur téléphone']),
       ('Vous deux', ['Un accès partagé avec votre moitié, un témoin ou votre wedding planner', 'Toutes les photos de la fête au même endroit, en haute définition'])],
       resume=['Votre invitation en 3D, à vos prénoms', 'Qui vient, avec qui, les allergies', 'Le programme du jour sur leur téléphone', 'Toutes les photos de la fête au même endroit']),
   'Signature': dict(nom='Signature', comprend='Toute la formule Sérénité est incluse', besoin='Tout préparer au même endroit', phrase='Plusieurs cérémonies, deux familles, cent choses à penser : tout est réuni.', groupes=[
@@ -23,7 +23,7 @@ FR = {
 EN = {
   'Faire-part': dict(nom='Serenity', besoin='Invite, and know who’s coming', phrase='You already have a plan. You just need a beautiful way to invite.', groupes=[
       ('Your invitation', ['A 3D venue to explore, with your names', 'Your photo and your music', 'The 3D save-the-date, free right now']),
-      ('Your guests', ['A personal message for each: WhatsApp, text or email', 'Who’s coming, with whom, and allergies for the caterer', 'A gentle reminder in one tap for those who haven’t replied', 'On the day, the schedule on their phones']),
+      ('Your guests', ['A personal message for each: WhatsApp, text or email', 'Who’s coming, with whom, and allergies for the caterer', 'A gentle reminder in one tap for those who haven’t replied', 'Who arrives, when, and who needs help', 'On the day, the schedule on their phones']),
       ('The two of you', ['Shared access with your partner, a witness or your planner', 'All the photos of the day in one place, in high definition'])]),
   'Signature': dict(nom='Signature', comprend='Everything in Serenity is included', besoin='Plan everything in one place', phrase='Several ceremonies, two families, a hundred things to think of: all together.', groupes=[
       ('Plus, for your guests', ['Paper invitations: 12 card designs to print, with each guest’s name and QR code', 'Each guest sees only the ceremonies they are invited to', 'A website with schedule, directions and places to stay', 'Two languages, and your traditions in your own words, so both families understand']),
@@ -47,7 +47,7 @@ COMPARER = [
     ('Réponses, accompagnants et allergies', 'Replies, plus-ones and allergies', 0), ('Envois et relances personnels', 'Personal messages and reminders', 0),
     ('Accès partagé avec vos proches', 'Shared access for your helpers', 0), ('Plan de table', 'Seating plan', 1), ('Budget et prestataires', 'Budget and suppliers', 1),
     ('Tâches jusqu’au jour J', 'Tasks up to the big day', 1), ('Liste de cadeaux et cagnotte', 'Gift list and cash fund', 1),
-    ('Arrivées, hébergement et visa de ceux qui viennent de loin', 'Arrivals, lodging and visas for guests from abroad', 'etranger'),
+    ('Savoir qui arrive, quand, et qui a besoin d’aide', 'Know who arrives, when, and who needs help', 0),
     ('Covoiturage entre invités', 'Carpooling between guests', 'covoiturage')]),
   (('Le jour J', 'On the day'), [
     ('Le direct pour ceux qui sont loin (2 heures)', 'Live stream for those far away (2 hours)', 'direct'), ('Le direct toute la journée (3 heures de plus)', 'Live all day (3 more hours)', 'directplus'),
@@ -62,7 +62,7 @@ COMPARER = [
 # Les options dites en besoin : nom affiché (Créer, espace, facture, assistante), clé inchangée
 NOMS = {
   'savethedate': 'La date annoncée à l’avance (save-the-date)', 'ceremonies': 'Une invitation par cérémonie', 'guide': 'Vos traditions, avec vos mots', 'covoiturage': 'Covoiturage entre invités',
-  'etranger': 'Accueillir ceux qui viennent de loin', 'portrait': 'Votre portrait à l’aquarelle', 'tenues': 'Les tenues de la famille', 'code': 'Un code pour ouvrir l’invitation',
+  'etranger': 'Savoir qui arrive, quand, et qui a besoin d’aide', 'portrait': 'Votre portrait à l’aquarelle', 'tenues': 'Les tenues de la famille', 'code': 'Un code pour ouvrir l’invitation',
   'langue': 'Une langue de plus', 'qr': 'Le QR code à l’entrée', 'direct': 'La fête en direct pour ceux qui sont loin', 'directplus': 'Le direct toute la journée (5 h, 200 connexions)',
   'deroule': 'Le programme du jour sur leur téléphone', 'murphoto': 'Les photos des invités sur grand écran', 'livredor': 'Le livre d’or vidéo', 'livreaudio': 'Le livre d’or audio', 'jeux': 'Les jeux : quiz sur vous deux et pronostics',
   'album': 'Toutes les photos au même endroit', 'montage': 'Le film souvenir de 5 minutes', 'conservation': 'Vos souvenirs une année de plus', 'merci': 'Un merci avec photo pour chacun', 'livre': 'Le livre souvenir imprimé',

@@ -6,7 +6,7 @@ import { auth, db, storage, $, esc, heure, majuscule, LOCAL, PRET, bandeau } fro
 import { signInAnonymously, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import { doc, getDoc, getDocs, setDoc, updateDoc, addDoc, deleteDoc, collection, query, where, onSnapshot, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import { ref, uploadBytes, getDownloadURL, deleteObject } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js';
-import { traduire, champ, LANGUES, LOCALES, RTL, langueChoisie, memoriserLangue, dateLangue } from './langues.js?v=14';
+import { traduire, champ, LANGUES, LOCALES, RTL, langueChoisie, memoriserLangue, dateLangue } from './langues.js?v=15';
 import { theme } from './themes.js?v=3';
 import { preparer, versBlob, appliquerRetouche } from './retouche.js?v=2';
 
@@ -70,6 +70,8 @@ async function demarrer() {
 
 const lienPerso = () => new URL(`invite.html?e=${encodeURIComponent(E)}&g=${encodeURIComponent(T)}`, location.href).href;
 const embed = u => { const m = u.match(/(?:youtu\.be\/|v=|embed\/|live\/)([\w-]{11})/); return m ? `https://www.youtube-nocookie.com/embed/${m[1]}` : u; };
+// Arrivée de loin (toutes formules, 26/12) : on recueille et on prévient le couple, rien d'autre. Les anciennes cases (hébergement, visa) valent « oui ».
+const besoinAide = v => !!(v?.aide || v?.hebergement || v?.visa), motAide = v => v?.mot || [v?.hebergement && t('Hébergement'), v?.visa && t('Lettre pour un visa')].filter(Boolean).join(', ');
 const enSaisie = () => document.activeElement?.closest('#f-reponse, #f-voyage, #f-mot, #f-jeux, #f-tenue') && document.activeElement.matches('input, textarea, select');
 
 function rendre() {
@@ -95,9 +97,10 @@ function rendre() {
       <label>${t(evt.type === 'mariage' ? 'Un mot pour les mariés' : 'Un mot pour les organisateurs')}<textarea name="message" rows="2" maxlength="500">${esc(inv.message || '')}</textarea></label>
       ${evt.dateLimiteReponse && !inv.reponduLe ? `<p class="app-note" style="margin-top:12px">${t('Merci de répondre avant le')} ${esc(dateLongue(evt.dateLimiteReponse + 'T12:00'))}.</p>` : ''}
       <button class="btn" style="margin-top:14px">${t('Envoyer ma réponse')}</button><p class="ok-msg" id="m-rep">${inv.reponduLe ? t('Réponse bien reçue, merci. Vous pouvez la modifier à tout moment.') : ''}</p></form>
-    ${a('etranger') ? `<form class="app-carte" id="f-voyage"><h2>${t('Vous venez de loin ?')}</h2><p class="app-note" style="margin-bottom:12px">${t("Dites-nous quand vous arrivez : nous organisons l'accueil, les navettes et, si besoin, la lettre d'invitation pour le visa.")}</p>
+    ${a('etranger') ? `<form class="app-carte" id="f-voyage"><h2>${t('Vous venez de loin ?')}</h2><p class="app-note" style="margin-bottom:12px">${t("Dites-nous quand vous arrivez, et si vous avez besoin d'aide.")}</p>
       <div class="app-grille"><label>${t("Date d'arrivée")}<input name="date" type="date" value="${esc(inv.arrivee?.date || '')}"></label><label>${t('Vol ou train')}<input name="vol" maxlength="40" value="${esc(inv.arrivee?.vol || '')}"></label></div>
-      <div class="coches"><label><input type="checkbox" name="hebergement" ${inv.arrivee?.hebergement ? 'checked' : ''}>${t("J'ai besoin d'un hébergement")}</label><label><input type="checkbox" name="visa" ${inv.arrivee?.visa ? 'checked' : ''}>${t("J'ai besoin d'une lettre pour le visa")}</label></div>
+      <fieldset class="aide-voyage"><legend>${t("Besoin d'aide ?")}</legend><div class="coches"><label><input type="radio" name="aide" value="non" ${besoinAide(inv.arrivee) ? '' : 'checked'}>${t('Non')}</label><label><input type="radio" name="aide" value="oui" ${besoinAide(inv.arrivee) ? 'checked' : ''}>${t('Oui')}</label></div>
+        <label class="mot-aide">${t('Dites-nous en un mot')}<textarea name="mot" rows="3" maxlength="500" placeholder="${esc(t('Un logement, un trajet, une lettre pour un visa…'))}">${esc(motAide(inv.arrivee))}</textarea></label></fieldset>
       <button class="btn clair">${t('Enregistrer')}</button><p class="ok-msg" id="m-voyage"></p></form>` : ''}
     ${a('covoiturage') ? blocCovoit(prenom) : ''}
     ${a('qr') ? `<div class="app-carte qr"><h2>${t("Votre pass d'entrée")}</h2><div id="qr"></div><p class="app-note">${t("Présentez ce code à l'entrée. Il est personnel")}${inv.max ? ` ${t('et vaut pour vous et')} ${inv.max} ${t(inv.max > 1 ? 'accompagnants' : 'accompagnant')}` : ''}.</p>${inv.entree ? `<p class="ok-msg">${t('Entrée validée à')} ${heure(inv.entree.toDate())}. ${t('Bonne fête !')}</p>` : ''}</div>` : ''}
@@ -313,7 +316,7 @@ document.addEventListener('submit', async ev => {
   }
   if (id === 'f-voyage') {
     document.activeElement?.blur();
-    await updateDoc(doc(db, `events/${E}/invites/${T}`), { arrivee: { date: f.get('date') || '', vol: f.get('vol') || '', hebergement: f.has('hebergement'), visa: f.has('visa') } });
+    await updateDoc(doc(db, `events/${E}/invites/${T}`), { arrivee: { date: f.get('date') || '', vol: (f.get('vol') || '').slice(0, 40), aide: f.get('aide') === 'oui', mot: f.get('aide') === 'oui' ? (f.get('mot') || '').trim().slice(0, 500) : '' } });
     $('#m-voyage') && ($('#m-voyage').textContent = t('Enregistré, merci.'));
   }
   if (id === 'f-mot') {
