@@ -3,6 +3,7 @@ Lancé par construire.py après les sites français."""
 from html import escape as e
 from pathlib import Path
 import sites
+import besoins as B
 
 V = Path(__file__).resolve().parent.parent
 
@@ -132,13 +133,7 @@ FAMILLES_EN = {
 }
 ENDROITS_EN = {'riad-3d': 'Fez, Morocco', 'lakou-3d': 'A Creole estate', 'provence-3d': 'A farmhouse and its lavender', 'chateau': 'A park at sunset', 'citadelle-3d': 'A fortress by moonlight',
                'fond-marin': 'Beneath the waves', 'lanternes-celestes': 'A lake at night', 'paris-3d': 'A terrace above the rooftops', 'plage-3d': 'Feet in the sand', 'chalet-3d': 'The mountains in winter'}
-FORMULES_EN = {
-    'Faire-part': ('Invitation', 'They receive it, they reply', ['The animated invitation of your venue, with your names', 'All your guests’ replies in one place', 'Twelve printable cards drawn from your venue, with a QR code',
-                                                                  'Upgrade at any time by paying the difference']),
-    'Signature': ('Signature', '+ the whole wedding, organised', ['Everything in Invitation', 'Wedding website, gift list and cash fund', 'Save-the-date and invitations per ceremony', 'Seating plan, budget, schedule and suppliers', 'Two languages']),
-    'Prestige': ('Prestige', '+ nobody misses a thing', ['Everything in Signature', 'QR code check-in at the door', 'Access code', 'Photo wall, guest book and shared album', 'Private live stream (2 hours, 100 connections) for loved ones who cannot come',
-                                                         'Guest carpooling and the music of your choice', 'Three languages']),
-}
+FORMULES_EN = B.EN   # besoins.py : une seule source
 OPTIONS_EN = [('direct', 'On the day', 'Private live stream', 'Three loved ones film with their phones. Family far away watches, and writes to you.'),
               ('montage', 'Afterwards', 'The keepsake film', 'Five minutes, edited and set to music, to watch again as a family.'),
               ('ceremonies', 'Before', 'Ceremonies for each guest', 'Your cousin sees the town hall, the church and the party. Your colleague, only the party.'),
@@ -215,17 +210,17 @@ def page():
     for k, (n, p, _, _) in enumerate(site['formules']):
         if n not in FORMULES_EN:
             continue
-        nom, acc, lignes = FORMULES_EN[n]
+        nom = FORMULES_EN[n]['nom']; tete_f, groupes_f = B.carte_html(FORMULES_EN[n], e, nom)
         lc = sites.lancement(n, p) if sites.palier() else None
         cartes_f.append(f"""      <div class="{'reco' if n == 'Signature' else 'sombre' if n == 'Prestige' else ''}">{'<p class="badge">Our recommendation</p>' if n == 'Signature' else ''}
-        <h3>{e(nom)}</h3><p class="acc">{e(acc)}</p>
+        {tete_f}
         <p class="prix">{eur(lc['prix'] if lc else p)}</p>{f'<p class="lance">Launch price for the first 50 couples, until {date_en(lc["jusqu"])}. Regular price: {eur(p)}</p>' if lc else ''}
-        <ul>{''.join(f'<li>{e(x)}</li>' for x in lignes)}</ul>
+        {groupes_f}
         <a class="choisir" href="{creer}&amp;formule={k}">Choose {e(nom)}</a></div>""")
     options = '\n'.join(f'    <a href="{creer}"><small>{e(m)}</small><h3>{e(t)}</h3><span>{e(d)}</span><b>{prix_option(k)}</b><i>Add it →</i></a>' for k, m, t, d in OPTIONS_EN)
     lieux = [('chateau', 'lieu-chateau', 'The château', 'A park at sunset'), ('citadelle-3d', 'lieu-citadelle', 'The citadel', 'A fortress by moonlight'), ('fond-marin', 'lieu-fond-marin', 'Under the sea', 'A shell opens beneath the waves')]
     return tete_en('Maison Vivat · 3D wedding invitations, live stream and keepsake film', 'Wedding invitations your guests walk through on their phones, in fourteen languages, with replies, seating plan, private live stream and printable cards.', 'en/', '', '../') + f"""
-<style>{A.CSS}</style>
+<style>{A.CSS + B.CSS}</style>
 <div class="mv">
 <header class="mv-haut lg">
   <a class="mv-marque" href="../en/"><span class="et" aria-hidden="true">✦</span><span class="nom">MAISON VIVAT</span><span class="dev">THE ART OF HOSTING</span></a>
@@ -292,10 +287,11 @@ def page():
 </div></section>
 
 <section id="pricing" class="mv-clair"><div class="lg">
-  <div class="intro"><p class="etq">Pricing</p><h2>Choose how far you go with your guests.</h2><p>One payment, when you publish, whatever the number of guests. Access for up to 12 months after the date.</p></div>
+  <div class="intro"><p class="etq">Pricing</p><h2>What do you need?</h2><p>You prepare everything for free. One payment, when you send, whatever the number of guests. Everything stays online for up to 12 months after the date.</p></div>
   <div class="formules3">
 {chr(10).join(cartes_f)}
   </div>
+  {B.comparer_html(site['formules'], lambda k: eur(sites.opt_lancement({o[0]: o[4] for o in site['options']}[k])), e, en=True)}
   <p class="note">Secure online payment in euros · 14-day right of withdrawal, see our <a href="../cgv/index.html">terms of sale</a> (in French).</p>
 </div></section>
 

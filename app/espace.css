@@ -113,3 +113,5 @@ body.dans .entete{display:none}
 /* Choisir un lieu : une famille à la fois */
 .familles{margin-bottom:18px;gap:8px}.puce-famille{font:inherit;font-size:15.5px;border:0;border-radius:999px;background:#EEE4D1;color:#4B3917;padding:10px 17px;cursor:pointer}.puce-famille:hover{background:#E3D3B3}.puce-famille.choisie{background:#2A241C;color:#F6F1E7}
 .choix-collections{max-height:none;overflow:visible;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}.vignette-col.choisie{border:2px solid #A8834A}
+
+.formule-paie{align-content:start}.formule-paie b{line-height:1.12}.formule-paie .nomf{font-style:normal;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#8A6A36;font-weight:600}.formule-paie .besoin-l{padding-left:18px;position:relative;line-height:1.4;margin-top:4px}.formule-paie .besoin-l::before{content:"✓";position:absolute;left:0;color:#A8834A}

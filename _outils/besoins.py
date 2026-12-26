@@ -1,0 +1,103 @@
+"""Les formules mariage dites avec les mots des mariés (Parnel, 26/12/2026 : « des termes qui parlent aux mariés, qui correspondent à leur besoin »).
+Une seule source pour l'accueil, la page Créer, l'espace des mariés, les CGV et l'anglais. Les noms Faire-part, Signature, Prestige et leurs clés ne changent pas
+(paiements déjà faits). N'écrire ici que ce que l'espace fait vraiment. Prix et options incluses : sites.py."""
+
+# formule : titre (le besoin), phrase, groupes (moment vécu, lignes), résumé court pour Créer et l'espace
+FR = {
+  'Faire-part': dict(besoin='Inviter, et savoir qui vient', phrase='Vous avez déjà votre organisation. Il vous manque une belle façon d’inviter.', groupes=[
+      ('Votre invitation', ['Un lieu en 3D à vos prénoms, avec votre photo et votre musique', 'Douze cartes à imprimer, pour ceux qui aiment le papier']),
+      ('Vos invités', ['Un message personnel pour chacun : WhatsApp, SMS ou courriel', 'Qui vient, avec qui, et les allergies à signaler au traiteur', 'Ceux qui n’ont pas répondu, relancés d’un geste']),
+      ('Vous deux', ['Un accès partagé avec votre moitié, un témoin ou votre wedding planner'])],
+      resume=['Votre invitation en 3D et douze cartes papier', 'Qui vient, avec qui, les allergies', 'Les relances d’un geste']),
+  'Signature': dict(besoin='Tout préparer au même endroit', phrase='Plusieurs cérémonies, deux familles, cent choses à penser : tout est réuni.', groupes=[
+      ('Tout le Faire-part, et pour vos invités', ['La date annoncée des mois avant (save-the-date)', 'Chacun ne voit que les cérémonies où il est attendu', 'Un site avec le programme, l’accès et l’hébergement', 'Deux langues, pour que les deux familles comprennent']),
+      ('Pour vous', ['Le plan de table', 'Le budget : ce qui est prévu, ce qui est payé', 'Les tâches dans l’ordre, jusqu’au grand jour', 'Vos prestataires, leurs devis et leurs contacts', 'Votre liste de cadeaux et votre cagnotte'])],
+      resume=['Tout le Faire-part', 'Plan de table, budget, tâches, prestataires', 'Le site, la cagnotte, deux langues']),
+  'Prestige': dict(besoin='Vivre ce jour avec tous ceux que vous aimez', phrase='Même ceux qui sont loin. Et tout garder après.', groupes=[
+      ('Tout le Signature, et le jour J', ['La cérémonie en direct pour la famille au loin (2 heures, 100 connexions), à revoir pendant 30 jours', 'Des entrées fluides : chaque invité montre son QR code', 'Les photos de vos invités sur grand écran pendant la fête', 'Le covoiturage entre invités']),
+      ('Vos souvenirs', ['Leurs voix et leurs vidéos dans le livre d’or', 'Toutes les photos réunies en haute définition']),
+      ('Votre tranquillité', ['Un code : seuls vos proches ouvrent l’invitation', 'Trois langues'])],
+      resume=['Tout le Signature', 'Le direct pour ceux qui sont loin', 'QR code, photos sur écran, livre d’or, album']),
+}
+EN = {
+  'Faire-part': dict(nom='Invitation', besoin='Invite, and know who’s coming', phrase='You already have a plan. You just need a beautiful way to invite.', groupes=[
+      ('Your invitation', ['A 3D venue with your names, your photo and your music', 'Twelve printable cards, for those who love paper']),
+      ('Your guests', ['A personal message for each: WhatsApp, text or email', 'Who’s coming, with whom, and allergies for the caterer', 'A gentle reminder in one tap for those who haven’t replied']),
+      ('The two of you', ['Shared access with your partner, a witness or your planner'])]),
+  'Signature': dict(nom='Signature', besoin='Plan everything in one place', phrase='Several ceremonies, two families, a hundred things to think of: all together.', groupes=[
+      ('Everything in Invitation, and for your guests', ['The date announced months ahead (save-the-date)', 'Each guest sees only the ceremonies they are invited to', 'A website with schedule, directions and places to stay', 'Two languages, so both families understand']),
+      ('For you', ['The seating plan', 'The budget: what is planned, what is paid', 'Your tasks in order, up to the big day', 'Your suppliers, their quotes and contacts', 'Your gift list and cash fund'])]),
+  'Prestige': dict(nom='Prestige', besoin='Share the day with everyone you love', phrase='Even those far away. And keep it all afterwards.', groupes=[
+      ('Everything in Signature, and on the day', ['The ceremony live for family far away (2 hours, 100 connections), to watch again for 30 days', 'A smooth entrance: each guest shows a QR code', 'Your guests’ photos on the big screen during the party', 'Carpooling between guests']),
+      ('Your memories', ['Their voices and videos in the guest book', 'All the photos together in high definition']),
+      ('Your peace of mind', ['A code: only your loved ones open the invitation', 'Three languages'])]),
+}
+
+# Tout comparer, besoin par besoin. Règle : 0, 1, 2 = compris dès cette formule ; une clé = l'option (comprise ou à ajouter, au prix du tarif).
+COMPARER = [
+  (('Inviter', 'Inviting'), [
+    ('L’invitation en 3D, votre photo, votre musique', 'The 3D invitation, your photo, your music', 0), ('Douze cartes à imprimer', 'Twelve printable cards', 0),
+    ('La date annoncée des mois avant', 'The date announced months ahead', 'savethedate'), ('Une invitation par cérémonie', 'One invitation per ceremony', 'ceremonies'),
+    ('Le site du mariage', 'The wedding website', 1), ('Une langue de plus', 'One more language', 'langue'),
+    ('Vos traditions expliquées aux invités', 'Your traditions explained to guests', 'guide'), ('Votre portrait à l’aquarelle', 'Your watercolour portrait', 'portrait'),
+    ('Un code pour réserver l’invitation à vos proches', 'A code that keeps the invitation private', 'code')]),
+  (('Organiser', 'Planning'), [
+    ('Réponses, accompagnants et allergies', 'Replies, plus-ones and allergies', 0), ('Envois et relances personnels', 'Personal messages and reminders', 0),
+    ('Accès partagé avec vos proches', 'Shared access for your helpers', 0), ('Plan de table', 'Seating plan', 1), ('Budget et prestataires', 'Budget and suppliers', 1),
+    ('Tâches jusqu’au jour J', 'Tasks up to the big day', 1), ('Liste de cadeaux et cagnotte', 'Gift list and cash fund', 1),
+    ('Arrivées, hébergement et visa de ceux qui viennent de loin', 'Arrivals, lodging and visas for guests from abroad', 'etranger'), ('Les tenues de la famille : tissus, tailles, commandes', 'Family outfits: fabrics, sizes, orders', 'tenues'),
+    ('Covoiturage entre invités', 'Carpooling between guests', 'covoiturage')]),
+  (('Le jour J', 'On the day'), [
+    ('Le direct pour ceux qui sont loin (2 heures)', 'Live stream for those far away (2 hours)', 'direct'), ('Le direct toute la journée (3 heures de plus)', 'Live all day (3 more hours)', 'directplus'),
+    ('Le QR code à l’entrée', 'QR code at the door', 'qr'), ('Les photos des invités sur grand écran', 'Guests’ photos on the big screen', 'murphoto'),
+    ('Le programme du jour sur leur téléphone', 'The day’s schedule on their phones', 'deroule'), ('Un quiz sur vous deux', 'A quiz about the two of you', 'jeux')]),
+  (('Après la fête', 'Afterwards'), [
+    ('Leurs voix et leurs vidéos (livre d’or)', 'Their voices and videos (guest book)', 'livredor'), ('Toutes les photos au même endroit', 'All the photos in one place', 'album'),
+    ('Un merci avec photo pour chacun', 'A thank-you with a photo for each guest', 'merci'), ('Le film souvenir de 5 minutes', 'The five-minute keepsake film', 'montage'),
+    ('Vos souvenirs en ligne une année de plus', 'Your memories online one more year', 'conservation')]),
+]
+
+# Les options dites en besoin : nom affiché (Créer, espace, facture, assistante), clé inchangée
+NOMS = {
+  'savethedate': 'La date annoncée à l’avance (save-the-date)', 'ceremonies': 'Une invitation par cérémonie', 'guide': 'Vos traditions expliquées', 'covoiturage': 'Covoiturage entre invités',
+  'etranger': 'Accueillir ceux qui viennent de loin', 'portrait': 'Votre portrait à l’aquarelle', 'tenues': 'Les tenues de la famille', 'code': 'Invitation réservée à vos proches (code)',
+  'langue': 'Une langue de plus', 'qr': 'Le QR code à l’entrée', 'direct': 'La fête en direct pour ceux qui sont loin', 'directplus': 'Le direct toute la journée (5 h, 200 connexions)',
+  'deroule': 'Le programme du jour sur leur téléphone', 'murphoto': 'Les photos des invités sur grand écran', 'livredor': 'Le livre d’or en voix et en vidéo', 'jeux': 'Un quiz sur vous deux',
+  'album': 'Toutes les photos au même endroit', 'montage': 'Le film souvenir de 5 minutes', 'conservation': 'Vos souvenirs une année de plus', 'merci': 'Un merci avec photo pour chacun', 'livre': 'Le livre souvenir imprimé',
+}
+
+def lignes(nom):
+    """Toutes les lignes d'une formule, à plat (CGV, données)."""
+    return [x for _, l in FR[nom]['groupes'] for x in l]
+
+def carte_html(t, e, etiquette):
+    """Le contenu d'une carte de formule : besoin, phrase, puis les groupes."""
+    g = ''.join(f'<p class="gr">{e(a)}</p><ul>{"".join(f"<li>{e(x)}</li>" for x in l)}</ul>' for a, l in t['groupes'])
+    return f'<p class="nomf">{e(etiquette)}</p><h3>{e(t["besoin"])}</h3><p class="acc">{e(t["phrase"])}</p>', g
+
+def comparer_html(formules, prix_de, e, en=False):
+    """Le tableau dépliable. prix_de(clé) -> prix affiché de l'option."""
+    n = 1 if en else 0
+    oui = f'<td class="oui"><span aria-label="{"Included" if en else "Compris"}">✓</span></td>'; non = f'<td class="non"><span aria-label="{"Not included" if en else "Non compris"}">·</span></td>'
+    corps = ''
+    for titre, L in COMPARER:
+        corps += f'<tr class="tg"><th colspan="4" scope="colgroup">{e(titre[n])}</th></tr>'
+        for x in L:
+            r = x[2]
+            corps += f'<tr><th scope="row">{e(x[n])}</th>' + ''.join((oui if (k >= r if isinstance(r, int) else r in f[2]) else non if isinstance(r, int) else f'<td>+ {prix_de(r)}</td>') for k, f in enumerate(formules)) + '</tr>'
+    noms = [EN[f[0]]['nom'] if en else f[0] for f in formules]
+    return f"""<details class="comparer"><summary>{'Compare everything, need by need' if en else 'Tout comparer, besoin par besoin'}</summary>
+  <table><thead><tr><th></th>{''.join(f'<th scope="col">{e(x)}</th>' for x in noms)}</tr></thead><tbody>{corps}</tbody></table>
+  <p class="note">{'✓ included · a price means you can add it to that plan (current price). You can move up a plan later and only pay the difference.' if en else '✓ compris · un prix : à ajouter si vous en avez besoin (prix du moment). Vous pouvez changer de formule plus tard : vous ne payez que la différence.'}</p></details>"""
+
+CSS = """
+.formules3 .nomf{font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#8A6A36;margin:0}.formules3 .sombre .nomf{color:#C9A86A}
+.formules3 h3{line-height:1.12}.formules3 .prix{font-family:'Karla',sans-serif;font-weight:600;font-size:36px}
+.formules3 .gr{font-weight:600;font-size:16px;margin:10px 0 0;padding-top:16px;border-top:1px solid #E5DCCB;color:#2A241C}.formules3 .sombre .gr{color:#F3EDE2;border-color:#4A4034}
+.formules3 ul{list-style:none;padding:0;margin:0;font-size:16px;line-height:1.45;display:grid;gap:9px}.formules3 li{padding-left:24px;position:relative}.formules3 li::before{content:"✓";position:absolute;left:0;color:#A8834A;font-weight:700}
+.formules3 .choisir{margin-top:auto}.formules3 ul:last-of-type{margin-bottom:14px}
+.comparer{margin-top:32px;border:1px solid #E5DCCB;border-radius:20px;background:#FFFDF8;overflow:hidden}.comparer summary{cursor:pointer;padding:22px 26px;font-weight:600;font-size:18px;color:#5E4520;list-style:none;display:flex;justify-content:space-between;gap:16px}.comparer summary::-webkit-details-marker{display:none}.comparer summary::after{content:"+";font-size:26px;line-height:1}.comparer[open] summary::after{content:"–"}
+.comparer table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.4}.comparer th,.comparer td{padding:12px 14px;border-top:1px solid #EFE7D8;text-align:center;font-weight:400;color:#4E453A}.comparer th[scope=row]{text-align:left;padding-left:26px;color:#2A241C}.comparer thead th{font-weight:600;color:#2A241C;border-top:0}.comparer .tg th{text-align:left;padding:22px 26px 10px;font-weight:600;font-size:18px;color:#8A6A36;background:#FBF6EC}
+.comparer .oui{color:#8A6A36;font-weight:700;font-size:18px}.comparer .non{color:#6B6052}.comparer td{white-space:nowrap;width:17%}.comparer .note{padding:0 26px 22px;margin-top:18px!important}
+@media (max-width:760px){.formules3>div{padding:28px 24px}.comparer table{font-size:14.5px}.comparer th,.comparer td{padding:11px 4px}.comparer th[scope=row]{padding-left:16px}.comparer .tg th{padding-left:16px}.comparer thead th{font-size:12px}.comparer td{width:19%;font-size:14px}.comparer summary{padding:20px 18px}}
+"""

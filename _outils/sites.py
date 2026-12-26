@@ -10,7 +10,8 @@ from html import escape
 from emotions import EMOTIONS
 
 MARQUE = 'Maison Vivat'   # domaine maisonvivat.com (acheté le 08/11/2026)
-CHARTE_V = 2          # augmenter à chaque modification de _commun/charte.css
+CHARTE_V = 3          # augmenter à chaque modification de _commun/charte.css
+import besoins
 CSS_V = 28            # augmenter à chaque modification de _commun/maison.css (cache GitHub Pages)
 # Package : la vidéo de chaque option s'ouvre au survol (souris), chargée seulement à la demande ; au clic, la page de l'option
 JS_VIDEOS_PACKAGE = """document.querySelectorAll('.a-video').forEach(a => {
@@ -55,6 +56,7 @@ OPTIONS_MARIAGE = [
   ('merci', 'Après', 'Remerciements personnalisés', "Une carte pour chaque invité, avec une photo où il apparaît.", 30, False),
   ('livre', 'Après', 'Livre souvenir imprimé', "Les photos et les mots de vos invités, imprimés et reliés.", 'devis', False),
 ]
+OPTIONS_MARIAGE = [(k, mo, besoins.NOMS.get(k, n), t, p, d) for k, mo, n, t, p, d in OPTIONS_MARIAGE]
 OPTIONS_EVENEMENT = [
   ('fairepart', 'Avant', "L'invitation", "Au moins dix directions artistiques, chacune avec sa propre ouverture et sa propre mise en page, reprise à vos couleurs.", None, False),
   ('musique', 'Avant', 'Musique au choix', "Incluse dans toutes les formules : la musique de la collection, une autre de notre bibliothèque, ou votre propre morceau (composition, enregistrement de famille, musique libre de droits). Vos invités l'activent d'un geste.", None, False),
@@ -101,9 +103,10 @@ def lancement(n, p):
                 paliers=[dict(jusqu=x['jusqu'], prix=avec_remise(p, x['remise']), options=(100 - x['remise']) / 100) for x in LANCEMENT['paliers']],
                 texte=f"{avec_remise(p, pl['remise'])} € pour les 50 premiers couples, jusqu’au {pl['fin']}, puis {p} €")
 FORMULES_MARIAGE = [
-  ('Faire-part', 125, [], ["L'invitation animée de la collection, à vos prénoms", "Les réponses de vos invités, réunies pour vous", "Douze cartes à imprimer, dessinées sur votre lieu, avec QR code", "Passage à une formule supérieure à tout moment, en payant la différence"]),
-  ('Signature', 199, ['ceremonies', 'savethedate'], ["Tout le Faire-part", "Le site du mariage, liste de cadeaux et cagnotte", "Save-the-date et invitations par cérémonie", "Plan de table, budget, planning et prestataires", "Deux langues"]),
-  ('Prestige', 495, ['ceremonies', 'savethedate', 'qr', 'murphoto', 'livredor', 'album', 'langue', 'direct', 'covoiturage', 'musique', 'code'], ["Tout le Signature", "Contrôle d'entrée par QR code", "Accès par code", "Mur photo, livre d'or et album", "Direct privé (2 h, 100 connexions) pour les proches qui ne peuvent pas venir", "Covoiturage entre invités et musique au choix", "Trois langues"]),
+  # contenu dit avec les mots des mariés : besoins.py
+  ('Faire-part', 125, [], besoins.lignes('Faire-part')),
+  ('Signature', 199, ['ceremonies', 'savethedate'], ["Tout le Faire-part"] + besoins.lignes('Signature')),
+  ('Prestige', 495, ['ceremonies', 'savethedate', 'qr', 'murphoto', 'livredor', 'album', 'langue', 'direct', 'covoiturage', 'musique', 'code'], ["Tout le Signature"] + besoins.lignes('Prestige')),
 ]
 FORMULES_EVENEMENT = [
   ('Essentiel', 49, [], ["L'invitation de la collection, à vos couleurs", "La page de l'événement et les réponses", "Envois et rappels aux invités, en un geste"]),
@@ -723,7 +726,7 @@ def page_creer(modeles):
                        for t in THEMES if t['evt'] == s['cle'] and not any(m['slug'] == sl for sl in slugs for m in modeles)],
             familles=[f[1] for f in FAMILLES_LIEUX] if s['cle'] == 'mariage' else [],
             exemple={'mariage': 'Awa et Thomas', 'anniversaire': 'Les 40 ans de Nadia', 'bapteme': 'Gabriel', 'gender': 'Fille ou garçon ?', 'naissance': 'Léo'}[s['cle']],
-            formules=[dict(nom=n, prix=p, inclus=inc, lignes=l, **({'lancement': lancement(n, p)} if s['cle'] == 'mariage' and lancement(n, p) else {})) for n, p, inc, l in s['formules']],
+            formules=[dict(nom=n, prix=p, inclus=inc, lignes=l, **({k: besoins.FR[n][k] for k in ('besoin', 'resume')} if s['cle'] == 'mariage' else {}), **({'lancement': lancement(n, p)} if s['cle'] == 'mariage' and lancement(n, p) else {})) for n, p, inc, l in s['formules']],
             options=[dict(cle=k, moment=mo, nom=n, texte=t, prix=p if isinstance(p, int) else 0, devis=p == 'devis') for k, mo, n, t, p, d in s['options'] if p is not None])
     js = json.dumps(donnees, ensure_ascii=False)
     return tete(site, '../', f'{MARQUE} · Créer', "Composez votre espace : collection, formule, options, et l'aperçu de votre invitation.") + """
@@ -749,10 +752,10 @@ def page_creer(modeles):
       <label class="large">Lieu<input id="f-lieu" placeholder="Domaine des Tilleuls, Montreuil"></label>
     </div>
 
-    <h2 class="etape-titre"><span>III</span> La formule</h2>
+    <h2 class="etape-titre"><span>III</span> De quoi avez-vous besoin ?</h2>
     <div class="choix-formules" id="formules"></div>
 
-    <h2 class="etape-titre"><span>IV</span> Les options</h2>
+    <h2 class="etape-titre"><span>IV</span> Envie d’un peu plus ?</h2>
     <div id="options"></div>
   </div>
 
@@ -816,10 +819,10 @@ function rendre() {
   if (!toutVoir) { liste = liste.slice(0, 8); }
   if (!liste.some(([, i]) => i === choix.modele)) { liste.unshift([m, choix.modele]); }
   $('modeles').innerHTML = liste.map(([x, i]) => `<button type="button" class="vignette ${i === choix.modele ? 'choisie' : ''}" data-modele="${i}"><img src="${x.img}" alt="" loading="lazy"><span>${esc(x.nom)}</span></button>`).join('');
-  $('formules').innerHTML = E.formules.map((f, i) => `<button type="button" class="choix-formule ${i === choix.formule ? 'choisie' : ''}" data-formule="${i}"><b>${esc(f.nom)}</b><span>${eur(prixF(f))}${prixF(f) < f.prix ? ` <em class="lancement">puis ${eur(f.prix)}</em>` : ''}</span><small>${esc(f.lignes.slice(0, 3).join(' · '))}</small></button>`).join('');
+  $('formules').innerHTML = E.formules.map((f, i) => `<button type="button" class="choix-formule ${i === choix.formule ? 'choisie' : ''}" data-formule="${i}">${f.besoin ? `<i class="nomf">${esc(f.nom)}</i>` : ''}<b>${esc(f.besoin || f.nom)}</b><span>${eur(prixF(f))}${prixF(f) < f.prix ? ` <em class="lancement">puis ${eur(f.prix)}</em>` : ''}</span>${(f.resume || f.lignes.slice(0, 3)).map(l => `<small>${esc(l)}</small>`).join('')}</button>`).join('');
   const moments = [...new Set(E.options.map(o => o.moment))];
   $('options').innerHTML = moments.map(mo => { const os = E.options.filter(o => o.moment === mo), pris = os.filter(o => F.inclus.includes(o.cle) || choix.options.has(o.cle)).length;
-    return `<details class="bloc-options" data-moment="${esc(mo)}" ${ouverts.has(mo) ? 'open' : ''}><summary>${esc({ Avant: 'Avant la fête', 'Après': 'Après la fête' }[mo] || mo)}<small>${pris ? pris + (pris > 1 ? ' choisies' : ' choisie') + ' sur ' : ''}${os.length} options</small></summary>` + os.map(o => {
+    return `<details class="bloc-options" data-moment="${esc(mo)}" ${ouverts.has(mo) ? 'open' : ''}><summary>${esc((evt === 'mariage' ? { Avant: 'Pour inviter et accueillir chacun', 'Le jour J': 'Pour vivre la fête, même de loin', 'Après': 'Pour garder les souvenirs' } : { Avant: 'Avant la fête', 'Après': 'Après la fête' })[mo] || mo)}<small>${pris ? pris + (pris > 1 ? ' choisies' : ' choisie') + ' sur ' : ''}${os.length} options</small></summary>` + os.map(o => {
     const inclus = F.inclus.includes(o.cle), coche = inclus || choix.options.has(o.cle);
     return `<label class="choix-option ${inclus ? 'inclus' : ''}"><input type="checkbox" data-option="${o.cle}" ${coche ? 'checked' : ''} ${inclus || o.devis ? 'disabled' : ''}><span><b>${esc(o.nom)}</b><small>${esc(o.texte)}</small></span><em>${inclus ? 'Inclus' : o.devis ? 'Sur devis' : '+ ' + eur(prixO(o, F)) + (prixO(o, F) < o.prix ? `<small class="lancement"> puis ${eur(o.prix)}</small>` : '')}</em></label>`;
   }).join('') + '</details>'; }).join('');
@@ -1213,7 +1216,7 @@ def tarifs():
     def site(cle):
         s = next(x for x in SITES if x['cle'] == cle)
         return dict(
-            formules={n.lower(): dict(nom=n, prix=p, inclus=inc, **({'lancement': lancement(n, p)} if cle == 'mariage' and lancement(n, p) else {})) for n, p, inc, _ in s['formules']},
+            formules={n.lower(): dict(nom=n, prix=p, inclus=inc, **({k: besoins.FR[n][k] for k in ('besoin', 'resume')} if cle == 'mariage' else {}), **({'lancement': lancement(n, p)} if cle == 'mariage' and lancement(n, p) else {})) for n, p, inc, _ in s['formules']},
             options={k: dict(nom=n, prix=p) for k, mo, n, t, p, d in s['options'] if isinstance(p, int)})
     return dict(devise='eur', mariage=site('mariage'), evenement=site('anniversaire'))
 

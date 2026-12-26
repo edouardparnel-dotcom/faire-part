@@ -71,3 +71,6 @@ section{padding:clamp(64px,7vw,100px) 0;border-top:0}
 @media(max-width:860px){.entete:has(#evts) .conteneur{height:auto;flex-wrap:wrap;padding-top:16px;padding-bottom:12px;gap:10px}#evts{width:100%;overflow-x:auto;justify-content:flex-start;gap:8px}#evts a{display:block!important;white-space:nowrap;flex:none;padding:9px 14px}}
 body .planner{border-radius:20px;overflow:hidden;background:var(--papier)}body .planner h4{font-size:25px}body .planner p{font-size:16px}body .planner .planner-ville{font-size:15px;letter-spacing:0;text-transform:none}body .planner-trad{border:0;background:#EEE4D1;border-radius:999px;font-size:14px;padding:4px 12px}body .planner-initiales{font-style:normal}body .planners-zone{font-size:32px;border-bottom:1px solid var(--filet)}
 body .planners-filtres button{font-size:15.5px;border:0;border-radius:999px;background:#EEE4D1;color:#4B3917;padding:10px 17px}body .planners-filtres button.actif{background:#2A241C;color:#F6F1E7}
+
+/* Créer : les formules dites en besoins */
+.choix-formule{align-content:start}.choix-formule .nomf{font-style:normal;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#8A6A36;font-weight:600}.choix-formule b{line-height:1.12;margin-bottom:4px}.choix-formule small{padding-left:18px;position:relative;line-height:1.4}.choix-formule small::before{content:"✓";position:absolute;left:0;color:#A8834A}

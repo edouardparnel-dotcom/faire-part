@@ -6,6 +6,12 @@
     "nom": "Faire-part",
     "prix": 125,
     "inclus": [],
+    "besoin": "Inviter, et savoir qui vient",
+    "resume": [
+     "Votre invitation en 3D et douze cartes papier",
+     "Qui vient, avec qui, les allergies",
+     "Les relances d’un geste"
+    ],
     "lancement": {
      "prix": 88,
      "jusqu": "2027-01-01T00:00:00+01:00",
@@ -32,6 +38,12 @@
     "inclus": [
      "ceremonies",
      "savethedate"
+    ],
+    "besoin": "Tout préparer au même endroit",
+    "resume": [
+     "Tout le Faire-part",
+     "Plan de table, budget, tâches, prestataires",
+     "Le site, la cagnotte, deux langues"
     ],
     "lancement": {
      "prix": 140,
@@ -69,6 +81,12 @@
      "musique",
      "code"
     ],
+    "besoin": "Vivre ce jour avec tous ceux que vous aimez",
+    "resume": [
+     "Tout le Signature",
+     "Le direct pour ceux qui sont loin",
+     "QR code, photos sur écran, livre d’or, album"
+    ],
     "lancement": {
      "prix": 347,
      "jusqu": "2027-01-01T00:00:00+01:00",
@@ -92,15 +110,15 @@
   },
   "options": {
    "savethedate": {
-    "nom": "Save-the-date animé",
+    "nom": "La date annoncée à l’avance (save-the-date)",
     "prix": 30
    },
    "ceremonies": {
-    "nom": "Invitations par cérémonie",
+    "nom": "Une invitation par cérémonie",
     "prix": 40
    },
    "guide": {
-    "nom": "Guide de la cérémonie",
+    "nom": "Vos traditions expliquées",
     "prix": 30
    },
    "covoiturage": {
@@ -108,67 +126,67 @@
     "prix": 15
    },
    "etranger": {
-    "nom": "Invités venus de l'étranger",
+    "nom": "Accueillir ceux qui viennent de loin",
     "prix": 40
    },
    "portrait": {
-    "nom": "Portrait illustré du couple",
+    "nom": "Votre portrait à l’aquarelle",
     "prix": 60
    },
    "tenues": {
-    "nom": "Tenues coordonnées",
+    "nom": "Les tenues de la famille",
     "prix": 40
    },
    "code": {
-    "nom": "Accès par code",
+    "nom": "Invitation réservée à vos proches (code)",
     "prix": 15
    },
    "langue": {
-    "nom": "Langue supplémentaire",
+    "nom": "Une langue de plus",
     "prix": 20
    },
    "qr": {
-    "nom": "Contrôle d'entrée par QR code",
+    "nom": "Le QR code à l’entrée",
     "prix": 50
    },
    "direct": {
-    "nom": "Direct privé pour les proches qui ne peuvent pas venir",
+    "nom": "La fête en direct pour ceux qui sont loin",
     "prix": 150
    },
    "directplus": {
-    "nom": "Direct étendu : 5 heures et 200 connexions",
+    "nom": "Le direct toute la journée (5 h, 200 connexions)",
     "prix": 150
    },
    "deroule": {
-    "nom": "Déroulé en direct",
+    "nom": "Le programme du jour sur leur téléphone",
     "prix": 20
    },
    "murphoto": {
-    "nom": "Mur photo en direct",
+    "nom": "Les photos des invités sur grand écran",
     "prix": 30
    },
    "livredor": {
-    "nom": "Livre d'or vidéo et audio",
+    "nom": "Le livre d’or en voix et en vidéo",
     "prix": 30
    },
    "jeux": {
-    "nom": "Jeux des invités",
+    "nom": "Un quiz sur vous deux",
     "prix": 20
    },
    "album": {
-    "nom": "Album partagé",
+    "nom": "Toutes les photos au même endroit",
     "prix": 30
    },
    "montage": {
-    "nom": "Film souvenir de 5 minutes",
+    "nom": "Le film souvenir de 5 minutes",
     "prix": 300
    },
    "conservation": {
-    "nom": "Une année de plus en ligne",
+    "nom": "Vos souvenirs une année de plus",
     "prix": 29
    },
    "merci": {
-    "nom": "Remerciements personnalisés",
+    "nom": "Un merci avec photo pour chacun",
     "prix": 30
    }
   }

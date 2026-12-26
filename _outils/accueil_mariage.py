@@ -2,6 +2,7 @@
 En haut : un diaporama de 3 vidéos (le faire-part en 3D, le direct, le film souvenir).
 Appelé par sites.page() pour le site 'mariage' ; les formules et les prix viennent de sites.py (jamais recopiés à la main)."""
 from html import escape as e
+import besoins as B
 
 CSS = """
 .mv{font-family:'Karla',system-ui,sans-serif;color:#F3EDE2;background:#16130F;-webkit-font-smoothing:antialiased}
@@ -187,17 +188,17 @@ def corps(site, pre, creer):
                      for n, (k, t, l) in enumerate(diapos))
     onglets = ''.join(f'<button type="button" role="tab" aria-selected="{str(n == 0).lower()}" data-legende="{e(l)}">{e(t)}</button>' for n, (k, t, l) in enumerate(diapos))
     # 2. les formules : les vraies (nom, prix, contenu, prix de lancement), jamais celles de la maquette
-    accroches = {'Faire-part': 'Ils reçoivent, ils répondent', 'Signature': '+ tout le mariage s’organise', 'Prestige': '+ personne ne manque rien'}
     cartes_f = []
     for k, (n, p, inc, lst) in enumerate(site['formules']):
-        if n not in accroches:
+        if n not in B.FR:
             continue
         lc = S.lancement(n, p) if S.palier() else None
         classe = 'reco' if n == 'Signature' else 'sombre' if n == 'Prestige' else ''
+        tete_f, groupes_f = B.carte_html(B.FR[n], e, n)
         cartes_f.append(f"""      <div class="{classe}">{'<p class="badge">Notre recommandation</p>' if n == 'Signature' else ''}
-        <h3>{e(n)}</h3><p class="acc">{e(accroches[n])}</p>
+        {tete_f}
         <p class="prix">{S.prix(lc['prix']) if lc else S.prix(p)}</p>{f'<p class="lance">Prix de lancement : {e(lc["texte"])}</p>' if lc else ''}
-        <ul>{''.join(f'<li>{e(x)}</li>' for x in lst)}</ul>
+        {groupes_f}
         <a class="choisir" href="{creer}&amp;formule={k}">Choisir {e(n)}</a></div>""")
     film = next((o for o in site['options'] if o[0] == 'montage'), None)
     prix_film = ''
@@ -225,7 +226,7 @@ def corps(site, pre, creer):
     pastilles = [('lanternes-celestes', 'Sous les lanternes · en 3D'), ('grand-hotel', 'Le grand hôtel'), ('orangerie', 'L’orangerie'),
                  ('chapelle', 'La chapelle au bord de mer'), ('bordeaux', 'Le vignoble'), ('champetre', 'La campagne'), ('versailles', 'Le palais')]
     return f"""<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Karla:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet">
-<style>{CSS}</style>
+<style>{CSS + B.CSS}</style>
 <div class="mv">
 <header class="mv-haut lg">
   <a class="mv-marque" href="{pre}index.html"><span class="et" aria-hidden="true">✦</span><span class="nom">MAISON VIVAT</span><span class="dev">L’ART DE RECEVOIR</span></a>
@@ -313,11 +314,12 @@ def corps(site, pre, creer):
 </div></section>
 
 <section id="formules" class="mv-clair"><div class="lg">
-  <div class="intro"><p class="etq">Formules</p><h2>Choisissez jusqu’où vous accompagnez vos invités.</h2>
-    <p>Paiement unique au moment de publier, quel que soit le nombre d’invités. Accès jusqu’à 12 mois après la date.</p></div>
+  <div class="intro"><p class="etq">Formules</p><h2>De quoi avez-vous besoin ?</h2>
+    <p>Vous préparez tout gratuitement. Un seul paiement, au moment d’envoyer, quel que soit le nombre d’invités. Tout reste en ligne jusqu’à 12 mois après la date.</p></div>
   <div class="formules3">
 {chr(10).join(cartes_f)}
   </div>
+  {B.comparer_html(site['formules'], lambda k: S.prix(S.opt_lancement(tarifs[k])), e)}
   <p class="note">{f'Le film souvenir de la journée s’ajoute en option à toute formule : {prix_film}. ' if prix_film else ''}Toutes les options se prennent aussi à l’unité. <a href="{creer}">Voir toutes les options →</a><br>Paiement en ligne sécurisé · droit de rétractation de 14 jours · TVA non applicable, art. 293 B du CGI.</p>
 </div></section>
 
