@@ -61,7 +61,7 @@ section{padding:clamp(64px,7vw,100px) 0;border-top:0}
   .famille{padding-bottom:50px}.famille .catalogue{grid-template-columns:1fr 1fr;gap:26px 14px}.famille:not(.tout) .catalogue>:nth-child(n+3){display:none}.vignette-cat b{font-size:22px}.filtres{flex-wrap:nowrap;overflow-x:auto;margin-inline:-22px;padding:0 22px 6px}.filtres>*{white-space:nowrap;flex:none}}
 @media(max-width:520px){.entete .marque span{display:none}.nav .rdv{display:none}}
 /* Créer : les lieux par famille */
-#familles{margin-bottom:22px}#plus-lieux{margin-top:22px}.vignettes{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 18px}.vignette span{line-height:1.2}.nav .rdv{white-space:nowrap}
+#familles{margin-bottom:22px}#plus-lieux{margin-top:22px}.vignettes{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 18px}.vignette span{line-height:1.2}.vignette small{display:block;font-family:var(--texte,Karla),sans-serif;font-size:15px;color:var(--doux);margin-top:3px}.creer .chercher{margin-bottom:20px}.creer .chercher label{font-size:20px}.nav .rdv{white-space:nowrap}
 /* planners et petits blocs carrés */
 .mini-planner,.pl-carte{border-radius:18px;overflow:hidden}.mini-planner b{font-weight:400!important;font-size:22px!important}.mini-planner small{letter-spacing:0!important;text-transform:none!important;font-size:15px!important}.mini-logo span{font-style:normal!important}
 .arche.revele img{background:#2A241C}

@@ -364,7 +364,7 @@ def page_lieux():
   document.querySelectorAll('.revele').forEach(x => {{ x.classList.add('vu'); }});
   document.querySelectorAll('.voir-tout').forEach(b => {{ b.addEventListener('click', () => {{ const o = b.closest('.famille').classList.toggle('tout'); b.setAttribute('aria-expanded', o); b.textContent = o ? 'Show fewer' : b.dataset.tous; if (!o) {{ b.closest('.famille').scrollIntoView({{ block: 'start' }}); }} }}); }});
 </script>
-<script src="../../_commun/chercher.js?v=1"></script>
+<script src="../../_commun/chercher.js?v=2"></script>
 </body>
 </html>
 """

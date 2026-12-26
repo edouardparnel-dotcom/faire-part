@@ -10,7 +10,7 @@ from html import escape
 from emotions import EMOTIONS
 
 MARQUE = 'Maison Vivat'   # domaine maisonvivat.com (acheté le 08/11/2026)
-CHARTE_V = 5          # augmenter à chaque modification de _commun/charte.css
+CHARTE_V = 6          # augmenter à chaque modification de _commun/charte.css
 import besoins
 import mots_lieux
 CSS_V = 28            # augmenter à chaque modification de _commun/maison.css (cache GitHub Pages)
@@ -721,7 +721,7 @@ def page_creer(modeles):
         slugs = [x for _, _, ls in s['groupes'] for x in ls]
         donnees[s['cle']] = dict(
             nom=s['nom'], accent=s['accent'], cta=s['cta'], retour=('../' + s['dossier'] + '/' if s['dossier'] else '../') + 'index.html',
-            modeles=[dict(slug=m['slug'], nom=sans3d(m['modele']), famille=FAMILLE_DE.get(m['slug'], ''), culture=m['culture'], a=m['a'], b=m.get('b', ''), titre=m.get('titre_og', ''),
+            modeles=[dict(slug=m['slug'], nom=sans3d(m['modele']), famille=FAMILLE_DE.get(m['slug'], ''), lieu=ENDROITS.get(m['slug'], '') if s['cle'] == 'mariage' else '', mots=mots_lieux.mots(m['slug'], sans3d(m['modele']), ENDROITS.get(m['slug'], ''), m['culture']) if s['cle'] == 'mariage' else '', culture=m['culture'], a=m['a'], b=m.get('b', ''), titre=m.get('titre_og', ''),
                           img=f"../{m['slug']}/{'miniature.jpg' if os.path.exists(os.path.join(RACINE_MINI, m['slug'], 'miniature.jpg')) else 'photo.jpg'}", voir=f"../{m['slug']}/index.html")
                      for sl in slugs for m in modeles if m['slug'] == sl]
                     + [dict(slug=t['id'], nom=t['nom'], culture=t['culture'], a='', b='', titre='', img=f"../collections/apercus/{t['id']}-fp.jpg", voir=f"../app/fp.html?demo={t['id']}", moteur=True)
@@ -744,7 +744,7 @@ def page_creer(modeles):
     <p class="doux" id="intro">Le prix s'affiche au fur et à mesure. Vous validerez l'aperçu avant toute mise en ligne.</p>
 
     <h2 class="etape-titre"><span>I</span> La collection</h2>
-    <div class="filtres" id="familles" role="group" aria-label="Familles de lieux"></div>
+""" + mots_lieux.barre() + """    <div class="filtres" id="familles" role="group" aria-label="Familles de lieux"></div>
     <div class="vignettes" id="modeles"></div>
     <button type="button" class="btn clair" id="plus-lieux" hidden>Voir plus</button>
 
@@ -789,6 +789,7 @@ def page_creer(modeles):
     <p class="rassure">Vos données et celles de vos invités restent en France : <a href="../confidentialite/index.html">confidentialité</a>.</p>
   </aside>
 </main>
+<script src="../_commun/chercher.js?v=2"></script>
 <script>
 const D = """ + js + """;
 const q = new URLSearchParams(location.search);
@@ -814,14 +815,17 @@ function changerEvt(k) {
 function rendre() {
   const E = D[evt], F = E.formules[choix.formule], m = E.modeles[choix.modele];
   // Peu de choix à la fois : un lieu par famille pour commencer, puis la famille touchée, le reste derrière « Voir plus »
-  $('familles').hidden = !E.familles.length;
+  const convient = E.familles.length ? window.chercheLieux($('chercher').value) : null, rep = $('chercher-reponse');
+  $('lieux').hidden = !E.familles.length; $('chercher-effacer').hidden = !$('chercher').value; rep.textContent = '';
+  $('familles').hidden = !E.familles.length || !!convient;
   $('familles').innerHTML = ['', ...E.familles].map(f => `<button type="button" class="${f === famille ? 'actif' : ''}" data-famille="${esc(f)}">${esc(f || 'Un aperçu')}</button>`).join('');
   let liste = E.modeles.map((x, i) => [x, i]);
-  if (E.familles.length) { liste = famille ? liste.filter(([x]) => x.famille === famille) : E.familles.map(f => liste.find(([x]) => x.famille === f)).filter(Boolean); }
+  if (convient) { liste = liste.filter(([x]) => convient(x.mots)); rep.textContent = liste.length === 0 ? rep.dataset.rien : liste.length === 1 ? rep.dataset.un : rep.dataset.plusieurs.replace('#', liste.length); }
+  else if (E.familles.length) { liste = famille ? liste.filter(([x]) => x.famille === famille) : E.familles.map(f => liste.find(([x]) => x.famille === f)).filter(Boolean); }
   $('plus-lieux').hidden = toutVoir || liste.length <= 8;
   if (!toutVoir) { liste = liste.slice(0, 8); }
-  if (!liste.some(([, i]) => i === choix.modele)) { liste.unshift([m, choix.modele]); }
-  $('modeles').innerHTML = liste.map(([x, i]) => `<button type="button" class="vignette ${i === choix.modele ? 'choisie' : ''}" data-modele="${i}"><img src="${x.img}" alt="" loading="lazy"><span>${esc(x.nom)}</span></button>`).join('');
+  if (!convient && !liste.some(([, i]) => i === choix.modele)) { liste.unshift([m, choix.modele]); }
+  $('modeles').innerHTML = liste.map(([x, i]) => `<button type="button" class="vignette ${i === choix.modele ? 'choisie' : ''}" data-modele="${i}"><img src="${x.img}" alt="" loading="lazy"><span>${esc(x.nom)}${x.lieu ? `<small>${esc(x.lieu)}</small>` : ''}</span></button>`).join('');
   $('formules').innerHTML = E.formules.map((f, i) => `<button type="button" class="choix-formule ${i === choix.formule ? 'choisie' : ''}" data-formule="${i}">${f.besoin ? `<i class="nomf">${esc(f.nom)}</i>` : ''}<b>${esc(f.besoin || f.nom)}</b><span>${eur(prixF(f))}${prixF(f) < f.prix ? ` <em class="lancement">puis ${eur(f.prix)}</em>` : ''}</span>${f.comprend ? `<small class="comprend">${esc(f.comprend)}</small>` : ''}${(f.resume || f.lignes.slice(0, 3)).map(l => `<small>${esc(l)}</small>`).join('')}</button>`).join('');
   const moments = [...new Set(E.options.map(o => o.moment))];
   $('options').innerHTML = moments.map(mo => { const os = E.options.filter(o => o.moment === mo), pris = os.filter(o => F.inclus.includes(o.cle) || choix.options.has(o.cle)).length;
@@ -864,6 +868,10 @@ document.addEventListener('click', ev => {
 document.addEventListener('change', ev => { const o = ev.target.closest('[data-option]'); if (o) { o.checked ? choix.options.add(o.dataset.option) : choix.options.delete(o.dataset.option); rendre(); } });
 document.addEventListener('toggle', ev => { const d = ev.target; if (d.dataset?.moment) { if (d.open) { ouverts.add(d.dataset.moment); } else { ouverts.delete(d.dataset.moment); } } }, true);
 ['f-noms', 'f-date', 'f-lieu'].forEach(id => $(id).addEventListener('input', rendre));
+// La recherche porte sur tous les lieux, toutes familles confondues
+$('chercher').addEventListener('input', () => { toutVoir = false; rendre(); });
+$('lieux').addEventListener('submit', ev => { ev.preventDefault(); $('chercher').blur(); });
+$('chercher-effacer').addEventListener('click', () => { $('chercher').value = ''; toutVoir = false; rendre(); $('chercher').focus(); });
 // Le paiement n'est possible qu'après acceptation des CGV (la seconde case est facultative : sans elle, la réalisation attend la fin du délai de rétractation).
 $('c-cgv').addEventListener('change', e => $('b-payer').disabled = !e.target.checked);
 $('f-partenaire').addEventListener('change', e => { e.target.value = window.retenirPartenaire(e.target.value); rendre(); });
@@ -1197,7 +1205,7 @@ def page_collections(modeles=()):
   document.getElementById('bascule-main')?.addEventListener('click', ev => {{ const b = ev.target.closest('button'); if (!b) return; fmt = b.dataset.fmt;
     document.querySelectorAll('#bascule-main button').forEach(x => x.classList.toggle('actif', x === b)); majMain(); }});
 </script>
-<script src="../_commun/chercher.js?v=1"></script>
+<script src="../_commun/chercher.js?v=2"></script>
 <script type="module">
   import {{ THEMES, FAMILLES, FAMILLES_DE, COUVERTURES, PROGRAMMES }} from '../app/themes.js?v=3';
   // le moteur ne sert plus que les autres fêtes : les directions de mariage sont remplacées par les collections ci-dessus

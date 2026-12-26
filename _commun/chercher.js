@@ -1,21 +1,24 @@
-// Recherche dans les lieux de la page Collections (français et anglais).
+// Recherche dans les lieux : pages Collections (français et anglais) et page Créer (window.chercheLieux).
 // Chaque carte porte ses mots dans data-cherche ; on compare sans accents, au début de chaque mot.
 (() => {
-  const champ = document.getElementById('chercher');
-  if (!champ) { return; }
-  const zone = document.getElementById('catalogue-main'), reponse = document.getElementById('chercher-reponse'), effacer = document.getElementById('chercher-effacer');
+  const zone = document.getElementById('catalogue-main'), champ = document.getElementById('chercher'), reponse = document.getElementById('chercher-reponse'), effacer = document.getElementById('chercher-effacer');
   const plat = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/œ/g, 'oe').replace(/[^a-z0-9]+/g, ' ').trim();
   const VIDES = new Set(['a', 'au', 'aux', 'd', 'de', 'des', 'du', 'en', 'et', 'l', 'la', 'le', 'les', 'sur', 'un', 'une', 'dans', 'faire', 'part', 'mariage', 'invitation', 'the', 'of', 'in', 'on', 'at', 'an', 'and', 'wedding']);
-  const cartes = [...zone.querySelectorAll('.vignette-cat')].map(el => ({ el, mots: plat(el.dataset.cherche || '').split(' ') }));
+  // « jardins » trouve « jardin » : on retire le s ou le x final des mots assez longs
+  // renvoie null si rien à chercher, sinon une fonction qui dit si les mots d’un lieu conviennent
+  window.chercheLieux = texte => {
+    const cles = plat(texte).split(' ').filter(m => m && !VIDES.has(m)).map(k => k.length > 4 ? k.replace(/[sx]$/, '') : k);
+    return cles.length ? mots => { const l = plat(mots).split(' '); return cles.every(k => l.some(m => m.startsWith(k))); } : null;
+  };
+  if (!champ || !zone) { return; }
+  const cartes = [...zone.querySelectorAll('.vignette-cat')].map(el => ({ el, mots: el.dataset.cherche || '' }));
   const familles = [...zone.querySelectorAll('.famille')];
 
   function chercher() {
-    const cles = plat(champ.value).split(' ').filter(m => m && !VIDES.has(m));
-    const actif = cles.length > 0;
+    const convient = window.chercheLieux(champ.value), actif = !!convient;
     let n = 0;
     cartes.forEach(c => {
-      // « jardins » trouve « jardin » : on retire le s ou le x final des mots assez longs
-      const ok = !actif || cles.every(k => { const r = k.length > 4 ? k.replace(/[sx]$/, '') : k; return c.mots.some(m => m.startsWith(r)); });
+      const ok = !actif || convient(c.mots);
       c.el.hidden = !ok;
       if (ok) { n += 1; }
     });

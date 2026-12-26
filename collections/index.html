@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Karla:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../_commun/maison.css?v=28">
 <style>:root{--accent:#A8834A}</style>
-<link rel="stylesheet" href="../_commun/charte.css?v=5">
+<link rel="stylesheet" href="../_commun/charte.css?v=6">
 <script src="../_commun/partenaire.js?v=1" defer></script>
 <link rel="canonical" href="https://maisonvivat.com/collections/">
 </head>
@@ -282,7 +282,7 @@
   document.getElementById('bascule-main')?.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; fmt = b.dataset.fmt;
     document.querySelectorAll('#bascule-main button').forEach(x => x.classList.toggle('actif', x === b)); majMain(); });
 </script>
-<script src="../_commun/chercher.js?v=1"></script>
+<script src="../_commun/chercher.js?v=2"></script>
 <script type="module">
   import { THEMES, FAMILLES, FAMILLES_DE, COUVERTURES, PROGRAMMES } from '../app/themes.js?v=3';
   // le moteur ne sert plus que les autres fêtes : les directions de mariage sont remplacées par les collections ci-dessus
