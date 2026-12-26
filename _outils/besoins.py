@@ -62,7 +62,7 @@ COMPARER = [
 # Les options dites en besoin : nom affiché (Créer, espace, facture, assistante), clé inchangée
 NOMS = {
   'savethedate': 'La date annoncée à l’avance (save-the-date)', 'ceremonies': 'Une invitation par cérémonie', 'guide': 'Vos traditions, avec vos mots', 'covoiturage': 'Covoiturage entre invités',
-  'etranger': 'Accueillir ceux qui viennent de loin', 'portrait': 'Votre portrait à l’aquarelle', 'tenues': 'Les tenues de la famille', 'code': 'Invitation réservée à vos proches (code)',
+  'etranger': 'Accueillir ceux qui viennent de loin', 'portrait': 'Votre portrait à l’aquarelle', 'tenues': 'Les tenues de la famille', 'code': 'Un code pour ouvrir l’invitation',
   'langue': 'Une langue de plus', 'qr': 'Le QR code à l’entrée', 'direct': 'La fête en direct pour ceux qui sont loin', 'directplus': 'Le direct toute la journée (5 h, 200 connexions)',
   'deroule': 'Le programme du jour sur leur téléphone', 'murphoto': 'Les photos des invités sur grand écran', 'livredor': 'Le livre d’or vidéo', 'livreaudio': 'Le livre d’or audio', 'jeux': 'Un quiz sur vous deux',
   'album': 'Toutes les photos au même endroit', 'montage': 'Le film souvenir de 5 minutes', 'conservation': 'Vos souvenirs une année de plus', 'merci': 'Un merci avec photo pour chacun', 'livre': 'Le livre souvenir imprimé',
