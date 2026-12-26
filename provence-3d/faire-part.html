@@ -519,7 +519,7 @@ for (const s of [-1, 1]) { const G = new THREE.Group(); G.position.set(s * 1.74,
   for (const y of [.18, 1.05, 1.75]) f(new THREE.BoxGeometry(1.72, .035, .035), -s * .85, y); for (let i = 0; i < 4; i++) f(new THREE.TorusGeometry(.13, .012, 6, 20), -s * (.24 + i * .42), 1.4); GRILLES.push([G, s]); }
 await etape(20);
 // ---------- Les trois bouquets de lavande à cueillir : sur la cagette du chemin, sur le tonneau, au bout de la table
-const PERLES_POS = [[-1.25, 27.5], [-5.6, 9.2], [6.9, 2.35]], HAUTEURS = [.92, 1.16, 1.06], DEPART = [0, 37], ROCS = [], FLAMMES = [], FILETS = [];
+const PERLES_POS = [[-1.25, 27.5], [-5.6, 9.2], [6.9, 1.6]], HAUTEURS = [.92, 1.16, 1.26], DEPART = [0, 37], ROCS = [], FLAMMES = [], FILETS = [];
 const matPaille = M_('#cfae6a', 1, { map: coul(toile(256, 256, (x, W, H) => { x.fillStyle = '#c9a65f'; x.fillRect(0, 0, W, H); for (let i = 0; i < 2600; i++) { x.strokeStyle = varie(['#e2c582', '#b08a46', '#d5b36c', '#93703a'][i % 4], .05); x.lineWidth = entre(.8, 2); const a = entre(-.35, .35), X = entre(0, W), Y = entre(0, H); x.beginPath(); x.moveTo(X, Y); x.lineTo(X + Math.cos(a) * 34, Y + Math.sin(a) * 34); x.stroke(); } })) }); matPaille.color.set('#ffffff');
 const matVerre = new THREE.MeshStandardMaterial({ color: '#f4f6f4', roughness: .05, transparent: true, opacity: .32, side: THREE.DoubleSide, envMapIntensity: 1.8 }), AMPOULE = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.7, 1.15, .6) });
 const matEau = new THREE.MeshStandardMaterial({ color: '#4f8088', roughness: .06, metalness: .1, transparent: true, opacity: .86, envMapIntensity: 1.5 });
@@ -1016,7 +1016,7 @@ function jouer() {
   const $ = id => document.getElementById(id), consigne = $('consigne'), rejouer = $('rejouer'), hud = $('hud'), fleche = $('fleche');
   const borne = (v, a, b) => Math.max(a, Math.min(b, v)), ecartAngle = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
   const cibles = [scene.getObjectByName('sable'), scene.getObjectByName('rocs'), scene.getObjectByName('coraux'), coquille];
-  const RECIT = ['Un chapeau pour le soleil', 'De l’eau pour la lavande', 'Un bouquet pour les mariés'], ORDRE = [0, 1, 2], QUETE = [{ o: 'chapeau', h: .15 }, { o: 'cruche',  }, null];
+  const RECIT = ['Un chapeau pour le soleil', 'De l’eau pour la lavande', 'Un bouquet pour les mariés'], ORDRE = [0, 1, 2], QUETE = [{ o: 'chapeau', h: .15, bas: .685 }, { o: 'cruche',  }, null];
   // ---------- Trois trouvailles différentes, trois gestes différents (Parnel, 23/12 : « redondant de retrouver 3 fois le même objet »)
   const mT = (c, r = .6, m = 0, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m, ...o });
   const tour = (pts, n = 32) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), n);
