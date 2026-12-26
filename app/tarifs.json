@@ -6,13 +6,16 @@
     "nom": "Sérénité",
     "prix": 125,
     "inclus": [
-     "savethedate"
+     "savethedate",
+     "deroule",
+     "album"
     ],
     "besoin": "Inviter, et savoir qui vient",
     "resume": [
      "Votre invitation en 3D, à vos prénoms",
      "Qui vient, avec qui, les allergies",
-     "Les relances d’un geste"
+     "Le programme du jour sur leur téléphone",
+     "Toutes les photos de la fête au même endroit"
     ],
     "lancement": {
      "prix": 88,
@@ -43,6 +46,8 @@
      "guide",
      "covoiturage",
      "deroule",
+     "murphoto",
+     "album",
      "merci",
      "livreaudio"
     ],
@@ -52,7 +57,7 @@
      "12 modèles de cartes papier, au nom de chacun",
      "Plan de table, budget, tâches, prestataires",
      "Le site, la cagnotte, deux langues",
-     "Le programme du jour, les mercis, le livre d’or audio"
+     "Les photos sur grand écran, les mercis, le livre d’or audio"
     ],
     "lancement": {
      "prix": 140,
@@ -84,6 +89,7 @@
      "murphoto",
      "livredor",
      "album",
+     "jeux",
      "langue",
      "direct",
      "covoiturage",
@@ -98,8 +104,8 @@
     "comprend": "Les formules Sérénité et Signature sont incluses",
     "resume": [
      "Le direct pour ceux qui sont loin",
-     "Le livre d’or vidéo, les photos sur écran, l’album",
-     "Trois langues incluses, le QR code à l’entrée"
+     "Le livre d’or vidéo",
+     "Trois langues, le QR code à l’entrée, les jeux"
     ],
     "lancement": {
      "prix": 347,
@@ -143,10 +149,6 @@
     "nom": "Votre portrait à l’aquarelle",
     "prix": 60
    },
-   "tenues": {
-    "nom": "Les tenues de la famille",
-    "prix": 40
-   },
    "code": {
     "nom": "Un code pour ouvrir l’invitation",
     "prix": 15
@@ -180,7 +182,7 @@
     "prix": 30
    },
    "jeux": {
-    "nom": "Un quiz sur vous deux",
+    "nom": "Les jeux : quiz sur vous deux et pronostics",
     "prix": 20
    },
    "album": {

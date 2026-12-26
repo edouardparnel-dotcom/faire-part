@@ -41,7 +41,8 @@ OPTIONS_MARIAGE = [
   ('covoiturage', 'Avant', 'Covoiturage entre invités', "Qui a de la place, qui en cherche : chaque invité indique son point de départ et voit d'abord les trajets qui partent près de chez lui.", 15, False),
   ('etranger', 'Avant', "Invités venus de l'étranger", "Chaque invité indique sa date d'arrivée, son vol ou son train, et s'il a besoin d'un hébergement ou d'une lettre pour son visa : vous voyez tout dans votre liste.", 40, True),
   ('portrait', 'Avant', 'Portrait illustré du couple', "D'après votre photo, vous deux peints à l'aquarelle. Vous validez le portrait avant qu'il apparaisse sur l'invitation et le site. Une retouche incluse.", 60, True),
-  ('tenues', 'Avant', 'Tenues coordonnées', "Aso ebi, pagne de famille : qui porte quel tissu, les tailles, qui a réglé.", 40, True),
+  # en pause (Parnel, 26/12 : « trop compliqué ») ; tout le code reste, remettre cette ligne pour rouvrir
+  # ('tenues', 'Avant', 'Tenues coordonnées', "Aso ebi, pagne de famille : qui porte quel tissu, les tailles, qui a réglé.", 40, True),
   ('code', 'Avant', 'Un code pour ouvrir l’invitation', "Le faire-part, le site, le mur photo et le livre d'or ne s'ouvrent qu'avec le code que vous donnez à vos invités : rien ne circule hors de votre cercle.", 15, False),
   ('langue', 'Avant', 'Langue supplémentaire', "Quatorze langues, de l'anglais à l'arabe, au chinois ou au swahili : chaque invité répond dans la sienne.", 20, False),
   ('qr', 'Le jour J', "Contrôle d'entrée par QR code", "Chaque invité a son code. Seuls les invités entrent, même à trois cents.", 50, True),
@@ -105,10 +106,10 @@ def lancement(n, p):
                 texte=f"{avec_remise(p, pl['remise'])} € pour les 50 premiers couples, jusqu’au {pl['fin']}, puis {p} €")
 FORMULES_MARIAGE = [
   # contenu dit avec les mots des mariés : besoins.py
-  ('Faire-part', 125, ['savethedate'], besoins.lignes('Faire-part')),
-  # Signature : la plus avantageuse (Parnel, 26/12) ; elle prend tout ce qui coûte peu, la vidéo et les photos restent à Prestige
-  ('Signature', 199, ['ceremonies', 'savethedate', 'guide', 'covoiturage', 'deroule', 'merci', 'livreaudio'], [besoins.FR["Signature"]["comprend"]] + besoins.lignes('Signature')),
-  ('Prestige', 495, ['ceremonies', 'savethedate', 'qr', 'murphoto', 'livredor', 'album', 'langue', 'direct', 'covoiturage', 'musique', 'code', 'guide', 'deroule', 'merci', 'livreaudio'], [besoins.FR["Prestige"]["comprend"]] + besoins.lignes('Prestige')),
+  ('Faire-part', 125, ['savethedate', 'deroule', 'album'], besoins.lignes('Faire-part')),
+  # Signature : la plus avantageuse (Parnel, 26/12) ; elle prend tout ce qui coûte peu, la vidéo et le direct restent à Prestige (26/12 : mur photo dans Signature ; album et programme du jour partout)
+  ('Signature', 199, ['ceremonies', 'savethedate', 'guide', 'covoiturage', 'deroule', 'murphoto', 'album', 'merci', 'livreaudio'], [besoins.FR["Signature"]["comprend"]] + besoins.lignes('Signature')),
+  ('Prestige', 495, ['ceremonies', 'savethedate', 'qr', 'murphoto', 'livredor', 'album', 'jeux', 'langue', 'direct', 'covoiturage', 'musique', 'code', 'guide', 'deroule', 'merci', 'livreaudio'], [besoins.FR["Prestige"]["comprend"]] + besoins.lignes('Prestige')),
 ]
 FORMULES_EVENEMENT = [
   ('Essentiel', 49, [], ["L'invitation de la collection, à vos couleurs", "La page de l'événement et les réponses", "Envois et rappels aux invités, en un geste"]),

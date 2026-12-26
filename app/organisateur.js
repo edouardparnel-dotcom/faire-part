@@ -243,7 +243,7 @@ const PAGES = {
   photos: ['Les photos des invités', 'photo', 'Tout ce qu’ils ont pris pendant la fête.', () => photos.length ? pl(photos.length, 'photo') : 'Elles arriveront ici', 'photo galerie image mur retouche', null, 'murphoto'],
   livredor: ['Le livre d’or', 'livre', 'Leurs mots, leur voix, leurs vidéos.', () => livre.length ? pl(livre.length, 'message') : 'Les messages arriveront ici', 'livre d or message mot vidéo audio souvenir', null, 'livredor'],
   presences: ['« J’y serai »', 'visage', 'Les portraits envoyés avec leur réponse.', () => presences.length ? pl(presences.length, 'portrait') : '', 'j y serai portrait photo présence'],
-  album: ['L’album du photographe', 'album', 'En haute définition, à télécharger d’un coup.', () => album.length ? pl(album.length, 'photo') : '', 'album photographe hd télécharger zip', null, 'album'],
+  album: ['Toutes les photos', 'album', 'Celles de vos invités et du photographe, en haute définition, à télécharger d’un coup.', () => album.length ? pl(album.length, 'photo') : '', 'album photographe hd télécharger zip', null, 'album'],
   film: ['Le film souvenir', 'film', 'Cinq minutes montées pour vous.', () => evt.film?.url ? 'Il est prêt' : '', 'film vidéo montage souvenir', null, 'montage'],
   mur: ['Le mur photo', 'ecran', 'Les photos défilent sur grand écran pendant la fête.', '', 'mur photo écran projecteur soirée', null, 'murphoto'],
   direct: ['Le direct', 'film', 'Pour ceux qui sont loin : la fête, en direct.', '', 'direct live vidéo caméra filmer loin rediffusion', null, 'direct'],
@@ -262,7 +262,8 @@ const RUBRIQUES = {
   compte: ['Mon compte', 'cle', '', ['paiement', 'equipe', 'reglages'], []]
 };
 // Formule Sérénité (clé faire-part) : l'invitation, les invités et les envois, sans le papier (dès Signature) ; la suite se découvre depuis « Ma formule ».
-const permis = k => evt.formule !== 'faire-part' || [...FAIRE_PART, 'fairepart', 'voir', 'collection', 'site', 'invitation', 'gens', 'compte'].includes(k) ;
+// L'album et le programme du jour sont dans toutes les formules (26/12), et une option achetée ouvre toujours sa page. Tenues coordonnées : en pause (26/12), visibles seulement si déjà acquises.
+const permis = k => (k !== 'tenues' || a('tenues')) && (evt.formule !== 'faire-part' || [...FAIRE_PART, 'fairepart', 'voir', 'collection', 'site', 'ceremonies', 'invitation', 'gens', 'souvenirs', 'album', 'presences', 'duree', 'compte'].includes(k) || !!(PAGES[k]?.[6] && a(PAGES[k][6])));
 const rubriqueDe = o => RUBRIQUES[o] ? o : Object.keys(RUBRIQUES).find(k => [...RUBRIQUES[k][3], ...RUBRIQUES[k][4]].includes(o)) || 'accueil';
 const lienVers = (k, contenu, classe) => { const at = PAGES[k][5]; return at?.href ? `<a class="${classe}" href="${at.href()}">${contenu}</a>` : `<button type="button" class="${classe}" ${at ? Object.entries(at).map(([n, v]) => `${n}="${v}"`).join(' ') : `data-onglet="${k}"`}>${contenu}</button>`; };
 function tuile(k) {
@@ -751,16 +752,17 @@ return { film: film || '<div class="app-carte"><p class="app-note">Avec l’opti
   // ── Remerciements : une carte par invité, avec une photo choisie et un mot ─
   merci() {
     const m = evt.merci || {}, galerie = [...album, ...photos].filter(p => p.visible !== false), presents = invites.filter(i => !declineTout(i));
+    const choixDe = i => [...presences.filter(p => p.token === i.id), ...galerie];   // son propre portrait d'abord, jamais celui d'un autre invité
     const mess = i => `Merci ${prenom(i.nom)} ! Votre carte de remerciement vous attend : ${lienPage(i.id)}`;
     return `<form class="app-carte" id="f-merci"><h2>La carte de remerciement</h2>${noteOption('merci')}
         <p class="app-note" style="margin-bottom:10px">Après la fête, chaque invité trouve en haut de sa page une carte à son prénom, avec la photo que vous choisissez pour lui et, si vous le souhaitez, un mot personnel.</p>
         <label>Votre message à tous<textarea name="texte" rows="5" maxlength="1500">${esc(m.texte || 'Merci d\'avoir été là, d\'avoir dansé, ri et partagé ce jour avec nous. Votre présence en a fait un souvenir inoubliable.')}</textarea></label>
         <label class="coche" style="margin-top:10px"><input type="checkbox" name="actif" ${m.actif ? 'checked' : ''}> Afficher la carte sur la page de chaque invité</label>
         <button class="btn" style="margin-top:12px">Enregistrer</button></form>
-      <div class="app-carte table-defile"><h2>Carte par invité</h2>${galerie.length ? '' : '<p class="app-note">Les photos du mur et de l\'album apparaîtront ici pour choisir celle de chaque invité.</p>'}
+      <div class="app-carte table-defile"><h2>Carte par invité</h2>${galerie.length ? '' : '<p class="app-note">Les portraits envoyés avec les réponses, les photos du mur et celles de l’album apparaîtront ici. Un invité sans photo reçoit quand même sa carte, avec votre mot.</p>'}
         <table class="app-table"><thead><tr><th>Invité</th><th>Photo</th><th>Mot personnel</th><th>Envoyer</th></tr></thead><tbody>
-        ${presents.map(i => `<tr><td><b>${esc(i.nom)}</b></td><td>${i.merci?.photo ? `<img class="vignette-merci" src="${esc(i.merci.photo)}" alt="">` : ''}${galerie.length ? `<button class="btn petit clair" data-choisir-photo="${i.id}">${i.merci?.photo ? 'Changer' : 'Choisir'}</button>` : ''}
-          ${photoPour === i.id ? `<div class="choix-photos">${galerie.map(p => `<img src="${esc(p.apercu || p.url)}" alt="" data-photo-merci="${esc(p.apercu || p.url)}" loading="lazy">`).join('')}</div>` : ''}</td>
+        ${presents.map(i => `<tr><td><b>${esc(i.nom)}</b></td><td>${i.merci?.photo ? `<img class="vignette-merci" src="${esc(i.merci.photo)}" alt="">` : ''}${choixDe(i).length ? `<button class="btn petit clair" data-choisir-photo="${i.id}">${i.merci?.photo ? 'Changer' : 'Choisir'}</button>` : ''}
+          ${photoPour === i.id ? `<div class="choix-photos">${choixDe(i).map(p => `<img src="${esc(p.apercu || p.url)}" alt="" data-photo-merci="${esc(p.apercu || p.url)}" loading="lazy">`).join('')}</div>` : ''}</td>
           <td><input data-mot-merci="${i.id}" value="${esc(i.merci?.mot || '')}" maxlength="300" placeholder="Merci pour ton discours, Tonton !"></td>
           <td style="white-space:nowrap">${i.tel ? `<a class="btn petit clair" target="_blank" rel="noopener" data-merci-envoye="${i.id}" href="https://wa.me/${esc(i.tel.replace('+', ''))}?text=${encodeURIComponent(mess(i))}">WhatsApp</a>` : ''}${i.email ? ` <a class="btn petit clair" data-merci-envoye="${i.id}" href="mailto:${encodeURIComponent(i.email)}?subject=${encodeURIComponent('Merci')}&body=${encodeURIComponent(mess(i))}">E-mail</a>` : ''}${i.merciEnvoye ? ' <span class="ok">envoyé</span>' : ''}</td></tr>`).join('')}
         </tbody></table></div>`;
