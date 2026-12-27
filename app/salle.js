@@ -3,7 +3,7 @@
 import { jeuxPour, nomsFete } from "./jeux-fetes.js?v=2";
 import { DEMOS, hasard, melanger, sansAccent, motsMeles } from "./jeux-outils.js?v=1";
 import { decorJeux, varsJeux, ecritures, DECORS, LIEUX } from "./decor-jeux.js?v=1";
-import { traduire, langueChoisie, RTL } from "./langues.js?v=18";
+import { traduire, langueChoisie, RTL } from "./langues.js?v=19";
 
 const Q = new URLSearchParams(location.search), E = Q.get("e"), G = Q.get("g"), vue = document.querySelector("#vue"), $ = s => vue.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);

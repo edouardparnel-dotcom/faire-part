@@ -6,7 +6,7 @@ import { auth, db, storage, $, esc, heure, majuscule, LOCAL, PRET, bandeau } fro
 import { signInAnonymously, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import { doc, getDoc, getDocs, setDoc, updateDoc, addDoc, deleteDoc, collection, query, where, onSnapshot, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import { ref, uploadBytes, getDownloadURL, deleteObject } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js';
-import { traduire, champ, LANGUES, LOCALES, RTL, langueChoisie, memoriserLangue, dateLangue } from './langues.js?v=18';
+import { traduire, champ, LANGUES, LOCALES, RTL, langueChoisie, memoriserLangue, dateLangue } from './langues.js?v=19';
 import { theme } from './themes.js?v=4';
 import { decorJeux, varsJeux, ecritures } from './decor-jeux.js?v=1';
 import { nomsFete } from './jeux-fetes.js?v=2';
@@ -14,7 +14,7 @@ import { preparer, versBlob, appliquerRetouche } from './retouche.js?v=2';
 
 if (LOCAL) bandeau('Mode local · émulateurs Firebase, données de test');
 const vue = $('#vue'), p = new URLSearchParams(location.search), E = p.get('e'), T = p.get('g');
-let covoit = [], msgCovoit = '', cadeaux = [], msgMot = '', evt, inv, live = '', photos = [], mots = [], album = [], quiz = null, classement = null, mesJeux = null, coffre = null, salle = null, defis = null, dits = null, mesDits = null, defiVise = '', msgDefi = '', tenues = null, L = 'fr';
+let covoit = [], msgCovoit = '', cadeaux = [], msgMot = '', evt, inv, live = '', photos = [], mots = [], album = [], quiz = null, classement = null, mesJeux = null, coffre = null, salle = null, interlude = null, defis = null, dits = null, mesDits = null, defiVise = '', msgDefi = '', tenues = null, L = 'fr';
 const a = o => evt?.options?.includes(o) || (['deroule', 'guide', 'merci'].includes(o) && evt?.type === 'mariage' && evt?.formule === 'prestige');
 const t = x => traduire(L, x);
 const dateLongue = d => dateLangue(d, L);
@@ -68,6 +68,7 @@ async function demarrer() {
     onSnapshot(doc(db, `events/${E}/partage/classement`), s => { classement = s.data() || null; rendreJeux(); });
     onSnapshot(doc(db, `events/${E}/jeuxReponses/${T}`), s => { mesJeux = s.data() || null; rendreJeux(); }, () => {});
     onSnapshot(doc(db, `events/${E}/partage/escape`), s => { coffre = s.data()?.ouvert ? s.data() : null; rendreJeux(); });
+    onSnapshot(doc(db, `events/${E}/partage/interlude`), s => { interlude = s.data()?.actif ? s.data() : null; signalerInterlude(); });
     onSnapshot(doc(db, `events/${E}/partage/salle`), s => { salle = s.data()?.ouvert ? s.data() : null; rendreJeux(); });
     onSnapshot(doc(db, `events/${E}/partage/defis`), s => { defis = s.data()?.ouvert ? s.data() : null; rendreJeux(); });
     onSnapshot(doc(db, `events/${E}/partage/dits`), s => { dits = s.data()?.ouvert ? s.data() : null; rendreJeux(); });
@@ -154,6 +155,11 @@ async function localiser(adresse) {
   const o = await (await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(adresse)}`, { headers: { 'Accept-Language': 'fr' } })).json();
   if (o?.[0]) return { lat: +o[0].lat, lng: +o[0].lon };
   throw new Error('introuvable');
+}
+// Un interlude vient d'être lancé en salle : le signal passe devant tout, une fois
+function signalerInterlude() {
+  document.getElementById('interlude')?.remove(); if (!interlude) return; navigator.vibrate?.([60, 80, 60]);
+  document.body.insertAdjacentHTML('beforeend', `<a id="interlude" class="interlude" href="interlude.html?e=${encodeURIComponent(E)}&g=${encodeURIComponent(T)}"><b>${t('Un interlude commence')}</b><i class="btn">${t('Participer')}</i></a>`);
 }
 function blocCovoit(prenom) {
   const moi = covoit.find(x => x.id === T), autres = covoit.filter(x => x.id !== T);

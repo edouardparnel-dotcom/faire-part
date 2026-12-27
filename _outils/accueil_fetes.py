@@ -22,7 +22,7 @@ FETES = {
     valeurs=[('anniversaire.jpg', 'Une surprise bien gardée', 'Un code ouvre l’invitation, et votre message rappelle à chacun de tenir sa langue. Vous suivez les réponses sans un seul appel suspect.', None, ''),
              ('anniversaire-surprise.jpg', 'Les absents sont là quand même', 'Un ami à Montréal enregistre son message en vidéo, avant la fête, depuis son téléphone. Vous le montrez au moment du gâteau.', None, ''),
              ('haut-anniversaire.jpg', 'Sa vie devient un jeu', 'Quel métier voulait-il faire ? Qui le connaît depuis l’école ? Vos questions deviennent un escape game, un quiz et un bingo.', '#jeux', 'Voir les jeux')],
-    jh2='On ne s’ennuie à aucune table.', jp='Tout se joue sur le téléphone, dans le décor de l’invitation, avec son prénom et ses souvenirs.',
+    jh2='On ne s’ennuie à aucune table.', jp='Un signe sur le téléphone, on le range, et l’on part à la rencontre d’une autre table.',
     jeux=[('L’escape game', 'Chaque table résout vos énigmes pour ouvrir un coffre. Dedans, le secret que vous avez écrit.'), ('Le bingo des invités', '« Trouvez quelqu’un qui a une photo de Nadia à 20 ans. » Les inconnus se parlent enfin.'), ('Les défis photo', 'Une liste à relever, et les photos arrivent sur l’écran de la salle.'), ('Le quiz et les pronostics', 'Son plat préféré, sa chanson, l’heure de la première larme : le classement tombe à la fin.')],
     parcours=[('ILS REÇOIVENT', 'Son nom en grand', 'Un théâtre, une plage, un salon des années folles : ils touchent la porte, et découvrent qui l’on fête.'), ('ILS RÉPONDENT', 'En un geste', 'Qui vient, avec qui, et qui enregistre un message parce qu’il ne peut pas venir.'), ('ILS JOUENT', 'Du dîner à la piste', 'L’escape game à table, les défis photo, le quiz sur la vedette du soir.'), ('ILS GARDENT', 'Les photos et les voix', 'Tout est réuni au même endroit, à revoir en famille.')],
     lh2='Choisissez l’entrée en scène.', lp='Dix lieux à parcourir en 3D. Son prénom, son âge et sa photo y prennent place.'),
@@ -48,7 +48,7 @@ FETES = {
     valeurs=[('baby.jpg', 'Le secret tient jusqu’au bout', 'Un lien à part, un code pour l’ouvrir. Vous voyez qui vient sans qu’un message arrive sur le mauvais téléphone.', None, ''),
              ('baby-surprise.jpg', 'Un seul cadeau de chaque', 'Chacune réserve ce qu’elle offre, les autres le voient pris. Pour la poussette, vous ouvrez une cagnotte sur le service de votre choix.', None, ''),
              ('haut-baby.jpg', 'Les jeux sont déjà prêts', 'Bingo des cadeaux, jeux en 3D, pronostics de naissance : à son prénom, sur chaque téléphone.', '#jeux', 'Voir les jeux')],
-    jh2='Sortez les téléphones, jouez.', jp='Les jeux prennent le prénom de la future maman. Chacune a sa grille de bingo, toutes différentes.',
+    jh2='On se lève, on se parle, on joue.', jp='Les jeux prennent le prénom de la future maman. Chacune a sa grille de bingo, toutes différentes.',
     jeux=[('Le bingo des cadeaux', 'Un doudou, des chaussons, quelque chose de jaune : on coche pendant qu’elle ouvre les paquets.'), ('Les pronostics', 'Le jour, l’heure, le poids, le prénom. Les bulletins vous attendent dans votre espace : on désigne la gagnante à la naissance.'), ('Le quiz de la future maman', 'Sa première envie, qui l’a su en premier. Vous écrivez les questions, elle rougit.'), ('L’escape game', 'Cinq énigmes à résoudre ensemble pour ouvrir un coffre. Dedans, le mot que vous lui avez écrit.')],
     parcours=[('ELLES REÇOIVENT', 'Chut, c’est un secret', 'Une arche de fleurs, un prénom, et la consigne : ne rien dire à la future maman.'), ('ELLES RÉPONDENT', 'Et réservent un cadeau', 'Qui vient, qui apporte quoi : tout est au même endroit.'), ('ELLES JOUENT', 'Deux heures qui filent', 'Le bingo, le quiz et les jeux en 3D sont sur les téléphones.'), ('ELLE GARDE', 'Les photos et les mots', 'De quoi sourire pendant les nuits courtes.')],
     lh2='Un décor tout en douceur.', lp='Six lieux à parcourir en 3D, à son prénom et avec sa photo.'),
@@ -112,7 +112,7 @@ def corps(site, pre, creer):
     lieux = [x for x in S.LIEUX_FETE[k] if os.path.exists(f'{RACINE}/accueil/fetes/{k}-{x}.webp')]; lieux = lieux if len(lieux) > 7 else lieux[:6]   # rangées pleines ; tous les lieux restent dans Créer
     demo = lambda s: f'{pre}{s}/faire-part.html?fete={k}'
     vue = lambda s: f'{pre}accueil/fetes/{k}-{s}.webp?v=2'
-    papier = f'{pre}app/jeux-imprimer.html?demo={k}'; salle = f'{pre}app/salle.html?demo={k}'
+    papier = f'{pre}app/jeux-imprimer.html?demo={k}'; salle = f'{pre}app/salle.html?demo={k}'; inter = f'{pre}app/interlude.html?demo={k}'
     etapes = ''.join(f'<div><p class="n">{n + 1} · {e(a)}</p><h3>{e(b)}</h3><p>{e(c)}</p></div>' for n, (a, b, c) in enumerate(f['parcours']))
     def valeur(v):
         i, t, d, lien, mot = v
@@ -166,9 +166,9 @@ def corps(site, pre, creer):
   <div>
     <div class="intro"><p class="etq">Les jeux</p><h2>{e(f['jh2'])}</h2><p>{e(f['jp'])}</p></div>
     <dl>{''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in f['jeux'])}</dl>
-    <div class="actions"><a class="btn-enc" href="{salle}">Essayer les jeux</a><a class="lien" href="{papier}">Je préfère le papier →</a></div>
+    <div class="actions"><a class="btn-enc" href="{inter}">Essayer un interlude</a><a class="lien" href="{salle}">Pour patienter avant la fête →</a><a class="lien" href="{papier}">Sur papier →</a></div>
   </div>
-  <div class="ecrans"><a href="{salle}#gateau"><img src="{pre}app/salle/gateau.webp?v=1" alt="" loading="lazy" width="1000" height="640"><b>La pièce montée</b><span>Empilez les étages d’un gâteau en 3D. Le plus haut l’emporte.</span></a><a href="{salle}#cloches"><img src="{pre}app/salle/cloches.webp?v=1" alt="" loading="lazy" width="1000" height="640"><b>Sous les cloches</b><span>Douze cloches d’argent, six paires à retrouver.</span></a></div>
+  <div class="ecrans"><a href="{inter}&amp;jeu=lumiere"><img src="{pre}app/salle/lumieres.webp?v=1" alt="Les téléphones allumés autour des tables, vus de haut" loading="lazy" width="1000" height="582"><b>La salle s’allume</b><span>Tous les flashs ensemble, table après table ou en vague. Vous choisissez en direct.</span></a><a href="{inter}"><img src="{pre}app/salle/moitie.webp?v=1" alt="Deux téléphones levés avec le même signe" loading="lazy" width="1000" height="582"><b>L’autre moitié</b><span>Une énigme chez l’un, les réponses chez l’autre. Il faut se trouver.</span></a></div>
 </div></div></section>
 
 <section id="parcours" class="mv-clair" style="padding-top:0"><div class="lg">
