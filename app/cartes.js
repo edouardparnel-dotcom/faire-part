@@ -2,7 +2,7 @@
 // Une carte = une section .ci de 154 × 216 mm : A5 (148 × 210) et 3 mm de fond perdu de chaque côté.
 // adresses relatives à ce fichier : l'espace du couple et la page publique (cartes-a-imprimer/) s'en servent
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const R = new URL('cartes/', import.meta.url).href, LAT = 154, HAUT = 216;
+const R = new URL('cartes/', import.meta.url).href, V = '?v=5' /* a changer des qu'une image de cartes/ change : sinon les navigateurs gardent l'ancienne */, LAT = 154, HAUT = 216;
 export const POLICES = 'https://fonts.googleapis.com/css2?family=Imperial+Script&family=Mrs+Saint+Delafield&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Cinzel:wght@400;500&family=Great+Vibes&family=Pinyon+Script&family=Cinzel+Decorative:wght@400;700&family=Alex+Brush&family=Marcellus&family=Jost:wght@300;400;600&family=Limelight&family=Josefin+Sans:wght@400;600&family=Sedgwick+Ave+Display&family=Parisienne&family=Cormorant+Upright:wght@500;600&family=Ephesis&family=Italiana&family=Libre+Baskerville:ital@0;1&family=Allura&family=EB+Garamond:ital,wght@0,500;1,500&display=swap';
 // Encre, fond profond et ton de la toile de Jouy, accordés à la couleur dominante du lieu
 const PALETTES = [
@@ -24,8 +24,8 @@ export const MODELES = [
   { id: 'abstrait', nom: 'L’Abstrait', desc: 'tout en gouache, trait d’or', noms: 'Italiana', t: 42, police: 'Jost', pt: 10, maj: 1, ti: 'nous nous marions', lieu: ['formes', 108, 66, 14], affiche: 1, haut: 46, larg: 104, dx: 2, encre: '#1C2B45' },
   { id: 'street', nom: 'Le Street art', desc: 'pochoir et voile de bombe', noms: 'Sedgwick Ave Display', t: 44, police: 'Jost', pt: 10, maj: 1, ti: 'on se dit oui', lieu: ['pochoir', 124, 84, 18], affiche: 1, haut: 20, larg: 112, serre: .95, encre: '#2A2D38' },
   { id: 'ombre', nom: 'L’Ombre chinoise', desc: 'théâtre d’ombres', noms: 'Parisienne', t: 42, police: 'EB Garamond', pt: 14, gras: 1, ti: 'vous invitent à leur mariage', apres: 1, lieu: ['ombre', 94, 62, 9, -21], affiche: 1, haut: 40, larg: 80, encre: '#1E120B' },
-  { id: 'decoupe', nom: 'Le Papier découpé', desc: 'feuilles ciselées, vraies ombres', noms: 'Cormorant Upright', t: 41, police: 'Cormorant Garamond', pt: 14.5, gras: 1, ti: 'nous nous disons oui', lieu: ['decoupe', 80, 54, 42, -2], affiche: 1, haut: 38, larg: 78, dx: -2 },
-  { id: 'acrylique', nom: 'L’Acrylique', desc: 'peinture épaisse, éclats d’or', noms: 'Ephesis', t: 50, police: 'Marcellus', pt: 10.4, maj: 1, ti: 'nous nous marions', lieu: ['acryl', 116, 78, 16], affiche: 1, haut: 20, larg: 112, serre: .9 },
+  { id: 'decoupe', nom: 'Le Papier découpé', desc: 'feuilles ciselées, vraies ombres', noms: 'Cormorant Upright', t: 41, police: 'Cormorant Garamond', pt: 14.5, gras: 1, ti: 'nous nous disons oui', lieu: ['decoupe', 86, 58, 39, -2], affiche: 1, haut: 38, larg: 78, dx: -2 },
+  { id: 'acrylique', nom: 'L’Acrylique', desc: 'peinture épaisse, sur toile', noms: 'Ephesis', t: 50, police: 'Marcellus', pt: 10.4, maj: 1, ti: 'nous nous marions', lieu: ['acryl', 126, 86, 18], haut: 20, larg: 112, serre: .9 },
 ];
 // Un modèle retiré et déjà choisi par un couple devient le plus proche.
 const ANCIENS = { tableau: 'acrylique', surreel: 'acrylique', carnet: 'lavis', fil: 'lavis', pop: 'abstrait', estampe: 'jouy' };
@@ -71,27 +71,27 @@ function deco(dos) {
 // Le décor d'une face. Au dos des cartes sans cadre, le lieu descend : seul le haut dépasse. Au dos des cartes à cadre, il s'efface.
 async function decor(m, o, dos) {
   const { lieux, collections } = await fiches(), nom = collections[o.modele] || collections[o.modele + '-3d'] || 'champetre', f = lieux[nom], p = ton(f.h), P = PALETTES[p], encre = m.encre || P.encre, petit = o.vignette ? 420 : 0;
-  const plein = 'left:0;top:0;width:100%;height:100%', fond = n => image(`${R}fonds/${n}.webp`, plein), L = (n, c) => c ? encrer(`${R}lieux/${nom}/${n}.webp`, c, petit) : `${R}lieux/${nom}/${n}.webp`;
+  const plein = 'left:0;top:0;width:100%;height:100%', fond = n => image(`${R}fonds/${n}.webp${V}`, plein), L = (n, c) => c ? encrer(`${R}lieux/${nom}/${n}.webp${V}`, c, petit) : `${R}lieux/${nom}/${n}.webp${V}`;
   let h = '', limite = m.bas || HAUT - 20, couleur = '#FFFFFF';
   if (m.id === 'jouy') {
-    const t = P.toile; couleur = '#F6F1E6'; h = image(await encrer(`${R}fonds/jouy.webp`, t, petit), plein);
+    const t = P.toile; couleur = '#F6F1E6'; h = image(await encrer(`${R}fonds/jouy.webp${V}`, t, petit), plein);
     const v = await L('gravure', t), w = Math.min(68, 44 / f.r); h += image(v, `left:${40.5 - w / 2}mm;top:${43 - w * f.r / 2}mm;width:${w}mm`) + image(v, `left:${113.5 - w / 2}mm;top:${98 - w * f.r / 2}mm;width:${w}mm`);
     return { h: h + (dos ? '' : `<div class="medaillon" style="outline-color:${t}"></div>`), encre: P.sombre, limite, couleur };
   }
   if (m.id === 'photo') {
     couleur = '#FDFBF6'; const src = o.photo || new URL(`../${o.modele}/couple.jpg`, import.meta.url).href;
-    const lavis = image(`${R}fonds/lavis${p}.webp`, plein + `;opacity:${dos ? .5 : .85}`), bas = image(await L('couleur'), `left:9mm;bottom:${46 - 136 * f.r}mm;width:136mm`);
-    h = lavis + bas + (dos ? '' : `<div class="arc"></div><div class="portrait">${image(src, `width:100%;height:100%;object-fit:cover;object-position:${o.photoPos || '50% 30%'}`)}</div>${image(`${R}fonds/bouquet2.webp`, 'right:12mm;top:5mm;width:74mm')}${image(`${R}fonds/bouquet1.webp`, 'left:13mm;top:70mm;width:54mm')}`);
+    const lavis = image(`${R}fonds/lavis${p}.webp${V}`, plein + `;opacity:${dos ? .5 : .85}`), bas = image(await L('couleur'), `left:9mm;bottom:${46 - 136 * f.r}mm;width:136mm`);
+    h = lavis + bas + (dos ? '' : `<div class="arc"></div><div class="portrait">${image(src, `width:100%;height:100%;object-fit:cover;object-position:${o.photoPos || '50% 30%'}`)}</div>${image(`${R}fonds/bouquet2.webp${V}`, 'right:12mm;top:5mm;width:74mm')}${image(`${R}fonds/bouquet1.webp${V}`, 'left:13mm;top:70mm;width:54mm')}`);
     return { h, encre, limite, couleur };
   }
-  h = { lavis: image(`${R}fonds/lavis${p}.webp`, plein + (dos ? ';opacity:.5' : '')), gaufrage: fond('papier'), nuit: fond('nuit'), roses: fond('roses'), arche: fond('arche'), couronne: fond('or'), deco: deco(dos), abstrait: fond('abstrait'), street: image(`${R}fonds/mur.webp`, plein + (dos ? ';opacity:.7' : '')), ombre: fond('ombre'), decoupe: fond('decoupe'), acrylique: fond(dos ? 'acryl-dos' : 'acryl') }[m.id] || '';
+  h = { lavis: image(`${R}fonds/lavis${p}.webp${V}`, plein + (dos ? ';opacity:.5' : '')), gaufrage: fond('papier'), nuit: fond('nuit'), roses: fond('roses'), arche: fond('arche'), couronne: fond('or'), deco: deco(dos), abstrait: fond('abstrait'), street: image(`${R}fonds/mur.webp${V}`, plein + (dos ? ';opacity:.7' : '')), ombre: fond('ombre'), decoupe: fond('decoupe'), acrylique: fond('acryl') }[m.id] || '';
   if (m.id === 'couronne') couleur = P.profond;
   if (m.id === 'deco') couleur = '#12171C';
   if (m.lieu && !(dos && (m.cadre || m.affiche))) {
     const [n, wm, hm, bas, dx = 0] = m.lieu, w = Math.min(wm, hm / f.r), H = w * f.r, b = dos ? 46 - H : bas, st = `left:${(LAT - w) / 2 + dx}mm;bottom:${b}mm;width:${w}mm`;
     h += image(await L(n, n === 'trait' || n === 'gravure' || n === 'pochoir' || n === 'ombre' ? encre : ''), st);
     if (m.id === 'couronne' || m.id === 'deco') h += image(await L(n, encre), st).repeat(2);
-    if (m.id === 'ombre') h += image(await L(n, encre), st) + image(await encrer(`${R}fonds/couple-ombre.webp`, encre, petit), 'right:12mm;bottom:9mm;height:44mm') + svg(`<path d="M0 216V207Q40 204 80 206T154 205V216Z" fill="${encre}"/>`);
+    if (m.id === 'ombre') h += image(await L(n, encre), st) + image(await encrer(`${R}fonds/couple-ombre.webp${V}`, encre, petit), 'right:12mm;bottom:9mm;height:44mm') + svg(`<path d="M0 216V207Q40 204 80 206T154 205V216Z" fill="${encre}"/>`);
     limite = HAUT - b - H;
   }
   return { h, encre, limite, couleur };
