@@ -54,7 +54,7 @@ let album = [], jeuxRep = [], partage = {}, cadeaux = [], photoPour = null, msgO
 const MAX_CAMERAS = 3;   // direct : trois téléphones au plus par mariage
 let usageDirect = {};    // direct/compteur (secondes filmées) et direct/stats (connexions)
 const lienCamera = k => new URL(`filmer.html?e=${encodeURIComponent(E)}&k=${encodeURIComponent(k)}`, location.href).href;
-let tarifs = null, paiements = [], choixFormule = Q.get('formule') || '', choixOptions = new Set((Q.get('options') || '').split(',').filter(Boolean)), msgPaiement = '', msgPublier = '';
+let tarifs = null, paiements = [], choixFormule = Q.get('formule') || '', choixOptions = new Set((Q.get('options') || '').split(',').filter(Boolean)), msgPaiement = '', msgPublier = '', offreC = null;
 let COLLECTIONS = [], choisirCollection = false, familleLieux = '', NUANCIERS = {};
 fetch('../_commun/nuanciers.json?v=3').then(r => r.json()).then(l => { NUANCIERS = l; rendre(); }).catch(() => {});
 fetch('collections.json?v=4').then(r => r.json()).then(l => { COLLECTIONS = l; rendre(); }).catch(() => {});
@@ -156,6 +156,9 @@ function ouvrir(id) {
       if (proprio) suivre('acces', l => acces = recents(l));
       suivre('paiements', l => paiements = recents(l));
       fetch('tarifs.json?v=4').then(r => r.json()).then(t => { tarifs = t; rendre(); }).catch(() => {});
+      // Code à prix fixe (annonces) : le serveur dit ce qu'il donne pour ce type de fête.
+      const codeO = window.codePartenaire ? window.codePartenaire() : '';
+      if (codeO && codeO !== 'FONDATEUR' && !codeO.startsWith('MV-')) httpsCallable(fonctions, 'offreCode')({ code: codeO, type: evt.type }).then(r => { if (r.data.fixe) { offreC = r.data; rendre(); } }).catch(() => {});
     }
     rendre();
   }, () => { vue.innerHTML = '<p class="app-note">Événement introuvable, ou votre accès a été retiré.</p>'; }));
@@ -786,12 +789,13 @@ return { film: film || '<div class="app-carte"><p class="app-note">Avec l’opti
     const codeP = window.codePartenaire ? window.codePartenaire() : '';
     // Couples fondateurs : -50 % sur le prix normal, sans le prix de lancement (le serveur fait le même calcul).
     const fondateur = codeP === 'FONDATEUR' && !actuelle, plein = g.formules[cible].prix + nouvelles.reduce((s, o) => s + g.options[o].prix, 0);
-    const remise = fondateur ? Math.max(0, total) - plein / 2 : codeP ? Math.round(Math.max(0, total) * 0.1) : 0;
+    const fixeC = offreC?.offre, fixeOk = fixeC && !actuelle && cible === fixeC.formule;
+    const remise = offreC ? (fixeOk ? Math.max(0, prixF(g.formules[cible]) - fixeC.prix) : 0) : fondateur ? Math.max(0, total) - plein / 2 : codeP ? Math.round(Math.max(0, total) * 0.1) : 0;
     return `${msgPublier && !actuelle ? `<div class="app-carte bandeau-paiement ok">${esc(msgPublier)}</div>` : ''}<div class="app-carte"><h2>${actuelle ? `Votre formule : ${esc(g.formules[actuelle].nom)}` : 'De quoi avez-vous besoin ?'}</h2>
         <p class="app-note" style="margin-bottom:14px">${actuelle ? 'Vous pouvez passer à une formule supérieure (vous ne payez que la différence) ou ajouter des options.' : 'Tout est gratuit tant que vous préparez : invitation, site, invités, plan de table, budget. Vous validez votre formule quand votre invitation vous plaît : le lien part alors à vos invités, avec votre message.'}</p>
         <div class="choix-formules">${Object.entries(g.formules).map(([k, f]) => { const bloquee = actuelle && f.prix < g.formules[actuelle].prix; return `<label class="formule-paie ${k === cible ? 'choisie' : ''} ${bloquee ? 'bloquee' : ''}"><input type="radio" name="formule" value="${k}" data-choix-formule="${k}" ${k === cible ? 'checked' : ''} ${bloquee ? 'disabled' : ''}>${f.besoin ? `<i class="nomf">${esc(f.nom)}</i>` : ''}<b>${esc(f.besoin || f.nom)}</b><span>${euros(actuelle ? f.prix : prixF(f))}</span>${f.comprend ? `<small class="comprend">${esc(f.comprend)}</small>` : ''}${(f.resume || []).map(l => `<small class="besoin-l">${esc(l)}</small>`).join('')}${!actuelle && prixF(f) < f.prix ? `<small>Prix de lancement, puis ${euros(f.prix)}</small>` : ''}<small>${k === actuelle ? 'Votre formule' : actuelle && !bloquee ? `+ ${euros(f.prix - g.formules[actuelle].prix)}` : f.besoin ? '' : `${f.inclus.length} option${f.inclus.length > 1 ? 's' : ''} incluse${f.inclus.length > 1 ? 's' : ''}`}</small></label>`; }).join('')}</div></div>
       <div class="app-carte"><h2>Envie d’un peu plus ?</h2><div class="options-paie">${Object.entries(g.options).map(([k, o]) => { const deja = acquises.has(k); return `<label class="coche ${deja ? 'deja' : ''}"><input type="checkbox" data-choix-option="${k}" ${deja || choixOptions.has(k) ? 'checked' : ''} ${deja ? 'disabled' : ''}><span>${esc(o.nom)}</span><em>${deja ? (a(k) ? 'Active' : 'Incluse') : '+ ' + euros(prixO(o, g.formules[cible], actuelle)) + (prixO(o, g.formules[cible], actuelle) < o.prix ? ` <small>puis ${euros(o.prix)}</small>` : '')}</em></label>`; }).join('')}</div></div>
-      <div class="app-carte total-paie">${remise ? `<div class="ligne-conseil"><span>${fondateur ? 'Offre couples fondateurs (-50 %)' : (codeP.startsWith('MV-') ? `Code invité ${esc(codeP)} (-10 %)` : `Remise partenaire ${esc(codeP)}`)}</span><b>− ${euros(remise)}</b></div>` : ''}<div class="ligne-conseil"><span>Total à payer</span><b>${euros(Math.max(0, total) - remise)}</b></div>
+      <div class="app-carte total-paie">${fixeC && !actuelle && !fixeOk ? `<p class="app-note">Votre code ${esc(codeP)} s’applique à la formule ${esc(g.formules[fixeC.formule].nom)} : ${euros(fixeC.prix)}.</p>` : ''}${remise ? `<div class="ligne-conseil"><span>${fixeOk ? `Offre ${esc(codeP)}` : fondateur ? 'Offre couples fondateurs (-50 %)' : (codeP.startsWith('MV-') ? `Code invité ${esc(codeP)} (-10 %)` : `Remise partenaire ${esc(codeP)}`)}</span><b>− ${euros(remise)}</b></div>` : ''}<div class="ligne-conseil"><span>Total à payer</span><b>${euros(Math.max(0, total) - remise)}</b></div>
         ${proprio ? `<label class="coche"><input type="checkbox" id="c-cgv-paie"> J'accepte les <a href="../cgv/index.html" target="_blank" rel="noopener">conditions générales de vente</a>.</label>
         <label class="coche"><input type="checkbox" id="c-debut-paie"> Je demande que la réalisation commence tout de suite ; je sais que je perdrai mon droit de rétractation une fois l'invitation validée par moi et mise en ligne.</label>
         <button class="btn" data-payer="1" ${total > 0 ? '' : 'disabled'} style="margin-top:12px">Payer ${euros(Math.max(0, total) - remise)} par carte</button><p class="app-note" style="margin-top:8px">Paiement sécurisé par Stripe : Maison Vivat ne voit jamais votre carte. Facture envoyée par courriel.</p>` : '<p class="app-note">Seul le propriétaire de l\'événement peut payer.</p>'}
