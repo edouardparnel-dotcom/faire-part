@@ -26,7 +26,8 @@ body.capture #rejouer,body.capture #consigne,body.capture #hud,body.capture #fle
 #hud i{width:14px;height:14px;border-radius:50%;border:1.5px solid rgba(232,246,251,.8);transition:all .5s}
 #hud i.pris{border-color:#ffe2b8;background:radial-gradient(circle at 35% 35%,#fffdf6,#e9dfc8 60%,#b98f9e);box-shadow:0 0 12px #ffb45e}
 #fleche{position:fixed;left:0;top:0;width:62px;height:62px;margin:-31px 0 0 -31px;display:none;cursor:pointer;color:#ffe08a;font:30px/58px system-ui,sans-serif;text-align:center;border-radius:50%;border:2px solid rgba(255,224,138,.85);background:radial-gradient(circle,rgba(255,200,60,.35),rgba(44,79,51,.35));text-shadow:0 0 10px rgba(255,200,60,.9);touch-action:none;-webkit-tap-highlight-color:transparent;animation:pouls 1.1s ease-in-out infinite,clignote 1.1s ease-in-out infinite}
-@keyframes clignote{50%{opacity:.25}}
+#fleche::after{content:'';position:absolute;inset:-26px;border-radius:50%}
+@keyframes clignote{50%{opacity:.6}}
 @keyframes pouls{50%{box-shadow:0 0 0 10px rgba(255,224,138,0)}0%{box-shadow:0 0 0 0 rgba(255,224,138,.5)}}
 #passer{position:fixed;left:14px;top:14px;font:13px 'Karla',system-ui,sans-serif;font-weight:700;color:#fff;background:#c9530f;border:1px solid #f4a261;box-shadow:0 2px 10px rgba(0,0,0,.25);border-radius:20px;padding:7px 14px;display:none;cursor:pointer}
 body.capture #passer{display:none}
@@ -1264,26 +1265,8 @@ function jouer() {
   function toucher(x, y) {
     if (DIRECT && !ouvertA) { ouvrir(); return; }
     if (STD) return;
-    const ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1), camera);
     if (ouvertA) { if (D.actif && D.i === 3 && D.arrive && !surprise.eclate) { surprise.eclate = performance.now(); dire(MV_E ? P.surpriseMot || '' : P.photo.startsWith('data:') || P.langue ? '' : 'Exemple de surprise : la grande tablée des proches', MV_E ? 14000 : 6000); } return; }
-    // Une perle touchée à moins de 70 px à l'écran compte, même si le doigt n'est pas pile dessus
-    for (const p of perles) { if (p.userData.prise) continue; const v = p.position.clone().project(camera);
-      if (v.z < 1 && Math.hypot((v.x + 1) / 2 * innerWidth - x, (1 - v.y) / 2 * innerHeight - y) < 70) { allerVers(objectif(), 2.3); return; } }
-    { const v = new THREE.Vector3(0, .8, 0).project(camera);
-      if (v.z < 1 && Math.hypot((v.x + 1) / 2 * innerWidth - x, (1 - v.y) / 2 * innerHeight - y) < innerWidth * .28) {
-        if (prises < 3) { const n = 3 - prises; dire(`Encore ${n} · Touchez la flèche`, 3000); }
-        else if (Math.hypot(J.pos.x, J.pos.z) < 9) ouvrir(); else allerVers(coquille.position, 5.5);
-        return; } }
-    const h = ray.intersectObjects(cibles, true)[0]; if (!h) return;
-    let o = h.object; while (o && !perles.includes(o) && o !== coquille) o = o.parent;
-    const dist = Math.hypot(J.pos.x, J.pos.z);
-    if (o && perles.includes(o)) { allerVers(objectif(), 2.3); return; }
-    if (o === coquille) {
-      if (prises < 3) { const n = 3 - prises; dire(`Encore ${n} · Touchez la flèche`, 3000); }
-      else if (dist < 9) ouvrir(); else allerVers(coquille.position, 5);
-      return;
-    }
-    allerVers(h.point, 0);
+    avancer();   // n'importe où : on suit la flèche (regard.py)
   }
   const ecran = renderer.domElement, INTRO = DIRECT ? 1.2 : 3.2, enIntro = () => !DIRECT && (performance.now() - t0) / 1000 < INTRO;
   const debut = (x, y) => { appui = { x, y, x0: x, y0: y, t: performance.now(), glisse: false }; };
@@ -1295,14 +1278,16 @@ function jouer() {
     // On attrape le décor : le doigt vers la droite tourne la vue vers la gauche
     if (ouvertA && D.actif) return;
     if (ouvertA) { orbite.yaw = borne(orbite.yaw - dx * .003 * k, -.38, .38); orbite.pitch = borne(orbite.pitch + dy * .002 * k, -.12, .2); }
-    else { J.yaw += dx * .0045 * k; J.pitch = borne(J.pitch + dy * .003 * k, -.9, .55); bouge = true; }
+    else { J.yaw += dx * .0045 * k; J.pitch = borne(J.pitch + dy * .003 * k, -.9, .55); bouge = true; J.regard = performance.now(); }
   };
   const fin = (x, y) => {
     if (DIRECT && !ouvertA && appui) { appui = null; ouvrir(); return; }   // tout toucher compte, même long ou un peu glissé
     if (appui && appui.glisse && ouvertA) { const dx = x - appui.x0, dy = y - appui.y0; if (Math.abs(dy) > 45 && Math.abs(dy) > Math.abs(dx) * 1.2) { if (dy < 0) suivant(); else precedent(); } }
-    else if (appui && !appui.glisse && !enIntro() && performance.now() - appui.t < 600) toucher(x, y);
+    else if (appui && !enIntro() && (!appui.glisse || (!ouvertA && Math.hypot(x - appui.x0, y - appui.y0) < 26)) && performance.now() - appui.t < 3000) toucher(x, y);
     appui = null; };
   ecran.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') debut(e.clientX, e.clientY); });
+  addEventListener('pointermove', e => { if (e.pointerType === 'mouse' && !e.buttons) appui = null; });   // bouton relâché hors de la fenêtre
+  for (const n of ['pointercancel', 'blur']) addEventListener(n, () => { appui = null; for (const k in touches) touches[k] = false; }); addEventListener('dragstart', e => e.preventDefault());
   addEventListener('pointermove', e => { if (e.pointerType === 'mouse') glisse(e.clientX, e.clientY, 1); });
   addEventListener('pointerup', e => { if (e.pointerType === 'mouse' && appui) fin(e.clientX, e.clientY); });
   ecran.addEventListener('touchstart', e => { e.preventDefault(); const t = e.changedTouches[0]; debut(t.clientX, t.clientY); }, { passive: false });
@@ -1310,8 +1295,11 @@ function jouer() {
   ecran.addEventListener('touchend', e => { e.preventDefault(); const t = e.changedTouches[0]; fin(t.clientX, t.clientY); }, { passive: false });
   ecran.addEventListener('touchcancel', () => { appui = null; });
   // La flèche dorée est un bouton : on nage tout seul vers la prochaine perle (ou le coquillage)
-  const suivre = e => { e.preventDefault(); e.stopPropagation(); if (ouvertA || enIntro()) return; dire(''); const o = objectif();
-    if (prises === 3) { if (!J.cible && Math.hypot(J.pos.x, J.pos.z) < 9) ouvrir(); else allerVers(o, 0); } else allerVers(o, 2.3); };
+  const suivre = e => { e.preventDefault(); e.stopPropagation(); avancer(); };
+  function avancer() { if (ouvertA || enIntro()) return; J.regard = 0; dire(''); const o = objectif(), n = performance.now(), fixe = !J.cible && J.ici && J.ici.prises === prises && n - J.ici.t > 1200 && Math.hypot(J.pos.x - J.ici.x, J.pos.z - J.ici.z) < .4;
+    if (!J.cible) J.ici = { x: J.pos.x, z: J.pos.z, t: n, prises };
+    if (prises === 3) { if (!J.cible && (fixe || Math.hypot(J.pos.x, J.pos.z) < 9)) ouvrir(); else allerVers(o, 0); }
+    else if (fixe && Math.hypot(J.pos.x - o.x, J.pos.z - o.z) > 3.3) prendre(perles[ORDRE[prises]]); else allerVers(o, 2.3); }
   fleche.addEventListener('click', suivre); fleche.addEventListener('touchend', suivre, { passive: false });
   const passer = $('passer'), sauter = e => { e.preventDefault(); e.stopPropagation(); if (!ouvertA && !enIntro()) ouvrir(); };
   if (new URLSearchParams(location.search).has('ouvert')) setTimeout(function vite() { const c = $('chargement'); if (c && !c.classList.contains('fini')) return setTimeout(vite, 150); if (!ouvertA) ouvrir(); }, 3400); passer.addEventListener('click', sauter); passer.addEventListener('touchend', sauter, { passive: false });
@@ -1344,6 +1332,7 @@ function jouer() {
         if (vedette && (tenu || prises < 3)) { const u = vedette.userData, [x, z] = PERLES_POS[u.i], d = Math.hypot(x - J.pos.x, z - J.pos.z), fin = J.cible && (J.etapes && J.etapes.length ? J.etapes[J.etapes.length - 1] : J.cible), k = Math.max(0, Math.min(1, (6.2 - d) / 3)), w = J.cible ? (!tenu && Math.hypot(fin.x - x, fin.z - z) < 1 ? k * k * (3 - 2 * k) : 0) : tenu ? (d < 7 ? 1 : 0) : d < 3.4 ? 1 : 0;
           if (w > 0 && d > .3) { const T = u.tresor, y = T ? u.y + (T.y0 || 0) + T.h * .5 : u.y, b = ty === null ? J.yaw : ty, c = tp === null ? J.pitch : tp; ty = b + ecartAngle(Math.atan2(J.pos.x - x, J.pos.z - z), b) * w; tp = c + (borne(Math.atan2(y - camera.position.y, d) + .05, -.75, .3) - c) * w; if (w > .5) F.foc = Math.hypot(d, y - camera.position.y); } }
         if (prises === 3 && !tenu && !J.cible && Math.hypot(J.pos.x, J.pos.z) < 9) { ty = Math.atan2(J.pos.x, J.pos.z); tp = -.12; }
+        if (ty === null && J.regard && now - J.regard > 1200 && !(appui && appui.glisse)) { const g = prises === 3 ? { x: 0, z: 0 } : objectif(); ty = Math.atan2(J.pos.x - g.x, J.pos.z - g.z); tp = -.1; if (Math.abs(ecartAngle(ty, J.yaw)) + Math.abs(tp - J.pitch) < .04) J.regard = 0; }   // la vue revient vers le but
         if (appui && appui.glisse) F.wy = F.wp = 0;
         else { const W = 2.7, a = Math.max(0, 1 - 5 * ds); if (ty === null) { F.wy *= a; F.wp *= a; } else { F.wy = borne(F.wy + (W * W * ecartAngle(ty, J.yaw) - 2 * W * F.wy) * ds, -1.3, 1.3); F.wp = borne(F.wp + (W * W * (tp - J.pitch) - 2 * W * F.wp) * ds, -.8, .8); } J.yaw += F.wy * ds; J.pitch = borne(J.pitch + F.wp * ds, -.9, .55); }
         F.vise = ty === null ? 9 : Math.abs(ecartAngle(ty, J.yaw)) + Math.abs(tp - J.pitch); }
