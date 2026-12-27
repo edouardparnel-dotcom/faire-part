@@ -111,7 +111,7 @@ export async function recto(m, o) {
 // invite (facultatif) : { nom, mot, lien } ; la carte porte alors son nom, un mot pour lui et son lien personnel.
 export async function verso(m, o, invite) {
   const d = await decor(m, o, true), etroit = m.cadre || m.id === 'jouy' || ['ombre', 'decoupe'].includes(m.id), pr = (o.programme || []).slice(0, PROGRAMME_MAX), police = m.maj && m.police === 'Cinzel' ? 'Cormorant Garamond' : m.police, pt = m.maj ? (m.police === 'Cinzel' ? 14.5 : m.police === 'Jost' ? 11 : 11.8) : m.pt;
-  const zone = m.id === 'jouy' ? [48, 48, 41, 40] : m.id === 'couronne' ? [36, 36, 36, 34] : m.id === 'roses' ? [46, 28, 53, 34] : m.id === 'arche' ? [45, 45, 66, 30] : m.id === 'deco' ? [30, 30, 32, 32] : m.id === 'street' ? [22, 22, 22, 26] : m.id === 'abstrait' ? [52, 18, 46, 66] : m.id === 'ombre' ? [38, 38, 44, 26] : m.id === 'decoupe' ? [38, 42, 36, 48] : m.id === 'acrylique' ? [20, 20, 20, 72] : m.id === 'lavis' || m.id === 'photo' ? [42, 24, 22, 52] : [20, 20, 20, 52];
+  const zone = m.id === 'jouy' ? [48, 48, 41, 40] : m.id === 'couronne' ? [36, 36, 36, 34] : m.id === 'roses' ? [46, 28, 53, 34] : m.id === 'arche' ? [45, 45, 66, 30] : m.id === 'deco' ? [30, 30, 32, 32] : m.id === 'street' ? [22, 22, 22, 26] : m.id === 'abstrait' ? [52, 18, 38, 62] : m.id === 'ombre' ? [38, 38, 44, 26] : m.id === 'decoupe' ? [38, 42, 36, 48] : m.id === 'acrylique' ? [20, 20, 20, 72] : m.id === 'lavis' || m.id === 'photo' ? [42, 24, 22, 52] : [20, 20, 20, 52];
   const mot = invite?.mot ? `<p class="mt">${esc(invite.mot)}</p>` : '', nom = invite ? `<p class="pour">${esc(invite.nom)}</p>` : '';
   const programme = pr.length ? `<div class="pg"><p class="gt">${esc(o.tProgramme || 'Le programme')}</p>${pr.map(x => `<p class="et"><b>${esc(x.h)}</b>${esc(x.t)}</p>`).join('')}</div>` : '';
   return `<section class="ci vv ci-${m.id}${etroit ? ' etroit' : ''}">${aplat(d.couleur)}${d.h}${m.id === 'jouy' ? `<div class="medaillon grand" style="outline-color:${d.encre}"></div>` : ''}<div class="zone" style="left:${zone[0]}mm;right:${zone[1]}mm;top:${zone[2]}mm;bottom:${zone[3]}mm;color:${d.encre};--n:'${m.noms}';--k:${Math.min(m.t * .6, 28)}pt;font-family:'${police}',Georgia,serif;font-size:${pt}pt;${m.gras || m.police === 'Cinzel' ? 'font-weight:600;' : ''}${m.it ? '--i:italic' : ''}">${mot}${programme}
@@ -129,8 +129,18 @@ export async function ajuster(racine) {
       const nm = b.querySelector('.nm'), deborde = () => nm.scrollWidth > nm.clientWidth + 1, H = () => b.getBoundingClientRect().height / k;
       while (t > 15 && (deborde() || H() > place)) { t *= .96; z = Math.max(.82, z * .985); b.style.setProperty('--t', t + 'pt'); b.style.setProperty('--z', z); }
       b.style.top = haut + Math.max(0, (place - H()) * .46) + 'mm';
+      // Dans un médaillon ovale, chaque ligne reste à l'intérieur de la courbe
+      const ovale = s.querySelector('.medaillon');
+      if (ovale) {
+        const o = ovale.getBoundingClientRect(), rx = o.width / 2 - 5 * k, ry = o.height / 2 - 4 * k, cx = o.left + o.width / 2, cy = o.top + o.height / 2;
+        const dehors = () => [...b.querySelectorAll('p')].some(p => { const r = document.createRange(); r.selectNodeContents(p); return [...r.getClientRects()].some(q => q.width && [q.left, q.right].some(x => ((x - cx) / rx) ** 2 + ((q.top + q.height / 2 - cy) / ry) ** 2 > 1)); });
+        for (let i = 0, f = parseFloat(b.style.fontSize); i < 10 && dehors(); i++) { t *= .96; f *= .965; b.style.setProperty('--t', t + 'pt'); b.style.fontSize = f + 'pt'; b.style.top = haut + (place - H()) * .46 + 'mm'; }
+      }
     }
     const v = s.querySelector('.zone');
-    if (v) { let z = 1; while (z > .55 && v.scrollHeight > v.clientHeight + 1) { z *= .96; v.style.setProperty('--z', z); } }
+    if (v) {
+      const serrer = mini => { let z = 1; v.style.setProperty('--z', 1); while (z > mini && v.scrollHeight > v.clientHeight + 1) { z *= .96; v.style.setProperty('--z', z); } return z; };
+      if (serrer(.55) < .85) { v.classList.add('serree'); serrer(.55); }   // programme chargé : l'heure et le moment sur la même ligne
+    }
   }
 }

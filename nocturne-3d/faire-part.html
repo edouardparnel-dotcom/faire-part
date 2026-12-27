@@ -356,9 +356,9 @@ function eclairer(mat, cle, force = .55, deformation = '', tri = 0, detail = 1) 
 
 const ARRIVEES = [];
 const SOLEIL = new THREE.Vector3(-.30, 1.0, .46).normalize();
-const jourH = new THREE.HemisphereLight('#f4e2dc', '#9a7c80', 1.75); scene.add(jourH);
+const jourH = new THREE.HemisphereLight('#f4e2dc', '#9a7c80', 1.400); scene.add(jourH);
 { const c = THREE.ShaderChunk, n = 'shadowmap_pars_fragment', a = 'bool frustumTest = inFrustum && shadowCoord.z <= 1.0;'; c[n] = c[n].split(a).join(a + ' vec2 bordO = abs( shadowCoord.xy - 0.5 ) * 2.0; shadowIntensity *= 1.0 - smoothstep( 0.76, 0.97, max( bordO.x, bordO.y ) );'); }   // les ombres se fondent au bord de leur zone : rien ne surgit en marchant
-const soleil = new THREE.DirectionalLight('#ffdcae', 2.0); soleil.castShadow = true; soleil.shadow.mapSize.set(2048, 2048); Object.assign(soleil.shadow.camera, { left: -23, right: 23, top: 23, bottom: -23, near: 1, far: 120 }); soleil.shadow.bias = -.0003; soleil.shadow.normalBias = .025; scene.add(soleil, soleil.target);
+const soleil = new THREE.DirectionalLight('#ffdcae', 2.300); soleil.castShadow = true; soleil.shadow.mapSize.set(2048, 2048); Object.assign(soleil.shadow.camera, { left: -23, right: 23, top: 23, bottom: -23, near: 1, far: 120 }); soleil.shadow.bias = -.0003; soleil.shadow.normalBias = .025; scene.add(soleil, soleil.target);
 const suivreSoleil = z => { const q = Math.round(z / 2) * 2; if (soleil.userData.z === q) return; soleil.userData.z = q; soleil.target.position.set(0, 0, q); soleil.position.copy(SOLEIL).multiplyScalar(45).add(soleil.target.position); renderer.shadowMap.needsUpdate = true; }; suivreSoleil(30);
 const lueur = new THREE.PointLight('#fff0d0', 0, 9, 1.6); lueur.position.set(0, 3, 2.2); scene.add(lueur);
 const lampe = new THREE.PointLight('#fff0d8', 0, 10, 1.4); scene.add(lampe);
@@ -513,7 +513,7 @@ const tour = (pts, n = 64) => new THREE.LatheGeometry(pts.map(([r, y]) => new TH
 const tube = (pts, r, n = 40, m = 8) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p))), n, r, m);
 const feuilleP = (w, h, mat, leve = .004) => { const g = new THREE.PlaneGeometry(w, h, 24, 30).rotateX(-Math.PI / 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const u = Math.abs(p.getX(i)) / w * 2, v = Math.abs(p.getZ(i)) / h * 2; p.setY(i, leve * Math.pow(u * u * .6 + v * v * .6, 3) + Math.sin(p.getX(i) / w * 5 + p.getZ(i) / h * 3) * leve * .12); } g.computeVertexNormals(); return new THREE.Mesh(g, mat); };
 // papier mat : jamais de reflet sur un texte
-const matEcrit = (W, H, o = {}) => { const c = toileC(W, H); return std({ map: c, emissive: LUM.teinte, emissiveMap: c, emissiveIntensity: LUM.texte, color: LUM.papier, roughness: 1, envMapIntensity: .3, side: THREE.DoubleSide, ...o }); };
+const matEcrit = (W, H, o = {}) => { const c = toileC(W, H), m = std({ map: c, emissive: LUM.teinte, emissiveMap: c, emissiveIntensity: LUM.texte, color: LUM.papier, roughness: 1, envMapIntensity: .3, side: THREE.DoubleSide, ...o }); m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', 'float ecl = max(outgoingLight.r, max(outgoingLight.g, outgoingLight.b)) * max(diffuse.r, max(diffuse.g, diffuse.b)) / max(.02, max(diffuseColor.r, max(diffuseColor.g, diffuseColor.b))); outgoingLight *= min(1., 1.02 / max(ecl, .001));\n#include <opaque_fragment>'); }; return m; };   // au soleil, le papier reste lisible
 const enMonde = (g, x, y, z) => { g.updateWorldMatrix(true, false); return new THREE.Vector3(x, y, z).applyMatrix4(g.matrixWorld); };
 const SOCLES = [], socle = (k, y = 0) => { const g = new THREE.Group(); g.position.set(STATIONS[k][0], y, STATIONS[k][1]); scene.add(g); SOCLES[k] = g; return g; };
 // une animation qui avance quand on arrive devant l'objet (u de 0 à 1) et se remet en place quand on repart
@@ -740,6 +740,8 @@ await Promise.all(ARRIVEES);
 { const b = document.querySelector('#chargement i'); if (b) { b.style.transition = 'width 5s cubic-bezier(.2,.6,.3,1)'; b.style.width = '94%'; } }
 window.__zfin = scene.traverse(o => { const g = o.geometry, m = o.material; if (!o.isMesh || !m || Array.isArray(m) || m.polygonOffset || !/^(Plane|Circle|Shape)Geometry$/.test(g.type)) return; if (!g.boundingSphere) g.computeBoundingSphere(); if (g.boundingSphere.radius < 2.2) { m.polygonOffset = true; m.polygonOffsetFactor = -1; m.polygonOffsetUnits = -4; } });
 if (renderer.compileAsync) { const rt0 = renderer.getRenderTarget(); renderer.setRenderTarget(composer.readBuffer); try { await renderer.compileAsync(scene, camera); } catch {} renderer.setRenderTarget(rt0); }
+// deux surfaces dans le même plan : l'une passe franchement devant, plus rien ne clignote (liste : _tests/coplans.mjs sig)
+{ const DEC = {"MeshStandardMaterial|ffffff|0.95|0|1#1":1,"MeshStandardMaterial|f3ecdf|0.92|0|0#1":1}, vus = new Map(), rang = {}; scene.traverse(o => { if (!o.isMesh || Array.isArray(o.material)) return; const m = o.material; if (vus.has(m)) return; vus.set(m, 1); const s = [m.type, m.color ? m.color.getHexString() : '', m.roughness, m.metalness, m.map ? 1 : 0].join('|'), n = rang[s] = (rang[s] || 0) + 1, d = DEC[s + '#' + n]; if (d) { m.polygonOffset = true; m.polygonOffsetFactor = 0; m.polygonOffsetUnits = -d * 3; } }); }
 if (CAPTURE) {
   window.rendre = t => new Promise(r => { image(t, t); requestAnimationFrame(() => requestAnimationFrame(r)); });
   window.pret = true;

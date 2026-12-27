@@ -13,11 +13,11 @@ a{color:inherit}
 /* Barre de la collection */
 .suite-nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:10px max(14px,env(safe-area-inset-left));
   background:rgba(255,252,246,.9);backdrop-filter:blur(8px);border-bottom:1px solid rgba(0,0,0,.06);font-size:13px;letter-spacing:.12em;text-transform:uppercase}
-.suite-marque{font-family:var(--f-titre);text-decoration:none;white-space:nowrap;color:var(--or3)}
-.suite-nav div{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;color:var(--doux)}
+.suite-marque{font-family:var(--f-titre);text-decoration:none;white-space:nowrap;color:#7a5a1e}
+.suite-nav div{display:flex;gap:16px;overflow-x:auto;scrollbar-width:none;color:#6b6154}
 .suite-nav div::-webkit-scrollbar{display:none}
 .suite-nav div a{text-decoration:none;white-space:nowrap;padding:4px 0;border-bottom:1px solid transparent}
-.suite-nav div a[aria-current]{color:var(--encre);border-color:var(--or1)}
+.suite-nav div a[aria-current]{color:#1e1b18;border-color:var(--or1)}
 
 /* Couverture et en-têtes */
 .carte{position:relative;overflow:hidden;text-align:center;background:var(--couv)}

@@ -357,8 +357,8 @@ function eclairer(mat, cle, force = .55, deformation = '', tri = 0, detail = 1) 
 // ---------- Chalet : heure bleue en montagne, chemin de neige entre les épicéas, chalet allumé au bout, dernière lueur rose sur les cimes
 const ARRIVEES = [];
 const LUEUR_O = new THREE.Vector3(.55, .1, -.83).normalize();
-scene.add(new THREE.HemisphereLight('#a3b8ea', '#7484ad', 1.25));
-const soleil = new THREE.DirectionalLight('#b9c8f6', 1.15); soleil.target.position.set(0, 0, -8); soleil.position.set(-34, 62, 40).add(soleil.target.position);
+scene.add(new THREE.HemisphereLight('#a3b8ea', '#7484ad', 1.062));
+const soleil = new THREE.DirectionalLight('#b9c8f6', 1.288); soleil.target.position.set(0, 0, -8); soleil.position.set(-34, 62, 40).add(soleil.target.position);
 soleil.castShadow = true; soleil.shadow.mapSize.set(2048, 2048); Object.assign(soleil.shadow.camera, { left: -30, right: 30, top: 46, bottom: -46, near: 10, far: 170 }); soleil.shadow.bias = -.0004; soleil.shadow.normalBias = .06; soleil.shadow.radius = 5; scene.add(soleil, soleil.target);
 const rose = new THREE.DirectionalLight('#ff9f8a', .55); rose.position.copy(LUEUR_O).multiplyScalar(60); scene.add(rose);
 const lueur = new THREE.PointLight('#ffc98a', 0, 9, 1.6); lueur.position.set(0, 3, 2.2); scene.add(lueur);
@@ -561,7 +561,7 @@ const tour = (pts, n = 64) => new THREE.LatheGeometry(pts.map(([r, y]) => new TH
 const tube = (pts, r, n = 40, m = 8) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p))), n, r, m);
 const feuilleP = (w, h, mat, leve = .004) => { const g = new THREE.PlaneGeometry(w, h, 24, 30).rotateX(-Math.PI / 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const u = Math.abs(p.getX(i)) / w * 2, v = Math.abs(p.getZ(i)) / h * 2; p.setY(i, leve * Math.pow(u * u * .6 + v * v * .6, 3) + Math.sin(p.getX(i) / w * 5 + p.getZ(i) / h * 3) * leve * .12); } g.computeVertexNormals(); return new THREE.Mesh(g, mat); };
 // papier mat : jamais de reflet sur un texte
-const matEcrit = (W, H, o = {}) => { const c = toileC(W, H); return std({ map: c, emissive: LUM.teinte, emissiveMap: c, emissiveIntensity: LUM.texte, color: LUM.papier, roughness: 1, envMapIntensity: .3, side: THREE.DoubleSide, ...o }); };
+const matEcrit = (W, H, o = {}) => { const c = toileC(W, H), m = std({ map: c, emissive: LUM.teinte, emissiveMap: c, emissiveIntensity: LUM.texte, color: LUM.papier, roughness: 1, envMapIntensity: .3, side: THREE.DoubleSide, ...o }); m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', 'float ecl = max(outgoingLight.r, max(outgoingLight.g, outgoingLight.b)) * max(diffuse.r, max(diffuse.g, diffuse.b)) / max(.02, max(diffuseColor.r, max(diffuseColor.g, diffuseColor.b))); outgoingLight *= min(1., 1.02 / max(ecl, .001));\n#include <opaque_fragment>'); }; return m; };   // au soleil, le papier reste lisible
 const enMonde = (g, x, y, z) => { g.updateWorldMatrix(true, false); return new THREE.Vector3(x, y, z).applyMatrix4(g.matrixWorld); };
 const SOCLES = [], socle = (k, y = 0) => { const g = new THREE.Group(); g.position.set(STATIONS[k][0], y, STATIONS[k][1]); scene.add(g); SOCLES[k] = g; return g; };
 // une animation qui avance quand on arrive devant l'objet (u de 0 à 1) et se remet en place quand on repart
@@ -843,6 +843,15 @@ await Promise.all(ARRIVEES);
 { const b = document.querySelector('#chargement i'); if (b) { b.style.transition = 'width 5s cubic-bezier(.2,.6,.3,1)'; b.style.width = '94%'; } }
 window.__zfin = scene.traverse(o => { const g = o.geometry, m = o.material; if (!o.isMesh || !m || Array.isArray(m) || m.polygonOffset || !/^(Plane|Circle|Shape)Geometry$/.test(g.type)) return; if (!g.boundingSphere) g.computeBoundingSphere(); if (g.boundingSphere.radius < 2.2) { m.polygonOffset = true; m.polygonOffsetFactor = -1; m.polygonOffsetUnits = -4; } });
 if (renderer.compileAsync) { const rt0 = renderer.getRenderTarget(); renderer.setRenderTarget(composer.readBuffer); try { await renderer.compileAsync(scene, camera); } catch {} renderer.setRenderTarget(rt0); }
+// ---------- Sols vivants : l'herbe a ses brins, ses creux et ses zones sèches ; la terre et la pierre, leurs variations
+{ const faits = new Set(); scene.updateMatrixWorld(true); scene.traverse(o => { const m = o.material; if (!o.isMesh || o.isInstancedMesh || !m || !m.isMeshStandardMaterial || m.transparent || m.alphaTest || m.roughness < .5 || m.metalness > .3 || faits.has(m)) return; const b = new THREE.Box3().setFromObject(o), t = b.getSize(new THREE.Vector3()); if (t.x * t.z < 120 || t.y > Math.max(t.x, t.z) * .35) return; faits.add(m);
+  const avant = m.onBeforeCompile, cle = m.customProgramCacheKey ? m.customProgramCacheKey() : ''; m.customProgramCacheKey = () => 'solv' + m.uuid; m.onBeforeCompile = (sh, r) => { avant.call(m, sh, r);
+    sh.vertexShader = 'varying vec3 vSolM;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vSolM = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    sh.fragmentShader = `varying vec3 vSolM; float slh(vec2 p){ p = fract(p * vec2(.1031, .1130)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x * 7.13); } float sln(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f); return mix(mix(slh(i), slh(i+vec2(1,0)), f.x), mix(slh(i+vec2(0,1)), slh(i+vec2(1,1)), f.x), f.y); }
+` + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+    { vec2 q = vSolM.xz + 200.0; float D = distance(vSolM, cameraPosition), pres = exp(-D * .06); vec3 c = diffuseColor.rgb; float vert = smoothstep(.05, .20, c.g / max(max(c.r, c.b), .004) - 1.0), gd = sln(q * .21) * .5 + sln(q * .83 + 7.0) * .3 + sln(q * .045 + 3.0) * .2;
+      float br = mix(.5, sln(vec2(q.x * 34.0 + sln(q * 5.0) * 4.0, q.y * 9.0)) * .65 + sln(q * 14.0) * .35, pres); vec3 h = c * mix(vec3(.50, .60, .44), vec3(1.26, 1.16, .88), smoothstep(.2, .8, gd)); h *= .62 + .76 * br; h = mix(h, h * vec3(1.32, 1.08, .66), smoothstep(.60, .84, sln(q * .52 + 20.0)) * .7);
+      vec3 mi = c * mix(1.0, .74, smoothstep(.32, .75, dot(c, vec3(.3, .6, .1)))) * (.84 + .30 * gd) * (1.0 + (sln(q * 48.0) - .5) * .20 * pres); float plat = smoothstep(.35, .7, abs(normalize(cross(dFdx(vSolM), dFdy(vSolM))).y)); diffuseColor.rgb = mix(c, mix(mi, h, vert), plat); }`); }; m.needsUpdate = true; }); }
 if (CAPTURE) {
   window.rendre = t => new Promise(r => { image(t, t); requestAnimationFrame(() => requestAnimationFrame(r)); });
   window.pret = true;

@@ -356,8 +356,8 @@ function eclairer(mat, cle, force = .55, deformation = '', tri = 0, detail = 1) 
 
 // ---------- Gatsby : le grand salon d'un palace parisien, une nuit de 1925 ; marbre noir, laque, laiton, lustres de verre, hautes fenêtres sur la ville
 const ARRIVEES = [];
-scene.add(new THREE.HemisphereLight('#fff0dc', '#4a4038', 1.0));
-const soleil = new THREE.DirectionalLight('#fff0da', .9); soleil.target.position.set(0, 0, -6); soleil.position.set(-7, 60, 14).add(soleil.target.position);
+scene.add(new THREE.HemisphereLight('#fff0dc', '#4a4038', 0.800));
+const soleil = new THREE.DirectionalLight('#fff0da', 1.035); soleil.target.position.set(0, 0, -6); soleil.position.set(-7, 60, 14).add(soleil.target.position);
 soleil.castShadow = true; soleil.shadow.mapSize.set(2048, 2048); Object.assign(soleil.shadow.camera, { left: -48, right: 48, top: 60, bottom: -60, near: 10, far: 110 }); soleil.shadow.bias = -.0004; soleil.shadow.normalBias = .05; soleil.shadow.radius = 5; scene.add(soleil, soleil.target);
 const lueur = new THREE.PointLight('#ffd08c', 0, 9, 1.6); lueur.position.set(0, 3, 2.8); scene.add(lueur);
 const lampe = new THREE.PointLight('#ffe0b8', 0, 10, 1.4); scene.add(lampe);
@@ -568,7 +568,7 @@ const tour = (pts, n = 64) => new THREE.LatheGeometry(pts.map(([r, y]) => new TH
 const tube = (pts, r, n = 40, m = 8) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(...p))), n, r, m);
 const feuilleP = (w, h, mat, leve = .004) => { const g = new THREE.PlaneGeometry(w, h, 24, 30).rotateX(-Math.PI / 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const u = Math.abs(p.getX(i)) / w * 2, v = Math.abs(p.getZ(i)) / h * 2; p.setY(i, leve * Math.pow(u * u * .6 + v * v * .6, 3) + Math.sin(p.getX(i) / w * 5 + p.getZ(i) / h * 3) * leve * .12); } g.computeVertexNormals(); return new THREE.Mesh(g, mat); };
 // papier mat : jamais de reflet sur un texte
-const matEcrit = (W, H, o = {}) => { const c = toileC(W, H); return std({ map: c, emissive: LUM.teinte, emissiveMap: c, emissiveIntensity: LUM.texte, color: LUM.papier, roughness: 1, envMapIntensity: .3, side: THREE.DoubleSide, ...o }); };
+const matEcrit = (W, H, o = {}) => { const c = toileC(W, H), m = std({ map: c, emissive: LUM.teinte, emissiveMap: c, emissiveIntensity: LUM.texte, color: LUM.papier, roughness: 1, envMapIntensity: .3, side: THREE.DoubleSide, ...o }); m.onBeforeCompile = sh => { sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', 'float ecl = max(outgoingLight.r, max(outgoingLight.g, outgoingLight.b)) * max(diffuse.r, max(diffuse.g, diffuse.b)) / max(.02, max(diffuseColor.r, max(diffuseColor.g, diffuseColor.b))); outgoingLight *= min(1., 1.02 / max(ecl, .001));\n#include <opaque_fragment>'); }; return m; };   // au soleil, le papier reste lisible
 const enMonde = (g, x, y, z) => { g.updateWorldMatrix(true, false); return new THREE.Vector3(x, y, z).applyMatrix4(g.matrixWorld); };
 const SOCLES = [], socle = (k, y = 0) => { const g = new THREE.Group(); g.position.set(STATIONS[k][0], y, STATIONS[k][1]); scene.add(g); SOCLES[k] = g; return g; };
 // une animation qui avance quand on arrive devant l'objet (u de 0 à 1) et se remet en place quand on repart
@@ -844,6 +844,8 @@ await Promise.all(ARRIVEES);
 { const b = document.querySelector('#chargement i'); if (b) { b.style.transition = 'width 5s cubic-bezier(.2,.6,.3,1)'; b.style.width = '94%'; } }
 window.__zfin = scene.traverse(o => { const g = o.geometry, m = o.material; if (!o.isMesh || !m || Array.isArray(m) || m.polygonOffset || !/^(Plane|Circle|Shape)Geometry$/.test(g.type)) return; if (!g.boundingSphere) g.computeBoundingSphere(); if (g.boundingSphere.radius < 2.2) { m.polygonOffset = true; m.polygonOffsetFactor = -1; m.polygonOffsetUnits = -4; } });
 if (renderer.compileAsync) { const rt0 = renderer.getRenderTarget(); renderer.setRenderTarget(composer.readBuffer); try { await renderer.compileAsync(scene, camera); } catch {} renderer.setRenderTarget(rt0); }
+// deux surfaces dans le même plan : l'une passe franchement devant, plus rien ne clignote (liste : _tests/coplans.mjs sig)
+{ const DEC = {"MeshStandardMaterial|b5aa96|0.85|0|0#1":1}, vus = new Map(), rang = {}; scene.traverse(o => { if (!o.isMesh || Array.isArray(o.material)) return; const m = o.material; if (vus.has(m)) return; vus.set(m, 1); const s = [m.type, m.color ? m.color.getHexString() : '', m.roughness, m.metalness, m.map ? 1 : 0].join('|'), n = rang[s] = (rang[s] || 0) + 1, d = DEC[s + '#' + n]; if (d) { m.polygonOffset = true; m.polygonOffsetFactor = 0; m.polygonOffsetUnits = -d * 3; } }); }
 if (CAPTURE) {
   window.rendre = t => new Promise(r => { image(t, t); requestAnimationFrame(() => requestAnimationFrame(r)); });
   window.pret = true;
