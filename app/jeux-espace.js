@@ -2,6 +2,7 @@
 import { db, storage, $, esc } from './commun.js?v=6';
 import { doc, setDoc, updateDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import { ref, uploadBytes, getDownloadURL } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js';
+import { jeuxPour } from './jeux-fetes.js?v=1';
 import { TYPES, manques, sceller, jouer } from './escape.js?v=1';
 
 const pl = (n, m) => `${n} ${m}${n > 1 ? 's' : ''}`;
@@ -10,21 +11,21 @@ const DEFIS = ['Une photo de toute votre table', 'Un fou rire', 'Trois générat
 // c : le contexte de l'espace (lu à chaque appel : evt, outils, partage, tables, equipes, photos, dits, rendre, note, reduire)
 export function espaceJeux(c) {
   let ouvert = '', msg = '', occupe = false;
-  const E = c.E, D = n => doc(db, `events/${E}/${n}`), noms = () => { const [x, y] = (c.evt().titre || '').split(/\s+(?:&|et)\s+/); return [x || 'La mariée', y || 'Le marié', 'Tous les deux']; };
-  const defautEscape = () => { const [a] = noms(), d = String(c.evt().date || ''); return { secret: '', enigmes: [
+  const E = c.E, D = n => doc(db, `events/${E}/${n}`), mariage = () => (c.evt().type || 'mariage') === 'mariage', noms = () => { if (!mariage()) return jeuxPour(c.evt()).dits; const [x, y] = (c.evt().titre || '').split(/\s+(?:&|et)\s+/); return [x || 'La mariée', y || 'Le marié', 'Tous les deux']; };
+  const defautEscape = () => { if (!mariage()) return { secret: '', enigmes: jeuxPour(c.evt()).escape }; const [a] = noms(), d = String(c.evt().date || ''); return { secret: '', enigmes: [
     { type: 'cadenas', q: 'Le jour et le mois de notre mariage', r: d.length >= 10 ? d.slice(8, 10) + d.slice(5, 7) : '', indice: 'Regardez votre invitation.' },
     { type: 'lettres', q: 'Remettez les lettres en ordre : vous connaissez bien cette personne.', r: a.split(' ')[0], indice: '' },
     { type: 'photo', q: 'Remettez la photo en ordre.', r: '', photo: c.evt().perso?.photo || '', indice: '' },
     { type: 'mot', q: 'Dans quelle ville nous sommes-nous rencontrés ?', r: '', indice: '' },
     { type: 'code', q: 'Un message de nous deux, à déchiffrer', r: 'Merci d’être là ce soir', indice: 'Partagez-vous les mots.' }] }; };
   const jeu = () => c.outils().escape || defautEscape(), publie = () => c.partage().escape || {};
-  const defis = () => c.outils().defis?.liste || DEFIS, dits = () => c.outils().dits?.liste || [{ q: '', bonne: 0 }, { q: '', bonne: 1 }, { q: '', bonne: 2 }];
+  const defis = () => c.outils().defis?.liste || (mariage() ? DEFIS : jeuxPour(c.evt()).defis), dits = () => c.outils().dits?.liste || [{ q: '', bonne: 0 }, { q: '', bonne: 1 }, { q: '', bonne: 2 }];
   const etat = o => o?.revele ? 'Réponses révélées' : o?.ouvert ? 'Ouvert aux invités' : 'Pas encore ouvert';
   const retour = `<button type="button" class="lien-btn" data-jeu="">← Tous les jeux</button>`, info = () => `<p class="ok-msg" role="status" style="white-space:pre-line">${esc(msg)}</p>`;
 
   const CARTES = { escape: ['Le secret des mariés', 'Chaque table résout vos énigmes pour ouvrir un coffre.', () => etat(publie())], defis: ['Les défis photo', 'Une liste de photos à prendre pendant la fête.', () => etat(c.partage().defis)],
     dits: ['Qui a dit ça ?', 'Vos phrases fétiches : à qui sont-elles ?', () => etat(c.partage().dits)], quiz: ['Le quiz et les pronostics', 'Des questions sur vous deux, et des paris sur la soirée.', () => etat(c.partage().quiz)] };
-  const menu = () => `${c.note('jeux')}<div class="jeux-cartes">${Object.entries(CARTES).map(([k, [n, d, s]]) => `<button type="button" data-jeu="${k}"><b>${n}</b><span>${d}</span><i>${s()}</i></button>`).join('')}</div>`;
+  const menu = () => `${c.note('jeux')}<div class="jeux-cartes">${Object.entries(CARTES).map(([k, [n, d, s]]) => `<button type="button" data-jeu="${k}"><b>${n}</b><span>${d}</span><i>${s()}</i></button>`).join('')}</div><a class="app-carte" style="display:block;text-decoration:none;color:inherit;margin-top:16px" href="jeux-imprimer.html?e=${encodeURIComponent(E)}" target="_blank" rel="noopener"><h2>Et sur papier</h2><p class="app-note">Bingo, mots mêlés, bulletins, cartes à piocher : vos feuilles se remplissent toutes seules. Imprimez-les ou gardez le PDF.</p><b class="lien-or">Voir les jeux à imprimer →</b></a>`;
 
   function vueEscape() {
     const p = publie(), j = jeu(), eq = c.equipes().filter(x => x.partie === p.partie), n = p.enigmes?.length || 0, temps = x => x.finiLe && x.debutLe ? x.finiLe.toMillis() - x.debutLe.toMillis() : Infinity;

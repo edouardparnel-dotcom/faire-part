@@ -4,8 +4,8 @@
 // dans la langue choisie en haut de l'éditeur (le français reste l'original).
 import { db, storage, fonctions, $, esc, LOCAL, bandeau, exigerOrganisateur, aLaMain } from './commun.js?v=6';
 import { httpsCallable } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-functions.js';
-import { THEMES, FAMILLES, FAMILLES_DE, POLICES, COUVERTURES, PROGRAMMES, RYTHMES, OUVERTURES, MISES_EN_PAGE, theme } from './themes.js?v=3';
-import { SECTIONS, designParDefaut, FORMULES } from './moteur.js?v=17';
+import { THEMES, FAMILLES, FAMILLES_DE, POLICES, COUVERTURES, PROGRAMMES, RYTHMES, OUVERTURES, MISES_EN_PAGE, theme } from './themes.js?v=4';
+import { SECTIONS, designParDefaut, FORMULES } from './moteur.js?v=18';
 import { LANGUES, A_RELIRE } from './langues.js?v=16';
 import { doc, getDoc, updateDoc } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import { ref, uploadBytes, getDownloadURL } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js';
@@ -26,7 +26,7 @@ exigerOrganisateur(vue, async user => {
   const s = await getDoc(doc(db, 'events', E));
   evt = s.data();
   if (!(await aLaMain(evt, E, user.uid))) { vue.innerHTML = '<p class="app-note">Événement introuvable.</p>'; return; }
-  design = structuredClone(evt.design || designParDefaut(evt, evt.type === 'mariage' ? 'ivoire' : { anniversaire: 'champagne', bapteme: 'nuage', gender: 'rosebleu', naissance: 'lune' }[evt.type]));
+  design = structuredClone(evt.design || designParDefaut(evt, evt.type === 'mariage' ? 'ivoire' : { anniversaire: 'champagne', bapteme: 'nuage', gender: 'rosebleu', baby: 'lune', naissance: 'lune' }[evt.type]));
   design.langues ??= ['fr']; ceremonies = structuredClone(evt.ceremonies || []);
   vue.className = 'ed';
   vue.innerHTML = `<div class="ed-panneau">

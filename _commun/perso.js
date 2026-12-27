@@ -111,6 +111,7 @@ function image(sel, url, sinon) {
 }
 
 function appliquer(evt, { esc, dateLongue, heure, majuscule, nuanciers }) {
+  if (evt.type && evt.type !== 'mariage') import('./fete3d.js?v=1').then(m => m.parlerDe(evt.type)).catch(() => {});
   const slug = location.pathname.split('/').slice(-2)[0], racine = document.documentElement;
   const [a, b] = (evt.titre || '').split(/\s+(?:&|et)\s+/i).map(x => x.trim());
   const noms = b ? `${esc(a)}<i class="or">&amp;</i>${esc(b)}` : esc(a);

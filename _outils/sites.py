@@ -59,19 +59,27 @@ OPTIONS_MARIAGE = [
   ('livre', 'Après', 'Livre souvenir imprimé', "Les photos et les mots de vos invités, imprimés et reliés.", 'devis', False),
 ]
 OPTIONS_MARIAGE = [(k, mo, besoins.NOMS.get(k, n), t, p, d) for k, mo, n, t, p, d in OPTIONS_MARIAGE]
+# Les autres fêtes (Parnel, 27/12) : tout est automatique, aucun travail à la main de notre part. ⛔ pas de film, de portrait, ni d'ouverture sur mesure ici.
 OPTIONS_EVENEMENT = [
-  ('fairepart', 'Avant', "L'invitation", "Au moins dix directions artistiques, chacune avec sa propre ouverture et sa propre mise en page, reprise à vos couleurs.", None, False),
-  ('musique', 'Avant', 'Musique au choix', "Incluse dans toutes les formules : la musique de la collection, une autre de notre bibliothèque, ou votre propre morceau (composition, enregistrement de famille, musique libre de droits). Vos invités l'activent d'un geste.", None, False),
-  ('code', 'Avant', 'Un code pour ouvrir l’invitation', "L'invitation et ses pages ne s'ouvrent qu'avec le code que vous donnez à vos invités.", 15, False),
-  ('langue', 'Avant', 'Langue supplémentaire', "Chaque invité répond dans sa langue.", 20, False),
-  ('direct', 'Le jour J', 'Direct privé pour les proches', "Le moment en direct, sur un lien réservé à vos invités.", 40, True),
-  ('murphoto', 'Le jour J', 'Mur photo en direct', "Les invités ajoutent leurs photos sans application.", 30, False),
-  ('livredor', 'Le jour J', "Livre d'or vidéo et audio", "Des messages enregistrés pendant la fête.", 30, False),
-  ('jeux', 'Le jour J', 'Jeux et pronostics', "Quiz, pronostics, votes : les invités jouent sur leur téléphone.", 20, False),
-  ('album', 'Après', 'Album partagé', "Toutes les photos réunies en haute définition.", 30, False),
-  ('conservation', 'Après', 'Une année de plus en ligne', "Vos photos, vidéos et votre album restent en ligne 12 mois après la date. Gardez-les une année de plus, autant de fois que vous le souhaitez.", 29, False),
-  ('merci', 'Après', 'Remerciements personnalisés', "Une carte pour chaque invité, avec une photo où il apparaît.", 30, False),
+  ('fairepart', 'Avant', "L'invitation en 3D", "Un lieu à parcourir, au prénom de la personne fêtée, avec sa photo et votre musique.", None, False),
+  ('deroule', 'Avant', 'Le programme sur leur téléphone', "L'heure, le lieu et les moments forts, à jour pour tout le monde.", 20, False),
+  ('code', 'Avant', "Un code pour ouvrir l'invitation", "Seules les personnes qui ont votre code ouvrent l'invitation. Pratique pour une surprise.", 15, False),
+  ('langue', 'Avant', 'Une langue de plus', "Quatorze langues : chaque invité lit et répond dans la sienne.", 20, False),
+  ('direct', 'Le jour J', 'La fête en direct pour ceux qui sont loin', "Un proche filme avec son téléphone, les autres regardent depuis chez eux. 2 heures et 100 connexions, à revoir pendant 30 jours.", 40, True),
+  ('murphoto', 'Le jour J', 'Les photos des invités sur écran', "Chacun ajoute ses photos sans application, elles s'affichent pendant la fête.", 30, False),
+  ('livredor', 'Le jour J', "Le livre d'or, en voix et en vidéo", "Des messages à enregistrer depuis son téléphone, avant ou pendant la fête.", 30, False),
+  ('jeux', 'Le jour J', 'Les jeux, sur téléphone et sur papier', "Escape game, quiz, pronostics, défis photo, et des feuilles à imprimer : bingo, mots mêlés, bulletins.", 20, False),
+  ('album', 'Après', 'Toutes les photos au même endroit', "Les photos de tout le monde, réunies en haute définition.", 30, False),
+  ('merci', 'Après', 'Un merci avec photo pour chacun', "Une carte pour chaque invité, avec une photo où il apparaît.", 30, False),
+  ('conservation', 'Après', 'Vos souvenirs une année de plus', "Tout reste en ligne 12 mois après la date. Gardez-les une année de plus, autant de fois que vous le souhaitez.", 29, False),
 ]
+
+# Les lieux 3D proposés pour chaque fête : la même scène que le mariage, adaptée par _commun/fete3d.js (?fete=…). Vérifiés à l'écran le 27/12.
+LIEUX_FETE = {'anniversaire': ['gatsby-3d', 'opera-3d', 'paris-3d', 'plage-3d', 'grand-hotel-3d', 'kanaval-3d', 'chalet-3d', 'bali-3d'],
+  'bapteme': ['chapelle-3d', 'orangerie-3d', 'champetre-3d', 'provence-3d', 'celeste-3d', 'verriere-3d'],
+  'baby': ['provence-3d', 'verriere-3d', 'lanternes-celestes', 'champetre-3d', 'orangerie-3d', 'plage-3d'],
+  'gender': ['lanternes-celestes', 'celeste-3d', 'paris-3d', 'plage-3d', 'verriere-3d', 'provence-3d'],
+  'naissance': ['provence-3d', 'celeste-3d', 'lanternes-celestes', 'orangerie-3d']}
 
 # Formules : nom, prix, options incluses, lignes affichées
 # Lancement (Parnel 14/11) : les 50 premiers couples, par paliers pour garder une date proche pendant toute la saison d'achat
@@ -112,9 +120,9 @@ FORMULES_MARIAGE = [
   ('Prestige', 449, ['etranger', 'ceremonies', 'savethedate', 'qr', 'murphoto', 'livredor', 'album', 'jeux', 'langue', 'direct', 'covoiturage', 'musique', 'code', 'guide', 'deroule', 'merci', 'livreaudio'], [besoins.FR["Prestige"]["comprend"]] + besoins.lignes('Prestige')),
 ]
 FORMULES_EVENEMENT = [
-  ('Essentiel', 49, [], ["L'invitation de la collection, à vos couleurs", "La page de l'événement et les réponses", "Envois et rappels aux invités, en un geste"]),
-  ('Signature', 99, ['murphoto', 'livredor', 'langue'], ["Tout l'Essentiel", "Mur photo et livre d'or", "Trois langues"]),
-  ('Prestige', 190, ['murphoto', 'livredor', 'langue', 'direct', 'album', 'merci', 'jeux'], ["Tout le Signature", "Direct privé pour les proches", "Album, jeux et remerciements personnalisés", "Ouverture retravaillée pour vous"]),
+  ('Essentiel', 49, ['deroule', 'album'], ["L'invitation en 3D, à son prénom, avec sa photo", "Qui vient, avec qui, et les rappels en un geste", "Le programme sur leur téléphone", "Toutes les photos au même endroit"]),
+  ('Signature', 99, ['deroule', 'album', 'murphoto', 'livredor', 'jeux', 'langue'], ["Tout l'Essentiel", "Les jeux, sur téléphone et à imprimer", "Les photos des invités sur écran", "Le livre d'or, en voix et en vidéo", "Jusqu'à trois langues"]),
+  ('Prestige', 190, ['deroule', 'album', 'murphoto', 'livredor', 'jeux', 'langue', 'direct', 'merci', 'code', 'conservation'], ["Toute la Signature", "La fête en direct pour ceux qui sont loin", "Un merci avec photo pour chacun", "Un code pour ouvrir l'invitation", "Vos souvenirs en ligne une année de plus"]),
 ]
 
 SITES = [
@@ -169,7 +177,7 @@ SITES = [
     options=OPTIONS_EVENEMENT, formules=FORMULES_EVENEMENT,
     intro_collections="Trois univers, trois façons d'ouvrir la soirée, repris à votre âge, vos prénoms, vos couleurs.",
     titre_collections="L'invitation, en treize collections",
-    groupes=[('Faites main', "Trois invitations dessinées une à une.", ['anniversaire-gala', 'anniversaire-disco', 'anniversaire-tropical'])]),
+    groupes=[('En 3D', 'Un lieu à parcourir.', LIEUX_FETE['anniversaire']), ('Faites main', "Trois invitations dessinées une à une.", ['anniversaire-gala', 'anniversaire-disco', 'anniversaire-tropical'])]),
   dict(cle='bapteme', dossier='baptemes', nom='Baptêmes', accent='#6E7B4F', evenements=('bapteme',),
     image='bapteme-lumiere/photo.jpg', image2='bapteme-lumiere/decor-ensemble.jpg',
     titre_page='Invitations de baptême',
@@ -184,7 +192,7 @@ SITES = [
     options=OPTIONS_EVENEMENT, formules=FORMULES_EVENEMENT,
     intro_collections="Trois atmosphères, de la plus sobre à la plus poétique, reprises au prénom de l'enfant.",
     titre_collections="L'invitation, en treize collections",
-    groupes=[('Faites main', "Trois invitations dessinées une à une.", ['bapteme-lumiere', 'bapteme-nuage', 'bapteme-etoiles'])]),
+    groupes=[('En 3D', 'Un lieu à parcourir.', LIEUX_FETE['bapteme']), ('Faites main', "Trois invitations dessinées une à une.", ['bapteme-lumiere', 'bapteme-nuage', 'bapteme-etoiles'])]),
   dict(cle='gender', dossier='reveal', nom='Gender reveal', accent='#9A6B78', evenements=('gender',),
     image='gender-reveal/decor-detail.jpg', image2='gender-boite/decor-ensemble.jpg',
     titre_page='Invitations de gender reveal',
@@ -199,7 +207,14 @@ SITES = [
     options=OPTIONS_EVENEMENT, formules=FORMULES_EVENEMENT,
     intro_collections="Trois façons de garder le secret jusqu'au bout, reprises à vos prénoms et vos couleurs.",
     titre_collections="L'invitation, en treize collections",
-    groupes=[('Faites main', "Trois invitations dessinées une à une.", ['gender-reveal', 'gender-boite', 'gender-secret'])]),
+    groupes=[('En 3D', 'Un lieu à parcourir.', LIEUX_FETE['gender']), ('Faites main', "Trois invitations dessinées une à une.", ['gender-reveal', 'gender-boite', 'gender-secret'])]),
+  dict(cle='baby', dossier='baby-shower', nom='Baby shower', accent='#8A7A9E', evenements=('baby',),
+    image='_commun/fetes/haut-baby.jpg', image2='_commun/fetes/baby-surprise.jpg',
+    titre_page='Invitations de baby shower',
+    h1="Elle ne se doute <em>de rien</em>", sous="Une invitation qui garde le secret, des jeux prêts à imprimer et la liste du bébé au même endroit. Les amies s'amusent, la future maman n'organise rien.",
+    cta='Préparer la baby shower', essai=None, manifeste="", titre_espace="", espace=[],
+    options=OPTIONS_EVENEMENT, formules=FORMULES_EVENEMENT, intro_collections="", titre_collections="Les lieux",
+    groupes=[('En 3D', 'Un lieu à parcourir.', LIEUX_FETE['baby'])]),
   dict(cle='naissance', dossier='naissances', nom='Naissances', accent='#7A86A8', evenements=('naissance',),
     image='bapteme-nuage/photo.jpg', image2='bapteme-etoiles/photo.jpg',
     titre_page='Faire-part de naissance',
@@ -214,7 +229,7 @@ SITES = [
     options=OPTIONS_EVENEMENT, formules=FORMULES_EVENEMENT,
     intro_collections="Dix directions, de la plus sobre à la plus tendre, reprises au prénom de votre enfant, en faire-part, en annonce et en site.",
     titre_collections="Le faire-part, en dix directions",
-    groupes=[]),
+    groupes=[('En 3D', 'Un lieu à parcourir.', LIEUX_FETE['naissance'])]),
 ]
 
 # ── Archives (Parnel 24/12) : la collection 2D dont la scène 3D existe quitte le catalogue. Ses fichiers restent en ligne
@@ -337,7 +352,7 @@ def tete(site, pre, titre, desc):
 <link rel="stylesheet" href="{pre}_commun/maison.css?v={CSS_V}">
 <style>:root{{--accent:{site['accent']}}}</style>
 <link rel="stylesheet" href="{pre}_commun/charte.css?v={CHARTE_V}">
-<script src="{pre}_commun/partenaire.js?v=1" defer></script>
+<script src="{pre}_commun/partenaire.js?v=1"></script>
 </head>
 <body>"""
 
@@ -618,6 +633,8 @@ def page(site, modeles):
     if mar:  # maquette validée par Parnel le 21/12 : toute la page sur fond noir, diaporama de 3 vidéos en haut (accueil_mariage.py)
         import accueil_mariage
         return entete + accueil_mariage.corps(site, pre, creer) + pied(site, pre)
+    import accueil_fetes  # même charte et même parcours que le mariage (Parnel, 27/12)
+    return entete + accueil_fetes.corps(site, pre, creer) + pied(site, pre)
     return entete + f"""
 <header class="entete"><div class="conteneur">
   <a class="marque" href="#haut"><b>{e(MARQUE)}</b><span>{e(site['nom'])}</span></a>
@@ -722,13 +739,13 @@ def page_creer(modeles):
         slugs = [x for _, _, ls in s['groupes'] for x in ls]
         donnees[s['cle']] = dict(
             nom=s['nom'], accent=s['accent'], cta=s['cta'], retour=('../' + s['dossier'] + '/' if s['dossier'] else '../') + 'index.html',
-            modeles=[dict(slug=m['slug'], nom=sans3d(m['modele']), famille=FAMILLE_DE.get(m['slug'], ''), lieu=ENDROITS.get(m['slug'], '') if s['cle'] == 'mariage' else '', mots=mots_lieux.mots(m['slug'], sans3d(m['modele']), ENDROITS.get(m['slug'], ''), m['culture']) if s['cle'] == 'mariage' else '', culture=m['culture'], a=m['a'], b=m.get('b', ''), titre=m.get('titre_og', ''),
-                          img=f"../{m['slug']}/{'miniature.jpg' if os.path.exists(os.path.join(RACINE_MINI, m['slug'], 'miniature.jpg')) else 'photo.jpg'}", voir=f"../{m['slug']}/index.html")
+            modeles=[dict(slug=m['slug'], nom=sans3d(m['modele']), famille=FAMILLE_DE.get(m['slug'], ''), lieu=ENDROITS.get(m['slug'], '') if s['cle'] == 'mariage' else '', mots=mots_lieux.mots(m['slug'], sans3d(m['modele']), ENDROITS.get(m['slug'], ''), m['culture']) if s['cle'] == 'mariage' else '', culture=m['culture'], a='' if s['cle'] != 'mariage' and m['slug'] in LIEUX_FETE[s['cle']] else m['a'], b='' if s['cle'] != 'mariage' else m.get('b', ''), titre=m.get('titre_og', '') if s['cle'] == 'mariage' or m['slug'] not in LIEUX_FETE[s['cle']] else '',
+                          img=f"../accueil/fetes/{s['cle']}-{m['slug']}.webp" if s['cle'] != 'mariage' and m['slug'] in LIEUX_FETE[s['cle']] else f"../{m['slug']}/{'miniature.jpg' if os.path.exists(os.path.join(RACINE_MINI, m['slug'], 'miniature.jpg')) else 'photo.jpg'}", voir=f"../{m['slug']}/faire-part.html?fete={s['cle']}" if s['cle'] != 'mariage' and m['slug'] in LIEUX_FETE[s['cle']] else f"../{m['slug']}/index.html")
                      for sl in slugs for m in modeles if m['slug'] == sl]
                     + [dict(slug=t['id'], nom=t['nom'], culture=t['culture'], a='', b='', titre='', img=f"../collections/apercus/{t['id']}-fp.jpg", voir=f"../app/fp.html?demo={t['id']}", moteur=True)
                        for t in THEMES if t['evt'] == s['cle'] and not any(m['slug'] == sl for sl in slugs for m in modeles)],
             familles=[f[1] for f in FAMILLES_LIEUX] if s['cle'] == 'mariage' else [],
-            exemple={'mariage': 'Awa et Thomas', 'anniversaire': 'Les 40 ans de Nadia', 'bapteme': 'Gabriel', 'gender': 'Fille ou garçon ?', 'naissance': 'Léo'}[s['cle']],
+            exemple={'mariage': 'Awa et Thomas', 'anniversaire': 'Les 40 ans de Nadia', 'bapteme': 'Gabriel', 'gender': 'Fille ou garçon ?', 'baby': 'Baby shower de Clara', 'naissance': 'Léo'}[s['cle']],
             formules=[dict(cle=n.lower(), nom=besoins.nom(n), prix=p, inclus=inc, lignes=l, **({k: besoins.FR[n][k] for k in ('besoin', 'comprend', 'resume') if k in besoins.FR[n]} if s['cle'] == 'mariage' else {}), **({'lancement': lancement(n, p)} if s['cle'] == 'mariage' and lancement(n, p) else {})) for n, p, inc, l in s['formules']],
             options=[dict(cle=k, moment=mo, nom=n, texte=t, prix=p if isinstance(p, int) else 0, devis=p == 'devis') for k, mo, n, t, p, d in s['options'] if p is not None])
     js = json.dumps(donnees, ensure_ascii=False)
@@ -780,12 +797,12 @@ def page_creer(modeles):
       <div id="t-options"></div>
       <div class="ligne-total" id="t-remise" hidden><span id="t-remise-nom"></span><b id="t-remise-val"></b></div>
       <div class="ligne-total grand"><span>Total</span><b id="t-total"></b></div>
-      <label class="code-partenaire">Code partenaire (votre wedding planner)<input id="f-partenaire" autocomplete="off" spellcheck="false" placeholder="facultatif"></label>
+      <label class="code-partenaire">Votre code<input id="f-partenaire" autocomplete="off" spellcheck="false" placeholder="facultatif"></label>
     </div>
     <label class="case"><input type="checkbox" id="c-cgv"><span>J'accepte les <a href="../cgv/index.html" target="_blank" rel="noopener">conditions générales de vente</a>.</span></label>
     <label class="case"><input type="checkbox" id="c-debut"><span>Je demande que la réalisation commence tout de suite. Je sais que je perdrai mon droit de rétractation une fois l'invitation validée par moi et mise en ligne.</span></label>
     <button class="btn" type="button" id="b-payer" style="width:100%" disabled>Créer mon espace, gratuitement</button>
-    <p class="rassure">Gratuit tant que vous préparez, et votre save-the-date en 3D est offert. Vous validez votre formule après avoir vu votre faire-part, par carte, sur la page sécurisée de Stripe.</p>
+    <p class="rassure">Gratuit tant que vous préparez, et votre save-the-date en 3D est offert. Vous validez votre formule après avoir vu votre invitation, par carte, sur la page sécurisée de Stripe.</p>
     <p class="rassure">Sans rendez-vous. Assistance écrite sous 24 heures.</p>
     <p class="rassure">Vos données et celles de vos invités restent en France : <a href="../confidentialite/index.html">confidentialité</a>.</p>
   </aside>
@@ -800,6 +817,9 @@ const palierF = f => f.lancement ? (f.lancement.paliers || [f.lancement]).find(p
 const prixF = f => palierF(f)?.prix ?? f.prix;
 // Options : même remise que la formule pendant le lancement (le serveur recalcule le montant).
 const prixO = (o, f) => prixF(f) < f.prix && palierF(f)?.options ? Math.ceil(o.prix * palierF(f).options - 1e-9) : o.prix;
+// Codes à prix fixe (offre Leboncoin) : une seule formule, une seule fête, jusqu'à une date. Le serveur revérifie tout au paiement.
+const FIXES = { MARIAGE95: ['mariage', 95], ANNIV45: ['anniversaire', 45], BAPTEME45: ['bapteme', 45] }, FIN_FIXE = Date.parse('2027-02-15T00:00:00+01:00');
+const fixe = f => { const c = window.codePartenaire ? window.codePartenaire() : '', x = FIXES[c]; return x && x[0] === evt && f.cle === 'signature' && Date.now() < FIN_FIXE ? { code: c, prix: x[1] } : null; };
 const $ = id => document.getElementById(id), eur = n => n.toLocaleString('fr-FR') + ' €';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
@@ -853,8 +873,9 @@ function rendre() {
   const extras = E.options.filter(o => choix.options.has(o.cle) && !F.inclus.includes(o.cle));
   $('t-formule').textContent = 'Formule ' + F.nom + (prixF(F) < F.prix ? ' (prix de lancement)' : ''); $('t-formule-prix').textContent = eur(prixF(F));
   $('t-options').innerHTML = extras.map(o => `<div class="ligne-total"><span>${esc(o.nom)}</span><b>+ ${eur(prixO(o, F))}</b></div>`).join('');
-  const brut = prixF(F) + extras.reduce((s, o) => s + prixO(o, F), 0), code = window.codePartenaire ? window.codePartenaire() : '';
-  if ($('f-partenaire') && document.activeElement !== $('f-partenaire')) $('f-partenaire').value = code;
+  const fx = fixe(F), brut = (fx ? fx.prix : prixF(F)) + extras.reduce((s, o) => s + prixO(o, F), 0), saisi = window.codePartenaire ? window.codePartenaire() : '', code = FIXES[saisi] ? '' : saisi;
+  if (fx) { $('t-formule').textContent = `Formule ${F.nom} (offre ${fx.code})`; $('t-formule-prix').textContent = eur(fx.prix); }
+  if ($('f-partenaire') && document.activeElement !== $('f-partenaire')) $('f-partenaire').value = saisi;
   $('t-remise').hidden = !code; $('t-remise-nom').textContent = `Remise partenaire ${code}`; $('t-remise-val').textContent = '− ' + eur(Math.round(brut * 0.1));
   $('t-total').textContent = eur(code ? brut - Math.round(brut * 0.1) : brut);
 }

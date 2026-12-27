@@ -211,14 +211,20 @@
    "essentiel": {
     "nom": "Essentiel",
     "prix": 49,
-    "inclus": []
+    "inclus": [
+     "deroule",
+     "album"
+    ]
    },
    "signature": {
     "nom": "Signature",
     "prix": 99,
     "inclus": [
+     "deroule",
+     "album",
      "murphoto",
      "livredor",
+     "jeux",
      "langue"
     ]
    },
@@ -226,52 +232,59 @@
     "nom": "Prestige",
     "prix": 190,
     "inclus": [
+     "deroule",
+     "album",
      "murphoto",
      "livredor",
+     "jeux",
      "langue",
      "direct",
-     "album",
      "merci",
-     "jeux"
+     "code",
+     "conservation"
     ]
    }
   },
   "options": {
+   "deroule": {
+    "nom": "Le programme sur leur téléphone",
+    "prix": 20
+   },
    "code": {
-    "nom": "Un code pour ouvrir l’invitation",
+    "nom": "Un code pour ouvrir l'invitation",
     "prix": 15
    },
    "langue": {
-    "nom": "Langue supplémentaire",
+    "nom": "Une langue de plus",
     "prix": 20
    },
    "direct": {
-    "nom": "Direct privé pour les proches",
+    "nom": "La fête en direct pour ceux qui sont loin",
     "prix": 40
    },
    "murphoto": {
-    "nom": "Mur photo en direct",
+    "nom": "Les photos des invités sur écran",
     "prix": 30
    },
    "livredor": {
-    "nom": "Livre d'or vidéo et audio",
+    "nom": "Le livre d'or, en voix et en vidéo",
     "prix": 30
    },
    "jeux": {
-    "nom": "Jeux et pronostics",
+    "nom": "Les jeux, sur téléphone et sur papier",
     "prix": 20
    },
    "album": {
-    "nom": "Album partagé",
+    "nom": "Toutes les photos au même endroit",
+    "prix": 30
+   },
+   "merci": {
+    "nom": "Un merci avec photo pour chacun",
     "prix": 30
    },
    "conservation": {
-    "nom": "Une année de plus en ligne",
+    "nom": "Vos souvenirs une année de plus",
     "prix": 29
-   },
-   "merci": {
-    "nom": "Remerciements personnalisés",
-    "prix": 30
    }
   }
  }

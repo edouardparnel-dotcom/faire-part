@@ -147,7 +147,7 @@ export const THEMES = [
 // Familles : les quatre premières pour le mariage, puis une par événement des sites annexes.
 export const FAMILLES = { heritages: 'Héritages', intemporels: 'Intemporels', nature: 'Nature et bohème', modernes: 'Modernes',
   anniversaires: 'Anniversaires', baptemes: 'Baptêmes', reveals: 'Gender reveal', naissances: 'Naissances' };
-export const FAMILLES_DE = { mariage: ['heritages', 'intemporels', 'nature', 'modernes'], anniversaire: ['anniversaires'], bapteme: ['baptemes'], gender: ['reveals'], naissance: ['naissances'] };
+export const FAMILLES_DE = { mariage: ['heritages', 'intemporels', 'nature', 'modernes'], anniversaire: ['anniversaires'], bapteme: ['baptemes'], gender: ['reveals'], baby: ['naissances', 'reveals'], naissance: ['naissances'] };
 export const EVENEMENT_DE = { heritages: 'mariage', intemporels: 'mariage', nature: 'mariage', modernes: 'mariage', anniversaires: 'anniversaire', baptemes: 'bapteme', reveals: 'gender', naissances: 'naissance' };
 
 // ── Structure : ce qui distingue deux directions au-delà des couleurs ─────────

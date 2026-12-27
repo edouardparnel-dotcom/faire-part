@@ -7,7 +7,9 @@ import { collection, doc, query, where, getDocs, addDoc, setDoc, updateDoc, dele
 import { ref, deleteObject, uploadBytes, getDownloadURL } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js';
 import { httpsCallable } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-functions.js';
 import { LANGUES, dateLangue } from './langues.js?v=16';
-import { espaceJeux } from './jeux-espace.js?v=1';
+import { pageSecret, clicSecret, chargerSecret } from './secret-espace.js?v=1';
+import { jeuxPour } from './jeux-fetes.js?v=1';
+import { espaceJeux } from './jeux-espace.js?v=2';
 import { pageTraditions, momentVide, lireTraditions, pagePortrait, validerPortrait, retirerPortrait } from './traditions.js?v=1';
 import { STYLES, appliquerRetouche } from './retouche.js?v=2';
 import { lireCSV, invitesDepuisCSV, telephone, telechargerCSV, personnes, declineTout, prenom, MESSAGES, remplir, planningType, POSTES, METIERS, STATUTS, euros, LIENS, DISTANCE, infractions, MESSAGES_LANGUES, proposerPlacement } from './espace.js?v=4';
@@ -45,7 +47,7 @@ const traductions3D = (f, perso) => { const neufs = Object.fromEntries(textes3D(
 
 if (LOCAL) bandeau('Mode local · émulateurs Firebase, données de test');
 const vue = $('#vue'), Q = new URLSearchParams(location.search);
-const TYPES = { mariage: 'Mariage', anniversaire: 'Anniversaire', bapteme: 'Baptême', gender: 'Gender reveal', naissance: 'Naissance' };
+const TYPES = { mariage: 'Mariage', anniversaire: 'Anniversaire', bapteme: 'Baptême', gender: 'Gender reveal', baby: 'Baby shower', naissance: 'Naissance' };
 const ROLES = { coorganisateur: 'Co-organisateur', planner: 'Wedding planner' };
 let user, E = null, evt = null, proprio = false, onglet = Q.get('onglet') || 'accueil', abonnements = [];
 let invites = [], photos = [], presences = [], livre = [], tables = [], budget = [], prestataires = [], taches = [], equipe = [], acces = [], outils = {};
@@ -131,7 +133,7 @@ const recents = l => l.sort((x, y) => (y.creeLe?.seconds || 0) - (x.creeLe?.seco
 function ouvrir(id) {
   E = id; let premiere = true;
   abonnements.push(onSnapshot(doc(db, 'events', E), s => {
-    evt = s.data();
+    evt = s.data(); if (evt?.type && evt.type !== 'mariage') import('../_commun/fete3d.js?v=1').then(m => m.parlerDe(evt.type)).catch(() => {});
     appliquerRetouche(evt?.perso?.retouche);
     if (!evt && s.metadata.fromCache) return;   // réseau lent : la vraie réponse arrive
     if (!evt) { vue.innerHTML = '<p class="app-note">Événement introuvable.</p>'; return; }
@@ -253,6 +255,7 @@ const PAGES = {
   film: ['Le film souvenir', 'film', 'Cinq minutes montées pour vous.', () => evt.film?.url ? 'Il est prêt' : '', 'film vidéo montage souvenir', null, 'montage'],
   mur: ['Le mur photo', 'ecran', 'Les photos défilent sur grand écran pendant la fête.', '', 'mur photo écran projecteur soirée', null, 'murphoto'],
   direct: ['Le direct', 'film', 'Pour ceux qui sont loin : la fête, en direct.', '', 'direct live vidéo caméra filmer loin rediffusion', null, 'direct'],
+  secret: ['Le secret confié', 'cle', 'Une personne de confiance garde la réponse. Vous la découvrez avec tout le monde.', '', 'secret révélation fille garçon surprise enveloppe', null, 'jeux'],
   jeux: ['Les jeux', 'jeux', 'Escape game, défis photo, qui a dit ça, quiz.', () => { const n = Object.values(partage).filter(x => x.ouvert).length; return n ? `${n} ${n > 1 ? 'jeux' : 'jeu'} en cours` : ''; }, 'jeux quiz pronostics escape game coffre énigme défi photo qui a dit', null, 'jeux'],
   merci: ['Les remerciements', 'merci', 'Une carte avec photo pour chacun.', '', 'merci remerciement carte après', null, 'merci'],
   duree: ['Garder mes souvenirs', 'heure', 'Jusqu’à quand ils restent en ligne.', '', 'conservation durée supprimer prolonger année'],
@@ -264,12 +267,12 @@ const RUBRIQUES = {
   invitation: ['Mon invitation', 'invitation', 'Ce que vos invités reçoivent.', ['fairepart', 'voir', 'papier', 'ceremonies'], ['traditions', 'portrait', 'collection', 'site']],
   gens: ['Mes invités', 'gens', 'Qui vient, avec qui, et à quelle table.', ['invites', 'envois', 'table'], ['entree']],
   preparatifs: ['Préparatifs', 'liste', 'Tout ce qu’il faut prévoir, au même endroit.', ['planning', 'budget', 'prestataires'], ['cadeaux', 'tenues']],
-  souvenirs: ['Souvenirs', 'coeur', 'Ce que vos proches vous laissent, pendant et après la fête.', ['photos', 'livredor', 'presences', 'album'], ['mur', 'direct', 'jeux', 'merci', 'film', 'duree']],
+  souvenirs: ['Souvenirs', 'coeur', 'Ce que vos proches vous laissent, pendant et après la fête.', ['photos', 'livredor', 'presences', 'album'], ['mur', 'direct', 'secret', 'jeux', 'merci', 'film', 'duree']],
   compte: ['Mon compte', 'cle', '', ['paiement', 'equipe', 'reglages'], []]
 };
 // Formule Sérénité (clé faire-part) : l'invitation, les invités et les envois, sans le papier (dès Signature) ; la suite se découvre depuis « Ma formule ».
 // L'album et le programme du jour sont dans toutes les formules (26/12), et une option achetée ouvre toujours sa page. Tenues coordonnées : en pause (26/12), visibles seulement si déjà acquises.
-const permis = k => (k !== 'tenues' || a('tenues')) && (evt.formule !== 'faire-part' || [...FAIRE_PART, 'fairepart', 'voir', 'collection', 'site', 'ceremonies', 'invitation', 'gens', 'souvenirs', 'album', 'presences', 'duree', 'compte'].includes(k) || !!(PAGES[k]?.[6] && a(PAGES[k][6])));
+const permis = k => (k !== 'secret' || evt.type === 'gender') && (k !== 'tenues' || a('tenues')) && (evt.formule !== 'faire-part' || [...FAIRE_PART, 'fairepart', 'voir', 'collection', 'site', 'ceremonies', 'invitation', 'gens', 'souvenirs', 'album', 'presences', 'duree', 'compte'].includes(k) || !!(PAGES[k]?.[6] && a(PAGES[k][6])));
 const rubriqueDe = o => RUBRIQUES[o] ? o : Object.keys(RUBRIQUES).find(k => [...RUBRIQUES[k][3], ...RUBRIQUES[k][4]].includes(o)) || 'accueil';
 const lienVers = (k, contenu, classe) => { const at = PAGES[k][5]; return at?.href ? `<a class="${classe}" href="${at.href()}">${contenu}</a>` : `<button type="button" class="${classe}" ${at ? Object.entries(at).map(([n, v]) => `${n}="${v}"`).join(' ') : `data-onglet="${k}"`}>${contenu}</button>`; };
 function tuile(k) {
@@ -424,7 +427,7 @@ const VUES = {
       3. Le jour J, la régie choisit la caméra montrée ; sans régie, la caméra la plus stable passe automatiquement.<br>
       Tout est enregistré : quand personne ne filme, vos invités voient la rediffusion.</p>
       <p style="margin:12px 0 4px"><b>Inclus : ${L.heures} heures de direct et ${L.places} connexions.</b> Utilisé : ${Math.floor((usageDirect.compteur?.secondes || 0) / 60)} min sur ${L.heures * 60} · ${usageDirect.stats?.spectateurs || 0} connexion${(usageDirect.stats?.spectateurs || 0) > 1 ? 's' : ''} sur ${L.places}.</p>
-      ${a('directplus') ? '' : `<p class="app-note">Toute la journée à filmer, ou une grande famille ? Le direct étendu passe à 5 heures et 200 connexions (150 €). <button type="button" class="lien-btn" data-onglet="paiement">Ajouter le direct étendu</button></p>`}
+      ${a('directplus') || evt.type !== 'mariage' ? '' : `<p class="app-note">Toute la journée à filmer, ou une grande famille ? Le direct étendu passe à 5 heures et 200 connexions (150 €). <button type="button" class="lien-btn" data-onglet="paiement">Ajouter le direct étendu</button></p>`}
       <p class="app-note">Une connexion = un téléphone ou un ordinateur qui regarde, en direct ou en rediffusion (compté une seule fois). Les caméras qui filment en même temps ne comptent qu'une fois dans les ${L.heures} heures. Vos invités voient la rediffusion pendant 30 jours après le direct${usageDirect.compteur?.fin ? ` (jusqu'au ${new Date(usageDirect.compteur.fin + 30 * 864e5).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })})` : ''} ; vous, vous la gardez dans la régie.</p>
       ${lignes || '<p class="app-note" style="margin-top:12px">Aucune caméra pour l\'instant.</p>'}
       <div class="puces" style="margin-top:14px">${camerasCles.length < MAX_CAMERAS ? '<button type="button" class="btn petit" data-ajouter-camera>Ajouter une caméra</button>' : `<span class="app-note">${MAX_CAMERAS} caméras au plus : retirez-en une pour en ajouter une autre.</span>`}<a class="btn petit clair" href="regie.html?e=${encodeURIComponent(E)}" target="_blank" rel="noopener">Ouvrir la régie</a></div></div>`;
@@ -724,8 +727,9 @@ return { film: film || '<div class="app-carte"><p class="app-note">Avec l’opti
 
   // ── Jeux : quatre cartes (jeux-espace.js), dont le quiz et les pronostics ──
   jeux() { return jeuxE ? jeuxE.vue(() => this.quiz()) : ''; },
+  secret() { chargerSecret(E, fonctions, rendre); return pageSecret(noteOption('jeux'), a('jeux')); },
   quiz() {
-    const q = partage.quiz || {}, brouillon = outils.quiz || {}, Q = lireQuestions(brouillon.quiz ?? MODELE_QUIZ), P = lireQuestions((brouillon.pronos ?? MODELE_PRONOS).replace(/^(?!\*)/gm, '')).map(x => ({ ...x, bonne: undefined }));
+    const q = partage.quiz || {}, brouillon = outils.quiz || {}, Q = lireQuestions(brouillon.quiz ?? modeleQuiz()), P = lireQuestions((brouillon.pronos ?? modelePronos()).replace(/^(?!\*)/gm, '')).map(x => ({ ...x, bonne: undefined }));
     const scores = jeuxRep.map(r => ({ prenom: r.prenom, score: (q.questions || Q).filter((x, i) => r.quiz?.[i] === x.bonne).length })).sort((x, y) => y.score - x.score);
     return `<div class="app-carte"><h2>Le quiz et les pronostics</h2>${noteOption('jeux')}
         <p class="app-note" style="margin-bottom:12px">Un quiz sur vous (avec les bonnes réponses) et des pronostics (sans bonne réponse : l'heure du premier slow, le prénom du premier enfant…). Ouvrez les jeux quand vous voulez ; les invités répondent depuis leur page, puis vous révélez les réponses et le classement.</p>
@@ -733,7 +737,7 @@ return { film: film || '<div class="app-carte"><p class="app-note">Avec l’opti
         <div class="puces" style="margin-top:12px">${!q.ouvert && !q.revele ? '<button class="btn petit" data-jeux="ouvrir">Ouvrir les jeux</button>' : ''}${q.ouvert && !q.revele ? '<button class="btn petit" data-jeux="reveler">Révéler les réponses et le classement</button><button class="btn petit clair" data-jeux="fermer">Fermer sans révéler</button>' : ''}${q.revele ? '<button class="btn petit clair" data-jeux="rouvrir">Rouvrir (efface la révélation)</button>' : ''}</div>
         <p class="ok-msg">${esc(msgOption)}</p></div>
       <form class="app-carte" id="f-jeux"><h2>Les questions</h2><p class="app-note" style="margin-bottom:10px">Une question par bloc (ligne vide entre deux) : la question, puis un choix par ligne ; mettez « * » devant la bonne réponse du quiz.</p>
-        <div class="app-grille"><label>Quiz (${Q.length} questions)<textarea name="quiz" rows="14">${esc(brouillon.quiz ?? MODELE_QUIZ)}</textarea></label><label>Pronostics (${P.length})<textarea name="pronos" rows="14">${esc(brouillon.pronos ?? MODELE_PRONOS)}</textarea></label></div>
+        <div class="app-grille"><label>Quiz (${Q.length} questions)<textarea name="quiz" rows="14">${esc(brouillon.quiz ?? modeleQuiz())}</textarea></label><label>Pronostics (${P.length})<textarea name="pronos" rows="14">${esc(brouillon.pronos ?? modelePronos())}</textarea></label></div>
         <button class="btn">Enregistrer les questions</button>${q.ouvert ? '<p class="app-note" style="margin-top:8px">Les jeux sont ouverts : enregistrer met aussi à jour les questions vues par les invités.</p>' : ''}</form>
       ${scores.length ? `<div class="app-carte"><h2>Classement provisoire</h2><ol class="classement">${scores.slice(0, 15).map(x => `<li><span>${esc(x.prenom)}</span><b>${x.score} / ${(q.questions || Q).length}</b></li>`).join('')}</ol></div>` : ''}`;
   },
@@ -963,6 +967,7 @@ async function majDeroule(items) {
   await setDoc(doc(db, `events/${E}/outils/deroule`), { items });
   await updateDoc(doc(db, 'events', E), { deroulePublic: items.filter(d => d.public).map(d => ({ heure: d.heure, titre: d.titre, lieu: d.lieu || '', cer: cerDe(d) })) });
 }
+const modeleQuiz = () => evt.type === 'mariage' ? MODELE_QUIZ : jeuxPour(evt).quiz, modelePronos = () => evt.type === 'mariage' ? MODELE_PRONOS : jeuxPour(evt).pronos;
 const MODELE_QUIZ = `Où nous sommes-nous rencontrés ?
 À une fête chez des amis
 *À l'église
@@ -1090,6 +1095,7 @@ document.addEventListener('click', async ev => {
     const poste = { Lieu: 'Lieu de réception', Traiteur: 'Traiteur et boissons', Photographe: 'Photo et vidéo', Vidéaste: 'Photo et vidéo', 'DJ ou orchestre': 'Musique et animation', Fleuriste: 'Décoration et fleurs', Décorateur: 'Décoration et fleurs', Pâtissier: 'Gâteau et douceurs', 'Coiffure et maquillage': 'Tenues, coiffure et beauté', 'Couturier ou créateur': 'Tenues, coiffure et beauté', 'Location de voitures': 'Transport', Officiant: 'Cérémonies (mairie, culte, coutumier, dot)' }[p.metier] || 'Divers';
     return addDoc(collection(db, `events/${E}/budget`), { poste, libelle: `${p.metier} · ${p.nom}`, prevu: +p.montant || 0, paye: +p.verse || 0, presta: p.id }); }
   if (d.planningType) return lots(planningType(evt.type, evt.date).map(x => b => b.set(doc(collection(db, `events/${E}/taches`)), x)));
+  if (d.secret) return clicSecret(d.secret, E, fonctions, rendre);
   if (d.derouleType) return majDeroule([...(outils.deroule?.items || []), ...DEROULE_TYPE.map(([heure, titre, qui, pub]) => ({ heure, titre, lieu: '', qui, public: !!pub, cer: d.derouleType }))]);
   if (d.supprDeroule) { const L = [...(outils.deroule?.items || [])]; L.splice(+d.supprDeroule, 1); return majDeroule(L); }
   if (d.export) return exporter(d.export);
@@ -1110,7 +1116,7 @@ document.addEventListener('click', async ev => {
     return;
   }
   if (d.jeux) {
-    const brouillon = outils.quiz || {}, Q = lireQuestions(brouillon.quiz ?? MODELE_QUIZ), P = lireQuestions(brouillon.pronos ?? MODELE_PRONOS).map(({ q, choix }) => ({ q, choix }));
+    const brouillon = outils.quiz || {}, Q = lireQuestions(brouillon.quiz ?? modeleQuiz()), P = lireQuestions(brouillon.pronos ?? modelePronos()).map(({ q, choix }) => ({ q, choix }));
     const publiques = Q.map(({ q, choix }) => ({ q, choix }));
     if (d.jeux === 'ouvrir' || d.jeux === 'rouvrir') { await setDoc(doc(db, `events/${E}/partage/quiz`), { ouvert: true, revele: false, questions: publiques, pronos: P }); await deleteDoc(doc(db, `events/${E}/partage/classement`)).catch(() => {}); msgOption = 'Les jeux sont ouverts : vos invités les voient sur leur page.'; }
     if (d.jeux === 'fermer') { await setDoc(doc(db, `events/${E}/partage/quiz`), { ouvert: false, revele: false, questions: publiques, pronos: P }); msgOption = 'Jeux fermés.'; }

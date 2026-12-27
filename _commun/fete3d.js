@@ -1,0 +1,96 @@
+// Une scène 3D pour une autre fête que le mariage (Parnel, 27/12) : anniversaire, baptême, baby shower, gender reveal, naissance.
+// Chargé seulement pour ces fêtes (?fete=… en démonstration, evt.type dans une vraie invitation). Branchement : animations-3d/objets/fete3d.py.
+const FETES = {
+  anniversaire: { nom: "Anniversaire", mot: "compte sur vous", aux: "aux organisateurs", des: "des organisateurs", les: "les organisateurs", la: "la fête",
+    demo: { titre: "Les 50 ans de Nadia", photo: "anniversaire.jpg", surprise: "anniversaire-surprise.jpg", heure: "20 h 00", jour: "Samedi 15 mai 2027", date: "15 · 05 · 2027", iso: "2027-05-15T20:00:00+02:00", repondre: "avant le 15 avril 2027", merci: "La fête commence avec vous",
+      prog: [["20 h 00", "Tout le monde est là"], ["20 h 30", "Surprise !"], ["21 h 00", "Dîner"], ["22 h 30", "Cinquante bougies"], ["23 h 00", "La piste est à vous"]] } },
+  bapteme: { nom: "Baptême", mot: "un premier grand jour", aux: "aux parents", des: "des parents", les: "les parents", la: "la journée",
+    demo: { titre: "Baptême d’Alma", photo: "bapteme.jpg", surprise: "bapteme-surprise.jpg", heure: "11 h 00", jour: "Dimanche 6 juin 2027", date: "06 · 06 · 2027", iso: "2027-06-06T11:00:00+02:00", repondre: "avant le 10 mai 2027", merci: "Merci de veiller sur elle",
+      prog: [["11 h 00", "La cérémonie"], ["12 h 00", "Photos de famille"], ["12 h 30", "Déjeuner"], ["15 h 00", "Le gâteau et les dragées"], ["16 h 00", "Les mots pour Alma"]],
+      tenue: ["Tenue claire", "Des couleurs douces, et des chaussures pour jouer dans le jardin."] } },
+  baby: { nom: "Baby shower", mot: "un petit cœur arrive", aux: "aux organisateurs", des: "des organisateurs", les: "les organisateurs", la: "la fête",
+    demo: { titre: "Baby shower de Clara", photo: "baby.jpg", surprise: "baby-surprise.jpg", heure: "15 h 00", jour: "Samedi 10 avril 2027", date: "10 · 04 · 2027", iso: "2027-04-10T15:00:00+02:00", repondre: "avant le 25 mars 2027", merci: "Merci d’entourer Clara",
+      prog: [["15 h 00", "Clara arrive, chut"], ["15 h 30", "Les jeux"], ["16 h 30", "Le goûter"], ["17 h 30", "Les cadeaux"]],
+      tenue: ["Tout en douceur", "Une touche de blanc ou de pastel, et de quoi être à l’aise."] } },
+  gender: { nom: "Fille ou garçon ?", aux: "aux futurs parents", des: "des futurs parents", les: "les futurs parents", la: "la fête",
+    demo: { titre: "Inès & Karim", photo: "gender.jpg", surprise: "gender-surprise.jpg", heure: "16 h 00", jour: "Samedi 24 avril 2027", date: "24 · 04 · 2027", iso: "2027-04-24T16:00:00+02:00", repondre: "avant le 10 avril 2027", merci: "Votre pronostic compte",
+      prog: [["16 h 00", "Accueil et derniers votes"], ["17 h 00", "La révélation"], ["17 h 15", "Le gâteau"], ["18 h 00", "Les jeux"]],
+      tenue: ["Votre camp, votre couleur", "Rose, bleu, ou les deux si vous hésitez encore."] } },
+  naissance: { nom: "Naissance", mot: "a hâte de vous voir", aux: "aux parents", des: "des parents", les: "les parents", la: "la rencontre",
+    demo: { titre: "Bienvenue à Lila", photo: "bapteme.jpg", surprise: "bapteme-surprise.jpg", heure: "15 h 00", jour: "Dimanche 2 mai 2027", date: "02 · 05 · 2027", iso: "2027-05-02T15:00:00+02:00", repondre: "avant le 20 avril 2027", merci: "Merci d’être là pour elle",
+      prog: [["15 h 00", "Lila vous reçoit"], ["16 h 00", "Le goûter"]], tenue: ["Comme vous êtes", "Tenue simple et confortable."] } },
+};
+// en es pt ht it de nl tr ar zh vi sw yo
+const COL = ["en", "es", "pt", "ht", "it", "de", "nl", "tr", "ar", "zh", "vi", "sw", "yo"];
+const NOMS = {
+  anniversaire: ["Birthday", "Cumpleaños", "Aniversário", "Anivèsè", "Compleanno", "Geburtstag", "Verjaardag", "Doğum günü", "عيد ميلاد", "生日", "Sinh nhật", "Siku ya kuzaliwa", "Ọjọ́ ìbí"],
+  bapteme: ["Baptism", "Bautizo", "Batizado", "Batèm", "Battesimo", "Taufe", "Doop", "Vaftiz", "معمودية", "洗礼", "Lễ rửa tội", "Ubatizo", "Ìrìbọmi"],
+  baby: ["Baby shower", "Baby shower", "Chá de bebé", "Baby shower", "Baby shower", "Babyparty", "Babyshower", "Baby shower", "حفل استقبال المولود", "迎婴派对", "Tiệc mừng em bé", "Baby shower", "Baby shower"],
+  gender: ["Girl or boy?", "¿Niña o niño?", "Menina ou menino?", "Fi oswa gason?", "Femmina o maschio?", "Mädchen oder Junge?", "Meisje of jongen?", "Kız mı erkek mi?", "بنت أم ولد؟", "女孩还是男孩？", "Bé gái hay bé trai?", "Msichana au mvulana?", "Obìnrin tàbí ọkùnrin?"],
+  naissance: ["Birth", "Nacimiento", "Nascimento", "Nesans", "Nascita", "Geburt", "Geboorte", "Doğum", "ولادة", "新生儿", "Chào bé yêu", "Kuzaliwa", "Ìbí ọmọ"],
+};
+const T = { baby_shower: "baby", babyshower: "baby" };
+let F = null, type = "", surtitre = "", seul = false, grand = "";
+
+// « Les 50 ans de Nadia » : au-dessus « LES 50 ANS DE », puis « Nadia » en grand. « Inès & Karim » : deux prénoms, comme au mariage.
+export function decouper(titre, nom) {
+  const t = String(titre || "").trim(), m = t.match(/^(.{2,40}?\s(?:de la|de|du|des|à|pour)\s|.{2,40}?\s(?:d|l)[’'])(.{1,40})$/i);
+  if (m) return { surtitre: m[1].trim(), a: m[2].trim(), b: "" };
+  const [a, b] = t.split(/\s+(?:&|et)\s+/i); return { surtitre: nom, a: a || t, b: b || "" };
+}
+export const connue = t => !!FETES[T[t] || t];
+export function choisir(t) { type = T[t] || t; F = FETES[type]; return F; }
+// Les prénoms et le mot du dessus, pour une vraie invitation
+export function noms(evt) {
+  const n = decouper(evt.titre, F.nom); surtitre = n.surtitre; seul = !n.b; grand = n.a;
+  return { a: n.a, b: n.b };
+}
+// La démonstration : la même scène, avec une fête d’exemple
+export function demo(P, dossier = "../_commun/fetes/") {
+  const { titre, surprise, photo, ...d } = F.demo, n = decouper(titre, F.nom); surtitre = n.surtitre; seul = !n.b; grand = n.a;
+  Object.assign(P, d, { a: n.a, b: n.b, photo: dossier + photo }); delete P.photoY; P.surpriseFete = dossier + surprise;
+}
+const casse = (t, modele) => modele === modele.toLocaleUpperCase("fr") ? t.toLocaleUpperCase("fr") : t;
+export function adapter(texte) {
+  if (typeof texte !== "string" || !F) return texte;
+  const s = texte.trim();
+  if (/^mariage( de)?$/i.test(s)) return casse(surtitre, s);
+  if (seul && s === "&") return "";
+  let t = texte;
+  if (/mari/i.test(t)) t = t
+    .replace(/^Mariage (?=\S)/, surtitre + " ").replace(/Votre mariage/g, "Votre fête").replace(/^Le secret des mariés$/, "Le secret du coffre").replace(/notre mariage/g, "cette fête").replace(/votre mariage/g, "votre fête").replace(/ce mariage/g, "cette fête")
+    .replace(/site du mariage/g, "site de la fête").replace(/site de mariage/g, "site").replace(/après le mariage/g, "après la fête").replace(/[Ll]iste de mariage/g, "liste de cadeaux").replace(/Un quiz sur vous /g, "Un quiz ").replace(/Entrée des mariés/g, "Arrivée surprise").replace(/, photos des mariés/g, "").replace(/par mariage/g, "par fête").replace(/au mariage de/g, `à ${F.la} de`).replace(/du mariage/g, `de ${F.la}`)
+    .replace(/Gâteau des mariés/g, "Le gâteau").replace(/aux mariés/g, F.aux).replace(/des mariés/g, F.des).replace(/[Ll]es mariés/g, F.les);
+  if (/couple/i.test(t)) t = t.replace(/Photo du couple/g, "Votre photo").replace(/photo de couple/g, "photo").replace(/d’un autre couple/g, "d’une autre famille").replace(/le couple/g, F.les);
+  if (/vous deux/.test(t)) t = t.replace(/sur vous deux/g, "sur la vedette du jour").replace(/de vous deux/g, "de vous");
+  if (/alliances/i.test(t)) t = "Le grand moment";
+  if (seul) t = t.replace(/ & (?=\s|!|✓|$)/g, " ").replace(/ &$/, "");
+  return t;
+}
+// Grave les mots de la fête sur les objets et dans la page. Dans une autre langue, langues3d.js reçoit ces mots par « traductions ».
+export function installer(objets = true) {
+  const pr = CanvasRenderingContext2D.prototype;
+  if (objets) for (const n of ["fillText", "strokeText", "measureText"]) { const f = pr[n]; pr[n] = function (x, ...r) { return f.call(this, adapter(x), ...r); }; }
+  // Un seul prénom : la place du second reçoit une courte phrase, à la même encre
+  const ecrire = pr.fillText;
+  if (objets) pr.fillText = function (x, X, Y, ...r) {
+    const v = ecrire.call(this, x, X, Y, ...r), k = parseFloat(/([\d.]+)px/.exec(this.font)?.[1]);
+    if (seul && F.mot && x === grand && k >= 100 && this.canvas.height >= 1200) {
+      const mots = F.mot.split(" "), L = [""], large = this.canvas.width * .62; this.save(); this.letterSpacing = "0px";
+      this.font = this.font.replace(/[\d.]+px/, "84px"); for (const m of mots) { const l = (L.at(-1) + " " + m).trim(); if (this.measureText(l).width > large && L.at(-1)) L.push(m); else L[L.length - 1] = l; }
+      L.forEach((l, i) => ecrire.call(this, l, X, Y + this.canvas.height * .222 + (i - (L.length - 1) / 2) * 98, large)); this.restore();
+    }
+    return v;
+  };
+  const noeud = n => { const b = adapter(n.nodeValue); if (b !== n.nodeValue) n.nodeValue = b; };
+  const visiter = r => { if (r.nodeType === 3) return noeud(r); if (r.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(r.tagName)) return; const w = document.createTreeWalker(r, NodeFilter.SHOW_TEXT), L = []; while (w.nextNode()) if (!/^(SCRIPT|STYLE)$/.test(w.currentNode.parentNode.tagName)) L.push(w.currentNode); L.forEach(noeud); };
+  visiter(document.body);
+  new MutationObserver(l => { for (const m of l) { if (m.type === "characterData") noeud(m.target); else m.addedNodes.forEach(visiter); } }).observe(document.body, { childList: true, characterData: true, subtree: true });
+}
+export function traductions(lg) {
+  const c = COL.indexOf(lg), t = NOMS[type]?.[c]; if (!t) return [];
+  return ["Mariage", "Mariage de"].map(f => ({ f, t }));
+}
+// Les pages (espace, invité, site) : les mêmes mots, sans toucher aux dessins
+let posee = false;
+export function parlerDe(t) { if (posee || !connue(t)) return; posee = true; choisir(t); surtitre = F.nom; installer(false); }

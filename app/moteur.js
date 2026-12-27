@@ -3,7 +3,7 @@
 // couverture plein écran et toutes les parties). La structure vient de la direction : couverture, programme, rythme.
 // Langues (option « Langue supplémentaire ») : textes fixes traduits dans langues.js, textes des organisateurs
 // traduits dans l'éditeur (« titre@en »…). Une partie liée à une option payante ne s'affiche que si l'option est active.
-import { theme as themeDe, POLICES } from './themes.js?v=3';
+import { theme as themeDe, POLICES } from './themes.js?v=4';
 import { traduire, champ as enLangue, LOCALES, memoriserLangue, LANGUES, RTL } from './langues.js?v=16';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -56,6 +56,7 @@ const TRAMES_SITE = {
   anniversaire: ['accueil', 'programme', 'compte', 'tenue', 'transport', 'cadeaux', 'faq', 'reponse'],
   bapteme: ['accueil', 'parrains', 'programme', 'texte', 'transport', 'hebergement', 'cadeaux', 'reponse'],
   gender: ['accueil', 'pronostic', 'programme', 'compte', 'tenue', 'transport', 'faq', 'reponse'],
+  baby: ['accueil', 'programme', 'compte', 'tenue', 'cadeaux', 'transport', 'reponse'],
   naissance: ['bebe', 'accueil', 'histoire', 'programme', 'cadeaux', 'contact', 'reponse'],
 };
 // Textes par défaut propres à chaque événement (le reste vient de SECTIONS).
@@ -63,6 +64,7 @@ const TEXTES = {
   anniversaire: { accueil: { titre: 'Venez trinquer', texte: 'Une date ronde se fête entourée de ceux qu\'on aime. Venez comme vous êtes, repartez avec des souvenirs.' }, tenue: { titre: 'Dress code', texte: 'Chic et festif. Une touche dorée est la bienvenue.' }, cadeaux: { titre: 'Un cadeau ?', texte: 'Votre présence suffit. Pour ceux qui y tiennent, une cagnotte commune est ouverte.' } },
   bapteme: { accueil: { titre: 'Un premier grand jour', texte: 'Nous serions heureux de vous avoir à nos côtés pour le baptême de notre enfant, puis autour de la table.' }, texte: { titre: 'Un mot pour lui', texte: 'Pendant le déjeuner, vous pourrez lui laisser quelques mots, qu\'il lira plus tard.' }, cadeaux: { titre: 'Une attention', texte: 'Pour ceux qui le souhaitent, une liste est ouverte.' } },
   gender: { accueil: { titre: 'Le grand suspense', texte: 'Nous allons découvrir ensemble si nous attendons une fille ou un garçon. Venez vivre la surprise avec nous.' }, tenue: { titre: 'Choisissez votre camp', texte: 'Venez en rose si vous pariez sur une fille, en bleu pour un garçon.', couleurs: '#E8A9B8, #9CC3DE' } },
+  baby: { accueil: { titre: 'Chut, c’est une surprise', texte: 'On se retrouve pour fêter la future maman, avec des jeux, un goûter et beaucoup de douceur.' }, cadeaux: { titre: 'La liste du bébé', texte: 'Pour ceux qui cherchent une idée, une liste et une cagnotte sont ouvertes.', libelle: 'Voir la liste' } },
   naissance: { accueil: { titre: 'Il est là', texte: 'Après neuf mois d\'attente, notre petit garçon est arrivé. Nous avons hâte de vous le présenter.' }, programme: { titre: 'Venez le rencontrer' }, cadeaux: { titre: 'Liste de naissance', texte: 'Pour ceux qui nous l\'ont demandé, sa liste de naissance est en ligne.', libelle: 'Voir la liste' }, reponse: { titre: 'Annoncer votre visite', texte: 'Dites-nous quand vous passerez, pour que nous puissions vous accueillir.' }, histoire: { titre: 'Les premiers jours', texte: 'Ses premiers sourires, ses premières nuits (courtes), et toute la famille déjà sous le charme.' } },
 };
 // Formule d'ouverture au choix du couple, au-dessus de la couverture (aucune par défaut ; textes vérifiés, jamais imposés).
@@ -74,7 +76,7 @@ export const FORMULES = {
   ganesh: { nom: 'Shri Ganeshaya Namah', texte: 'श्री गणेशाय नमः' },
   libre: { nom: 'Texte libre', texte: '' },
 };
-const SURTITRES = { mariage: 'Nous nous marions', anniversaire: 'Vous êtes invités', bapteme: 'Baptême', gender: 'Fille ou garçon ?', naissance: 'Bienvenue au monde' };
+const SURTITRES = { mariage: 'Nous nous marions', anniversaire: 'Vous êtes invités', bapteme: 'Baptême', gender: 'Fille ou garçon ?', baby: 'Baby shower', naissance: 'Bienvenue au monde' };
 
 export function designParDefaut(evt, themeId = 'ivoire', format = 'fp') {
   const th = themeDe(themeId), type = evt.type || th.evenement || 'mariage';

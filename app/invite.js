@@ -7,7 +7,7 @@ import { signInAnonymously, signOut, onAuthStateChanged } from 'https://www.gsta
 import { doc, getDoc, getDocs, setDoc, updateDoc, addDoc, deleteDoc, collection, query, where, onSnapshot, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import { ref, uploadBytes, getDownloadURL, deleteObject } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js';
 import { traduire, champ, LANGUES, LOCALES, RTL, langueChoisie, memoriserLangue, dateLangue } from './langues.js?v=16';
-import { theme } from './themes.js?v=3';
+import { theme } from './themes.js?v=4';
 import { preparer, versBlob, appliquerRetouche } from './retouche.js?v=2';
 
 if (LOCAL) bandeau('Mode local · émulateurs Firebase, données de test');
@@ -47,7 +47,7 @@ async function monterDirect() {
 async function demarrer() {
   await auth.authStateReady();   // attendre l'état de connexion (l'ancienne attente pouvait rester bloquée quand il était déjà connu)
   await rattacher();
-  evt = (await getDoc(doc(db, 'events', E))).data();
+  evt = (await getDoc(doc(db, 'events', E))).data(); if (evt?.type && evt.type !== 'mariage') import('../_commun/fete3d.js?v=1').then(m => m.parlerDe(evt.type)).catch(() => {});
   appliquerRetouche(evt?.perso?.retouche);
   // Parrainage : une ligne discrète au pied de la page pour les invités qui se marient aussi (code créé au paiement des mariés).
   if (evt?.type === 'mariage' && /^MV-[A-Z0-9]{5}$/.test(evt.parrainage || '')) document.getElementById('pied-mv')?.insertAdjacentHTML('afterbegin',
@@ -61,6 +61,7 @@ async function demarrer() {
   if (a('livredor') || a('livreaudio')) onSnapshot(query(collection(db, `events/${E}/livre`), where('visible', '==', true)), s => { mots = recents(s.docs.map(d => ({ id: d.id, ...d.data() }))); rendreMots(); });
   if (a('album')) onSnapshot(query(collection(db, `events/${E}/album`), where('visible', '==', true)), s => { album = recents(s.docs.map(d => ({ id: d.id, ...d.data() }))); rendreAlbum(); });
   if (a('jeux')) {
+    if (evt.type === 'gender') { const vuLe = Date.now(); onSnapshot(doc(db, `events/${E}/partage/revelation`), s => { const r = s.data(); if (r?.sexe) import('./revelation.js?v=1').then(m => m.montrer(r.sexe, !r.le || r.le.toMillis() > vuLe - 15e3)); }); }
     onSnapshot(doc(db, `events/${E}/partage/quiz`), s => { quiz = s.data() || null; rendreJeux(); });
     onSnapshot(doc(db, `events/${E}/partage/classement`), s => { classement = s.data() || null; rendreJeux(); });
     onSnapshot(doc(db, `events/${E}/jeuxReponses/${T}`), s => { mesJeux = s.data() || null; rendreJeux(); }, () => {});

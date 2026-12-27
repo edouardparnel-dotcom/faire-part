@@ -143,7 +143,7 @@ const direPhrase = async brut => {
 const accueillir = async () => { const c = await mvConnexion(), i = await c.fs.getDoc(c.fs.doc(c.db, `events/${c.E}/invites/${c.G}`)); if (i.exists()) saluer(prenomInvite(i.data().nom)); };
 // ---------- La langue de l'invité (Parnel, 23/12) : celle de sa fiche, sinon celle par défaut du mariage ; ?lang= pour essayer
 let traduit = x => x;
-const parler = async (lg, trad) => { if (!lg || lg === 'fr') return; const m = await import('../app/langues3d.js?v=10'); traduit = m.installer3D(lg, trad || []); P.langue = lg; };
+const parler = async (lg, trad) => { if (!lg || lg === 'fr') return; const m = await import('../app/langues3d.js?v=10'); traduit = m.installer3D(lg, [...(FETE ? FETE.traductions(lg) : []), ...(trad || [])]); P.langue = lg; };
 // Un mot en guise de surprise : écrit sur une carte aux couleurs de la scène, donc dans la langue de l'invité (aucun texte dans une image toute faite)
 async function carteMot(mot) {
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = P.fonts;
@@ -167,8 +167,12 @@ async function poserSurprise(photo, mot) {
 // Save-the-date (?f=std) : celui de Marine, aux mêmes couleurs, personnalisé par perso.js
 const STD = new URLSearchParams(location.search).get('f') === 'std' ? await import('../_commun/std3d.js?v=2') : null; if (STD) await STD.preparer('../heritage/faire-part.html');
 const MV_E = new URLSearchParams(location.search).get('e');
-if (!MV_E) { const essai = new URLSearchParams(location.search).get('photo') || 'cercle'; if (essai !== 'sans') { P.photoInvit = P.photo; P.photoInvitStyle = essai; const py = new URLSearchParams(location.search).get('py'); if (py) P.photoInvitPos = { y: +py }; else if (essai === 'cercle' && location.pathname.includes('lehenga-3d')) P.photoInvitPos = { y: 12 }; else if (P.photoY !== undefined) P.photoInvitPos = { y: P.photoY }; } const essaiNom = new URLSearchParams(location.search).get('prenom'); if (essaiNom) saluer(prenomInvite(essaiNom.slice(0, 40))); P.photo = '../_commun/surprises/3d-pere-fille.jpg'; P.cadrage = [.5, .5, 1]; const qs = new URLSearchParams(location.search); if (qs.get('lang')) await parler(qs.get('lang')); if (qs.get('phrase') !== 'sans') direPhrase(qs.get('phrase') || (!P.langue && location.pathname.includes('emeraude-3d') ? 'L’amour ne périt jamais. — 1 Corinthiens 13, 8' : '')); if (qs.get('surprise') === 'sans') await poserSurprise('', ''); if (qs.get('surprise') === 'mot') await poserSurprise('', traduit((qs.get('mot') || 'Merci d’être dans notre vie').slice(0, 160))); }
+// Une autre fête que le mariage (?fete=… en démonstration, le type de l'événement dans une vraie invitation)
+let FETE = null; const feter = async t => { const m = await import('../_commun/fete3d.js?v=1').catch(() => import('../_commun/fete3d.js?v=1b')).catch(() => ({ connue: () => false })); if (m.connue(t)) { m.choisir(t); FETE = m; } };
+if (!MV_E && new URLSearchParams(location.search).get('fete')) { await feter(new URLSearchParams(location.search).get('fete')); if (FETE) FETE.demo(P); }
+if (!MV_E) { const essai = new URLSearchParams(location.search).get('photo') || 'cercle'; if (essai !== 'sans') { P.photoInvit = P.photo; P.photoInvitStyle = essai; const py = new URLSearchParams(location.search).get('py'); if (py) P.photoInvitPos = { y: +py }; else if (essai === 'cercle' && location.pathname.includes('lehenga-3d')) P.photoInvitPos = { y: 12 }; else if (P.photoY !== undefined) P.photoInvitPos = { y: P.photoY }; } const essaiNom = new URLSearchParams(location.search).get('prenom'); if (essaiNom) saluer(prenomInvite(essaiNom.slice(0, 40))); P.photo = '../_commun/surprises/3d-pere-fille.jpg'; P.cadrage = [.5, .5, 1]; if (FETE) P.photo = P.surpriseFete; const qs = new URLSearchParams(location.search); if (qs.get('lang')) await parler(qs.get('lang')); if (qs.get('phrase') !== 'sans' && !(FETE && !qs.get('phrase'))) direPhrase(qs.get('phrase') || (!P.langue && location.pathname.includes('emeraude-3d') ? 'L’amour ne périt jamais. — 1 Corinthiens 13, 8' : '')); if (qs.get('surprise') === 'sans') await poserSurprise('', ''); if (qs.get('surprise') === 'mot') await poserSurprise('', traduit((qs.get('mot') || 'Merci d’être dans notre vie').slice(0, 160))); }
 if (MV_E) { try { await Promise.race([persoFondMarin(MV_E), new Promise(fin => setTimeout(fin, 9000))]); } catch (err) { console.warn('Personnalisation', err); } }
+if (FETE && !P.langue) FETE.installer();
 // Sans jeu (choix du couple) : on arrive devant la porte, on touche une fois, les prénoms apparaissent
 const DIRECT = !!STD || !!P.sansJeu || new URLSearchParams(location.search).has('sansjeu');
 if (DIRECT) document.head.appendChild(Object.assign(document.createElement('style'), { textContent: '#fleche,#passer,#direct,#hud{display:none!important}#consigne.vue{left:50%;right:auto;width:max-content;max-width:88vw;transform:translateX(-50%);background:rgba(20,16,12,.6);color:#FFF9EC;padding:12px 22px;border-radius:999px}' }));
@@ -182,6 +186,7 @@ async function persoFondMarin(E) {
   if (!snap.exists()) return;
   const evt = snap.data(), orga = !!(u && !u.isAnonymous);
   // Invitation pas encore publiée : seuls les organisateurs la voient à leurs prénoms (même règle que perso.js)
+  if (evt.type && evt.type !== 'mariage') await feter(evt.type);
   if (evt.formule === 'essai' && !orga && !(STD && evt.stdOffert)) return;
   if (STD && evt.formule === 'essai' && !orga) STD.offert();
   {   // la langue d'abord : le code d'accès et toute la scène suivent
@@ -197,6 +202,7 @@ async function persoFondMarin(E) {
   const [lieu, ...ville] = (evt.lieu || '').split(',').map(x => x.trim());
   const N = { a: a || P.a, b: b || '' };
   if (!b) { N.a = a || P.a; N.b = ''; }
+  if (FETE) Object.assign(N, FETE.noms(evt));
   if (ok) Object.assign(N, { date: `${z(d.getDate())} · ${z(d.getMonth() + 1)} · ${d.getFullYear()}`, jour: majuscule(dateLongue(evt.date)), iso: d.toISOString(), heure: heure(evt.date).replace(':', ' h ') });
   if (lieu) Object.assign(N, { lieu, ville: ville.join(', ') });
   const D = evt.deroulePublic || [], C = (evt.ceremonies || []).filter(c => c.date);

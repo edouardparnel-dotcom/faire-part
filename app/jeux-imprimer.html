@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Maison Vivat · Vos jeux à imprimer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+@page{size:A4 portrait;margin:0}
+*{box-sizing:border-box}body{margin:0;background:#E9E1D3;color:#2A241C;font:400 16px/1.5 Karla,system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3{font-family:Italiana,serif;font-weight:400;margin:0;line-height:1.1}
+.barre{max-width:1100px;margin:0 auto;padding:36px 24px 12px}.barre h1{font-size:clamp(34px,6vw,52px)}.barre p{max-width:640px;font-size:17px;margin:10px 0 0}
+.choix{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}.choix label{display:flex;gap:9px;align-items:center;background:#FFFDF8;border:1px solid #DCCFB6;border-radius:999px;padding:11px 18px;cursor:pointer;font-size:16px}.choix label:has(:checked){border-color:#8A6A36;box-shadow:inset 0 0 0 1px #8A6A36}.choix input{accent-color:#8A6A36;width:18px;height:18px}
+.barre button{font:600 17px Karla,sans-serif;background:#16130F;color:#F8F3EA;border:0;border-radius:999px;padding:16px 30px;cursor:pointer}.barre button:disabled{opacity:.45}.barre a{color:#6B4F22}
+.barre small{display:block;margin-top:12px;font-size:15px;color:#5C5246}
+#feuilles{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px;max-width:1100px;margin:0 auto;padding:20px 24px 80px}
+.vue{position:relative;overflow:hidden;background:#fff;box-shadow:0 18px 44px -22px rgba(0,0,0,.5);aspect-ratio:210/297}.vue .a4{transform-origin:0 0;position:absolute}
+.a4{width:210mm;height:297mm;padding:16mm 16mm 14mm;background:#FFFDF8;display:flex;flex-direction:column;overflow:hidden}
+.a4 header{text-align:center;margin-bottom:9mm}.a4 header p{margin:0;font-size:11pt;letter-spacing:.24em;text-transform:uppercase;color:#8A6A36}.a4 header h2{font-size:33pt;margin-top:3mm}.a4 header span{display:block;font-size:12.5pt;color:#5C5246;margin-top:3mm}
+.a4 header::after{content:"";display:block;width:34mm;height:1px;background:#C9A86A;margin:6mm auto 0}.a4 footer{margin-top:auto;text-align:center;font-size:9pt;letter-spacing:.2em;color:#8A7A5E;padding-top:5mm}
+.exemple::after{content:"Exemple";position:absolute;left:0;right:0;top:44%;text-align:center;font:400 88pt Italiana,serif;color:rgba(138,106,54,.17);transform:rotate(-24deg);pointer-events:none}
+.a4{position:relative}
+.liste{list-style:none;margin:0;padding:0;display:grid;gap:5.4mm;font-size:16pt;line-height:1.3}.liste li{display:flex;gap:5mm;align-items:flex-start}.liste li::before{content:"";flex:none;width:7mm;height:7mm;border:1.4px solid #8A6A36;border-radius:2mm}
+.coupe{display:grid;grid-template-columns:1fr 1fr;flex:1;gap:0;border-top:1px dashed #B9A98A;border-left:1px dashed #B9A98A;min-height:0}.coupe>div{border-right:1px dashed #B9A98A;border-bottom:1px dashed #B9A98A;padding:8mm 7mm;display:flex;flex-direction:column;min-width:0}
+.coupe h3{font-size:19pt;margin-bottom:3mm}.coupe p{margin:0;font-size:13pt;line-height:1.35}.coupe .n{font-size:10pt;letter-spacing:.2em;color:#8A6A36;text-transform:uppercase;margin-bottom:3mm}.coupe .trait{border-bottom:1px solid #B9A98A;height:9.5mm;flex:none}.coupe .lib{font-size:12pt;margin-top:4mm;color:#5C5246}
+.bingo{display:grid;grid-auto-rows:1fr;grid-template-columns:repeat(4,1fr);gap:2.4mm;flex:1;max-height:178mm}.bingo div{border:1.2px solid #C9A86A;border-radius:4mm;display:flex;align-items:center;justify-content:center;text-align:center;padding:3mm;font-size:13pt;line-height:1.25}.bingo.trouve div{align-items:flex-start;padding-top:5mm}
+.grille{border-collapse:collapse;margin:0 auto}.grille td{width:12.4mm;height:12.4mm;text-align:center;font-size:17pt;border:.5px solid #E3D7C0}.grille .r{background:#EAD7A8;font-weight:600}
+.mots{display:flex;flex-wrap:wrap;gap:3mm 8mm;justify-content:center;margin:9mm 0 0;font-size:14pt;letter-spacing:.08em}
+.q{margin-bottom:6.5mm;font-size:14pt}.q b{display:block;margin-bottom:2mm}.q span{display:inline-flex;align-items:center;gap:2.5mm;margin:0 8mm 1.5mm 0}.q span::before{content:"";width:4.6mm;height:4.6mm;border:1.2px solid #8A6A36;border-radius:50%}.q span.juste{font-weight:600}.q span.juste::before{background:#8A6A36}
+.symb{font-size:21pt;letter-spacing:.16em;line-height:1.6;word-spacing:.5em}
+#impression{display:none}
+@media print{body{background:#fff}body>*:not(#impression){display:none!important}#impression{display:block}#impression .a4{break-after:page}#impression .a4:last-child{break-after:auto}}
+</style>
+</head>
+<body>
+<div class="barre" id="barre"><p>Vos jeux se préparent…</p></div>
+<div id="feuilles"></div>
+<div id="impression"></div>
+<script type="module" src="jeux-imprimer.js?v=1"></script>
+</body>
+</html>
