@@ -2,7 +2,7 @@
 // Une carte = une section .ci de 154 × 216 mm : A5 (148 × 210) et 3 mm de fond perdu de chaque côté.
 // adresses relatives à ce fichier : l'espace du couple et la page publique (cartes-a-imprimer/) s'en servent
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const R = new URL('cartes/', import.meta.url).href, V = '?v=5' /* a changer des qu'une image de cartes/ change : sinon les navigateurs gardent l'ancienne */, LAT = 154, HAUT = 216;
+const R = new URL('cartes/', import.meta.url).href, V = '?v=6' /* a changer des qu'une image de cartes/ change : sinon les navigateurs gardent l'ancienne */, LAT = 154, HAUT = 216;
 export const POLICES = 'https://fonts.googleapis.com/css2?family=Imperial+Script&family=Mrs+Saint+Delafield&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Cinzel:wght@400;500&family=Great+Vibes&family=Pinyon+Script&family=Cinzel+Decorative:wght@400;700&family=Alex+Brush&family=Marcellus&family=Jost:wght@300;400;600&family=Limelight&family=Josefin+Sans:wght@400;600&family=Sedgwick+Ave+Display&family=Parisienne&family=Cormorant+Upright:wght@500;600&family=Ephesis&family=Italiana&family=Libre+Baskerville:ital@0;1&family=Allura&family=EB+Garamond:ital,wght@0,500;1,500&display=swap';
 // Encre, fond profond et ton de la toile de Jouy, accordés à la couleur dominante du lieu
 const PALETTES = [
