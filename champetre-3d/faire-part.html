@@ -38,7 +38,7 @@ body.capture #direct{display:none}
 @media (max-width:440px){#suite{gap:8px}#suite button{letter-spacing:.1em;padding:13px 16px}#suite button.second{padding:12px 14px}}
 #suite button.second{padding:12px 20px;background:rgba(44,51,32,.55);color:#e8f6fb;border:1px solid rgba(232,246,251,.55)}
 #actions{position:fixed;left:0;right:0;bottom:calc(92px + env(safe-area-inset-bottom));display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0 18px;opacity:0;transition:opacity .7s;pointer-events:none;z-index:5}
-#actions.vue{opacity:1;pointer-events:auto}
+#actions.vue{opacity:1}#actions.vue>*{pointer-events:auto}
 #actions a,#actions button{font:500 13px 'Karla',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:#e8f6fb;background:rgba(44,51,32,.6);border:1px solid rgba(232,246,251,.7);border-radius:24px;padding:11px 20px;cursor:pointer;backdrop-filter:blur(4px)}
 #actions .plein{background:#e8f6fb;color:#2c3320;border-color:#e8f6fb}
 #points{position:fixed;right:12px;top:50%;transform:translateY(-50%);display:none;flex-direction:column;gap:11px;z-index:5}
@@ -144,7 +144,7 @@ const direPhrase = async brut => {
 const accueillir = async () => { const c = await mvConnexion(), i = await c.fs.getDoc(c.fs.doc(c.db, `events/${c.E}/invites/${c.G}`)); if (i.exists()) saluer(prenomInvite(i.data().nom)); };
 // ---------- La langue de l'invité (Parnel, 23/12) : celle de sa fiche, sinon celle par défaut du mariage ; ?lang= pour essayer
 let traduit = x => x;
-const parler = async (lg, trad) => { if (!lg || lg === 'fr') return; const m = await import('../app/langues3d.js?v=10'); traduit = m.installer3D(lg, [...(FETE ? FETE.traductions(lg) : []), ...(trad || [])]); P.langue = lg; };
+const parler = async (lg, trad) => { if (!lg || lg === 'fr') return; const m = await import('../app/langues3d.js?v=50'); traduit = m.installer3D(lg, [...(FETE ? FETE.traductions(lg) : []), ...(trad || [])]); P.langue = lg; };
 // Un mot en guise de surprise : écrit sur une carte aux couleurs de la scène, donc dans la langue de l'invité (aucun texte dans une image toute faite)
 async function carteMot(mot) {
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = P.fonts;
@@ -1139,7 +1139,7 @@ function jouer() {
     actionsEl.innerHTML = ACTIONS[D.i] || ''; actionsEl.classList.toggle('vue', !!ACTIONS[D.i]);
     actionsEl.querySelectorAll('[data-r]').forEach(b => b.onclick = () => P.jeton && window.mvRepondre ? window.mvRepondre(b.dataset.r === '1') : dire('Démonstration : la réponse arrive directement dans l’espace des mariés', 4500));
     if (D.i === 3 && !surprise.eclate) setTimeout(() => { if (D.i === 3 && D.arrive && !surprise.eclate) { surprise.eclate = performance.now(); dire(''); } }, 80);
-    if (D.i >= 0 && D.i < 3 && !ACTIONS[D.i] && !D.astuce) { D.astuce = true; dire('Touchez « Suivant »', 3500); }
+    if (D.i >= 0 && D.i < 3 && !ACTIONS[D.i] && !D.astuce) { D.astuce = true; dire('Touchez l’écran', 3500); }
   }
   const suivant = () => { if (!ouvertA || STD) return; { let k = D.i + 1; while (k < 5 && saute(k)) k++; aller(k > 5 ? -1 : k); }; };
   const precedent = () => { if (D.actif && D.i >= 0) { let k = D.i - 1; while (k >= 0 && saute(k)) k--; aller(k); } };
@@ -1173,7 +1173,7 @@ function jouer() {
   function toucher(x, y) {
     if (DIRECT && !ouvertA) { ouvrir(); return; }
     if (STD) return;
-    if (ouvertA) { if (D.actif && D.i === 3 && D.arrive && !surprise.eclate) { surprise.eclate = performance.now(); dire(MV_E ? P.surpriseMot || '' : P.photo.startsWith('data:') || P.langue ? '' : 'Exemple de surprise : les amis dans le pré', MV_E ? 14000 : 6000); } return; }
+    if (ouvertA) { if (D.actif && D.i === 3 && D.arrive && !surprise.eclate) { surprise.eclate = performance.now(); dire(MV_E ? P.surpriseMot || '' : P.photo.startsWith('data:') || P.langue ? '' : 'Exemple de surprise : les amis dans le pré', MV_E ? 14000 : 6000); } else if (D.i < 5 && (D.i < 0 ? !D.actif : D.i === 3 ? D.arrive && performance.now() - surprise.eclate > 1200 : performance.now() - D.t0 > 1200)) suivant(); return; }   // touche-avance (regard.py)
     avancer();   // n'importe où : on suit la flèche (regard.py)
   }
   const ecran = renderer.domElement, INTRO = DIRECT ? 1.2 : 3.2, enIntro = () => !DIRECT && (performance.now() - t0) / 1000 < INTRO;
