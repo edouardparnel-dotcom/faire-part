@@ -41,7 +41,7 @@ OPTIONS_MARIAGE = [
   ('covoiturage', 'Avant', 'Covoiturage entre invités', "Qui a de la place, qui en cherche : chaque invité indique son point de départ et voit d'abord les trajets qui partent près de chez lui.", 15, False),
   ('etranger', 'Avant', "Invités venus de l'étranger", "Chaque invité indique sa date d'arrivée, son vol ou son train, et s'il a besoin d'aide, avec un mot. Vous êtes prévenus par courriel, et vous vous arrangez directement avec lui.", 40, True),
   ('portrait', 'Avant', 'Portrait illustré du couple', "D'après votre photo, vous deux peints à l'aquarelle. Vous validez le portrait avant qu'il apparaisse sur l'invitation et le site. Une retouche incluse.", 60, True),
-  # en pause (Parnel, 26/12 : « trop compliqué ») ; tout le code reste, remettre cette ligne pour rouvrir
+  # en pause (demande, 26/12 : « trop compliqué ») ; tout le code reste, remettre cette ligne pour rouvrir
   # ('tenues', 'Avant', 'Tenues coordonnées', "Aso ebi, pagne de famille : qui porte quel tissu, les tailles, qui a réglé.", 40, True),
   ('code', 'Avant', 'Un code pour ouvrir l’invitation', "Le faire-part, le site, le mur photo et le livre d'or ne s'ouvrent qu'avec le code que vous donnez à vos invités : rien ne circule hors de votre cercle.", 15, False),
   ('langue', 'Avant', 'Langue supplémentaire', "Quatorze langues, de l'anglais à l'arabe, au chinois ou au swahili : chaque invité répond dans la sienne.", 20, False),
@@ -59,7 +59,7 @@ OPTIONS_MARIAGE = [
   ('livre', 'Après', 'Livre souvenir imprimé', "Les photos et les mots de vos invités, imprimés et reliés.", 'devis', False),
 ]
 OPTIONS_MARIAGE = [(k, mo, besoins.NOMS.get(k, n), t, p, d) for k, mo, n, t, p, d in OPTIONS_MARIAGE]
-# Les autres fêtes (Parnel, 27/12) : tout est automatique, aucun travail à la main de notre part. ⛔ pas de film, de portrait, ni d'ouverture sur mesure ici.
+# Les autres fêtes (demande, 27/12) : tout est automatique, aucun travail à la main de notre part. ⛔ pas de film, de portrait, ni d'ouverture sur mesure ici.
 OPTIONS_EVENEMENT = [
   ('fairepart', 'Avant', "L'invitation en 3D", "Un lieu à parcourir, au prénom de la personne fêtée, avec sa photo et votre musique.", None, False),
   ('deroule', 'Avant', 'Le programme sur leur téléphone', "L'heure, le lieu et les moments forts, à jour pour tout le monde.", 20, False),
@@ -82,7 +82,7 @@ LIEUX_FETE = {'anniversaire': ['grande-tablee-3d', 'gatsby-3d', 'opera-3d', 'par
   'naissance': ['petit-matin-3d', 'provence-3d', 'celeste-3d', 'lanternes-celestes', 'orangerie-3d']}
 
 # Formules : nom, prix, options incluses, lignes affichées
-# Lancement (Parnel 14/11) : les 50 premiers couples, par paliers pour garder une date proche pendant toute la saison d'achat
+# Lancement (demande 14/11) : les 50 premiers couples, par paliers pour garder une date proche pendant toute la saison d'achat
 # (les couples achètent surtout de janvier à avril) : -30 % jusqu'au 31 décembre 2026, puis -15 % jusqu'au 31 mars 2027 inclus.
 # Formules ET options payées avec la formule (premier paiement), arrondi à l'euro supérieur. Le serveur choisit le palier à la date du paiement.
 # On annonce le prix qui suivra (« puis 199 € »), jamais un faux prix barré : ces prix n'ont encore jamais été pratiqués.
@@ -115,7 +115,7 @@ def lancement(n, p):
 FORMULES_MARIAGE = [
   # contenu dit avec les mots des mariés : besoins.py
   ('Faire-part', 125, ['etranger', 'savethedate', 'deroule', 'album'], besoins.lignes('Faire-part')),
-  # Signature : la plus avantageuse (Parnel, 26/12) ; elle prend tout ce qui coûte peu, la vidéo et le direct restent à Prestige (26/12 : mur photo dans Signature ; album et programme du jour partout)
+  # Signature : la plus avantageuse (demande, 26/12) ; elle prend tout ce qui coûte peu, la vidéo et le direct restent à Prestige (26/12 : mur photo dans Signature ; album et programme du jour partout)
   ('Signature', 199, ['etranger', 'ceremonies', 'savethedate', 'guide', 'covoiturage', 'deroule', 'murphoto', 'album', 'merci', 'livreaudio'], [besoins.FR["Signature"]["comprend"]] + besoins.lignes('Signature')),
   ('Prestige', 449, ['etranger', 'ceremonies', 'savethedate', 'qr', 'murphoto', 'livredor', 'album', 'jeux', 'langue', 'direct', 'covoiturage', 'musique', 'code', 'guide', 'deroule', 'merci', 'livreaudio'], [besoins.FR["Prestige"]["comprend"]] + besoins.lignes('Prestige')),
 ]
@@ -144,19 +144,19 @@ SITES = [
     options=OPTIONS_MARIAGE, formules=FORMULES_MARIAGE,
     intro_collections="Un domaine, une habitation, un riad, un château : l'ambiance vient du lieu. Votre touche (une fleur, une langue, une couleur) s'ajoute en option.",
     titre_collections="Votre invitation se passe là où vous vous mariez",
-    # le package de la niche (Parnel 14/11) : ce qu'un mariage entre plusieurs cultures demande, tout compris dans Prestige
+    # le package de la niche (demande 14/11) : ce qu'un mariage entre plusieurs cultures demande, tout compris dans Prestige
     package=('Le package Héritage', "Tout ce qu'un mariage entre deux cultures demande",
              "Pour les familles qui viennent de plusieurs pays et les mariages en plusieurs cérémonies.",
              [('Dans la langue de chacun', "Chaque invité répond dans sa langue : jusqu'à trois par mariage parmi quatorze, dont l'arabe, le créole haïtien, le yoruba, le swahili et le vietnamien.", 'langue'),
               ('Envoyé sur WhatsApp', "Chaque invité reçoit son lien à son prénom et ouvre l'enveloppe sur son téléphone, sans rien installer.", 'whatsapp'),
               ('Chaque cérémonie, ses invités', "Dot, coutumier, henné, mairie, église, soirée : chacun ne reçoit que ce à quoi il est convié.", 'ceremonies'),
-              # le direct à la place du plan de table (Parnel 18/11) ; le plan de table reste dans « l'organisation, en prime »
+              # le direct à la place du plan de table (demande 18/11) ; le plan de table reste dans « l'organisation, en prime »
               ('Le mariage en direct', "La famille restée au pays suit la cérémonie en direct sur son téléphone : jusqu'à trois proches filment, sans application, et la rediffusion reste 30 jours.", 'direct'),
               ("Le QR code à l'entrée", "Le jour J, votre équipe scanne les invitations : vous savez qui est arrivé, sans liste papier.", 'qr'),
               ('Le mur photo', "Les photos de vos invités s'affichent en direct sur grand écran, puis restent dans votre album.", 'mur')],
              'Prestige'),
     # ordre alterné : deux collections voisines ne s'ouvrent pas de la même façon (livre, enveloppe, portes, papillon…)
-    # la niche à la une (Parnel 14/11) : les Héritages d'abord, les signatures intemporelles ensuite
+    # la niche à la une (demande 14/11) : les Héritages d'abord, les signatures intemporelles ensuite
     groupes=[('À la une', "Une case sur la baie à Sainte-Luce, un riad à Fès, les hauts plateaux du Cameroun : trois lieux où vos invités se promènent, en 3D.", ['kreyol', 'takchita', 'ndop']),
              ('Héritages', "Les codes des cultures d'Afrique, d'Orient, des Antilles et des Amériques, travaillés avec finesse.",
               ['karakou', 'karakou-3d', 'kente-3d', 'kente', 'teranga', 'teranga-3d', 'kanaval-3d', 'kanaval', 'keswa-3d', 'keswa', 'segou-3d', 'riad-3d', 'owambe-3d', 'owambe', 'huipil-3d', 'huipil', 'bindalli-3d', 'bindalli', 'lakay', 'kreyol-3d', 'lakou-3d', 'bazin-3d', 'bazin', 'heritage-3d', 'heritage', 'karabela-3d', 'karabela', 'madras-3d', 'madras', 'toghu-3d', 'toghu', 'sape-3d', 'sape', 'kita-3d', 'kita', 'tibeb-3d', 'tibeb', 'ndop-3d', 'imbali-3d', 'imbali', 'liputa-3d', 'liputa', 'adinkra-3d', 'adinkra']),
@@ -232,7 +232,7 @@ SITES = [
     groupes=[('En 3D', 'Un lieu à parcourir.', LIEUX_FETE['naissance'])]),
 ]
 
-# ── Archives (Parnel 24/12) : la collection 2D dont la scène 3D existe quitte le catalogue. Ses fichiers restent en ligne
+# ── Archives (demande 24/12) : la collection 2D dont la scène 3D existe quitte le catalogue. Ses fichiers restent en ligne
 # pour les invitations déjà envoyées (?e=...) et pour ses images ; sa page de démonstration mène à la version 3D
 # (archiver.py). Chaque nouvelle scène « x-3d » archive toute seule la collection « x ».
 _ICI = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -491,7 +491,7 @@ def bloc_jour_j(pre):
       <p>Ici, la famille restée loin suit la cérémonie en direct sur son téléphone. Rien à installer, ni pour vos proches qui filment, ni pour ceux qui regardent.</p></div>
     <div class="jj-video revele"><video id="video-direct" data-src="{pre}options/direct.mp4" poster="{pre}options/direct.jpg" muted loop playsinline preload="none" aria-label="Démonstration du mariage en direct"></video></div>
     <script>
-      // Lecture automatique (Parnel 22/11), chargée seulement quand la vidéo arrive à l'écran ; pause quand elle en sort
+      // Lecture automatique (demande 22/11), chargée seulement quand la vidéo arrive à l'écran ; pause quand elle en sort
       (() => {{ const v = document.getElementById("video-direct"); if (!v || !("IntersectionObserver" in window)) {{ if (v) {{ v.src = v.dataset.src; v.autoplay = true; }} return; }}
         new IntersectionObserver(es => es.forEach(x => {{ if (x.isIntersecting) {{ if (!v.getAttribute("src")) v.src = v.dataset.src; v.play().catch(() => {{}}); }} else v.pause(); }}), {{ threshold: .35 }}).observe(v); }})();
     </script>
@@ -596,7 +596,7 @@ def page(site, modeles):
             moments.append(f'      <div class="moment revele"><h3>{e(moment)}</h3><ul>\n{lignes}\n      </ul></div>')
     a_etoile = any(o[5] for o in site['options'])
     # L'accueil ne montre que quelques options phares ; la liste complète se déplie, et reste sur la page de commande.
-    # Dans cet ordre : le film souvenir puis le direct en tête (demande de Parnel, 18/11).
+    # Dans cet ordre : le film souvenir puis le direct en tête (demande de demande, 18/11).
     par_cle = {o[0]: o for o in site['options']}
     phares = [par_cle[k] for k in ('montage', 'direct', 'qr', 'murphoto', 'album') if k in par_cle][:4]
     selection = '\n'.join(f"""        <div class="phare-opt revele"><span class="etq">{e(mo)}</span><h4>{e(n)}</h4><p>{e(t)}</p><span class="tarif">{tarif(p)}</span></div>"""
@@ -623,17 +623,17 @@ def page(site, modeles):
     essai = f'<a class="btn clair" href="{pre}{site["essai"][0]}">{e(site["essai"][1])}</a>' if site['essai'] else f'<a class="btn clair" href="#collections">Voir les collections</a>'
     nav_essai = f'<a href="{pre}espace/#tableau">Démonstration</a>' if site['cle'] == 'mariage' else ''
     mar = site['cle'] == 'mariage'
-    if mar:  # maquette validée par Parnel (21/12) : le parcours des invités d'abord, la démo 3D en premier bouton
+    if mar:  # maquette validée par demande (21/12) : le parcours des invités d'abord, la démo 3D en premier bouton
         essai = f'<a class="btn clair" href="#parcours">Voir comment ça marche</a>'
     bouton1 = f'<a class="btn" href="{pre}chateau/faire-part.html">Vivre l’invitation en 3D</a>' if mar else f'<a class="btn" href="{creer}">{e(site["cta"])}</a>'
 
     entete = tete(site, pre, f"{MARQUE} · {site['nom']}", site['sous'])
     if site['cle'] == 'mariage':
         entete = entete.replace('</head>', donnees_structurees() + '</head>', 1)
-    if mar:  # maquette validée par Parnel le 21/12 : toute la page sur fond noir, diaporama de 3 vidéos en haut (accueil_mariage.py)
+    if mar:  # maquette validée par demande le 21/12 : toute la page sur fond noir, diaporama de 3 vidéos en haut (accueil_mariage.py)
         import accueil_mariage
         return entete + accueil_mariage.corps(site, pre, creer) + pied(site, pre)
-    import accueil_fetes  # même charte et même parcours que le mariage (Parnel, 27/12)
+    import accueil_fetes  # même charte et même parcours que le mariage (demande, 27/12)
     return entete + accueil_fetes.corps(site, pre, creer) + pied(site, pre)
     return entete + f"""
 <header class="entete"><div class="conteneur">
@@ -927,7 +927,7 @@ history.replaceState(null, '', `?evt=${evt}` + (STD ? '&std=1' : '') + (choix.fo
 
 
 def ouverture_page(pre, etq, titre, texte, image, actions='', classe=''):
-    """Haut de page des pages secondaires : même mise en page que l'accueil (Parnel 22/11 : jamais un bloc étroit
+    """Haut de page des pages secondaires : même mise en page que l'accueil (demande 22/11 : jamais un bloc étroit
     centré). titre et actions sont du HTML déjà échappé ; image = chemin d'une photo Pexels du site (ex. kente/photo.jpg)."""
     return f"""<div class="conteneur ouverture {classe}">
     <div class="revele">
@@ -1123,7 +1123,7 @@ def page_planners(lang='fr'):
         html = html.replace('</head>', '<meta name="robots" content="noindex">\n</head>', 1)
     return html
 
-# Les lieux rangés par famille (Parnel, 26/12) : quatre à la fois, le reste derrière « Voir tous ».
+# Les lieux rangés par famille (demande, 26/12) : quatre à la fois, le reste derrière « Voir tous ».
 FAMILLES_LIEUX = [
     ('antilles', 'Antilles', 'Une case sur la baie, un lakou, une terrasse à Jacmel.', ['kreyol-3d', 'lakou-3d', 'madras-3d', 'karabela-3d', 'kanaval-3d']),
     ('afrique', 'Afrique', 'De la lagune de Lagos aux hauts plateaux du Cameroun.', ['ndop-3d', 'teranga-3d', 'kita-3d', 'owambe-3d', 'segou-3d', 'kente-3d', 'tibeb-3d', 'liputa-3d', 'imbali-3d', 'toghu-3d', 'adinkra-3d', 'heritage-3d', 'bazin-3d', 'sape-3d']),

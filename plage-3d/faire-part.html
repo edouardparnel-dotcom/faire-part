@@ -142,7 +142,7 @@ const direPhrase = async brut => {
   mvLecture = performance.now() + Math.min(5500, 1900 + n * 34); requestAnimationFrame(() => requestAnimationFrame(() => { d.style.opacity = 1; }));
 };
 const accueillir = async () => { const c = await mvConnexion(), i = await c.fs.getDoc(c.fs.doc(c.db, `events/${c.E}/invites/${c.G}`)); if (i.exists()) saluer(prenomInvite(i.data().nom)); };
-// ---------- La langue de l'invité (Parnel, 23/12) : celle de sa fiche, sinon celle par défaut du mariage ; ?lang= pour essayer
+// ---------- La langue de l'invité (demande, 23/12) : celle de sa fiche, sinon celle par défaut du mariage ; ?lang= pour essayer
 let traduit = x => x;
 const parler = async (lg, trad) => { if (!lg || lg === 'fr') return; const m = await import('../app/langues3d.js?v=50'); traduit = m.installer3D(lg, [...(FETE ? FETE.traductions(lg) : []), ...(trad || [])]); P.langue = lg; };
 // Un mot en guise de surprise : écrit sur une carte aux couleurs de la scène, donc dans la langue de l'invité (aucun texte dans une image toute faite)
@@ -294,7 +294,7 @@ const U = { uTemps: { value: 0 } };
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
 // Profondeur de champ : la mise au point suit le coquillage, le fond se brouille comme dans un vrai objectif
-// Finesse de l'image (Parnel, 23/12 : « le sol semble pixeliser ») : bords lissés dès le départ, puis 2 points par pixel si l'appareil tient ; on redescend pour de bon s'il peine
+// Finesse de l'image (demande, 23/12 : « le sol semble pixeliser ») : bords lissés dès le départ, puis 2 points par pixel si l'appareil tient ; on redescend pour de bon s'il peine
 const plusFin = (() => { const CRANS = [[2, 4], [1.5, 4], [1.5, 0]]; let cran = 1, monte = devicePixelRatio > 1.5, avant = 0, somme = 0, n = -45, lents = 0; window.__cran = cran; composer.renderTarget2.samples = 4;
   const regler = k => { cran = window.__cran = k; lents = 0; const [p, l] = CRANS[k], v = Math.min(devicePixelRatio, p); composer.renderTarget2.samples = l; composer.renderTarget2.dispose(); renderer.setPixelRatio(v); composer.setPixelRatio(v); somme = 0; n = -20; };
   return now => { const d = now - avant; avant = now; if (d > 400) { somme = 0; n = Math.min(n, 0); return; } if (++n <= 0) return; somme += Math.min(d, 60); if (n < 40) return; const m = somme / n; somme = n = 0;
@@ -793,7 +793,7 @@ function murs(p) { p.x = Math.max(-6, Math.min(rive(p.z) - 1.6, p.x)); p.z = Mat
 }
 await etape(50);
 // ---------- La gravure : les prénoms peints sur la toile de la voile, au-dessus d'un soleil couchant et de trois vagues
-// ---------- La photo du couple sur l'invitation, avec les prénoms (option, Parnel 23/12) : 'cercle', 'degrade' ou 'fond'
+// ---------- La photo du couple sur l'invitation, avec les prénoms (option, demande 23/12) : 'cercle', 'degrade' ou 'fond'
 // PI = { t: [haut, bas] du texte sur le canevas, h: haut libre, m: marge du cadre, v: couleur de la carte, o: ovale, d: bords fondus, or: filet du cercle }
 const photosLues = new Map(), chargerPhoto = url => { if (!photosLues.has(url)) photosLues.set(url, lirePhoto(url)); return photosLues.get(url); };
 const lirePhoto = url => new Promise(fini => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => fini(im); im.onerror = () => { console.warn('Photo de l’invitation illisible'); fini(null); }; setTimeout(() => fini(null), 8000); im.src = url; });
@@ -853,7 +853,7 @@ const ecrireSur = (mat, f) => { const c = mat.map.image; f(c.getContext('2d'), c
 const compteP = (x, y, taille, pas3, mots) => resteP().forEach((v, i) => { const cx = 600 + (i - 1) * pas3; x.font = `600 ${taille}px ${P.F.titre}`; x.fillText(String(v), cx, y); x.font = `600 ${mots}px ${P.F.texte}`; x.letterSpacing = '4px'; x.fillText(['JOURS', 'HEURES', 'MINUTES'][i], cx + 2, y + taille * .5 + mots * .9); x.letterSpacing = '0px'; });
 const ENCRE = '#1f4650', CORAIL = '#a53f2a', TURQ = '#1f6a6c';
 function dessinerCompte() { ecrireSur(PLAQUES[4].mat, (x, W, H) => { papierFond(x, W, H, '#f8f0e1'); x.fillStyle = CORAIL; titreP(x, 'Il reste', 290, 700, 200); x.fillStyle = ENCRE; const m = 300; resteP().forEach((v, i) => { const cx = 600 + (i - 1) * m; x.font = `600 236px ${P.F.titre}`; x.fillText(String(v), cx, 560); x.font = `700 50px ${P.F.texte}`; x.letterSpacing = '3px'; x.fillText(['JOURS', 'HEURES', 'MIN'][i], cx + 2, 715); x.letterSpacing = '0px'; }); x.strokeStyle = CORAIL; vagueP(x, 810, 2); x.fillStyle = CORAIL; ligneP(x, 'avant le ' + P.date, 915, 88, P.F.titre, 800); }); }
-// ---------- Programme de plus de 6 moments (Parnel, 23/12 : « le texte se réduit pour tout faire rentrer ») : l'heure et le titre côte à côte, une seule taille pour toute la liste, titres longs sur deux lignes
+// ---------- Programme de plus de 6 moments (demande, 23/12 : « le texte se réduit pour tout faire rentrer ») : l'heure et le titre côte à côte, une seule taille pour toute la liste, titres longs sur deux lignes
 const couperP = (x, t, max) => { const r = []; let l = ''; for (const w of t.split(' ')) { const e = l ? l + ' ' + w : w; if (x.measureText(e).width > max && l) { r.push(l); l = w; } else l = e; } r.push(l); return r; };
 const tailleP = (x, haut, g, d) => { let k = Math.min(84, haut * .56), s = k; const larg = () => { x.font = `${k}px ${P.F.titre}`; return Math.max(...P.prog.map(q => x.measureText(q[0]).width)); }; while (larg() > (d - g) * .27 && k > 16) k -= 1.5; const c = larg() + Math.max(24, k * .5), max = d - g - c;
   for (s = Math.min(84, haut * .56); s > 16; s -= 1) { x.font = `600 ${s}px ${P.F.texte}`; if (P.prog.every(q => { const L = couperP(x, q[1], max); return L.every(l => x.measureText(l).width <= max) && (L.length === 1 || (L.length === 2 && s <= haut * .41)); })) break; } return { k, s, c, max }; };
@@ -926,7 +926,7 @@ function jouer() {
   const borne = (v, a, b) => Math.max(a, Math.min(b, v)), ecartAngle = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
   const cibles = [scene.getObjectByName('sable'), scene.getObjectByName('rocs'), scene.getObjectByName('coraux'), coquille];
   const RECIT = ['Un message arrive par la mer', 'Un coco pour l’accueil', 'Le lambi appelle le voilier'], ORDRE = [0, 1, 2], QUETE = [{ o: 'message',  }, { o: 'coco', monte: -.1 }, { o: 'ancien', geste: 'sonne' }];
-  // ---------- Trois trouvailles différentes, trois gestes différents (Parnel, 23/12 : « redondant de retrouver 3 fois le même objet »)
+  // ---------- Trois trouvailles différentes, trois gestes différents (demande, 23/12 : « redondant de retrouver 3 fois le même objet »)
   const mT = (c, r = .6, m = 0, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m, ...o });
   const tour = (pts, n = 32) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), n);
   const OR_T = () => mT('#d9ac52', .28, .9), LAITON = () => mT('#b98a3e', .38, .85), CUIVRE = () => mT('#b9673c', .36, .85), FERN = () => mT('#23201d', .55, .7);

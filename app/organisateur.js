@@ -14,7 +14,7 @@ import { pageTraditions, momentVide, lireTraditions, pagePortrait, validerPortra
 import { STYLES, appliquerRetouche } from './retouche.js?v=2';
 import { lireCSV, invitesDepuisCSV, telephone, telechargerCSV, personnes, declineTout, prenom, MESSAGES, remplir, planningType, POSTES, METIERS, STATUTS, euros, LIENS, DISTANCE, infractions, MESSAGES_LANGUES, proposerPlacement } from './espace.js?v=4';
 
-// Idées de surprise : les couples ne savent pas quelle image choisir ; des exemples concrets pour se projeter (Parnel, 21/12)
+// Idées de surprise : les couples ne savent pas quelle image choisir ; des exemples concrets pour se projeter (demande, 21/12)
 // Collections avec une scène 3D
 const SCENES_3D = ['grande-tablee-3d', 'grand-secret-3d', 'petit-matin-3d', 'bali-3d', 'come-3d', 'cyclades-3d', 'emeraude-3d', 'sape-3d', 'porcelaine-3d', 'classique-3d', 'monogramme-3d', 'ivoire-3d', 'adinkra-3d', 'karabela-3d', 'faubourg-3d', 'bazin-3d', 'toghu-3d', 'orangerie-3d', 'kita-3d', 'madras-3d', 'soie-3d', 'liputa-3d', 'kanaval-3d', 'nocturne-3d', 'owambe-3d', 'tibeb-3d', 'kanchipuram-3d', 'keswa-3d', 'imbali-3d', 'bordeaux-3d', 'champetre-3d', 'celeste-3d', 'bindalli-3d', 'versailles-3d', 'ndop-3d', 'kente-3d', 'huipil-3d', 'hanbok-3d', 'marine-3d', 'heritage-3d', 'qunkwa-3d', 'grand-hotel-3d', 'teranga-3d', 'aodai-3d', 'karakou-3d', 'opera-3d', 'chapelle-3d', 'shiromuku-3d', 'kreyol-3d', 'lehenga-3d', 'gatsby-3d', 'segou-3d', 'paris-3d', 'verriere-3d', 'chalet-3d', 'plage-3d', 'provence-3d', 'riad-3d', 'lakou-3d', 'fond-marin', 'chateau', 'citadelle-3d', 'lanternes-celestes'];
 const SANS_LIEU = ['fond-marin', 'chateau', 'citadelle-3d', 'lanternes-celestes'];
@@ -36,9 +36,9 @@ const IDEES_SURPRISE = `<details class="idees-surprise"><summary>Des idées de s
   ['nouvelle', 'Une nouvelle à annoncer', 'Une maison, un projet, une arrivée : à vous de voir ce que vous voulez partager.']
 ].map(([img, t, d]) => `<li><img src="../_commun/surprises/${img}.webp" alt="Exemple : ${t}" loading="lazy" width="640" height="800"><b>${t}</b><span>${d}</span></li>`).join('')}</ul><p class="aide">Photos d’exemple, pour vous donner des idées. Évitez les photos avec du texte : elles ne se traduisent pas. Pour écrire quelque chose, utilisez plutôt le mot des mariés.</p></details>`;
 // Mots proposés : les trois premiers et le quatrième sont déjà traduits dans toutes les langues (langues3d.js)
-// Parties de la scène 3D que le couple peut retirer (Parnel, 24/12) ; la surprise se retire en la laissant vide
+// Parties de la scène 3D que le couple peut retirer (demande, 24/12) ; la surprise se retire en la laissant vide
 const ETAPES_LIBRES = [['programme', 'Le programme'], ['tenue', 'La tenue'], ['compte', 'Le compte à rebours']];
-// Phrase lue pendant le chargement de la scène 3D (Parnel, 24/12)
+// Phrase lue pendant le chargement de la scène 3D (demande, 24/12)
 const PHRASES = [['Amour', 'Deux chemins, une seule route'], ['Bible', 'L’amour ne périt jamais — 1 Corinthiens 13, 8'], ['Bible', 'Les grandes eaux ne peuvent éteindre l’amour — Cantique 8, 7'], ['Coran', 'Il a mis entre vous de l’affection et de la bonté — Coran 30, 21'], ['Proverbe', 'Seul on va plus vite, ensemble on va plus loin — Proverbe']];
 const MOTS_SURPRISE = ['Merci d’être dans notre vie', 'Gardez de la place pour le gâteau', 'La première danse vous attend', 'On a hâte de vous serrer dans nos bras'];
 // Textes écrits par les mariés que l'invitation 3D affiche : à traduire pour les invités d'une autre langue
@@ -189,7 +189,7 @@ function rendre() {
   document.body.classList.add('dans');
   const y = scrollY;
   // Saisies pas encore enregistrées (prénoms, lieu…) : une mise à jour arrivée entre-temps (photo envoyée, image du lieu
-  // récupérée) redessine la page ; on les remet en place, tant que la valeur enregistrée n'a pas changé (Parnel 15/11)
+  // récupérée) redessine la page ; on les remet en place, tant que la valeur enregistrée n'a pas changé (demande 15/11)
   const brouillon = [...vue.querySelectorAll('form[id] input, form[id] textarea')].filter(c => (c.name || c.id) && c.type !== 'file' && c.type !== 'radio'
     && (c.type === 'checkbox' ? c.checked !== c.defaultChecked : c.value !== c.defaultValue))
     .map(c => ({ f: c.form.id, n: c.name || c.id, coche: c.type === 'checkbox', v: c.type === 'checkbox' ? c.checked : c.value, d: c.type === 'checkbox' ? c.defaultChecked : c.defaultValue }));
@@ -215,7 +215,7 @@ function rendre() {
 
 let photo3D = null;   // dernière photo d'invitation montrée dans l'aperçu 3D
 
-// Navigation par besoin (Parnel, 26/12) : cinq entrées ; chaque rubrique montre l'essentiel en tuiles, le reste attend dans « Aller plus loin ».
+// Navigation par besoin (demande, 26/12) : cinq entrées ; chaque rubrique montre l'essentiel en tuiles, le reste attend dans « Aller plus loin ».
 const ico = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const ICO = {
   accueil: '<path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/>', invitation: '<rect x="3" y="6" width="18" height="13" rx="1.5"/><path d="m3.5 7 8.5 6.5L20.5 7"/>',

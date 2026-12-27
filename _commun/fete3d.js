@@ -1,4 +1,4 @@
-// Une scène 3D pour une autre fête que le mariage (Parnel, 27/12) : anniversaire, baptême, baby shower, gender reveal, naissance.
+// Une scène 3D pour une autre fête que le mariage (demande, 27/12) : anniversaire, baptême, baby shower, gender reveal, naissance.
 // Chargé seulement pour ces fêtes (?fete=… en démonstration, evt.type dans une vraie invitation). Branchement : animations-3d/objets/fete3d.py.
 const FETES = {
   anniversaire: { nom: "Anniversaire", mot: "compte sur vous", aux: "aux organisateurs", des: "des organisateurs", les: "les organisateurs", la: "la fête",
@@ -20,7 +20,7 @@ const FETES = {
     demo: { titre: "Bienvenue à Lila", photo: "bapteme.jpg", surprise: "bapteme-surprise.jpg", heure: "15 h 00", jour: "Dimanche 2 mai 2027", date: "02 · 05 · 2027", iso: "2027-05-02T15:00:00+02:00", repondre: "avant le 20 avril 2027", merci: "Merci d’être là pour elle",
       prog: [["15 h 00", "Lila vous reçoit"], ["16 h 00", "Le goûter"]], tenue: ["Comme vous êtes", "Tenue simple et confortable."] } },
 };
-// Une personne différente dans chaque lieu (Parnel, 27/12). Photo : _commun/fetes/<fête>-<lieu>.jpg (marketing/photos_fetes.py). 1 = un garçon.
+// Une personne différente dans chaque lieu (demande, 27/12). Photo : _commun/fetes/<fête>-<lieu>.jpg (marketing/photos_fetes.py). 1 = un garçon.
 const LIEUX = {
   anniversaire: { "grande-tablee-3d": ["Les 45 ans de Fatou"], "gatsby-3d": ["Les 30 ans d’Elias"], "opera-3d": ["Les 80 ans de Jeanne"], "paris-3d": ["Les 25 ans de Léa"], "plage-3d": ["Les 50 ans de Nadia"], "grand-hotel-3d": ["Les 60 ans d’Hélène"], "kanaval-3d": ["Les 20 ans de Samuel"], "chalet-3d": ["Les 55 ans de Marc"], "bali-3d": ["Les 35 ans de Mai"] },
   bapteme: { "chapelle-3d": ["Baptême de Rose"], "orangerie-3d": ["Baptême d’Alma"], "champetre-3d": ["Baptême de Louise"], "provence-3d": ["Baptême de Nathan", 1], "celeste-3d": ["Baptême de Gabriel", 1], "verriere-3d": ["Baptême d’Élise"] },

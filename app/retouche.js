@@ -1,4 +1,4 @@
-// Retouche des photos du mur (Parnel, 23/11/2026) : le couple choisit UN style dans son espace (events.perso.retouche).
+// Retouche des photos du mur (demande, 23/11/2026) : le couple choisit UN style dans son espace (events.perso.retouche).
 // Le style s'applique À L'AFFICHAGE (filtre CSS sur les images de classe « retouchee » : mur, galerie des invités, espace du couple) :
 // il est donc rétroactif (photos déjà envoyées et suivantes) et le couple peut en changer à tout moment, même pendant la fête.
 // À l'envoi, la photo est seulement mise à la bonne taille : réduite à 1600 px, ou agrandie (×2 au plus, lissage + légère netteté)

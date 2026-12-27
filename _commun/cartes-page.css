@@ -1,4 +1,4 @@
-/* Page publique des cartes à imprimer : les modèles d'un côté, la carte en grand de l'autre, visibles ensemble (Parnel, 27/12/2026) */
+/* Page publique des cartes à imprimer : les modèles d'un côté, la carte en grand de l'autre, visibles ensemble (demande, 27/12/2026) */
 .papier-page{padding:28px 0 72px}.papier-page section{padding:0;border:0}
 .papier-atelier{display:grid;--grand:clamp(500px,calc((100vh - 372px)*1.426 + 26px),1000px);grid-template-columns:minmax(330px,1fr) minmax(0,var(--grand));gap:52px;align-items:start}
 .papier-modeles h2{font-size:20px;margin:0 0 16px}

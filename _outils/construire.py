@@ -1,6 +1,6 @@
 # Fabrique la vitrine des faire-part de démonstration (faux couples), à partir du faire-part
 # Falencie & Martin (C:\Dev\mariage-fm\index.html). Aucune automatisation côté client :
-# Parnel montre la vitrine, puis personnalise à la main le modèle choisi.
+# demande montre la vitrine, puis personnalise à la main le modèle choisi.
 # Usage : python construire.py   →   ..\<modele>\index.html + apercu-whatsapp.jpg, ..\index.html
 from emotions import EMOTIONS
 import base64, re, subprocess, sys
@@ -128,7 +128,7 @@ MODELES = [
   dict(slug='kita', da="Mosaïque de carreaux de pagne qui se retournent, grille de tuiles orange et noir", modele='Kita', culture='Pagne kita · tissage baoulé', langues='Français', anglais=False,
     fond='fond-madras.svg', a='Aya', b='Koffi', sub='Akwaba à notre mariage', date_txt='Samedi 9 octobre 2027', heure='10h00', lieu='Jardins de la Riviera', l3='Cocody, Abidjan',
     og=dict(voile=('rgba(26,20,16,.2)', 'rgba(26,20,16,.85)'), texte='#FBF4E8', bouton=('#F0A04B', '#E07A1F'))),
-  # Bogolan retiré du catalogue le 11/11 (Parnel : « j'aime pas »), fichiers gardés.
+  # Bogolan retiré du catalogue le 11/11 (demande : « j'aime pas »), fichiers gardés.
   # dict(slug='bogolan', da="Rouleau de tissu de boue qui se relève, parchemin et frises géométriques", modele='Bogolan', culture='Bogolanfini · terre et teintures', langues='Français · bambara', anglais=False,
   # fond='fond-toghu.svg', a='Fatoumata', b='Moussa', sub='Furu · notre mariage', date_txt='Samedi 13 novembre 2027', heure='10h00', lieu='Domaine du Niger', l3='Bamako, Mali',
   # og=dict(voile=('rgba(59,42,30,.25)', 'rgba(30,26,22,.88)'), texte='#F2E8D5', bouton=('#D8BB94', '#C5A27A'))),

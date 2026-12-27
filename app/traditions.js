@@ -1,5 +1,5 @@
 // « Nos traditions » (option guide) et « Notre portrait » (option portrait), dans l'espace des mariés.
-// Règle (Parnel, 26/12/2026) : on ne prétend jamais connaître les traditions d'un couple. Aucun texte tout prêt : des questions,
+// Règle (demande, 26/12/2026) : on ne prétend jamais connaître les traditions d'un couple. Aucun texte tout prêt : des questions,
 // leurs mots, et rien n'est montré aux invités sans leur validation. Même règle pour le portrait.
 import { esc } from './commun.js?v=6';
 // Texte gardé : un bloc par moment (ligne vide entre deux), le nom d'abord, puis l'explication ; « Conseil : » = bon à savoir.

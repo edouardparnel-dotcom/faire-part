@@ -1,4 +1,4 @@
-# Les jeux prennent le décor de la scène 3D choisie (Parnel, 27/12) : couleurs, écritures et bandeau lus dans la scène elle-même.
+# Les jeux prennent le décor de la scène 3D choisie (demande, 27/12) : couleurs, écritures et bandeau lus dans la scène elle-même.
 # À relancer après toute scène nouvelle ou changée de couleurs (construire.py l'appelle). Bandeau : <scène>/jeux.webp (1200 x 500, sans texte).
 import glob, json, os, re
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

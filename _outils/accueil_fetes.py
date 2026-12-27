@@ -1,4 +1,4 @@
-"""Accueil des autres fêtes : anniversaire, baptême, baby shower, gender reveal, naissance (Parnel, 27/12/2026).
+"""Accueil des autres fêtes : anniversaire, baptême, baby shower, gender reveal, naissance (demande, 27/12/2026).
 Même charte et même parcours que l'accueil mariage (accueil_mariage.py) : le besoin d'abord, l'invitation 3D n'est qu'une partie.
 Une page ne parle qu'à un seul public. Formules et prix : sites.py. N'écrire ici que ce que l'espace fait vraiment, tout seul."""
 from html import escape as e

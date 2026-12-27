@@ -1,5 +1,5 @@
 """Mentions légales et politique de confidentialité de Maison Vivat (maisonvivat.com).
-Générées avec la même présentation que les sites (sites.tete / sites.pied). À relire par Parnel :
+Générées avec la même présentation que les sites (sites.tete / sites.pied). À relire par demande :
 les points marqués « À CONFIRMER » dans LEGAL_A_VERIFIER ne peuvent pas être déduits du code."""
 
 MISE_A_JOUR = '8 novembre 2026'
@@ -179,12 +179,12 @@ def cgv(sites):
 """
 
 
-# Points que le code ne permet pas de vérifier : à confirmer par Parnel avant d'ouvrir les ventes.
+# Points que le code ne permet pas de vérifier : à confirmer par demande avant d'ouvrir les ventes.
 LEGAL_A_VERIFIER = [
     "Adresse de l'entreprise : celle du SIRET (Bagneux) ; à changer si le siège a été transféré (déménagement à Deuil-la-Barre).",
     "Nom et coordonnées du médiateur de la consommation (adhésion obligatoire avant de vendre à des particuliers).",
     "CGV : paiement Stripe en ligne (08/11) ; la facture Stripe sert de confirmation ; le questionnaire guidé décrit n'existe pas encore (l'éditeur le remplace).",
-    "CGV : délai de livraison de l'aperçu (7 jours) et corrections illimitées jusqu'à validation : à confirmer, c'est un engagement de travail pour Parnel.",
+    "CGV : délai de livraison de l'aperçu (7 jours) et corrections illimitées jusqu'à validation : à confirmer, c'est un engagement de travail pour demande.",
 ]
 
 

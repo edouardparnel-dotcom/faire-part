@@ -1,6 +1,6 @@
-"""Les formules mariage dites avec les mots des mariés (Parnel, 26/12/2026 : « des termes qui parlent aux mariés, qui correspondent à leur besoin »).
+"""Les formules mariage dites avec les mots des mariés (demande, 26/12/2026 : « des termes qui parlent aux mariés, qui correspondent à leur besoin »).
 Une seule source pour l'accueil, la page Créer, l'espace des mariés, les CGV et l'anglais. La clé « Faire-part » ne change pas (paiements déjà faits),
-mais elle s'affiche « Sérénité » : le besoin comblé, pas l'objet (Parnel, 26/12). Toujours passer par nom(). N'écrire ici que ce que l'espace fait vraiment. Prix et options incluses : sites.py."""
+mais elle s'affiche « Sérénité » : le besoin comblé, pas l'objet (demande, 26/12). Toujours passer par nom(). N'écrire ici que ce que l'espace fait vraiment. Prix et options incluses : sites.py."""
 
 # formule : titre (le besoin), phrase, groupes (moment vécu, lignes), résumé court pour Créer et l'espace
 FR = {
@@ -87,7 +87,7 @@ def valeur_html(val, prix, e, en=False):
     return f'<p class="vaut">{e(f"{prix(val)} of extras included" if en else f"{prix(val)} d’options comprises")}</p>' if val else ''
 
 def film_html(pre, creer, prix, e, en=False):
-    """Sous les trois formules : le film souvenir, à ajouter à n'importe laquelle (Parnel, 26/12)."""
+    """Sous les trois formules : le film souvenir, à ajouter à n'importe laquelle (demande, 26/12)."""
     return f"""<a class="film-plus" href="{creer}&amp;options=montage"><video data-src="{pre}accueil/diapo-film.mp4" poster="{pre}accueil/diapo-film.jpg" muted loop playsinline preload="none" aria-label="{'The keepsake film on a phone' if en else 'Le film souvenir sur un téléphone'}"></video>
     <span class="t"><small>{'With any plan' if en else 'Avec chaque formule, si vous le souhaitez'}</small><strong>{'The keepsake film' if en else 'Le film souvenir'}</strong><span>{'Five minutes of your day, edited and set to music. Delivered within 15 days of the wedding.' if en else 'Cinq minutes de votre journée, montées et mises en musique. Livré sous 15 jours après le mariage.'}</span></span>
     <span class="p"><b>{e(prix)}</b><i>{'Add the film' if en else 'Ajouter le film'} →</i></span></a>"""

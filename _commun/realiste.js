@@ -63,7 +63,7 @@
     const fin = () => { if (!fini) { fini = true; ouvrir(); } };
     film.addEventListener('ended', fin);
     film.addEventListener('error', fin);
-    // la fin de la vidéo est une carte immobile : on n'attend pas qu'elle se termine (remarque de Parnel : la page arrivait en retard)
+    // la fin de la vidéo est une carte immobile : on n'attend pas qu'elle se termine (remarque de demande : la page arrivait en retard)
     film.addEventListener('timeupdate', () => { if (film.duration && film.currentTime >= film.duration - 0.4) fin(); });
     film.play().then(() => setTimeout(fin, ((film.duration || 8) + 1.5) * 1000), fin);
   }
@@ -117,7 +117,7 @@
     });
   }
   // Programme en cartes côte à côte : il défile tout seul, carte après carte, tant qu'il est à l'écran ; un geste de l'invité le met
-  // en pause quelques secondes (Parnel 14/11).
+  // en pause quelques secondes (demande 14/11).
   document.querySelectorAll('.frise').forEach(fr => {
     let pause = 0, vue = false;
     new IntersectionObserver(es => es.forEach(x => { vue = x.isIntersecting; }), { threshold: .4 }).observe(fr);

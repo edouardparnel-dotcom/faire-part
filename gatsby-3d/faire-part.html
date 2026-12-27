@@ -142,7 +142,7 @@ const direPhrase = async brut => {
   mvLecture = performance.now() + Math.min(5500, 1900 + n * 34); requestAnimationFrame(() => requestAnimationFrame(() => { d.style.opacity = 1; }));
 };
 const accueillir = async () => { const c = await mvConnexion(), i = await c.fs.getDoc(c.fs.doc(c.db, `events/${c.E}/invites/${c.G}`)); if (i.exists()) saluer(prenomInvite(i.data().nom)); };
-// ---------- La langue de l'invité (Parnel, 23/12) : celle de sa fiche, sinon celle par défaut du mariage ; ?lang= pour essayer
+// ---------- La langue de l'invité (demande, 23/12) : celle de sa fiche, sinon celle par défaut du mariage ; ?lang= pour essayer
 let traduit = x => x;
 const parler = async (lg, trad) => { if (!lg || lg === 'fr') return; const m = await import('../app/langues3d.js?v=50'); traduit = m.installer3D(lg, [...(FETE ? FETE.traductions(lg) : []), ...(trad || [])]); P.langue = lg; };
 // Un mot en guise de surprise : écrit sur une carte aux couleurs de la scène, donc dans la langue de l'invité (aucun texte dans une image toute faite)
@@ -294,7 +294,7 @@ const U = { uTemps: { value: 0 } };
 const composer = new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene, camera));
 // Profondeur de champ : la mise au point suit le coquillage, le fond se brouille comme dans un vrai objectif
-// Finesse de l'image (Parnel, 23/12 : « le sol semble pixeliser ») : bords lissés dès le départ, puis 2 points par pixel si l'appareil tient ; on redescend pour de bon s'il peine
+// Finesse de l'image (demande, 23/12 : « le sol semble pixeliser ») : bords lissés dès le départ, puis 2 points par pixel si l'appareil tient ; on redescend pour de bon s'il peine
 const plusFin = (() => { const CRANS = [[2, 4], [1.5, 4], [1.5, 0]]; let cran = 1, monte = devicePixelRatio > 1.5, avant = 0, somme = 0, n = -45, lents = 0; window.__cran = cran; composer.renderTarget2.samples = 4;
   const regler = k => { cran = window.__cran = k; lents = 0; const [p, l] = CRANS[k], v = Math.min(devicePixelRatio, p); composer.renderTarget2.samples = l; composer.renderTarget2.dispose(); renderer.setPixelRatio(v); composer.setPixelRatio(v); somme = 0; n = -20; };
   return now => { const d = now - avant; avant = now; if (d > 400) { somme = 0; n = Math.min(n, 0); return; } if (++n <= 0) return; somme += Math.min(d, 60); if (n < 40) return; const m = somme / n; somme = n = 0;
@@ -608,7 +608,7 @@ const coupeO = (g, x, y, z, e = 1) => { const C = new THREE.Group(); C.position.
 // 2 · La tenue : un carton à chapeau ; le haut-de-forme en sort, les nœuds papillon et les plumes donnent les couleurs
 { const g = poserP(2), H = .66, R = .44, h = .52; gueridon(g, H, .70); const B = new THREE.Group(); B.position.set(0, H + .085, -.18); g.add(B); const carton = std({ color: '#1b1712', roughness: .8 }), creme = std({ color: '#efe4cb', roughness: .95, side: THREE.DoubleSide });
   B.add(maille(new THREE.CylinderGeometry(R, R, h, 90, 1, true), carton, 0, h / 2, 0), maille(new THREE.CylinderGeometry(R - .008, R - .008, h, 90, 1, true), creme, 0, h / 2, 0), maille(new THREE.CylinderGeometry(R - .01, R - .01, .02, 60), creme, 0, .02, 0)); for (const y of [.012, h - .006]) B.add(maille(jonc(R, .008, 110), orO, 0, y, 0)); const mat = matEcrit(1400, 860); { const m = facade(R + .004, h - .05, 1.13, mat); m.position.y = h / 2 + .002; B.add(m); }
-  // le carton est posé sur son couvercle (appuyé contre le côté, il rentrait dans le carton : Parnel, 24/12), papier de soie, haut-de-forme de soie noire
+  // le carton est posé sur son couvercle (appuyé contre le côté, il rentrait dans le carton : demande, 24/12), papier de soie, haut-de-forme de soie noire
   B.add(maille(new THREE.CylinderGeometry(R + .034, R + .034, .078, 90), carton, 0, -.043, 0), maille(jonc(R + .035, .007, 110), orO, 0, -.077, 0), maille(jonc(R + .035, .007, 110), orO, 0, -.008, 0));
   for (let i = 0; i < 13; i++) { const a = i / 13 * 6.2832, q = new THREE.PlaneGeometry(.26, .2, 5, 5), p = q.attributes.position; for (let k = 0; k < p.count; k++) p.setZ(k, .03 * Math.sin(p.getX(k) * 22 + i) + .02 * Math.sin(p.getY(k) * 25 + i * 2)); q.computeVertexNormals(); q.rotateX(.45).rotateY(a + Math.PI / 2 - Math.PI / 2).translate(Math.sin(a) * (R - .1), h - .02 + .02 * (i % 3), Math.cos(a) * (R - .1)); B.add(maille(q, creme)); }
   const Ch = new THREE.Group(); B.add(Ch); const soie = std({ color: '#131316', roughness: .62, side: THREE.DoubleSide, envMapIntensity: .8 }); { const q = tour([[0, .34], [.17, .34], [.182, .332], [.172, .2], [.166, .06], [.172, .02], [.2, .008], [.27, .0], [.275, .008], [.2, .018]], 80), p = q.attributes.position; for (let k = 0; k < p.count; k++) { const r = Math.hypot(p.getX(k), p.getZ(k)); if (r > .19) p.setY(k, p.getY(k) + .9 * Math.pow(p.getX(k), 2) * ((r - .19) / .08)); p.setZ(k, p.getZ(k) * 1.06); } q.computeVertexNormals(); Ch.add(new THREE.Mesh(q, soie), maille(new THREE.CylinderGeometry(.170, .1735, .06, 70, 1, true).scale(1, 1, 1.06), std({ color: '#c99a45', roughness: .6, metalness: .3 }), 0, .062, 0)); } plumeO(Ch, .16, .05, .06, .5, .1, 1.2, -.15);
@@ -740,7 +740,7 @@ function murs(p) { const b = bord(p.z) - .75; p.x = Math.max(-b, Math.min(b, p.x
 }
 await etape(50);
 // ---------- La gravure : les prénoms en ivoire sur la carte de laque, filets d'or à gradins, un éventail en tête
-// ---------- La photo du couple sur l'invitation, avec les prénoms (option, Parnel 23/12) : 'cercle', 'degrade' ou 'fond'
+// ---------- La photo du couple sur l'invitation, avec les prénoms (option, demande 23/12) : 'cercle', 'degrade' ou 'fond'
 // PI = { t: [haut, bas] du texte sur le canevas, h: haut libre, m: marge du cadre, v: couleur de la carte, o: ovale, d: bords fondus, or: filet du cercle }
 const photosLues = new Map(), chargerPhoto = url => { if (!photosLues.has(url)) photosLues.set(url, lirePhoto(url)); return photosLues.get(url); };
 const lirePhoto = url => new Promise(fini => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => fini(im); im.onerror = () => { console.warn('Photo de l’invitation illisible'); fini(null); }; setTimeout(() => fini(null), 8000); im.src = url; });
@@ -806,7 +806,7 @@ const rayons = (x, y, c = OR, l = 230) => { x.strokeStyle = x.fillStyle = c; x.l
 const gradins = (x, W, H, m, g, l, c = OR) => { x.strokeStyle = c; x.lineWidth = l; x.beginPath(); for (const [i, [sx, sy]] of [[1, 1], [-1, 1], [-1, -1], [1, -1]].entries()) { const X = sx > 0 ? m : W - m, Y = sy > 0 ? m : H - m, p = [[X, Y + sy * g * 2], [X + sx * g, Y + sy * g * 2], [X + sx * g, Y + sy * g], [X + sx * g * 2, Y + sy * g], [X + sx * g * 2, Y]]; if (i % 2) p.reverse(); p.forEach((q, k) => i || k ? x.lineTo(...q) : x.moveTo(...q)); } x.closePath(); x.stroke(); };
 function dessinerCompte() { ecrireSur(PLAQUES[4].mat, (x, W, H) => { papierFond(x, W, H, '#f3e7cd'); x.strokeStyle = OR; for (const [r, l] of [[566, 14], [540, 4]]) { x.lineWidth = l; x.beginPath(); x.arc(600, 600, r, 0, 7); x.stroke(); } for (let i = 0; i < 25; i++) { const a = Math.PI * (1.1 + .8 * i / 24); x.lineWidth = i % 2 ? 4 : 8; x.beginPath(); x.moveTo(600 + Math.cos(a) * 528, 600 + Math.sin(a) * 528); x.lineTo(600 + Math.cos(a) * (i % 2 ? 480 : 455), 600 + Math.sin(a) * (i % 2 ? 480 : 455)); x.stroke(); }
   x.fillStyle = BORD; titreV(x, 'Il reste', 292, 600, 140); x.fillStyle = ENCRE; resteP().forEach((v, i) => { const cx = 600 + (i - 1) * 345 + (i ? 22 : -14); x.font = `${resteP()[0] > 99 ? 160 : 190}px ${P.F.titre}`; x.fillText(String(v), cx, 530); x.font = `700 58px ${P.F.texte}`; x.letterSpacing = '3px'; x.fillText(['JOURS', 'HEURES', 'MIN'][i], cx + 2, 678); x.letterSpacing = '0px'; }); rayons(x, 790); x.fillStyle = BORD; ligneP(x, 'avant le', 880, 70, P.F.texte, 600); ligneP(x, P.date, 982, 86, P.F.titre, 640); }); }
-// ---------- Programme de plus de 6 moments (Parnel, 23/12 : « le texte se réduit pour tout faire rentrer ») : l'heure et le titre côte à côte, une seule taille pour toute la liste, titres longs sur deux lignes
+// ---------- Programme de plus de 6 moments (demande, 23/12 : « le texte se réduit pour tout faire rentrer ») : l'heure et le titre côte à côte, une seule taille pour toute la liste, titres longs sur deux lignes
 const couperP = (x, t, max) => { const r = []; let l = ''; for (const w of t.split(' ')) { const e = l ? l + ' ' + w : w; if (x.measureText(e).width > max && l) { r.push(l); l = w; } else l = e; } r.push(l); return r; };
 const tailleP = (x, haut, g, d) => { let k = Math.min(84, haut * .56), s = k; const larg = () => { x.font = `${k}px ${P.F.titre}`; return Math.max(...P.prog.map(q => x.measureText(q[0]).width)); }; while (larg() > (d - g) * .27 && k > 16) k -= 1.5; const c = larg() + Math.max(24, k * .5), max = d - g - c;
   for (s = Math.min(84, haut * .56); s > 16; s -= 1) { x.font = `600 ${s}px ${P.F.texte}`; if (P.prog.every(q => { const L = couperP(x, q[1], max); return L.every(l => x.measureText(l).width <= max) && (L.length === 1 || (L.length === 2 && s <= haut * .41)); })) break; } return { k, s, c, max }; };
@@ -864,7 +864,7 @@ function jouer() {
   const borne = (v, a, b) => Math.max(a, Math.min(b, v)), ecartAngle = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
   const cibles = [scene.getObjectByName('sable'), scene.getObjectByName('rocs'), scene.getObjectByName('coraux'), coquille];
   const RECIT = ['Un appel : c’est ce soir', 'Le champagne coule', 'La trompette ouvre le bal'], ORDRE = [0, 1, 2], QUETE = [{ o: 'telephone',  }, { o: 'pyramide',  }, { o: 'trompette',  }];
-  // ---------- Trois trouvailles différentes, trois gestes différents (Parnel, 23/12 : « redondant de retrouver 3 fois le même objet »)
+  // ---------- Trois trouvailles différentes, trois gestes différents (demande, 23/12 : « redondant de retrouver 3 fois le même objet »)
   const mT = (c, r = .6, m = 0, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m, ...o });
   const tour = (pts, n = 32) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), n);
   const OR_T = () => mT('#d9ac52', .28, .9), LAITON = () => mT('#b98a3e', .38, .85), CUIVRE = () => mT('#b9673c', .36, .85), FERN = () => mT('#23201d', .55, .7);

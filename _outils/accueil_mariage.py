@@ -1,4 +1,4 @@
-"""Accueil Mariage de maisonvivat.com : la maquette validée par Parnel le 21/12/2026, sur fond noir.
+"""Accueil Mariage de maisonvivat.com : la maquette validée par demande le 21/12/2026, sur fond noir.
 En haut : un diaporama de 3 vidéos (le faire-part en 3D, le direct, le film souvenir).
 Appelé par sites.page() pour le site 'mariage' ; les formules et les prix viennent de sites.py (jamais recopiés à la main)."""
 from html import escape as e
@@ -196,7 +196,7 @@ def corps(site, pre, creer):
     import sites as S
     demo = f'{pre}citadelle-3d/faire-part.html'
     # 1. le diaporama du haut
-    # Ordre du 25/12 (Parnel : « le faire-part est une partie, pas l'essentiel ») : le direct, le film, puis l'invitation.
+    # Ordre du 25/12 (demande : « le faire-part est une partie, pas l'essentiel ») : le direct, le film, puis l'invitation.
     diapos = [('direct', 'Le direct', "Le jour J, la famille restée loin suit la cérémonie sur son téléphone, et vous écrit."),
               ('film', 'Le film', "Le lendemain, le film de votre journée arrive, à partager avec tous vos invités."),
               ('faire-part', 'L’invitation 3D', "Vos invités entrent dans le lieu, trouvent trois objets cachés, et vos prénoms apparaissent.")]

@@ -1,5 +1,5 @@
 // Save-the-date en 3D (?f=std) : on arrive devant la porte, on touche une fois, les prénoms et la date apparaissent.
-// Le moteur de chaque scène appelle ce module (branchement : animations-3d/objets/std3d.py). Aucun jeu (Parnel, 26/12).
+// Le moteur de chaque scène appelle ce module (branchement : animations-3d/objets/std3d.py). Aucun jeu (demande, 26/12).
 export const TITRE = "RÉSERVEZ LA DATE";
 let barre, mention = false;
 // Téléphone sans 3D : le save-the-date en images de la même famille
