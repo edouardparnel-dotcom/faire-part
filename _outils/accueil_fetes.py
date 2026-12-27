@@ -110,7 +110,7 @@ def corps(site, pre, creer):
     k, f, img = site['cle'], FETES[site['cle']], f'{pre}_commun/fetes/'
     lieux = [x for x in S.LIEUX_FETE[k] if os.path.exists(f'{RACINE}/accueil/fetes/{k}-{x}.webp')]
     demo = lambda s: f'{pre}{s}/faire-part.html?fete={k}'
-    vue = lambda s: f'{pre}accueil/fetes/{k}-{s}.webp'
+    vue = lambda s: f'{pre}accueil/fetes/{k}-{s}.webp?v=2'
     papier = f'{pre}app/jeux-imprimer.html?demo={k}'
     etapes = ''.join(f'<div><p class="n">{n + 1} · {e(a)}</p><h3>{e(b)}</h3><p>{e(c)}</p></div>' for n, (a, b, c) in enumerate(f['parcours']))
     def valeur(v):
