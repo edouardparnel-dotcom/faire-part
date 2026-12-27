@@ -1288,7 +1288,7 @@ function jouer() {
       if (D.actif) {
         const k = Math.min(1, (now - D.t0) / 1000 / D.dur), u = doux(k), c = vueStation(D.i);
         mFin.lookAt(c.pos, c.vise, Y); qFin.setFromRotationMatrix(mFin);
-        camera.position.lerpVectors(D.de.pos, c.pos, u); { const av = D.i < 0 ? c.pos : D.de.pos, ar = D.i < 0 ? D.de.pos : c.pos; if (av.z > 3 && ar.z < -4) { const pts = [av, new THREE.Vector3(-3.6, 2.7, 4.2), new THREE.Vector3(-5, 2.9, -.6), new THREE.Vector3(-3.4, 2.5, -6), ar].map(p => p.clone()); if (D.i < 0) pts.reverse(); camera.position.copy(new THREE.CatmullRomCurve3(pts, false, 'centripetal').getPointAt(u)); } else camera.position.y += Math.sin(Math.PI * u) * D.arc; camera.position.y += Math.sin(ta * .7) * .025 * u; }
+        camera.position.lerpVectors(D.de.pos, c.pos, u); { const av = D.i < 0 ? c.pos : D.de.pos, ar = D.i < 0 ? D.de.pos : c.pos; if (av.z > 3 && ar.z < -4) { const pts = [av, ...[new THREE.Vector3(-3.6, 2.7, 4.2), new THREE.Vector3(-5, 2.9, -.6), new THREE.Vector3(-3.4, 2.5, -6)].filter((q, i, L) => q.z > ar.z + 1.2 && !L.slice(i + 1).some(r => r.z > q.z)), ar].map(p => p.clone()); if (D.i < 0) pts.reverse(); camera.position.copy(new THREE.CatmullRomCurve3(pts, false, 'centripetal').getPointAt(u)); } else camera.position.y += Math.sin(Math.PI * u) * D.arc; camera.position.y += Math.sin(ta * .7) * .025 * u; }
         mFin.lookAt(camera.position, c.vise, Y); qFin.setFromRotationMatrix(mFin); camera.quaternion.slerpQuaternions(D.de.quat, qFin, doux(Math.min(1, k * 1.7)));
         if (D.i >= 0) lampe.position.copy(CENTRES[D.i]).add(new THREE.Vector3(-2.6, 3.2, 2)); lampe.intensity += ((D.i === 3 && !VUES[3] ? 2.4 : 0) - lampe.intensity) * .05;
         animer(t, ta, true);
