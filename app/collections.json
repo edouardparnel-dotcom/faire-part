@@ -357,6 +357,13 @@
   "img": "../bali-3d/apercus/vignette.webp"
  },
  {
+  "slug": "express-3d",
+  "nom": "L’Express des Neiges en 3D",
+  "culture": "Mariage d’hiver, wagon-salon · en 3D",
+  "famille": "Mer, neige et étoiles",
+  "img": "../express-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "gatsby-3d",
   "nom": "Gatsby en 3D",
   "culture": "Années folles · en 3D",

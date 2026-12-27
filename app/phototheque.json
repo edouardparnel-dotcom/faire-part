@@ -1350,6 +1350,21 @@
 "nom": "La Terrasse des Rizières en 3D"
 },
 {
+"src": "../express-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "L’Express des Neiges en 3D"
+},
+{
+"src": "../express-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "L’Express des Neiges en 3D"
+},
+{
+"src": "../express-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "L’Express des Neiges en 3D"
+},
+{
 "src": "../kreyol-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Case sur la Baie en 3D"

@@ -80,6 +80,7 @@ EMOTIONS = {
     'cyclades-3d': "Au bout de la ruelle, la cloche sonne. La coupole s'ouvre, et c'est tout le village qui vous attend.",
     'come-3d': 'Le canot ralentit, le ruban est coupé. La glycine se relève, et le lac tout entier est de la fête.',
     'bali-3d': "Le pont se balance, le jour se lève. La brume s'écarte doucement, et vos deux prénoms sont là.",
+    'express-3d': "Dehors, la neige file le long des vitres. Dedans, il fait bon : le chocolat est servi, le sifflet retentit, et les portes s'ouvrent sur vos prénoms.",
     'kreyol-3d': "L'odeur du café, la radio qui joue votre chanson, le parquet encore frais. On tourne la manivelle, les volets se replient, et la baie entre dans la maison avec vos prénoms.",
     'lehenga-3d': "Les œillets cueillis à l'aube, les bracelets qui tintent, le soleil qui descend sur le lac. On tire le cordon, le rideau de fleurs s'écarte, et vos prénoms apparaissent. Deux familles vont danser toute la nuit.",
     'gatsby-3d': "Le téléphone sonne : c'est ce soir. Le champagne descend de coupe en coupe, une trompette lance l'orchestre, et le grand éventail se replie sur vos prénoms. La nuit ne fait que commencer.",

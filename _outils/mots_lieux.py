@@ -24,6 +24,7 @@ MOTS = {
     'huipil-3d': 'Huipil Mexique mexicain Mexico Mexican Oaxaca hacienda', 'emeraude-3d': 'émeraude emerald Chantilly galerie art gallery', 'porcelaine-3d': 'porcelaine porcelain Sceaux France atelier workshop',
     'fond-marin': 'fond marin sous-marin mer océan underwater sea ocean', 'plage-3d': f'sable sand Antilles Caraïbes Caribbean {MER}', 'chalet-3d': 'chalet montagne neige hiver ski Alpes mountain snow winter', 'lanternes-celestes': 'lanternes lanterns lac lake nuit night',
     'celeste-3d': 'céleste étoiles stars observatoire observatory Provence nuit night', 'marine-3d': f'marine île de Ré island port harbour bateau boat France {MER}',
+    'express-3d': 'train express wagon rails Megève Alpes montagne neige hiver Noël mountain snow winter railway',
     'paris-3d': 'Paris toits rooftops France', 'gatsby-3d': 'Gatsby années folles art déco Paris twenties', 'opera-3d': 'opéra opera théâtre theatre Lyon France', 'nocturne-3d': 'nocturne chapelle église chapel church Rouen Normandie Normandy nuit night France', 'soie-3d': 'soie silk Lyon France atelier workshop',
 }
 
