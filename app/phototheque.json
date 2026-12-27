@@ -180,6 +180,21 @@
 "nom": "Tibeb"
 },
 {
+"src": "../rideau-d-eau-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "Le Jardin des Roses blanches"
+},
+{
+"src": "../rideau-d-eau-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "Le Jardin des Roses blanches"
+},
+{
+"src": "../rideau-d-eau-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "Le Jardin des Roses blanches"
+},
+{
 "src": "../grande-tablee-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Grande Tablée"

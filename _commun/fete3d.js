@@ -4,7 +4,7 @@ const FETES = {
   anniversaire: { nom: "Anniversaire", mot: "compte sur vous", aux: "aux organisateurs", des: "des organisateurs", les: "les organisateurs", la: "la fête",
     demo: { titre: "Les 50 ans de Nadia", photo: "anniversaire.jpg", surprise: "anniversaire-surprise.jpg", heure: "20 h 00", jour: "Samedi 15 mai 2027", date: "15 · 05 · 2027", iso: "2027-05-15T20:00:00+02:00", repondre: "avant le 15 avril 2027", merci: "La fête commence avec vous",
       prog: [["20 h 00", "Tout le monde est là"], ["20 h 30", "Surprise !"], ["21 h 00", "Dîner"], ["22 h 30", "Les bougies"], ["23 h 00", "La piste est à vous"]] } },
-  bapteme: { nom: "Baptême", mot: "un premier grand jour", aux: "aux parents", des: "des parents", les: "les parents", la: "la journée",
+  bapteme: { nom: "Baptême", mot: "son grand jour", aux: "aux parents", des: "des parents", les: "les parents", la: "la journée",
     demo: { titre: "Baptême d’Alma", photo: "bapteme.jpg", surprise: "bapteme-surprise.jpg", heure: "11 h 00", jour: "Dimanche 6 juin 2027", date: "06 · 06 · 2027", iso: "2027-06-06T11:00:00+02:00", repondre: "avant le 10 mai 2027", merci: "Merci de veiller sur elle",
       prog: [["11 h 00", "La cérémonie"], ["12 h 00", "Photos de famille"], ["12 h 30", "Déjeuner"], ["15 h 00", "Le gâteau et les dragées"], ["16 h 00", "Les mots pour Alma"]],
       tenue: ["Tenue claire", "Des couleurs douces, et des chaussures pour jouer dans le jardin."] } },
@@ -23,7 +23,7 @@ const FETES = {
 // Une personne différente dans chaque lieu (demande, 27/12). Photo : _commun/fetes/<fête>-<lieu>.jpg (marketing/photos_fetes.py). 1 = un garçon.
 const LIEUX = {
   anniversaire: { "grande-tablee-3d": ["Les 45 ans de Fatou"], "gatsby-3d": ["Les 30 ans d’Elias"], "opera-3d": ["Les 80 ans de Jeanne"], "paris-3d": ["Les 25 ans de Léa"], "plage-3d": ["Les 50 ans de Nadia"], "grand-hotel-3d": ["Les 60 ans d’Hélène"], "kanaval-3d": ["Les 20 ans de Samuel"], "chalet-3d": ["Les 55 ans de Marc"], "bali-3d": ["Les 35 ans de Mai"] },
-  bapteme: { "chapelle-3d": ["Baptême de Rose"], "orangerie-3d": ["Baptême d’Alma"], "champetre-3d": ["Baptême de Louise"], "provence-3d": ["Baptême de Nathan", 1], "celeste-3d": ["Baptême de Gabriel", 1], "verriere-3d": ["Baptême d’Élise"] },
+  bapteme: { "rideau-d-eau-3d": ["Baptême de Noé", 1], "chapelle-3d": ["Baptême de Rose"], "orangerie-3d": ["Baptême d’Alma"], "champetre-3d": ["Baptême de Louise"], "provence-3d": ["Baptême de Nathan", 1], "celeste-3d": ["Baptême de Gabriel", 1], "verriere-3d": ["Baptême d’Élise"] },
   baby: { "petit-matin-3d": ["Baby shower de Lina"], "provence-3d": ["Baby shower de Camille"], "verriere-3d": ["Baby shower de Naomi"], "lanternes-celestes": ["Baby shower de Manon"], "champetre-3d": ["Baby shower de Julie"], "orangerie-3d": ["Baby shower de Clara"], "plage-3d": ["Baby shower de Maya"] },
   gender: { "grand-secret-3d": ["Salomé & Yanis"], "lanternes-celestes": ["Inès & Karim"], "celeste-3d": ["Grâce & David"], "paris-3d": ["Sofia & Lucas"], "plage-3d": ["Marina & Hugo"], "verriere-3d": ["Emma & Paul"], "provence-3d": ["Chloé & Simon"] },
   naissance: { "petit-matin-3d": ["Bienvenue à Agathe"], "provence-3d": ["Bienvenue à Noé", 1], "celeste-3d": ["Bienvenue à Lila"], "lanternes-celestes": ["Bienvenue à Isaac", 1], "orangerie-3d": ["Bienvenue à Jules", 1] },
@@ -54,7 +54,7 @@ export function noms(evt) {
   return { a: n.a, b: n.b };
 }
 // Ces scènes ont leur propre photo surprise
-const SURPRISES = ["grande-tablee-3d", "grand-secret-3d"];
+const SURPRISES = ["rideau-d-eau-3d", "grande-tablee-3d", "grand-secret-3d"];
 // La démonstration : la même scène, avec une fête d’exemple
 export function demo(P, dossier = "../_commun/fetes/") {
   const lieu = location.pathname.split("/").at(-2), [autre, lui] = (LIEUX[type] || {})[lieu] || [], { surprise, ...base } = F.demo;
