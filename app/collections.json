@@ -364,6 +364,13 @@
   "img": "../express-3d/apercus/vignette.webp"
  },
  {
+  "slug": "cinema-3d",
+  "nom": "Le Cinéma des Étoiles en 3D",
+  "culture": "Mariage de cinéma, salle et plateau · en 3D",
+  "famille": "Villes et grandes soirées",
+  "img": "../cinema-3d/apercus/vignette.webp"
+ },
+ {
   "slug": "gatsby-3d",
   "nom": "Gatsby en 3D",
   "culture": "Années folles · en 3D",
