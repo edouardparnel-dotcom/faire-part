@@ -110,6 +110,13 @@ body{background:#16130F}
 .formules3 .sombre .choisir{background:#C9A86A;color:#16130F;border-color:#C9A86A}
 .mv-clair .note{margin-top:28px;font-size:15px;line-height:1.7;color:#6B6052}
 .mv-clair .note a{color:#8A6A36}
+.mv-avis{padding:96px clamp(24px,5vw,80px);background:#1E1914}
+.mv-avis h2{margin:14px 0 0;font-size:clamp(34px,4vw,46px);line-height:1.15;color:#F8F3EA}
+@media (max-width:760px){.mv-avis{padding:72px 22px}}
+.mv-avis .mots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(28px,5vw,72px);margin-top:36px}
+.mv-avis figure{margin:0;padding-left:24px;border-left:1px solid #C9A86A}
+.mv-avis blockquote{margin:0;font-size:clamp(17px,1.5vw,20px);line-height:1.65;color:#E6DDCF}
+.mv-avis figcaption{margin-top:18px;font-family:Italiana,serif;font-size:24px;color:#C9A86A}
 .mv-essai{padding:112px clamp(24px,5vw,80px);background:#16130F;text-align:center}
 .mv-essai .lg{max-width:820px;display:flex;flex-direction:column;gap:26px;align-items:center}
 .mv-essai h2{font-size:clamp(34px,4vw,48px);line-height:1.15;color:#F8F3EA}
@@ -329,6 +336,13 @@ def corps(site, pre, creer):
 {''.join(f'''    <a href="{pre}cartes-a-imprimer/?lieu={slug}&amp;modele={img.replace('-dos', '')}"><img src="{pre}accueil/carte-{img}.webp" width="520" height="738" loading="lazy" alt="{e(alt)}"></a>
 ''' for slug, img, alt in PAPIERS)}  </div>
   <p class="note">Quatorze modèles par lieu, à vos prénoms, compris dès la formule Signature. Vous les imprimez chez vous ou chez l’imprimeur de votre choix. <a class="lien-or" href="{pre}cartes-a-imprimer/">Voir les quatorze modèles →</a></p>
+</div></section>
+
+<section id="avis" class="mv-avis"><div class="lg">
+  <div class="intro"><p class="etq">Ils nous ont confié leur invitation</p><h2>Leurs mots.</h2></div>
+  <div class="mots">
+{''.join(f"""    <figure><blockquote>«&nbsp;{e(a['texte'])}&nbsp;»</blockquote><figcaption>{e(a['signature'])}</figcaption></figure>
+""" for a in S.AVIS if a['valide'] and a['site'] == 'mariage')}  </div>
 </div></section>
 
 <section id="formules" class="mv-clair"><div class="lg">
