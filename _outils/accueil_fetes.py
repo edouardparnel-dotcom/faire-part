@@ -7,7 +7,7 @@ import accueil_mariage as M
 import besoins as B
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LIEUX = {'petit-matin-3d': ('La chambre du petit matin', 'Un mobile, des cerisiers en fleurs'), 'gatsby-3d': ('Le grand salon Gatsby', 'Or, plumes et jazz'), 'opera-3d': ('Le théâtre', 'Le rideau se lève'), 'paris-3d': ('Les toits de Paris', 'Une enseigne qui s’allume'), 'plage-3d': ('La plage', 'Une voile au coucher du soleil'),
+LIEUX = {'grand-secret-3d': ('Le jardin du grand secret', 'Une boîte géante, un envol de ballons'), 'petit-matin-3d': ('La chambre du petit matin', 'Un mobile, des cerisiers en fleurs'), 'gatsby-3d': ('Le grand salon Gatsby', 'Or, plumes et jazz'), 'opera-3d': ('Le théâtre', 'Le rideau se lève'), 'paris-3d': ('Les toits de Paris', 'Une enseigne qui s’allume'), 'plage-3d': ('La plage', 'Une voile au coucher du soleil'),
          'grand-hotel-3d': ('Le grand hôtel', 'L’ascenseur arrive'), 'kanaval-3d': ('Le carnaval', 'La couleur et la fête'), 'chalet-3d': ('Le chalet', 'La neige et le feu de bois'), 'bali-3d': ('Le pavillon de Bali', 'Un jardin au bout du monde'),
          'chapelle-3d': ('La chapelle au bord de mer', 'Des fleurs et des embruns'), 'orangerie-3d': ('L’orangerie', 'La lumière du matin'), 'champetre-3d': ('Le domaine du moulin', 'La glycine et la pierre'), 'provence-3d': ('La Provence', 'Une arche de fleurs, la lavande'),
          'celeste-3d': ('L’observatoire', 'Une voûte d’étoiles'), 'verriere-3d': ('La verrière', 'Un jardin d’hiver, le soir'), 'lanternes-celestes': ('Le lac aux lanternes', 'Une lumière qui s’envole')}
@@ -63,8 +63,8 @@ FETES = {
              ('gender-surprise.jpg', 'Les cris sont gardés', 'Les photos de tous les téléphones arrivent au même endroit : vos visages, et ceux d’en face.', None, '')],
     jh2='De quoi patienter jusqu’à la réponse.', jp='Des jeux pour les deux camps, sur le téléphone et sur papier.',
     jeux=[('Les pronostics', 'Fille ou garçon, qui criera le plus fort : le classement tombe après la révélation.'), ('Le bingo des théories', '« Trouvez quelqu’un qui croit à la forme du ventre. » Il y en a toujours un.'), ('L’escape game', 'Les deux camps cherchent la même réponse. Le coffre s’ouvre sur le mot que vous avez choisi.'), ('Les bulletins', 'Le jour, le poids, le prénom deviné : à découper et à garder jusqu’à la naissance.')],
-    parcours=[('ILS REÇOIVENT', 'Une question, pas une réponse', 'Un lac couvert de lanternes, vos deux prénoms, et le doute.'), ('ILS VOTENT', 'Et défendent leur camp', 'Chacun répond, donne son pronostic et choisit sa couleur.'), ('ILS CRIENT', 'Ici et au loin', 'Cinq, quatre, trois : la couleur arrive sur tous les écrans, et vous la découvrez avec eux.'), ('VOUS GARDEZ', 'Tous les visages', 'Les photos et les messages, réunis pour le bébé.')],
-    lh2='Un lieu où l’on retient son souffle.', lp='Six lieux à parcourir en 3D, à vos deux prénoms.'),
+    parcours=[('ILS REÇOIVENT', 'Une question, pas une réponse', 'Une boîte géante au fond d’un jardin, vos deux prénoms, et le doute.'), ('ILS VOTENT', 'Et défendent leur camp', 'Chacun répond, donne son pronostic et choisit sa couleur.'), ('ILS CRIENT', 'Ici et au loin', 'Cinq, quatre, trois : la couleur arrive sur tous les écrans, et vous la découvrez avec eux.'), ('VOUS GARDEZ', 'Tous les visages', 'Les photos et les messages, réunis pour le bébé.')],
+    lh2='Un lieu où l’on retient son souffle.', lp='Des lieux à parcourir en 3D, à vos deux prénoms.'),
   'naissance': dict(
     etq='Bienvenue au monde', h1='Présentez‑le à tous, sans quitter ses bras.',
     sous='Un faire-part à son prénom, un seul lien pour la famille, et des visites annoncées à l’avance. Vous vous reposez.',

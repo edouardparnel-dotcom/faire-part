@@ -180,6 +180,21 @@
 "nom": "Tibeb"
 },
 {
+"src": "../grand-secret-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "Le Jardin du Grand Secret"
+},
+{
+"src": "../grand-secret-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "Le Jardin du Grand Secret"
+},
+{
+"src": "../grand-secret-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "Le Jardin du Grand Secret"
+},
+{
 "src": "../petit-matin-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Chambre du Petit Matin"

@@ -13,7 +13,7 @@ const FETES = {
       prog: [["15 h 00", "Clara arrive, chut"], ["15 h 30", "Les jeux"], ["16 h 30", "Le goûter"], ["17 h 30", "Les cadeaux"]],
       tenue: ["Tout en douceur", "Une touche de blanc ou de pastel, et de quoi être à l’aise."] } },
   gender: { nom: "Fille ou garçon ?", aux: "aux futurs parents", des: "des futurs parents", les: "les futurs parents", la: "la fête",
-    demo: { titre: "Inès & Karim", photo: "gender.jpg", surprise: "gender-surprise.jpg", heure: "16 h 00", jour: "Samedi 24 avril 2027", date: "24 · 04 · 2027", iso: "2027-04-24T16:00:00+02:00", repondre: "avant le 10 avril 2027", merci: "Votre pronostic compte",
+    demo: { titre: "Inès & Karim", photo: "gender.jpg", surprise: "gender-surprise.jpg", heure: "16 h 00", jour: "Samedi 5 juin 2027", date: "05 · 06 · 2027", iso: "2027-06-05T16:00:00+02:00", repondre: "avant le 20 mai 2027", merci: "Votre pronostic compte",
       prog: [["16 h 00", "Accueil et derniers votes"], ["17 h 00", "La révélation"], ["17 h 15", "Le gâteau"], ["18 h 00", "Les jeux"]],
       tenue: ["Votre camp, votre couleur", "Rose, bleu, ou les deux si vous hésitez encore."] } },
   naissance: { nom: "Naissance", mot: "a hâte de vous voir", aux: "aux parents", des: "des parents", les: "les parents", la: "la rencontre",
@@ -25,7 +25,7 @@ const LIEUX = {
   anniversaire: { "gatsby-3d": ["Les 30 ans d’Elias"], "opera-3d": ["Les 80 ans de Jeanne"], "paris-3d": ["Les 25 ans de Léa"], "plage-3d": ["Les 50 ans de Nadia"], "grand-hotel-3d": ["Les 60 ans d’Hélène"], "kanaval-3d": ["Les 20 ans de Samuel"], "chalet-3d": ["Les 55 ans de Marc"], "bali-3d": ["Les 35 ans de Mai"] },
   bapteme: { "chapelle-3d": ["Baptême de Rose"], "orangerie-3d": ["Baptême d’Alma"], "champetre-3d": ["Baptême de Louise"], "provence-3d": ["Baptême de Nathan", 1], "celeste-3d": ["Baptême de Gabriel", 1], "verriere-3d": ["Baptême d’Élise"] },
   baby: { "petit-matin-3d": ["Baby shower de Lina"], "provence-3d": ["Baby shower de Camille"], "verriere-3d": ["Baby shower de Naomi"], "lanternes-celestes": ["Baby shower de Manon"], "champetre-3d": ["Baby shower de Julie"], "orangerie-3d": ["Baby shower de Clara"], "plage-3d": ["Baby shower de Maya"] },
-  gender: { "lanternes-celestes": ["Inès & Karim"], "celeste-3d": ["Grâce & David"], "paris-3d": ["Sofia & Lucas"], "plage-3d": ["Marina & Hugo"], "verriere-3d": ["Emma & Paul"], "provence-3d": ["Chloé & Simon"] },
+  gender: { "grand-secret-3d": ["Salomé & Yanis"], "lanternes-celestes": ["Inès & Karim"], "celeste-3d": ["Grâce & David"], "paris-3d": ["Sofia & Lucas"], "plage-3d": ["Marina & Hugo"], "verriere-3d": ["Emma & Paul"], "provence-3d": ["Chloé & Simon"] },
   naissance: { "petit-matin-3d": ["Bienvenue à Agathe"], "provence-3d": ["Bienvenue à Noé", 1], "celeste-3d": ["Bienvenue à Lila"], "lanternes-celestes": ["Bienvenue à Isaac", 1], "orangerie-3d": ["Bienvenue à Jules", 1] },
 };
 // en es pt ht it de nl tr ar zh vi sw yo
