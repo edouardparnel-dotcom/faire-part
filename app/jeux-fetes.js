@@ -1,6 +1,11 @@
 // Les jeux proposés d'avance, selon la fête. L'organisateur change ce qu'il veut ; rien n'est ouvert aux invités sans son geste.
 // Mariage : les textes d'origine restent dans organisateur.js et jeux-espace.js.
-const seul = titre => { const t = String(titre || "").trim(), m = t.match(/(?:\s(?:de la|de|du|des|à|pour)\s|[dl][’'])(.{1,40})$/i); return (m ? m[1] : t.split(/\s+(?:&|et)\s+/i)[0]).trim(); };
+export const seul = titre => { const t = String(titre || "").trim(), m = t.match(/(?:\s(?:de la|de|du|des|à|pour)\s|[dl][’'])(.{1,40})$/i); return (m ? m[1] : t.split(/\s+(?:&|et)\s+/i)[0]).trim(); };
+// Ceux que l'on fête : « Awa & Thomas », « Nadia », « Alma ». Pour un gender reveal, les futurs parents.
+export const nomsFete = evt => { const t = String(evt?.titre || "").trim(); if (!t) return ""; const type = evt?.type || "mariage", deux = /\s(?:&|et)\s/i.test(t);
+  if (type === "mariage" || deux) return t.replace(/^(?:le\s+)?(?:mariage|baptême|baby shower|gender reveal|révélation|anniversaire|bienvenue)\s+(?:de la\s|de\s|du\s|des\s|à\s|chez\s|d[’'])\s*/i, "").trim(); return seul(t); };
+export const de = nom => /^[aeiouyhàâäéèêëîïôöùûü]/i.test(nom) ? `d’${nom}` : `de ${nom}`;
+const couple = evt => { const [a, b] = nomsFete(evt).split(/\s+(?:&|et)\s+/i); return a && b ? [a, b] : []; };
 const chiffres = d => { const s = String(d || ""); return s.length >= 10 ? s.slice(8, 10) + s.slice(5, 7) : ""; };
 export const JEUX = {
   anniversaire: evt => { const p = seul(evt.titre) || "la star du jour"; return {
@@ -12,7 +17,7 @@ export const JEUX = {
       { type: "photo", q: "Remettez la photo en ordre. En quelle année a-t-elle été prise ?", r: "", photo: "" }, { type: "mot", q: "Dans quelle ville est passée son enfance ?", r: "", indice: "" }, { type: "code", q: "Un message à déchiffrer", r: "Et maintenant, le gâteau", indice: "Partagez-vous les mots." }],
     bingo: ["connaît " + p + " depuis l’école", "a déjà voyagé avec " + p, "a une photo de " + p + " à 20 ans", "est venu de loin", "a le même signe astro", "sait imiter " + p, "a déjà partagé un appartement avec " + p, "connaît son plat préféré", "a dansé avec " + p, "a un secret sur " + p, "travaille avec " + p, "fait partie de la famille", "a pleuré de rire ce soir", "porte une touche dorée", "a déjà été en retard à cause de " + p, "connaît son premier métier"],
     bingoTitre: "Trouvez quelqu’un qui…", mots: ["BOUGIES", "GATEAU", "SURPRISE", "CADEAU", "MUSIQUE", "DANSE", "AMIS", "FAMILLE", "SOUVENIR", "SANTE"],
-    bulletin: ["L’heure de la première larme", "La chanson qui videra la piste", "La chanson qui la remplira", "Qui partira en dernier"], bulletinTitre: "Mes pronostics de la soirée" }; },
+    bulletin: ["L’heure de la première larme", "La chanson qui videra la piste", "La chanson qui la remplira", "Qui partira en dernier"], bulletinTitre: `Mes pronostics pour ${p}` }; },
   bapteme: evt => { const p = seul(evt.titre) || "l’enfant"; return {
     quiz: `Combien pesait ${p} à la naissance ?\nMoins de 3 kg\n*Entre 3 et 3,5 kg\nPlus de 3,5 kg\n\nQuel est son jouet préféré ?\n*Son doudou\nUn livre\nLes clés de la maison\n\nQui se lève la nuit ?\nMaman\nPapa\n*Cela dépend des nuits`,
     pronos: `Quel sera le premier métier rêvé de ${p} ?\nPompier\nMaîtresse ou maître\nAstronaute\n\nÀ qui ${p} ressemblera le plus à dix ans ?\nÀ sa mère\nÀ son père\nÀ un grand-parent`,
@@ -32,23 +37,23 @@ export const JEUX = {
       { type: "mot", q: "Une chanson pour s’endormir, en huit lettres", r: "BERCEUSE", indice: "Elle se chante tout bas." }, { type: "photo", q: "Remettez la photo en ordre.", r: "", photo: "" }, { type: "code", q: "Un message à déchiffrer", r: "Bientôt dans nos bras", indice: "Partagez-vous les mots." }],
     bingo: ["Des bodys", "Un doudou", "Un livre", "Des chaussons", "Un bavoir", "Une couverture", "Quelque chose de jaune", "Un hochet", "Un pyjama", "Des couches", "Un bonnet", "Un jouet en bois", "Quelque chose fait main", "Une gigoteuse", "Un cadre photo", "Quelque chose avec des étoiles"],
     bingoTitre: "Le bingo des cadeaux", mots: ["BIBERON", "DOUDOU", "BERCEAU", "COUCHES", "PYJAMA", "TETINE", "CALIN", "BODY", "SIESTE", "CHAUSSON"],
-    bulletin: ["Le jour de sa naissance", "Son heure", "Son poids", "Le prénom que je devine"], bulletinTitre: "Mes pronostics pour le bébé" }; },
-  gender: () => ({
+    bulletin: ["Le jour de sa naissance", "Son heure", "Son poids", "Le prénom que je devine"], bulletinTitre: `Mes pronostics pour le bébé ${de(p)}` }; },
+  gender: evt => { const [a, b] = couple(evt), eux = a ? `${a} et ${b}` : "les futurs parents"; return {
     quiz: `Qui a deviné la grossesse en premier ?\nUne grand-mère\n*Une amie\nPersonne\n\nQuel est le prénom provisoire du bébé ?\n*Haricot\nCrevette\nBidou`,
-    pronos: `Fille ou garçon ?\nUne fille\nUn garçon\n\nQui criera le plus fort à la révélation ?\nLa future maman\nLe futur papa\nUne grand-mère`,
-    defis: ["L’équipe fille au complet", "L’équipe garçon au complet", "La tête des futurs parents à la révélation", "Une grand-mère qui sait déjà tout", "Quelqu’un qui a changé d’avis", "Un fou rire"],
-    dits: ["La future maman", "Le futur papa", "Les grands-parents"], roles: ["La réaction au test", "Le prénom proposé en premier", "La théorie infaillible"],
+    pronos: `Fille ou garçon ?\nUne fille\nUn garçon\n\nQui criera le plus fort à la révélation ?\n${a || "La future maman"}\n${b || "Le futur papa"}\nUne grand-mère`,
+    defis: ["L’équipe fille au complet", "L’équipe garçon au complet", a ? `La tête ${de(a)} et ${de(b)} à la révélation` : "La tête des futurs parents à la révélation", "Une grand-mère qui sait déjà tout", "Quelqu’un qui a changé d’avis", "Un fou rire"],
+    dits: [a || "La future maman", b || "Le futur papa", "Les grands-parents"], roles: ["La réaction au test", "Le prénom proposé en premier", "La théorie infaillible"],
     escape: [{ type: "lettres", q: "Remettez les lettres en ordre : tout le monde l’attend.", r: "SURPRISE", indice: "" }, { type: "cadenas", q: "Le jour et le mois de la première échographie", r: "", indice: "" },
       { type: "mot", q: "Rose et bleu mélangés donnent quelle couleur ?", r: "VIOLET / MAUVE / LILAS", indice: "Essayez avec de la peinture." }, { type: "photo", q: "Remettez la photo en ordre.", r: "", photo: "" }, { type: "code", q: "Un message à déchiffrer", r: "La réponse est dans la boîte", indice: "Partagez-vous les mots." }],
-    bingo: ["porte du rose", "porte du bleu", "a déjà deviné juste", "a une fille", "a un garçon", "a des jumeaux dans la famille", "croit à la forme du ventre", "a changé d’avis", "a apporté un cadeau neutre", "connaît le prénom", "a crié en premier", "a filmé la révélation", "a un avis sur les envies de sucré", "est venu de loin", "a pleuré", "a déjà repris du gâteau"],
+    bingo: ["porte du rose", "porte du bleu", "a déjà deviné juste", "a une fille", "a un garçon", "a des jumeaux dans la famille", "croit à la forme du ventre", "a changé d’avis", "a apporté un cadeau neutre", a ? `connaît ${a} depuis l’enfance` : "connaît le prénom", "a crié en premier", "a filmé la révélation", "a un avis sur les envies de sucré", "est venu de loin", "a pleuré", "a déjà repris du gâteau"],
     bingoTitre: "Trouvez quelqu’un qui…", mots: ["FILLE", "GARCON", "SURPRISE", "SECRET", "BALLON", "PRENOM", "FAMILLE", "BEBE", "ROSE", "BLEU"],
-    bulletin: ["Fille ou garçon", "Le jour de sa naissance", "Son poids", "Le prénom que je devine"], bulletinTitre: "Mon pronostic" }),
+    bulletin: ["Fille ou garçon", "Le jour de sa naissance", "Son poids", "Le prénom que je devine"], bulletinTitre: `Mon pronostic pour ${eux}` }; },
 };
 JEUX.naissance = evt => { const b = JEUX.bapteme(evt), p = seul(evt.titre) || "le bébé"; return { ...b, defis: [`${p} dans les bras de quatre personnes différentes`, "Trois générations sur la même photo", "Les plus petites mains de la journée", "Un bâillement", "Un câlin de cousins"], escape: b.escape.map(e => e.type === "mot" ? { ...e, q: "Le deuxième prénom du bébé" } : e), mots: ["BIBERON", "DOUDOU", "BERCEAU", "NAISSANCE", "PYJAMA", "FAMILLE", "CALIN", "SOURIRE", "SIESTE", "PRENOM"] }; };
-JEUX.mariage = evt => { const [a, b] = String(evt.titre || "").split(/\s+(?:&|et)\s+/i); return {
-  defis: ["Une photo de toute votre table", "Un fou rire", "Trois générations sur la même photo", "Quelqu’un que vous ne connaissiez pas ce matin", "Les mariés sans qu’ils vous voient", "Le plus beau pas de danse"], dits: [a || "La mariée", b || "Le marié", "Tous les deux"], roles: [], escape: [], quiz: "", pronos: "",
-  bingo: ["a pleuré pendant la cérémonie", "connaît les mariés depuis plus de dix ans", "est venu d’un autre pays", "a déjà attrapé un bouquet", "est marié depuis plus de vingt ans", "parle trois langues", "a dansé en premier", "porte du vert", "a présenté les mariés", "a fait plus de 300 km", "sait faire un discours", "a repris du dessert", "a moins de dix ans", "a plus de soixante-dix ans", "connaît le lieu du voyage", "a retiré ses chaussures"],
+JEUX.mariage = evt => { const [a, b] = couple(evt); return {
+  defis: ["Une photo de toute votre table", "Un fou rire", "Trois générations sur la même photo", "Quelqu’un que vous ne connaissiez pas ce matin", a ? `${a} et ${b} sans être vu` : "Les mariés sans qu’ils vous voient", "Le plus beau pas de danse"], dits: [a || "La mariée", b || "Le marié", "Tous les deux"], roles: [], escape: [], quiz: "", pronos: "",
+  bingo: ["a pleuré pendant la cérémonie", a ? `connaît ${a} ou ${b} depuis plus de dix ans` : "connaît les mariés depuis plus de dix ans", "est venu d’un autre pays", "a déjà attrapé un bouquet", "est marié depuis plus de vingt ans", "parle trois langues", "a dansé en premier", "porte du vert", a ? `a présenté ${a} à ${b}` : "a présenté les mariés", "a fait plus de 300 km", "sait faire un discours", "a repris du dessert", "a moins de dix ans", "a plus de soixante-dix ans", "connaît le lieu du voyage", "a retiré ses chaussures"],
   bingoTitre: "Trouvez quelqu’un qui…", mots: ["ALLIANCE", "BOUQUET", "TEMOIN", "CHAMPAGNE", "MUSIQUE", "DANSE", "FAMILLE", "AMOUR", "GATEAU", "VOYAGE"],
-  bulletin: ["L’heure de la première larme", "La durée du premier discours", "Qui dansera en dernier", "Où ils seront dans dix ans"], bulletinTitre: "Mes pronostics" }; };
+  bulletin: ["L’heure de la première larme", "La durée du premier discours", "Qui dansera en dernier", a ? `Où seront ${a} et ${b} dans dix ans` : "Où ils seront dans dix ans"], bulletinTitre: a ? `Mes pronostics pour ${a} et ${b}` : "Mes pronostics" }; };
 export const jeuxPour = evt => (JEUX[evt?.type] || JEUX.mariage)(evt || {});
 export const prenomFete = evt => seul(evt?.titre);

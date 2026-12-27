@@ -87,13 +87,14 @@ export function jouer(el, jeu, o) {
     const s = E(), ouvert = secret !== null, e = jeu.enigmes[choix];
     if (el.contains(document.activeElement) && document.activeElement.name === 'r') saisie = document.activeElement.value;
     const avait = document.activeElement?.name === 'r' && el.contains(document.activeElement);
-    el.innerHTML = `<div class="eg${ouvert ? ' eg-ouvert' : ''}">
+    el.innerHTML = `<div class="eg${ouvert ? ' eg-ouvert' : ''}${o.lieu ? ' eg-habille' : ''}">
+      ${o.lieu ? `<div class="eg-lieu"><img src="${esc(o.lieu)}" alt=""></div>` : ''}${o.noms ? `<p class="eg-noms">${esc(o.noms)}</p>` : ''}
       <header class="eg-tete"><span>${esc(o.equipe || '')}</span><b class="eg-chrono">${s.debut ? duree((s.fin || Date.now()) - s.debut) : ''}</b></header>
       <div class="eg-scene" aria-hidden="true"><img class="eg-ferme" src="${base}coffre/ferme.webp" alt=""><img class="eg-beant" src="${base}coffre/ouvert.webp" alt=""></div>
       ${ouvert ? `<div class="eg-secret"><h2>${t('Le coffre est ouvert')}</h2><p>${esc(secret).replace(/\n/g, '<br>')}</p>${jeu.titre ? `<p class="eg-signe">${esc(jeu.titre)}</p>` : ''}</div>`
       : `<div class="eg-sceaux">${jeu.enigmes.map((x, i) => `<button type="button" data-ouvrir-eg="${i}" class="${trouves()[i] ? 'fait' : ''}${choix === i ? ' actif' : ''}" aria-label="${t('Énigme')} ${i + 1}${trouves()[i] ? ', ' + t('Trouvé') : ''}">${trouves()[i] ? '✓' : i + 1}</button>`).join('')}</div>
         ${e ? `<section class="eg-carte"><h2>${esc(e.q || t('Remettez la photo en ordre.'))}</h2>${trouves()[choix] ? `<p class="eg-bon">${t('Trouvé')}${e.type !== 'photo' ? ` : ${esc(trouves()[choix].split('|').slice(1).join('|'))}` : ''}</p>` : `${epreuve(e, choix)}<p class="eg-non" role="status">${esc(message)}</p>${e.indice ? (indices.has(choix) ? `<p class="eg-indice">${esc(e.indice)}</p>` : `<button type="button" class="eg-lien" data-indice="${choix}">${t('Un indice')}</button>`) : ''}`}</section>`
-        : `<section class="eg-carte"><h2>${t('Le secret des mariés')}</h2><p>${t('Trouvez toutes les réponses pour ouvrir le coffre. Partagez-vous les énigmes autour de la table.')}</p></section>`}
+        : `<section class="eg-carte"><h2>${t(o.titre || 'Le secret des mariés')}</h2><p>${t('Trouvez toutes les réponses pour ouvrir le coffre. Partagez-vous les énigmes autour de la table.')}</p></section>`}
         ${o.quitter ? `<button type="button" class="eg-lien" data-quitter>${esc(o.quitter)}</button>` : ''}`}</div>`;
     if (avait) { const z = el.querySelector('[name=r]'); z?.focus({ preventScroll: true }); z?.setSelectionRange(z.value.length, z.value.length); }
   }

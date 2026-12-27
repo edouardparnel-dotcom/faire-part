@@ -6,8 +6,10 @@ import { auth, db, storage, $, esc, heure, majuscule, LOCAL, PRET, bandeau } fro
 import { signInAnonymously, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import { doc, getDoc, getDocs, setDoc, updateDoc, addDoc, deleteDoc, collection, query, where, onSnapshot, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import { ref, uploadBytes, getDownloadURL, deleteObject } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js';
-import { traduire, champ, LANGUES, LOCALES, RTL, langueChoisie, memoriserLangue, dateLangue } from './langues.js?v=16';
+import { traduire, champ, LANGUES, LOCALES, RTL, langueChoisie, memoriserLangue, dateLangue } from './langues.js?v=17';
 import { theme } from './themes.js?v=4';
+import { decorJeux, varsJeux, ecritures } from './decor-jeux.js?v=1';
+import { nomsFete } from './jeux-fetes.js?v=2';
 import { preparer, versBlob, appliquerRetouche } from './retouche.js?v=2';
 
 if (LOCAL) bandeau('Mode local · émulateurs Firebase, données de test');
@@ -186,14 +188,16 @@ function formTenue() {
 }
 
 // ── Jeux : quiz sur les mariés et pronostics ; les réponses restent modifiables jusqu'à la révélation.
+// Le décor de l'invitation 3D, les écritures et les noms habillent les jeux
+function enteteJeux() { const d = decorJeux(evt), z = $('#jeux'); ecritures(d); z.className = 'jeux-habit'; z.style.cssText = varsJeux(d); return `<div class="jeux-lieu">${d.img ? `<img src="${esc(d.img)}" alt="">` : ''}<p>${esc(nomsFete(evt))}</p></div>`; }
 function rendreJeux() {
   const z = $('#jeux'); if (!z || enSaisie()) return;
   const autres = cartesJeux();
-  if (!quiz || (!quiz.ouvert && !quiz.revele)) { z.innerHTML = autres || `<div class="app-carte"><h2>${t('Les jeux')}</h2><p class="app-note">${t('Les jeux ouvrent bientôt.')}</p></div>`; return; }
+  if (!quiz || (!quiz.ouvert && !quiz.revele)) { z.innerHTML = autres ? enteteJeux() + autres : `${enteteJeux()}<div class="app-carte"><h2>${t('Les jeux')}</h2><p class="app-note">${t('Les jeux ouvrent bientôt.')}</p></div>`; return; }
   const Q = quiz.questions || [], P = quiz.pronos || [], m = mesJeux || {};
   const choix = (nom, i, q, val, bonne) => `<div class="question"><p><b>${esc(champ(q, 'q', L))}</b></p><div class="choix-rep">${(q.choix || []).map((c, k) => `<label class="${val === k ? 'choisi' : ''} ${bonne === k ? 'bonne' : ''}"><input type="radio" name="${nom}${i}" value="${k}" ${val === k ? 'checked' : ''} ${quiz.revele ? 'disabled' : ''} hidden>${esc(c)}</label>`).join('')}</div></div>`;
   const score = quiz.revele ? Q.filter((q, i) => m.quiz?.[i] === q.bonne).length : null;
-  z.innerHTML = `${autres}<form class="app-carte" id="f-jeux"><h2>${t('Les jeux')}</h2>${quiz.revele ? `<p class="ok-msg">${t('Les réponses sont révélées.')}${Q.length ? ` ${t('Votre score')} : <b>${score} / ${Q.length}</b>` : ''}</p>` : ''}
+  z.innerHTML = `${enteteJeux()}${autres}<form class="app-carte" id="f-jeux"><h2>${t('Les jeux')}</h2>${quiz.revele ? `<p class="ok-msg">${t('Les réponses sont révélées.')}${Q.length ? ` ${t('Votre score')} : <b>${score} / ${Q.length}</b>` : ''}</p>` : ''}
     ${Q.length ? `<h3 class="serif" style="font-size:22px;margin:10px 0">${t('Le quiz')}</h3>${Q.map((q, i) => choix('q', i, q, m.quiz?.[i], quiz.revele ? q.bonne : -1)).join('')}` : ''}
     ${P.length ? `<h3 class="serif" style="font-size:22px;margin:16px 0 10px">${t('Les pronostics')}</h3>${P.map((q, i) => choix('p', i, q, m.pronos?.[i], -1) + (quiz.revele && classement?.pronos?.[i] ? `<p class="app-note">${q.choix.map((c, k) => `${esc(c)} : ${classement.pronos[i][k] || 0}`).join(' · ')}</p>` : '')).join('')}` : ''}
     ${quiz.revele ? '' : `<button class="btn clair" style="margin-top:12px">${t('Valider mes réponses')}</button>`}<p class="ok-msg" id="m-jeux">${mesJeux && !quiz.revele ? t('Réponses enregistrées. Vous pouvez les changer jusqu\'à la révélation.') : ''}</p>
@@ -203,10 +207,10 @@ function rendreJeux() {
 // Le coffre (page à part, coffre.html), les défis photo et « Qui a dit ça ? » : visibles seulement quand le couple les ouvre.
 function cartesJeux() {
   const noms = dits?.choix || [], m = mesDits?.dits || {}, D = dits?.dits || [];
-  return `${coffre ? `<a class="app-carte carte-coffre" href="coffre.html?e=${encodeURIComponent(E)}&g=${encodeURIComponent(T)}"><img src="coffre/ferme.webp" alt=""><span><b>${t('Le secret des mariés')}</b>${t('Des énigmes à résoudre avec votre table, un coffre à ouvrir.')}<i class="btn">${t('Commencer')}</i></span></a>` : ''}
+  return `${coffre ? `<a class="app-carte carte-coffre" href="coffre.html?e=${encodeURIComponent(E)}&g=${encodeURIComponent(T)}"><img src="coffre/ferme.webp" alt=""><span><b>${t(evt.type && evt.type !== 'mariage' ? 'Le secret du coffre' : 'Le secret des mariés')}</b>${t('Des énigmes à résoudre avec votre table, un coffre à ouvrir.')}<i class="btn">${t('Commencer')}</i></span></a>` : ''}
     ${defis?.liste?.length ? `<div class="app-carte"><h2>${t('Les défis photo')}</h2><ul class="defis">${defis.liste.map((x, i) => { const p = photos.find(y => y.token === T && y.defi === x); return `<li>${p ? `<img src="${esc(p.url)}" alt="">` : ''}<span>${esc(x)}</span><label class="btn petit${p ? ' clair' : ''}">${t(p ? 'Refaire' : 'Ajouter ma photo')}<input type="file" accept="image/*" data-defi="${i}" hidden></label></li>`; }).join('')}</ul><p class="ok-msg" role="status">${esc(msgDefi)}</p></div>` : ''}
     ${D.length ? `<form class="app-carte" id="f-dits"><h2>${t('Qui a dit ça ?')}</h2>${dits.revele ? `<p class="ok-msg">${t('Les réponses sont révélées.')} ${t('Votre score')} : <b>${D.filter((x, i) => m[i] === x.bonne).length} / ${D.length}</b></p>` : ''}
-      ${D.map((x, i) => `<div class="question"><p><b>« ${esc(x.q)} »</b></p><div class="choix-rep">${noms.map((n, k) => `<label class="${m[i] === k ? 'choisi' : ''} ${dits.revele && x.bonne === k ? 'bonne' : ''}"><input type="radio" name="d${i}" value="${k}" ${m[i] === k ? 'checked' : ''} ${dits.revele ? 'disabled' : ''} hidden>${esc(k === 2 ? t('Tous les deux') : n)}</label>`).join('')}</div></div>`).join('')}
+      ${D.map((x, i) => `<div class="question"><p><b>« ${esc(x.q)} »</b></p><div class="choix-rep">${noms.map((n, k) => `<label class="${m[i] === k ? 'choisi' : ''} ${dits.revele && x.bonne === k ? 'bonne' : ''}"><input type="radio" name="d${i}" value="${k}" ${m[i] === k ? 'checked' : ''} ${dits.revele ? 'disabled' : ''} hidden>${esc(t(n))}</label>`).join('')}</div></div>`).join('')}
       ${dits.revele ? '' : `<button class="btn clair" style="margin-top:12px">${t('Valider mes réponses')}</button>`}<p class="ok-msg" id="m-dits">${mesDits && !dits.revele ? t('Réponses enregistrées. Vous pouvez les changer jusqu\'à la révélation.') : ''}</p>
       ${dits.revele && dits.classement?.length ? `<h3 class="serif" style="font-size:22px;margin:16px 0 8px">${t('Le classement')}</h3><ol class="classement">${dits.classement.slice(0, 10).map(x => `<li><span>${esc(x.prenom)}</span><b>${x.score} / ${x.sur}</b></li>`).join('')}</ol>` : ''}</form>` : ''}`;
 }

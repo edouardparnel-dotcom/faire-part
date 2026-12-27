@@ -8,8 +8,8 @@ import { ref, deleteObject, uploadBytes, getDownloadURL } from 'https://www.gsta
 import { httpsCallable } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-functions.js';
 import { LANGUES, dateLangue } from './langues.js?v=16';
 import { pageSecret, clicSecret, chargerSecret } from './secret-espace.js?v=1';
-import { jeuxPour } from './jeux-fetes.js?v=1';
-import { espaceJeux } from './jeux-espace.js?v=2';
+import { jeuxPour } from './jeux-fetes.js?v=2';
+import { espaceJeux } from './jeux-espace.js?v=3';
 import { pageTraditions, momentVide, lireTraditions, pagePortrait, validerPortrait, retirerPortrait } from './traditions.js?v=1';
 import { STYLES, appliquerRetouche } from './retouche.js?v=2';
 import { lireCSV, invitesDepuisCSV, telephone, telechargerCSV, personnes, declineTout, prenom, MESSAGES, remplir, planningType, POSTES, METIERS, STATUTS, euros, LIENS, DISTANCE, infractions, MESSAGES_LANGUES, proposerPlacement } from './espace.js?v=4';

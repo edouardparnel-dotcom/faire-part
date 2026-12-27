@@ -1452,6 +1452,7 @@ for (const [l, v] of Object.entries({
   yo: ["Àṣírí ìyàwó àti ọkọ", "Ẹ wá gbogbo ìdáhùn láti ṣí àpótí náà. Ẹ pín àwọn àlọ́ láàárín tábìlì.", "Bẹ̀rẹ̀", "Yí tábìlì padà", "Gbìyànjú", "Ìdáhùn rẹ", "Àmì kan", "Àlọ́", "A ti rí i", "Kì í ṣe èyí. Máa wá a.", "Fọwọ́ kan ẹyọ méjì láti pààrọ̀ wọn.", "Tún fọ́tò náà tò.", "Àpótí náà ti ṣí", "Àpótí náà yóò ṣí nígbà ayẹyẹ.", "Eré náà kò ṣí. Tún ojú ìwé náà gbé.", "Ṣí gbogbo ìjápọ̀ ìpè rẹ.", "Àlọ́ láti yanjú pẹ̀lú tábìlì rẹ, àpótí láti ṣí.", "Ìpèníjà fọ́tò", "Fi fọ́tò mi kún un", "Tún un ṣe", "Ta ló sọ èyí?", "Àwọn méjèèjì", "Fọ́tò náà kò lọ. Tún gbìyànjú."]
 })) JEUX.forEach((k, i) => { T[l][k] ??= v[i]; });
 
+for (const [l, v] of Object.entries({"en": "The secret of the chest", "es": "El secreto del cofre", "pt": "O segredo do cofre", "ht": "Sekrè kòf la", "it": "Il segreto dello scrigno", "de": "Das Geheimnis der Truhe", "nl": "Het geheim van de kist", "tr": "Sandığın sırrı", "ar": "سر الصندوق", "zh": "宝箱的秘密", "vi": "Bí mật của chiếc rương", "sw": "Siri ya sanduku", "yo": "Àṣírí àpótí náà"})) T[l]["Le secret du coffre"] = v;
 export const traduire = (langue, texte) => T[langue]?.[texte] ?? texte;
 // Texte écrit par les organisateurs : la version de la langue si elle existe (« texte@en »), sinon l'original.
 export const champ = (objet, nom, langue) => (langue && langue !== 'fr' && objet?.[`${nom}@${langue}`]) || objet?.[nom] || '';

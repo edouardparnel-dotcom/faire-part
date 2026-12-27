@@ -521,6 +521,7 @@ if __name__ == '__main__':
             sites.pied_modele(m, page)
     import archiver
     archiver.appliquer()
+    import decors_jeux; decors_jeux.ecrire()   # couleurs et écritures des scènes 3D, pour les jeux
     import compteur
     compteur.ajouter()
     print('vitrine ok')

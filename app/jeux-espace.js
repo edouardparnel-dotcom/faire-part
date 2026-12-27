@@ -2,11 +2,11 @@
 import { db, storage, $, esc } from './commun.js?v=6';
 import { doc, setDoc, updateDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import { ref, uploadBytes, getDownloadURL } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js';
-import { jeuxPour } from './jeux-fetes.js?v=1';
-import { TYPES, manques, sceller, jouer } from './escape.js?v=1';
+import { jeuxPour, nomsFete } from './jeux-fetes.js?v=2';
+import { TYPES, manques, sceller, jouer } from './escape.js?v=2';
+import { decorJeux, varsJeux, ecritures } from './decor-jeux.js?v=1';
 
 const pl = (n, m) => `${n} ${m}${n > 1 ? 's' : ''}`;
-const DEFIS = ['Une photo de toute votre table', 'Un fou rire', 'Trois générations sur la même photo', 'Quelqu’un que vous ne connaissiez pas ce matin', 'Les mariés sans qu’ils vous voient', 'Le plus beau pas de danse'];
 
 // c : le contexte de l'espace (lu à chaque appel : evt, outils, partage, tables, equipes, photos, dits, rendre, note, reduire)
 export function espaceJeux(c) {
@@ -19,19 +19,20 @@ export function espaceJeux(c) {
     { type: 'mot', q: 'Dans quelle ville nous sommes-nous rencontrés ?', r: '', indice: '' },
     { type: 'code', q: 'Un message de nous deux, à déchiffrer', r: 'Merci d’être là ce soir', indice: 'Partagez-vous les mots.' }] }; };
   const jeu = () => c.outils().escape || defautEscape(), publie = () => c.partage().escape || {};
-  const defis = () => c.outils().defis?.liste || (mariage() ? DEFIS : jeuxPour(c.evt()).defis), dits = () => c.outils().dits?.liste || [{ q: '', bonne: 0 }, { q: '', bonne: 1 }, { q: '', bonne: 2 }];
+  const defis = () => c.outils().defis?.liste || jeuxPour(c.evt()).defis, dits = () => c.outils().dits?.liste || [{ q: '', bonne: 0 }, { q: '', bonne: 1 }, { q: '', bonne: 2 }];
   const etat = o => o?.revele ? 'Réponses révélées' : o?.ouvert ? 'Ouvert aux invités' : 'Pas encore ouvert';
   const retour = `<button type="button" class="lien-btn" data-jeu="">← Tous les jeux</button>`, info = () => `<p class="ok-msg" role="status" style="white-space:pre-line">${esc(msg)}</p>`;
 
-  const CARTES = { escape: ['Le secret des mariés', 'Chaque table résout vos énigmes pour ouvrir un coffre.', () => etat(publie())], defis: ['Les défis photo', 'Une liste de photos à prendre pendant la fête.', () => etat(c.partage().defis)],
-    dits: ['Qui a dit ça ?', 'Vos phrases fétiches : à qui sont-elles ?', () => etat(c.partage().dits)], quiz: ['Le quiz et les pronostics', 'Des questions sur vous deux, et des paris sur la soirée.', () => etat(c.partage().quiz)] };
-  const menu = () => `${c.note('jeux')}<div class="jeux-cartes">${Object.entries(CARTES).map(([k, [n, d, s]]) => `<button type="button" data-jeu="${k}"><b>${n}</b><span>${d}</span><i>${s()}</i></button>`).join('')}</div><a class="app-carte" style="display:block;text-decoration:none;color:inherit;margin-top:16px" href="jeux-imprimer.html?e=${encodeURIComponent(E)}" target="_blank" rel="noopener"><h2>Et sur papier</h2><p class="app-note">Bingo, mots mêlés, bulletins, cartes à piocher : vos feuilles se remplissent toutes seules. Imprimez-les ou gardez le PDF.</p><b class="lien-or">Voir les jeux à imprimer →</b></a>`;
+  const titreCoffre = () => mariage() ? 'Le secret des mariés' : 'Le secret du coffre';
+  const CARTES = () => ({ escape: [titreCoffre(), 'Chaque table résout vos énigmes pour ouvrir un coffre.', () => etat(publie())], defis: ['Les défis photo', 'Une liste de photos à prendre pendant la fête.', () => etat(c.partage().defis)],
+    dits: ['Qui a dit ça ?', 'Vos phrases fétiches : à qui sont-elles ?', () => etat(c.partage().dits)], quiz: ['Le quiz et les pronostics', 'Des questions sur vous deux, et des paris sur la soirée.', () => etat(c.partage().quiz)] });
+  const menu = () => `${c.note('jeux')}<div class="jeux-cartes">${Object.entries(CARTES()).map(([k, [n, d, s]]) => `<button type="button" data-jeu="${k}"><b>${n}</b><span>${d}</span><i>${s()}</i></button>`).join('')}</div><a class="app-carte" style="display:block;text-decoration:none;color:inherit;margin-top:16px" href="jeux-imprimer.html?e=${encodeURIComponent(E)}" target="_blank" rel="noopener"><h2>Et sur papier</h2><p class="app-note">Bingo, mots mêlés, bulletins, cartes à piocher : vos feuilles prennent le décor de votre invitation et se remplissent toutes seules. Imprimez-les ou gardez le PDF.</p><b class="lien-or">Voir les jeux à imprimer →</b></a>`;
 
   function vueEscape() {
     const p = publie(), j = jeu(), eq = c.equipes().filter(x => x.partie === p.partie), n = p.enigmes?.length || 0, temps = x => x.finiLe && x.debutLe ? x.finiLe.toMillis() - x.debutLe.toMillis() : Infinity;
     const liste = eq.sort((x, y) => temps(x) - temps(y) || Object.keys(y.trouves || {}).length - Object.keys(x.trouves || {}).length);
     const suivi = p.partie ? `<div class="app-carte"><h2>${p.ouvert ? 'La partie en cours' : 'La dernière partie'}</h2>${liste.length ? `<ol class="classement">${liste.map(x => `<li><span>${esc(x.nom)}</span><b>${x.finiLe ? `Coffre ouvert en ${Math.max(1, Math.round(temps(x) / 60000))} min` : `${Object.keys(x.trouves || {}).length} / ${n}`}</b></li>`).join('')}</ol>` : '<p class="app-note">Les tables apparaîtront ici dès qu’elles commencent.</p>'}</div>` : '';
-    return `<div class="app-carte"><h2>Le secret des mariés</h2>${c.note('jeux')}<p class="app-note">Vos énigmes ouvrent un coffre. Dedans, un secret que vous écrivez. Chaque table joue ensemble, chacun sur son téléphone.</p>
+    return `<div class="app-carte"><h2>${titreCoffre()}</h2>${c.note('jeux')}<p class="app-note">Vos énigmes ouvrent un coffre. Dedans, un secret que vous écrivez. Chaque table joue ensemble, chacun sur son téléphone.</p>
       <div class="puces" style="margin-top:14px"><button class="btn petit clair" data-escape="essayer">Essayer</button>${p.ouvert ? '<button class="btn petit" data-escape="fermer">Fermer le jeu</button>' : `<button class="btn petit" data-escape="ouvrir">${eq.length ? 'Ouvrir une nouvelle partie' : 'Ouvrir aux invités'}</button>${eq.length ? '<button class="btn petit clair" data-escape="reprendre">Reprendre la partie</button>' : ''}`}</div>${info()}</div>
       ${suivi}${p.ouvert ? '<p class="app-note">Fermez le jeu pour changer les énigmes.</p>' : `<form class="app-carte" id="f-escape"><h2>Vos énigmes</h2>
       ${j.enigmes.map((e, i) => `<details class="enigme" ${manques({ secret: 'x', enigmes: [e] }).length ? 'open' : ''}><summary><b>${i + 1}</b><span>${esc(e.q || 'Nouvelle énigme')}<small>${TYPES[e.type]}${manques({ secret: 'x', enigmes: [e] }).length ? ' · à compléter' : ''}</small></span></summary><div class="enigme-champs"><label>Le genre<select name="type${i}" data-escape-type>${Object.entries(TYPES).map(([k, v]) => `<option value="${k}" ${k === e.type ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
@@ -62,9 +63,9 @@ export function espaceJeux(c) {
 
   function essai(j) {
     document.querySelector('dialog.eg-dialogue')?.remove();
-    const d = document.createElement('dialog'); d.className = 'eg-dialogue'; d.innerHTML = '<div></div>'; document.body.append(d);
-    if (!document.querySelector('link[href*="escape.css"]')) document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="escape.css?v=1">');
-    const t = {}, debut = Date.now(); let fin = null; const p = jouer(d.firstElementChild, j, { equipe: 'Essai', quitter: 'Fermer l’essai', etat: () => ({ trouves: t, debut, fin }), trouver: (i, x) => { t[i] = x; }, finir: () => { fin = Date.now(); } });
+    const d = document.createElement('dialog'); d.className = 'eg-dialogue'; d.innerHTML = '<div></div>'; const h = decorJeux(c.evt()); ecritures(h); d.style.cssText = varsJeux(h); document.body.append(d);
+    if (!document.querySelector('link[href*="escape.css"]')) document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="escape.css?v=2">');
+    const t = {}, debut = Date.now(); let fin = null; const p = jouer(d.firstElementChild, j, { lieu: h.img, noms: nomsFete(c.evt()), titre: titreCoffre(), equipe: 'Essai', quitter: 'Fermer l’essai', etat: () => ({ trouves: t, debut, fin }), trouver: (i, x) => { t[i] = x; }, finir: () => { fin = Date.now(); } });
     d.addEventListener('click', ev => { if (ev.target === d || ev.target.closest('[data-quitter]')) d.close(); }); d.addEventListener('close', () => { p.fin(); d.remove(); }); d.showModal();
   }
 
