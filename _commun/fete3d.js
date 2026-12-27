@@ -59,7 +59,7 @@ export function demo(P, dossier = "../_commun/fetes/") {
   const avant = decouper(base.titre, F.nom).a, apres = autre ? decouper(autre, F.nom).a : avant;
   const dire = x => Array.isArray(x) ? x.map(dire) : typeof x !== "string" ? x : lui ? x.replaceAll(avant, apres).replace("sur elle", "sur lui").replace("pour elle", "pour lui") : x.replaceAll(avant, apres);
   const { titre, photo, ...d } = Object.fromEntries(Object.entries({ ...base, ...(autre ? { titre: autre, photo: `${type}-${lieu}.jpg` } : {}) }).map(([k, x]) => [k, k === "titre" || k === "photo" ? x : dire(x)])), n = decouper(titre, F.nom); surtitre = n.surtitre; seul = !n.b; grand = n.a;
-  Object.assign(P, d, { a: n.a, b: n.b, photo: dossier + photo }); delete P.photoY; P.surpriseFete = dossier + surprise;
+  Object.assign(P, d, { a: n.a, b: n.b, photo: dossier + photo }); delete P.photoY; P.surpriseFete = dossier + surprise; document.title = `${titre} · Maison Vivat`;
 }
 const casse = (t, modele) => modele === modele.toLocaleUpperCase("fr") ? t.toLocaleUpperCase("fr") : t;
 export function adapter(texte) {
