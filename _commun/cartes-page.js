@@ -20,7 +20,7 @@ async function grandes() {
 let serie = 0;
 async function galerie() { const n = ++serie; await Promise.all(MODELES.map(async m => { const h = await recto(m, donnees(true)); if (n === serie) await poser(document.querySelector(`[data-m=${m.id}] .vue`), h); })); if (n === serie) $('p-modeles').dataset.pret = '1'; }
 $('p-modeles').innerHTML = MODELES.map(m => `<button type="button" data-m="${m.id}"><div class="vue"></div><b>${m.nom}</b><span>${m.desc}</span></button>`).join('');
-$('p-modeles').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; modele = MODELES.find(m => m.id === b.dataset.m); grandes(); scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
+$('p-modeles').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; modele = MODELES.find(m => m.id === b.dataset.m); grandes(); });
 $('p-lieu').addEventListener('change', () => { lieu = L.find(x => x.slug === $('p-lieu').value); grandes(); galerie(); });
 addEventListener('resize', echelle);
 const debut = () => { grandes().then(galerie); };

@@ -46,9 +46,9 @@ function garder() { clearTimeout(minuteur); $('#etat').textContent = 'Enregistre
 const champ = (n, lib, plus = '') => `<label>${lib}<input name="${n}" value="${esc(c[n])}" maxlength="80" ${plus}></label>`;
 function page_() {
   vue.innerHTML = `<div class="app-haut"><div><a class="app-note" href="organisateur.html?e=${encodeURIComponent(E)}">← Votre espace</a><h1 class="serif" style="margin-top:12px">Vos cartes à imprimer</h1>
-      <p class="app-note">Quatorze modèles dessinés autour de votre lieu. Touchez celui qui vous plaît, tout le reste se modifie dessous.</p></div></div>
-    <div class="modeles">${MODELES.map(m => `<button type="button" class="modele" data-modele="${m.id}" aria-pressed="${m.id === modele().id}"><div class="vue" style="aspect-ratio:154/216"></div><b>${esc(m.nom)}</b><span>${esc(m.desc)}</span></button>`).join('')}</div>
-    <div class="atelier"><div class="faces"><div><p>L’avant</p><div class="vue" id="face-r" style="aspect-ratio:154/216"></div></div><div><p>Le dos</p><div class="vue" id="face-v" style="aspect-ratio:154/216"></div></div></div>
+      <p class="app-note">Quatorze modèles dessinés autour de votre lieu. Touchez celui qui vous plaît, il s’affiche en grand aussitôt.</p></div></div>
+    <div class="atelier"><div class="cote"><div class="faces"><div><p>L’avant</p><div class="vue" id="face-r" style="aspect-ratio:154/216"></div></div><div><p>Le dos</p><div class="vue" id="face-v" style="aspect-ratio:154/216"></div></div></div>
+    <div class="modeles">${MODELES.map(m => `<button type="button" class="modele" data-modele="${m.id}" aria-pressed="${m.id === modele().id}"><div class="vue" style="aspect-ratio:154/216"></div><b>${esc(m.nom)}</b><span>${esc(m.desc)}</span></button>`).join('')}</div></div>
     <form id="f-carte" autocomplete="off">
       <fieldset><legend>L’avant</legend><div class="deux">${champ('a', 'Premier prénom')}${champ('b', 'Second prénom')}</div>${champ('phrase', 'Phrase', `placeholder="${esc(modele().ti)}"`)}${champ('date', 'Date')}<div class="deux">${champ('lieu', 'Lieu')}${champ('ville', 'Ville')}</div>
         <label id="z-photo" ${c.modele === 'photo' ? '' : 'hidden'}>Votre photo<input type="file" id="i-photo" accept="image/*"></label></fieldset>
@@ -85,7 +85,7 @@ addEventListener('resize', mettreALechelle);
 
 vue.addEventListener('click', ev => {
   const m = ev.target.closest('[data-modele]'), s = ev.target.closest('[data-sortie]'), i = ev.target.closest('[data-inv]');
-  if (m) { c.modele = m.dataset.modele; document.querySelectorAll('[data-modele]').forEach(x => x.setAttribute('aria-pressed', x === m)); $('#z-photo').hidden = c.modele !== 'photo'; $('[name=phrase]').placeholder = modele().ti; dessiner(); garder(); $('.atelier').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  if (m) { c.modele = m.dataset.modele; document.querySelectorAll('[data-modele]').forEach(x => x.setAttribute('aria-pressed', x === m)); $('#z-photo').hidden = c.modele !== 'photo'; $('[name=phrase]').placeholder = modele().ti; dessiner(); garder(); }
   if (s) imprimer(s.dataset.sortie);
   if (i) montrer(i.dataset.inv);
   if (ev.target.id === 'b-ligne') { c.programme.push({ cle: '', on: true, h: '', t: '' }); page_(); document.querySelector(`[data-h="${c.programme.length - 1}"]`).focus(); }

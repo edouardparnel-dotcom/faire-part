@@ -1,19 +1,25 @@
-/* Page publique des cartes à imprimer */
-.papier-page{padding:56px 0 90px}
-.papier-tete{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:64px;align-items:center}
-.papier-dit h1{margin:10px 0 8px}.papier-dit>p{max-width:42ch}
-.papier-dit label{display:block;margin:26px 0 8px;font-weight:600}
-.papier-dit select{width:100%;max-width:380px;min-height:48px;font:inherit;padding:10px 12px;border:1px solid #B9AB92;background:#fff;color:inherit}
-.papier-actions{display:flex;gap:22px;align-items:center;flex-wrap:wrap;margin:24px 0 16px}
+/* Page publique des cartes à imprimer : les modèles d'un côté, la carte en grand de l'autre, visibles ensemble (Parnel, 27/12/2026) */
+.papier-page{padding:28px 0 72px}.papier-page section{padding:0;border:0}
+.papier-atelier{display:grid;--grand:clamp(500px,calc((100vh - 372px)*1.426 + 26px),1000px);grid-template-columns:minmax(330px,1fr) minmax(0,var(--grand));gap:52px;align-items:start}
+.papier-modeles h2{font-size:20px;margin:0 0 16px}
+#p-modeles{display:grid;grid-template-columns:repeat(5,minmax(0,98px));align-items:start;gap:14px 14px}
+#p-modeles button{font:inherit;color:inherit;text-align:left;background:none;border:0;padding:0;cursor:pointer;min-width:0;position:relative}
+#p-modeles b{display:block;margin-top:7px;font-size:13px;line-height:1.25;font-weight:600}#p-modeles span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#p-modeles [aria-pressed=true] .vue{outline:2px solid var(--accent);outline-offset:3px}
+.papier-grand{position:sticky;top:104px}
+.papier-dit{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,260px);gap:4px 24px;align-items:end;margin-bottom:20px}
+.papier-dit h1{margin:4px 0 2px;font-size:30px}.papier-dit p{margin:0}
+.papier-dit label{display:block;margin:0 0 6px;font-size:14px;font-weight:600}
+.papier-dit select{width:100%;min-height:46px;font:inherit;padding:9px 12px;border:1px solid #B9AB92;background:#fff;color:inherit}
 .papier-faces{display:grid;grid-template-columns:1fr 1fr;gap:26px}.papier-faces figure{margin:0}
-.papier-faces figcaption{margin-top:14px;font-size:15px}
+.papier-faces figcaption{margin-top:10px;font-size:14px}
+.papier-actions{display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap;margin:16px 0 8px}.papier-grand .app-note{margin:0;font-size:14px}
 .papier-page .vue{position:relative;overflow:hidden;aspect-ratio:154/216;background:#fff;box-shadow:0 22px 44px -22px rgba(42,30,16,.55)}
+#p-modeles .vue{box-shadow:0 8px 18px -10px rgba(42,30,16,.5)}
 .papier-page .vue>.ci{position:absolute;left:0;top:0;transform-origin:0 0}
-.papier-modeles{margin-top:84px}.papier-modeles h2{margin-bottom:28px}
-#p-modeles{display:grid;grid-template-columns:repeat(7,1fr);align-items:start;gap:30px 20px}
-#p-modeles button{font:inherit;color:inherit;text-align:left;background:none;border:0;padding:0;cursor:pointer}
-#p-modeles b,#p-modeles span{display:block}#p-modeles b{margin-top:12px}#p-modeles span{font-size:14px;opacity:.8}
-#p-modeles [aria-pressed=true] .vue{outline:2px solid var(--accent);outline-offset:5px}
-@media (max-width:1000px){.papier-page{padding-top:32px}.papier-tete{grid-template-columns:1fr;gap:34px}.papier-faces{order:-1;gap:14px}#p-modeles{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:560px){#p-modeles{grid-template-columns:1fr 1fr;gap:26px 14px}.papier-modeles{margin-top:56px}}
-.papier-page section{padding:0;border:0}.papier-page .papier-modeles{margin-top:72px}
+@media (max-width:1180px){.papier-atelier{gap:36px}#p-modeles{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}}
+/* Petit écran : la carte, puis les modèles en ruban juste dessous */
+@media (max-width:960px){.papier-page{padding-top:20px}.papier-atelier{display:flex;flex-direction:column;gap:20px;align-items:stretch}.papier-grand{display:contents}
+.papier-dit{order:1;margin:0}.papier-faces{order:2;gap:14px}.papier-modeles{order:3;min-width:0}.papier-suite{order:4}
+.papier-modeles h2{font-size:18px;margin-bottom:10px}#p-modeles{display:flex;overflow-x:auto;gap:14px;margin:0 -20px;padding:6px 20px 12px;scroll-snap-type:x proximity;scroll-padding:20px}#p-modeles button{flex:0 0 84px;scroll-snap-align:start}}
+@media (max-width:560px){.papier-dit{grid-template-columns:1fr;gap:12px}.papier-dit h1{font-size:26px}.papier-faces figcaption{font-size:13px;margin-top:8px}}

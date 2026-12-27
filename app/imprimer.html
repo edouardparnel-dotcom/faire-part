@@ -12,14 +12,14 @@
 <link rel="stylesheet" href="cartes.css?v=2">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <style>
-.modeles{display:grid;grid-template-columns:repeat(7,1fr);gap:18px 16px;margin:18px 0 34px;align-items:start}[hidden]{display:none!important}
-.modele{font:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left;color:var(--encre)}
-.modele b{display:block;font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;margin-top:9px}.modele span{font-size:13px;color:var(--doux)}
-.modele[aria-pressed=true] .vue{outline:2px solid var(--accent);outline-offset:4px}
+.modeles{display:grid;grid-template-columns:repeat(7,1fr);gap:12px 10px;margin:20px 0 0;align-items:start}[hidden]{display:none!important}
+.modele{font:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left;color:var(--encre);position:relative;min-width:0}
+.modele b{display:block;font-family:'Cormorant Garamond',serif;font-size:14px;line-height:1.15;font-weight:600;margin-top:6px}.modele span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.modele[aria-pressed=true] .vue{outline:2px solid var(--accent);outline-offset:3px}
 .vue{overflow:hidden;box-shadow:0 14px 34px -18px rgba(0,0,0,.45);background:#fff;position:relative}
 .vue>.ci{transform-origin:0 0;position:absolute;left:0;top:0}
 .atelier{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(300px,1fr);gap:28px;align-items:start}
-.faces{display:grid;grid-template-columns:1fr 1fr;gap:16px;position:sticky;top:16px}
+.faces{display:grid;grid-template-columns:1fr 1fr;gap:16px}.cote{position:sticky;top:16px;min-width:0;max-width:calc((100vh - 330px)*1.426 + 16px)}
 .faces>div>p{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--doux);margin:0 0 8px}
 .atelier form{display:grid;gap:14px}.atelier fieldset{border:1px solid var(--filet);background:var(--papier);padding:18px;display:grid;gap:12px;margin:0;min-width:0}
 .atelier legend{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;padding:0 6px}
@@ -32,9 +32,9 @@
 .app .inv>label{display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:15px;color:var(--encre);cursor:pointer}
 .sortie{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 #impression{display:none}
-@media (max-width:860px){.atelier{grid-template-columns:1fr}.faces{position:static}}
-@media (max-width:1000px){.modeles{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}
-@media (max-width:480px){.modeles{grid-template-columns:1fr 1fr;gap:14px}.faces{gap:10px}}
+@media (max-width:860px){.atelier{grid-template-columns:1fr}.cote{position:static;max-width:none}}
+@media (max-width:860px){.modeles{display:flex;overflow-x:auto;gap:12px;margin:14px -20px 0;padding:6px 20px 12px}.modele{flex:0 0 80px}}
+@media (max-width:480px){.faces{gap:10px}}
 @media print{body{background:#fff;margin:0}body>*:not(#impression){display:none!important}#impression{display:block}
 .feuille{position:relative;overflow:hidden;break-after:page;break-inside:avoid}.feuille:last-child{break-after:auto}.feuille>.ci{position:absolute}}
 </style>
@@ -42,6 +42,6 @@
 <body>
 <main class="app" id="vue"><p class="app-note">Chargement de vos cartes…</p></main>
 <div id="impression"></div>
-<script type="module" src="imprimer.js?v=7"></script>
+<script type="module" src="imprimer.js?v=8"></script>
 </body>
 </html>
