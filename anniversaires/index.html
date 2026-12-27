@@ -207,6 +207,7 @@ body{background:#16130F}
 .ft-jeux .deux{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
 .ft-jeux dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:30px clamp(24px,3vw,48px)}.ft-jeux dt{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:28px;line-height:1.15}.ft-jeux dd{margin:8px 0 0;font-size:17px;line-height:1.55;color:#5C5246}
 .ft-jeux .papier{display:block;position:relative;aspect-ratio:1/1.02;text-decoration:none}.ft-jeux .papier img{position:absolute;width:58%;border-radius:4px;box-shadow:0 22px 50px -18px rgba(42,36,28,.5)}.ft-jeux .papier img:nth-child(1){left:0;top:9%;transform:rotate(-6deg)}.ft-jeux .papier img:nth-child(2){right:0;top:0;transform:rotate(5deg)}.ft-jeux .papier img:nth-child(3){left:21%;top:17%}
+.ft-jeux .ecrans{display:grid;gap:26px}.ft-jeux .ecrans a{display:block;color:inherit;text-decoration:none}.ft-jeux .ecrans img{width:100%;height:auto;aspect-ratio:1.72;object-fit:cover;border-radius:18px;display:block}.ft-jeux .ecrans b{display:block;font:500 27px/1.2 'Cormorant Garamond',serif;margin-top:12px}.ft-jeux .ecrans span{font-size:17px;color:#5C5246}
 .ft-jeux .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}.mv .ft-jeux .btn-enc{display:inline-block;background:#2A241C;color:#F8F3EA;text-decoration:none;padding:16px 28px;border-radius:999px;font-weight:600}.mv .ft-jeux .lien{color:#6B4F22;padding:16px 4px;font-weight:600}
 .ft-lieux{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.ft-lieux.six{grid-template-columns:repeat(6,minmax(0,1fr))}.ft-lieux.cinq{grid-template-columns:repeat(5,minmax(0,1fr))}.ft-lieux a{display:flex;flex-direction:column;gap:4px;text-decoration:none}.ft-lieux img{width:100%;height:auto;aspect-ratio:1/1.62;object-fit:cover;object-position:50% 42%;border-radius:18px;margin-bottom:10px}
 .mv .ft-lieux b{font-weight:600;color:#F3EDE2;font-size:17px}.mv .ft-lieux small{font-size:15px;color:#B5A994}
@@ -247,11 +248,11 @@ body{background:#16130F}
 
 <section id="jeux" class="mv-clair ft-jeux"><div class="lg"><div class="deux">
   <div>
-    <div class="intro"><p class="etq">Les jeux</p><h2>On ne s’ennuie à aucune table.</h2><p>Vous répondez à quelques questions. Les jeux se construisent tout seuls, avec son prénom et ses souvenirs.</p></div>
+    <div class="intro"><p class="etq">Les jeux</p><h2>On ne s’ennuie à aucune table.</h2><p>Tout se joue sur le téléphone, dans le décor de l’invitation, avec son prénom et ses souvenirs.</p></div>
     <dl><div><dt>L’escape game</dt><dd>Chaque table résout vos énigmes pour ouvrir un coffre. Dedans, le secret que vous avez écrit.</dd></div><div><dt>Le bingo des invités</dt><dd>« Trouvez quelqu’un qui a une photo de Nadia à 20 ans. » Les inconnus se parlent enfin.</dd></div><div><dt>Les défis photo</dt><dd>Une liste à relever, et les photos arrivent sur l’écran de la salle.</dd></div><div><dt>Le quiz et les pronostics</dt><dd>Son plat préféré, sa chanson, l’heure de la première larme : le classement tombe à la fin.</dd></div></dl>
-    <div class="actions"><a class="btn-enc" href="../app/jeux-imprimer.html?demo=anniversaire">Voir les jeux à imprimer</a></div>
+    <div class="actions"><a class="btn-enc" href="../app/salle.html?demo=anniversaire">Essayer les jeux</a><a class="lien" href="../app/jeux-imprimer.html?demo=anniversaire">Je préfère le papier →</a></div>
   </div>
-  <a class="papier" href="../app/jeux-imprimer.html?demo=anniversaire" aria-label="Voir les jeux à imprimer"><img src="../accueil/fetes/jeux-anniversaire-1.webp" alt="" loading="lazy"><img src="../accueil/fetes/jeux-anniversaire-2.webp" alt="" loading="lazy"><img src="../accueil/fetes/jeux-anniversaire-3.webp" alt="" loading="lazy"></a>
+  <div class="ecrans"><a href="../app/salle.html?demo=anniversaire#gateau"><img src="../app/salle/gateau.webp?v=1" alt="" loading="lazy" width="1000" height="640"><b>La pièce montée</b><span>Empilez les étages d’un gâteau en 3D. Le plus haut l’emporte.</span></a><a href="../app/salle.html?demo=anniversaire#cloches"><img src="../app/salle/cloches.webp?v=1" alt="" loading="lazy" width="1000" height="640"><b>Sous les cloches</b><span>Douze cloches d’argent, six paires à retrouver.</span></a></div>
 </div></div></section>
 
 <section id="parcours" class="mv-clair" style="padding-top:0"><div class="lg">
@@ -278,7 +279,7 @@ body{background:#16130F}
       <div class="reco"><p class="badge">Notre recommandation</p>
         <p class="nomf">Signature</p><h3>Faire vivre la fête</h3>
         <p class="prix">99 €</p>
-        <p class="comprend">Tout l&#x27;Essentiel</p><ul><li>Les jeux, sur téléphone et à imprimer</li><li>Les photos des invités sur écran</li><li>Le livre d&#x27;or, en voix et en vidéo</li><li>Un merci avec photo pour chacun</li><li>Jusqu&#x27;à trois langues</li></ul>
+        <p class="comprend">Tout l&#x27;Essentiel</p><ul><li>Les jeux, en 3D et en 2D, sur le téléphone</li><li>Les photos des invités sur écran</li><li>Le livre d&#x27;or, en voix et en vidéo</li><li>Un merci avec photo pour chacun</li><li>Jusqu&#x27;à trois langues</li></ul>
         <a class="choisir" href="../creer/?evt=anniversaire&amp;formule=1">Choisir Signature</a></div>
       <div class="sombre">
         <p class="nomf">Prestige</p><h3>Réunir même ceux qui sont loin</h3>

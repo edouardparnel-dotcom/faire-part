@@ -24,9 +24,9 @@ export function espaceJeux(c) {
   const retour = `<button type="button" class="lien-btn" data-jeu="">← Tous les jeux</button>`, info = () => `<p class="ok-msg" role="status" style="white-space:pre-line">${esc(msg)}</p>`;
 
   const titreCoffre = () => mariage() ? 'Le secret des mariés' : 'Le secret du coffre';
-  const CARTES = () => ({ escape: [titreCoffre(), 'Chaque table résout vos énigmes pour ouvrir un coffre.', () => etat(publie())], defis: ['Les défis photo', 'Une liste de photos à prendre pendant la fête.', () => etat(c.partage().defis)],
+  const CARTES = () => ({ salle: ['La salle de jeux', 'Un gâteau à empiler et des paires à retrouver en 3D, un bingo, des mots mêlés et des bulletins, sur les téléphones.', () => etat(c.partage().salle)], escape: [titreCoffre(), 'Chaque table résout vos énigmes pour ouvrir un coffre.', () => etat(publie())], defis: ['Les défis photo', 'Une liste de photos à prendre pendant la fête.', () => etat(c.partage().defis)],
     dits: ['Qui a dit ça ?', 'Vos phrases fétiches : à qui sont-elles ?', () => etat(c.partage().dits)], quiz: ['Le quiz et les pronostics', 'Des questions sur vous deux, et des paris sur la soirée.', () => etat(c.partage().quiz)] });
-  const menu = () => `${c.note('jeux')}<div class="jeux-cartes">${Object.entries(CARTES()).map(([k, [n, d, s]]) => `<button type="button" data-jeu="${k}"><b>${n}</b><span>${d}</span><i>${s()}</i></button>`).join('')}</div><a class="app-carte" style="display:block;text-decoration:none;color:inherit;margin-top:16px" href="jeux-imprimer.html?e=${encodeURIComponent(E)}" target="_blank" rel="noopener"><h2>Et sur papier</h2><p class="app-note">Bingo, mots mêlés, bulletins, cartes à piocher : vos feuilles prennent le décor de votre invitation et se remplissent toutes seules. Imprimez-les ou gardez le PDF.</p><b class="lien-or">Voir les jeux à imprimer →</b></a>`;
+  const menu = () => `${c.note('jeux')}<div class="jeux-cartes">${Object.entries(CARTES()).map(([k, [n, d, s]]) => `<button type="button" data-jeu="${k}"><b>${n}</b><span>${d}</span><i>${s()}</i></button>`).join('')}</div><a class="app-carte" style="display:block;text-decoration:none;color:inherit;margin-top:16px" href="jeux-imprimer.html?e=${encodeURIComponent(E)}" target="_blank" rel="noopener"><h2>Si vous préférez le papier</h2><p class="app-note">Bingo, mots mêlés, bulletins, cartes à piocher : vos feuilles prennent le décor de votre invitation et se remplissent toutes seules. Imprimez-les ou gardez le PDF.</p><b class="lien-or">Voir les jeux à imprimer →</b></a>`;
 
   function vueEscape() {
     const p = publie(), j = jeu(), eq = c.equipes().filter(x => x.partie === p.partie), n = p.enigmes?.length || 0, temps = x => x.finiLe && x.debutLe ? x.finiLe.toMillis() - x.debutLe.toMillis() : Infinity;
@@ -42,6 +42,16 @@ export function espaceJeux(c) {
       ${j.enigmes.length < 8 ? '<button type="button" class="btn petit clair" data-escape="ajouter">Ajouter une énigme</button>' : ''}
       <label style="margin-top:22px">Le secret caché dans le coffre<textarea name="secret" rows="4" maxlength="600" placeholder="Une surprise, un souvenir, un rendez-vous…">${esc(j.secret)}</textarea></label><button class="btn" style="margin-top:12px">Enregistrer</button></form>`}`;
   }
+  const salle = () => ({ bingo: c.outils().salle?.bingo || jeuxPour(c.evt()).bingo, mots: c.outils().salle?.mots || jeuxPour(c.evt()).mots });
+  function vueSalle() {
+    const p = c.partage().salle || {}, S = salle(), cl = c.scores().map(x => ({ ...x, total: ['gateau', 'cloches', 'bingo', 'mots'].reduce((s, k) => s + (+x[k] || 0), 0) })).sort((x, y) => y.total - x.total), B = c.bulletins();
+    return `<div class="app-carte"><h2>La salle de jeux</h2>${c.note('jeux')}<p class="app-note">Vos invités jouent sur leur téléphone, avant ou pendant la fête. Rien à imprimer, rien à installer.</p>
+      <div class="puces" style="margin-top:14px"><a class="btn petit clair" href="salle.html?e=${encodeURIComponent(E)}&essai" target="_blank" rel="noopener">Essayer</a><button class="btn petit" data-salle="${p.ouvert ? 'fermer' : 'ouvrir'}">${p.ouvert ? 'Fermer la salle' : 'Ouvrir aux invités'}</button></div>${info()}</div>
+      ${cl.length ? `<div class="app-carte"><h2>Le classement</h2><ol class="classement">${cl.slice(0, 20).map(x => `<li><span>${esc(x.prenom)}</span><b>${x.total} points</b></li>`).join('')}</ol><button class="btn petit clair" style="margin-top:12px" data-salle="zero">Remettre les scores à zéro</button></div>` : ''}
+      ${B.length ? `<div class="app-carte"><h2>${pl(B.length, 'bulletin')}</h2>${B.map(b => `<details class="enigme"><summary><span>${esc(b.prenom)}</span></summary><div class="enigme-champs">${(b.reponses || []).map((r, i) => r ? `<p class="app-note"><b>${esc(b.questions?.[i] || '')}</b><br>${esc(r)}</p>` : '').join('')}</div></details>`).join('')}</div>` : ''}
+      <form class="app-carte" id="f-salle"><h2>À votre image</h2><label>Le bingo : une phrase par ligne, seize au moins<textarea name="bingo" rows="10" maxlength="3000">${esc(S.bingo.join('\n'))}</textarea></label><label style="margin-top:16px">Les mots mêlés : un mot par ligne, douze lettres au plus<textarea name="mots" rows="7" maxlength="400">${esc(S.mots.join('\n'))}</textarea></label><button class="btn" style="margin-top:12px">Enregistrer</button></form>`;
+  }
+  const lireSalle = () => { const f = $('#f-salle'), l = (n, max, k) => f.elements[n].value.split('\n').map(x => x.trim().slice(0, max)).filter(Boolean).slice(0, k); return f ? { bingo: l('bingo', 70, 40), mots: l('mots', 12, 12) } : salle(); };
   function vueDefis() {
     const p = c.partage().defis || {}, ph = c.photos().filter(x => x.defi);
     return `<div class="app-carte"><h2>Les défis photo</h2>${c.note('jeux')}<p class="app-note">Vos invités relèvent les défis avec leur téléphone. Leurs photos arrivent ici${c.a('murphoto') ? ' et sur le grand écran' : ''}.</p><div class="puces" style="margin-top:14px"><button class="btn petit" data-defis="${p.ouvert ? 'fermer' : 'ouvrir'}">${p.ouvert ? 'Fermer les défis' : 'Ouvrir aux invités'}</button></div>${info()}</div>
@@ -70,12 +80,14 @@ export function espaceJeux(c) {
   }
 
   return {
-    vue: quiz => !ouvert ? menu() : `<p style="margin:0 0 12px">${retour}</p>${ouvert === 'escape' ? vueEscape() : ouvert === 'defis' ? vueDefis() : ouvert === 'dits' ? vueDits() : quiz()}`,
+    vue: quiz => !ouvert ? menu() : `<p style="margin:0 0 12px">${retour}</p>${ouvert === 'salle' ? vueSalle() : ouvert === 'escape' ? vueEscape() : ouvert === 'defis' ? vueDefis() : ouvert === 'dits' ? vueDits() : quiz()}`,
     async clic(d) {
       if ('jeu' in d) { ouvert = d.jeu; msg = ''; c.rendre(); scrollTo(0, 0); return true; }
-      if (!(d.escape || d.defis || d.dits || 'escapeRetirer' in d)) return false;
+      if (!(d.salle || d.escape || d.defis || d.dits || 'escapeRetirer' in d)) return false;
       if (occupe) return true; occupe = true;
       try {
+        if (d.salle === 'zero') { if (confirm('Effacer tous les scores ?')) { for (const x of c.scores()) await deleteDoc(D(`scores/${x.id}`)); msg = 'Les scores sont remis à zéro.'; } }
+        else if (d.salle) { const S = lireSalle(); if (S.bingo.length < 16) msg = 'Il faut au moins seize phrases pour le bingo.'; else { document.activeElement?.blur(); await setDoc(D('outils/salle'), S); await setDoc(D('partage/salle'), { ouvert: d.salle === 'ouvrir', ...S }); msg = d.salle === 'ouvrir' ? 'La salle est ouverte : vos invités la voient sur leur invitation.' : 'Salle fermée. Les scores et les bulletins sont gardés.'; } }
         if ('escapeRetirer' in d) { const j = lireEscape(); j.enigmes.splice(+d.escapeRetirer, 1); await garder(j); }
         if (d.escape === 'ajouter') { const j = lireEscape(); j.enigmes.push({ type: 'mot', q: '', r: '', indice: '', photo: '' }); await garder(j); }
         if (d.escape === 'essayer' || d.escape === 'ouvrir') {
@@ -98,8 +110,9 @@ export function espaceJeux(c) {
       occupe = false; c.rendre(); return true;
     },
     async envoi(id) {
-      if (!['f-escape', 'f-defis', 'f-dits'].includes(id)) return false;
+      if (!['f-salle', 'f-escape', 'f-defis', 'f-dits'].includes(id)) return false;
       try {
+        if (id === 'f-salle') { const S = lireSalle(); if (S.bingo.length < 16) { msg = 'Il faut au moins seize phrases pour le bingo.'; } else { document.activeElement?.blur(); await setDoc(D('outils/salle'), S); if (c.partage().salle?.ouvert) await setDoc(D('partage/salle'), { ouvert: true, ...S }); msg = 'Enregistré.'; } }
         if (id === 'f-escape') { const j = lireEscape(), m = manques(j); await garder(j); msg = m.length ? 'Enregistré. Il manque encore :\n' + m.join('\n') : 'Enregistré. Le jeu est prêt.'; }
         if (id === 'f-defis') { const l = lireDefis(); document.activeElement?.blur(); await setDoc(D('outils/defis'), { liste: l }); if (c.partage().defis?.ouvert) await setDoc(D('partage/defis'), { ouvert: true, liste: l }); msg = 'Défis enregistrés.'; }
         if (id === 'f-dits') { const l = lireDits(); document.activeElement?.blur(); await setDoc(D('outils/dits'), { liste: l }); msg = 'Phrases enregistrées.'; }

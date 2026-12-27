@@ -22,7 +22,7 @@ FETES = {
     valeurs=[('anniversaire.jpg', 'Une surprise bien gardée', 'Un code ouvre l’invitation, et votre message rappelle à chacun de tenir sa langue. Vous suivez les réponses sans un seul appel suspect.', None, ''),
              ('anniversaire-surprise.jpg', 'Les absents sont là quand même', 'Un ami à Montréal enregistre son message en vidéo, avant la fête, depuis son téléphone. Vous le montrez au moment du gâteau.', None, ''),
              ('haut-anniversaire.jpg', 'Sa vie devient un jeu', 'Quel métier voulait-il faire ? Qui le connaît depuis l’école ? Vos questions deviennent un escape game, un quiz et un bingo.', '#jeux', 'Voir les jeux')],
-    jh2='On ne s’ennuie à aucune table.', jp='Vous répondez à quelques questions. Les jeux se construisent tout seuls, avec son prénom et ses souvenirs.',
+    jh2='On ne s’ennuie à aucune table.', jp='Tout se joue sur le téléphone, dans le décor de l’invitation, avec son prénom et ses souvenirs.',
     jeux=[('L’escape game', 'Chaque table résout vos énigmes pour ouvrir un coffre. Dedans, le secret que vous avez écrit.'), ('Le bingo des invités', '« Trouvez quelqu’un qui a une photo de Nadia à 20 ans. » Les inconnus se parlent enfin.'), ('Les défis photo', 'Une liste à relever, et les photos arrivent sur l’écran de la salle.'), ('Le quiz et les pronostics', 'Son plat préféré, sa chanson, l’heure de la première larme : le classement tombe à la fin.')],
     parcours=[('ILS REÇOIVENT', 'Son nom en grand', 'Un théâtre, une plage, un salon des années folles : ils touchent la porte, et découvrent qui l’on fête.'), ('ILS RÉPONDENT', 'En un geste', 'Qui vient, avec qui, et qui enregistre un message parce qu’il ne peut pas venir.'), ('ILS JOUENT', 'Du dîner à la piste', 'L’escape game à table, les défis photo, le quiz sur la vedette du soir.'), ('ILS GARDENT', 'Les photos et les voix', 'Tout est réuni au même endroit, à revoir en famille.')],
     lh2='Choisissez l’entrée en scène.', lp='Dix lieux à parcourir en 3D. Son prénom, son âge et sa photo y prennent place.'),
@@ -35,22 +35,22 @@ FETES = {
     valeurs=[('bapteme.jpg', 'Des voix pour plus tard', 'Le parrain, la marraine et les grands-parents enregistrent un message depuis leur téléphone. Vous les gardez pour le jour où il voudra les entendre.', None, ''),
              ('bapteme-surprise.jpg', 'Chaque génération comprend', 'La grand-mère lit en créole ou en portugais, le cousin en anglais. Chacun répond dans sa langue, sans compte à créer.', None, ''),
              ('haut-bapteme.jpg', 'La famille au loin y assiste', 'Un proche filme la cérémonie avec son téléphone. Ceux qui sont restés au pays la suivent en direct, ou la revoient le soir.', None, '')],
-    jh2='Les enfants jouent, les grands se parlent.', jp='Des jeux calmes, pour le temps du déjeuner. Les feuilles se remplissent toutes seules, à son prénom.',
-    jeux=[('Un mot à lire plus tard', 'Chaque invité écrit un conseil pour ses dix ans, un autre pour ses vingt ans. Vous gardez les bulletins dans une boîte.'), ('Le bingo de la famille', '« Trouvez quelqu’un qui connaît une berceuse. » Les deux familles font connaissance.'), ('Les mots mêlés', 'Pour occuper les cousins, avec le prénom de votre enfant caché dans la grille.'), ('Les défis photo', 'Trois générations sur la même photo, les plus petites mains de la journée.')],
+    jh2='Les enfants jouent, les grands se parlent.', jp='Des jeux calmes, pour le temps du déjeuner. Tout est sur le téléphone, à son prénom.',
+    jeux=[('Un mot à lire plus tard', 'Chaque invité écrit un conseil pour ses dix ans, un autre pour ses vingt ans. Vous les retrouvez tous dans votre espace.'), ('Le bingo de la famille', '« Trouvez quelqu’un qui connaît une berceuse. » Les deux familles font connaissance.'), ('Les mots mêlés', 'Pour occuper les cousins, avec le prénom de votre enfant caché dans la grille.'), ('Les défis photo', 'Trois générations sur la même photo, les plus petites mains de la journée.')],
     parcours=[('ILS REÇOIVENT', 'Une porte qui s’ouvre', 'Une chapelle au bord de la mer, une orangerie : son prénom apparaît au milieu des fleurs.'), ('ILS RÉPONDENT', 'Sans rien installer', 'La cérémonie, le déjeuner : vous savez combien vous serez, et ce que chacun ne mange pas.'), ('ILS SONT LÀ', 'De près ou de loin', 'Le programme sur le téléphone, et la cérémonie en direct pour ceux qui n’ont pas pu venir.'), ('IL GARDE', 'Le début de son histoire', 'Les photos, les voix et les mots, réunis au même endroit.')],
     lh2='Un lieu à la mesure de ce jour.', lp='Sept lieux clairs et paisibles, à parcourir en 3D. Sa photo et son prénom y prennent place.'),
   'baby': dict(
     etq='Pour les amies qui organisent', h1='Elle ne se doute de rien.',
-    sous='Une invitation qui garde le secret, des jeux prêts à imprimer, et la liste du bébé au même endroit. Vous vous amusez, elle n’organise rien.',
+    sous='Une invitation qui garde le secret, des jeux prêts sur les téléphones, et la liste du bébé au même endroit. Vous vous amusez, elle n’organise rien.',
     photo='haut-baby.jpg', alt='Des amies autour d’une future maman et de son gâteau de couches',
     vetq='Ce qui vous prend du temps', vh2='Vous avez l’idée. On s’occupe du reste.',
     vp='Un groupe WhatsApp qui s’emballe, trois fois le même doudou, des jeux cherchés la veille au soir : tout cela est déjà réglé.',
     valeurs=[('baby.jpg', 'Le secret tient jusqu’au bout', 'Un lien à part, un code pour l’ouvrir. Vous voyez qui vient sans qu’un message arrive sur le mauvais téléphone.', None, ''),
              ('baby-surprise.jpg', 'Un seul cadeau de chaque', 'Chacune réserve ce qu’elle offre, les autres le voient pris. Pour la poussette, vous ouvrez une cagnotte sur le service de votre choix.', None, ''),
-             ('haut-baby.jpg', 'Les jeux sont déjà prêts', 'Bingo des cadeaux, mots mêlés, pronostics de naissance : à son prénom, à imprimer en une fois.', '#jeux', 'Voir les jeux')],
-    jh2='Imprimez, découpez, jouez.', jp='Les feuilles se remplissent avec le prénom de la future maman. Six grilles de bingo, toutes différentes.',
-    jeux=[('Le bingo des cadeaux', 'Un doudou, des chaussons, quelque chose de jaune : on coche pendant qu’elle ouvre les paquets.'), ('Les pronostics', 'Le jour, l’heure, le poids, le prénom. Gardez les bulletins : on désigne la gagnante à la naissance.'), ('Le quiz de la future maman', 'Sa première envie, qui l’a su en premier. Vous écrivez les questions, elle rougit.'), ('L’escape game', 'Cinq énigmes à résoudre ensemble pour ouvrir un coffre. Dedans, le mot que vous lui avez écrit.')],
-    parcours=[('ELLES REÇOIVENT', 'Chut, c’est un secret', 'Une arche de fleurs, un prénom, et la consigne : ne rien dire à la future maman.'), ('ELLES RÉPONDENT', 'Et réservent un cadeau', 'Qui vient, qui apporte quoi : tout est au même endroit.'), ('ELLES JOUENT', 'Deux heures qui filent', 'Les feuilles sont imprimées, le quiz est sur les téléphones.'), ('ELLE GARDE', 'Les photos et les mots', 'De quoi sourire pendant les nuits courtes.')],
+             ('haut-baby.jpg', 'Les jeux sont déjà prêts', 'Bingo des cadeaux, jeux en 3D, pronostics de naissance : à son prénom, sur chaque téléphone.', '#jeux', 'Voir les jeux')],
+    jh2='Sortez les téléphones, jouez.', jp='Les jeux prennent le prénom de la future maman. Chacune a sa grille de bingo, toutes différentes.',
+    jeux=[('Le bingo des cadeaux', 'Un doudou, des chaussons, quelque chose de jaune : on coche pendant qu’elle ouvre les paquets.'), ('Les pronostics', 'Le jour, l’heure, le poids, le prénom. Les bulletins vous attendent dans votre espace : on désigne la gagnante à la naissance.'), ('Le quiz de la future maman', 'Sa première envie, qui l’a su en premier. Vous écrivez les questions, elle rougit.'), ('L’escape game', 'Cinq énigmes à résoudre ensemble pour ouvrir un coffre. Dedans, le mot que vous lui avez écrit.')],
+    parcours=[('ELLES REÇOIVENT', 'Chut, c’est un secret', 'Une arche de fleurs, un prénom, et la consigne : ne rien dire à la future maman.'), ('ELLES RÉPONDENT', 'Et réservent un cadeau', 'Qui vient, qui apporte quoi : tout est au même endroit.'), ('ELLES JOUENT', 'Deux heures qui filent', 'Le bingo, le quiz et les jeux en 3D sont sur les téléphones.'), ('ELLE GARDE', 'Les photos et les mots', 'De quoi sourire pendant les nuits courtes.')],
     lh2='Un décor tout en douceur.', lp='Six lieux à parcourir en 3D, à son prénom et avec sa photo.'),
   'gender': dict(
     etq='Fille ou garçon ?', h1='Le même frisson pour tous, au même moment.',
@@ -61,8 +61,8 @@ FETES = {
     valeurs=[('gender.jpg', 'Même vous, vous ne savez pas', 'Une amie ou votre sage-femme reçoit un lien et indique la réponse. Personne ne peut la lire avant la révélation, pas même vous.', None, ''),
              ('haut-gender.jpg', 'Les grands-parents la vivent aussi', 'Vous touchez un bouton : cinq secondes de compte à rebours, puis la couleur s’affiche sur le téléphone de chaque invité, même à l’autre bout du monde.', None, ''),
              ('gender-surprise.jpg', 'Les cris sont gardés', 'Les photos de tous les téléphones arrivent au même endroit : vos visages, et ceux d’en face.', None, '')],
-    jh2='De quoi patienter jusqu’à la réponse.', jp='Des jeux pour les deux camps, sur le téléphone et sur papier.',
-    jeux=[('Les pronostics', 'Fille ou garçon, qui criera le plus fort : le classement tombe après la révélation.'), ('Le bingo des théories', '« Trouvez quelqu’un qui croit à la forme du ventre. » Il y en a toujours un.'), ('L’escape game', 'Les deux camps cherchent la même réponse. Le coffre s’ouvre sur le mot que vous avez choisi.'), ('Les bulletins', 'Le jour, le poids, le prénom deviné : à découper et à garder jusqu’à la naissance.')],
+    jh2='De quoi patienter jusqu’à la réponse.', jp='Des jeux pour les deux camps, sur chaque téléphone.',
+    jeux=[('Les pronostics', 'Fille ou garçon, qui criera le plus fort : le classement tombe après la révélation.'), ('Le bingo des théories', '« Trouvez quelqu’un qui croit à la forme du ventre. » Il y en a toujours un.'), ('L’escape game', 'Les deux camps cherchent la même réponse. Le coffre s’ouvre sur le mot que vous avez choisi.'), ('Les bulletins', 'Le jour, le poids, le prénom deviné : vous les gardez jusqu’à la naissance.')],
     parcours=[('ILS REÇOIVENT', 'Une question, pas une réponse', 'Une boîte géante au fond d’un jardin, vos deux prénoms, et le doute.'), ('ILS VOTENT', 'Et défendent leur camp', 'Chacun répond, donne son pronostic et choisit sa couleur.'), ('ILS CRIENT', 'Ici et au loin', 'Cinq, quatre, trois : la couleur arrive sur tous les écrans, et vous la découvrez avec eux.'), ('VOUS GARDEZ', 'Tous les visages', 'Les photos et les messages, réunis pour le bébé.')],
     lh2='Un lieu où l’on retient son souffle.', lp='Des lieux à parcourir en 3D, à vos deux prénoms.'),
   'naissance': dict(
@@ -74,8 +74,8 @@ FETES = {
     valeurs=[('bapteme.jpg', 'Une présentation pour chacun', 'Son prénom, sa photo, son histoire du jour. Les grands-parents l’ouvrent d’un geste, les amis aussi.', None, ''),
              ('bapteme-surprise.jpg', 'Une journée pour le rencontrer', 'Vous proposez une date, chacun dit s’il vient. Les autres jours restent à vous.', None, ''),
              ('baby-surprise.jpg', 'Les voix du premier jour', 'La famille enregistre un message pour lui, d’où qu’elle soit. Vous les gardez au même endroit.', None, '')],
-    jh2='Pour la première réunion de famille.', jp='Quelques feuilles à imprimer, à son prénom, pour les grands et les cousins.',
-    jeux=[('Un mot à lire plus tard', 'Un conseil pour ses dix ans, un autre pour ses vingt ans. Vous gardez les bulletins.'), ('Les mots mêlés', 'Son prénom est caché dans la grille.'), ('Le bingo de la famille', '« Trouvez quelqu’un qui a gardé son doudou. »'), ('Les défis photo', 'Dans les bras de quatre personnes différentes.')],
+    jh2='Pour la première réunion de famille.', jp='À son prénom, sur le téléphone, pour les grands et les cousins.',
+    jeux=[('Un mot à lire plus tard', 'Un conseil pour ses dix ans, un autre pour ses vingt ans. Vous les gardez dans votre espace.'), ('Les mots mêlés', 'Son prénom est caché dans la grille.'), ('Le bingo de la famille', '« Trouvez quelqu’un qui a gardé son doudou. »'), ('Les défis photo', 'Dans les bras de quatre personnes différentes.')],
     parcours=[('ILS REÇOIVENT', 'Son prénom', 'Une arche de fleurs, des lanternes : il apparaît, avec sa photo.'), ('ILS RÉPONDENT', 'Sans vous appeler', 'Qui vient, quel jour, et avec qui.'), ('ILS OFFRENT', 'Ce dont il a besoin', 'La liste est au même endroit, chaque cadeau n’est pris qu’une fois.'), ('IL GARDE', 'Ses premiers mots doux', 'Les photos et les voix de sa famille.')],
     lh2='Un décor pour son arrivée.', lp='Cinq lieux à parcourir en 3D, à son prénom.'),
 }
@@ -95,6 +95,7 @@ CSS = """
 .ft-jeux .deux{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);align-items:center}
 .ft-jeux dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:30px clamp(24px,3vw,48px)}.ft-jeux dt{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:28px;line-height:1.15}.ft-jeux dd{margin:8px 0 0;font-size:17px;line-height:1.55;color:#5C5246}
 .ft-jeux .papier{display:block;position:relative;aspect-ratio:1/1.02;text-decoration:none}.ft-jeux .papier img{position:absolute;width:58%;border-radius:4px;box-shadow:0 22px 50px -18px rgba(42,36,28,.5)}.ft-jeux .papier img:nth-child(1){left:0;top:9%;transform:rotate(-6deg)}.ft-jeux .papier img:nth-child(2){right:0;top:0;transform:rotate(5deg)}.ft-jeux .papier img:nth-child(3){left:21%;top:17%}
+.ft-jeux .ecrans{display:grid;gap:26px}.ft-jeux .ecrans a{display:block;color:inherit;text-decoration:none}.ft-jeux .ecrans img{width:100%;height:auto;aspect-ratio:1.72;object-fit:cover;border-radius:18px;display:block}.ft-jeux .ecrans b{display:block;font:500 27px/1.2 'Cormorant Garamond',serif;margin-top:12px}.ft-jeux .ecrans span{font-size:17px;color:#5C5246}
 .ft-jeux .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}.mv .ft-jeux .btn-enc{display:inline-block;background:#2A241C;color:#F8F3EA;text-decoration:none;padding:16px 28px;border-radius:999px;font-weight:600}.mv .ft-jeux .lien{color:#6B4F22;padding:16px 4px;font-weight:600}
 .ft-lieux{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.ft-lieux.six{grid-template-columns:repeat(6,minmax(0,1fr))}.ft-lieux.cinq{grid-template-columns:repeat(5,minmax(0,1fr))}.ft-lieux a{display:flex;flex-direction:column;gap:4px;text-decoration:none}.ft-lieux img{width:100%;height:auto;aspect-ratio:1/1.62;object-fit:cover;object-position:50% 42%;border-radius:18px;margin-bottom:10px}
 .mv .ft-lieux b{font-weight:600;color:#F3EDE2;font-size:17px}.mv .ft-lieux small{font-size:15px;color:#B5A994}
@@ -111,7 +112,7 @@ def corps(site, pre, creer):
     lieux = [x for x in S.LIEUX_FETE[k] if os.path.exists(f'{RACINE}/accueil/fetes/{k}-{x}.webp')]; lieux = lieux if len(lieux) > 7 else lieux[:6]   # rangées pleines ; tous les lieux restent dans Créer
     demo = lambda s: f'{pre}{s}/faire-part.html?fete={k}'
     vue = lambda s: f'{pre}accueil/fetes/{k}-{s}.webp?v=2'
-    papier = f'{pre}app/jeux-imprimer.html?demo={k}'
+    papier = f'{pre}app/jeux-imprimer.html?demo={k}'; salle = f'{pre}app/salle.html?demo={k}'
     etapes = ''.join(f'<div><p class="n">{n + 1} · {e(a)}</p><h3>{e(b)}</h3><p>{e(c)}</p></div>' for n, (a, b, c) in enumerate(f['parcours']))
     def valeur(v):
         i, t, d, lien, mot = v
@@ -165,9 +166,9 @@ def corps(site, pre, creer):
   <div>
     <div class="intro"><p class="etq">Les jeux</p><h2>{e(f['jh2'])}</h2><p>{e(f['jp'])}</p></div>
     <dl>{''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in f['jeux'])}</dl>
-    <div class="actions"><a class="btn-enc" href="{papier}">Voir les jeux à imprimer</a></div>
+    <div class="actions"><a class="btn-enc" href="{salle}">Essayer les jeux</a><a class="lien" href="{papier}">Je préfère le papier →</a></div>
   </div>
-  <a class="papier" href="{papier}" aria-label="Voir les jeux à imprimer">{''.join(f'<img src="{pre}accueil/fetes/jeux-{k}-{n}.webp" alt="" loading="lazy">' for n in (1, 2, 3))}</a>
+  <div class="ecrans"><a href="{salle}#gateau"><img src="{pre}app/salle/gateau.webp?v=1" alt="" loading="lazy" width="1000" height="640"><b>La pièce montée</b><span>Empilez les étages d’un gâteau en 3D. Le plus haut l’emporte.</span></a><a href="{salle}#cloches"><img src="{pre}app/salle/cloches.webp?v=1" alt="" loading="lazy" width="1000" height="640"><b>Sous les cloches</b><span>Douze cloches d’argent, six paires à retrouver.</span></a></div>
 </div></div></section>
 
 <section id="parcours" class="mv-clair" style="padding-top:0"><div class="lg">

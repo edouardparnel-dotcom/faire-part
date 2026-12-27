@@ -51,7 +51,7 @@ OPTIONS_MARIAGE = [
   ('deroule', 'Le jour J', 'Déroulé en direct', "Le programme de la journée sur le téléphone de chacun, avec des rappels.", 20, False),
   ('murphoto', 'Le jour J', 'Mur photo en direct', "Les invités ajoutent leurs photos sans application, elles s'affichent pendant la fête.", 30, False),
   ('livredor', 'Le jour J', "Livre d'or vidéo", "Des messages filmés pendant la fête, à revoir des années plus tard. Le livre d'or audio est déjà compris dans Signature.", 30, False),
-  ('jeux', 'Le jour J', 'Jeux des invités', "Un escape game sur votre histoire, des défis photo, « Qui a dit ça ? », un quiz et des pronostics. Chacun joue sur son téléphone.", 20, False),
+  ('jeux', 'Le jour J', 'Jeux des invités', "Une salle de jeux en 3D et en 2D, un escape game sur votre histoire, des défis photo, « Qui a dit ça ? » et un quiz. Chacun joue sur son téléphone.", 20, False),
   ('album', 'Après', 'Album partagé', "Les photos des invités et du photographe, réunies en haute définition.", 30, False),
   ('montage', 'Après', 'Film souvenir de 5 minutes', "Un film monté de votre journée. Avec le direct : les plus beaux plans filmés par vos proches, mis en musique. Sans le direct : vos photos et celles de vos invités prennent vie, avec un effet de profondeur. Livré sous 15 jours après le mariage.", 300, True),
   ('conservation', 'Après', 'Une année de plus en ligne', "Vos photos, vidéos et votre album restent en ligne 12 mois après la date. Gardez-les une année de plus, autant de fois que vous le souhaitez.", 29, False),
@@ -68,7 +68,7 @@ OPTIONS_EVENEMENT = [
   ('direct', 'Le jour J', 'La fête en direct pour ceux qui sont loin', "Un proche filme avec son téléphone, les autres regardent depuis chez eux. 2 heures et 100 connexions, à revoir pendant 30 jours.", 40, True),
   ('murphoto', 'Le jour J', 'Les photos des invités sur écran', "Chacun ajoute ses photos sans application, elles s'affichent pendant la fête.", 30, False),
   ('livredor', 'Le jour J', "Le livre d'or, en voix et en vidéo", "Des messages à enregistrer depuis son téléphone, avant ou pendant la fête.", 30, False),
-  ('jeux', 'Le jour J', 'Les jeux, sur téléphone et sur papier', "Escape game, quiz, pronostics, défis photo, et des feuilles à imprimer : bingo, mots mêlés, bulletins.", 20, False),
+  ('jeux', 'Le jour J', 'Les jeux, sur le téléphone', "Une salle de jeux en 3D et en 2D : gâteau à empiler, paires à retrouver, bingo, mots mêlés, bulletins. Et l'escape game, le quiz, les défis photo.", 20, False),
   ('album', 'Après', 'Toutes les photos au même endroit', "Les photos de tout le monde, réunies en haute définition.", 30, False),
   ('merci', 'Après', 'Un merci avec photo pour chacun', "Une carte pour chaque invité, avec une photo où il apparaît.", 30, False),
   ('conservation', 'Après', 'Vos souvenirs une année de plus', "Tout reste en ligne 12 mois après la date. Gardez-les une année de plus, autant de fois que vous le souhaitez.", 29, False),
@@ -121,7 +121,7 @@ FORMULES_MARIAGE = [
 ]
 FORMULES_EVENEMENT = [
   ('Essentiel', 49, ['deroule', 'album'], ["L'invitation en 3D, à son prénom, avec sa photo", "Qui vient, avec qui, et les rappels en un geste", "Le programme sur leur téléphone", "Toutes les photos au même endroit"]),
-  ('Signature', 99, ['deroule', 'album', 'murphoto', 'livredor', 'jeux', 'langue', 'merci'], ["Tout l'Essentiel", "Les jeux, sur téléphone et à imprimer", "Les photos des invités sur écran", "Le livre d'or, en voix et en vidéo", "Un merci avec photo pour chacun", "Jusqu'à trois langues"]),
+  ('Signature', 99, ['deroule', 'album', 'murphoto', 'livredor', 'jeux', 'langue', 'merci'], ["Tout l'Essentiel", "Les jeux, en 3D et en 2D, sur le téléphone", "Les photos des invités sur écran", "Le livre d'or, en voix et en vidéo", "Un merci avec photo pour chacun", "Jusqu'à trois langues"]),
   ('Prestige', 190, ['deroule', 'album', 'murphoto', 'livredor', 'jeux', 'langue', 'direct', 'merci', 'code', 'conservation'], ["Toute la Signature", "La fête en direct pour ceux qui sont loin", "Un code pour ouvrir l'invitation", "Vos souvenirs en ligne une année de plus"]),
 ]
 
@@ -211,7 +211,7 @@ SITES = [
   dict(cle='baby', dossier='baby-shower', nom='Baby shower', accent='#8A7A9E', evenements=('baby',),
     image='_commun/fetes/haut-baby.jpg', image2='_commun/fetes/baby-surprise.jpg',
     titre_page='Invitations de baby shower',
-    h1="Elle ne se doute <em>de rien</em>", sous="Une invitation qui garde le secret, des jeux prêts à imprimer et la liste du bébé au même endroit. Les amies s'amusent, la future maman n'organise rien.",
+    h1="Elle ne se doute <em>de rien</em>", sous="Une invitation qui garde le secret, des jeux prêts sur les téléphones et la liste du bébé au même endroit. Les amies s'amusent, la future maman n'organise rien.",
     cta='Préparer la baby shower', essai=None, manifeste="", titre_espace="", espace=[],
     options=OPTIONS_EVENEMENT, formules=FORMULES_EVENEMENT, intro_collections="", titre_collections="Les lieux",
     groupes=[('En 3D', 'Un lieu à parcourir.', LIEUX_FETE['baby'])]),

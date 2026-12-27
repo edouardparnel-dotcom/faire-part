@@ -6,7 +6,7 @@ import { auth, db, storage, $, esc, heure, majuscule, LOCAL, PRET, bandeau } fro
 import { signInAnonymously, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import { doc, getDoc, getDocs, setDoc, updateDoc, addDoc, deleteDoc, collection, query, where, onSnapshot, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import { ref, uploadBytes, getDownloadURL, deleteObject } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js';
-import { traduire, champ, LANGUES, LOCALES, RTL, langueChoisie, memoriserLangue, dateLangue } from './langues.js?v=17';
+import { traduire, champ, LANGUES, LOCALES, RTL, langueChoisie, memoriserLangue, dateLangue } from './langues.js?v=18';
 import { theme } from './themes.js?v=4';
 import { decorJeux, varsJeux, ecritures } from './decor-jeux.js?v=1';
 import { nomsFete } from './jeux-fetes.js?v=2';
@@ -14,7 +14,7 @@ import { preparer, versBlob, appliquerRetouche } from './retouche.js?v=2';
 
 if (LOCAL) bandeau('Mode local · émulateurs Firebase, données de test');
 const vue = $('#vue'), p = new URLSearchParams(location.search), E = p.get('e'), T = p.get('g');
-let covoit = [], msgCovoit = '', cadeaux = [], msgMot = '', evt, inv, live = '', photos = [], mots = [], album = [], quiz = null, classement = null, mesJeux = null, coffre = null, defis = null, dits = null, mesDits = null, defiVise = '', msgDefi = '', tenues = null, L = 'fr';
+let covoit = [], msgCovoit = '', cadeaux = [], msgMot = '', evt, inv, live = '', photos = [], mots = [], album = [], quiz = null, classement = null, mesJeux = null, coffre = null, salle = null, defis = null, dits = null, mesDits = null, defiVise = '', msgDefi = '', tenues = null, L = 'fr';
 const a = o => evt?.options?.includes(o) || (['deroule', 'guide', 'merci'].includes(o) && evt?.type === 'mariage' && evt?.formule === 'prestige');
 const t = x => traduire(L, x);
 const dateLongue = d => dateLangue(d, L);
@@ -68,6 +68,7 @@ async function demarrer() {
     onSnapshot(doc(db, `events/${E}/partage/classement`), s => { classement = s.data() || null; rendreJeux(); });
     onSnapshot(doc(db, `events/${E}/jeuxReponses/${T}`), s => { mesJeux = s.data() || null; rendreJeux(); }, () => {});
     onSnapshot(doc(db, `events/${E}/partage/escape`), s => { coffre = s.data()?.ouvert ? s.data() : null; rendreJeux(); });
+    onSnapshot(doc(db, `events/${E}/partage/salle`), s => { salle = s.data()?.ouvert ? s.data() : null; rendreJeux(); });
     onSnapshot(doc(db, `events/${E}/partage/defis`), s => { defis = s.data()?.ouvert ? s.data() : null; rendreJeux(); });
     onSnapshot(doc(db, `events/${E}/partage/dits`), s => { dits = s.data()?.ouvert ? s.data() : null; rendreJeux(); });
     onSnapshot(doc(db, `events/${E}/ditsReponses/${T}`), s => { mesDits = s.data() || null; rendreJeux(); }, () => {});
@@ -207,7 +208,7 @@ function rendreJeux() {
 // Le coffre (page à part, coffre.html), les défis photo et « Qui a dit ça ? » : visibles seulement quand le couple les ouvre.
 function cartesJeux() {
   const noms = dits?.choix || [], m = mesDits?.dits || {}, D = dits?.dits || [];
-  return `${coffre ? `<a class="app-carte carte-coffre" href="coffre.html?e=${encodeURIComponent(E)}&g=${encodeURIComponent(T)}"><img src="coffre/ferme.webp" alt=""><span><b>${t(evt.type && evt.type !== 'mariage' ? 'Le secret du coffre' : 'Le secret des mariés')}</b>${t('Des énigmes à résoudre avec votre table, un coffre à ouvrir.')}<i class="btn">${t('Commencer')}</i></span></a>` : ''}
+  return `${salle ? `<a class="app-carte carte-coffre" href="salle.html?e=${encodeURIComponent(E)}&g=${encodeURIComponent(T)}"><img src="salle/gateau.webp?v=1" alt=""><span><b>${t('La salle de jeux')}</b>${t('Un gâteau à empiler, des paires à retrouver, un bingo et des mots mêlés.')}<i class="btn">${t('Jouer')}</i></span></a>` : ''}${coffre ? `<a class="app-carte carte-coffre" href="coffre.html?e=${encodeURIComponent(E)}&g=${encodeURIComponent(T)}"><img src="coffre/ferme.webp" alt=""><span><b>${t(evt.type && evt.type !== 'mariage' ? 'Le secret du coffre' : 'Le secret des mariés')}</b>${t('Des énigmes à résoudre avec votre table, un coffre à ouvrir.')}<i class="btn">${t('Commencer')}</i></span></a>` : ''}
     ${defis?.liste?.length ? `<div class="app-carte"><h2>${t('Les défis photo')}</h2><ul class="defis">${defis.liste.map((x, i) => { const p = photos.find(y => y.token === T && y.defi === x); return `<li>${p ? `<img src="${esc(p.url)}" alt="">` : ''}<span>${esc(x)}</span><label class="btn petit${p ? ' clair' : ''}">${t(p ? 'Refaire' : 'Ajouter ma photo')}<input type="file" accept="image/*" data-defi="${i}" hidden></label></li>`; }).join('')}</ul><p class="ok-msg" role="status">${esc(msgDefi)}</p></div>` : ''}
     ${D.length ? `<form class="app-carte" id="f-dits"><h2>${t('Qui a dit ça ?')}</h2>${dits.revele ? `<p class="ok-msg">${t('Les réponses sont révélées.')} ${t('Votre score')} : <b>${D.filter((x, i) => m[i] === x.bonne).length} / ${D.length}</b></p>` : ''}
       ${D.map((x, i) => `<div class="question"><p><b>« ${esc(x.q)} »</b></p><div class="choix-rep">${noms.map((n, k) => `<label class="${m[i] === k ? 'choisi' : ''} ${dits.revele && x.bonne === k ? 'bonne' : ''}"><input type="radio" name="d${i}" value="${k}" ${m[i] === k ? 'checked' : ''} ${dits.revele ? 'disabled' : ''} hidden>${esc(t(n))}</label>`).join('')}</div></div>`).join('')}

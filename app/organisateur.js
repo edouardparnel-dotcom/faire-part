@@ -9,7 +9,7 @@ import { httpsCallable } from 'https://www.gstatic.com/firebasejs/11.10.0/fireba
 import { LANGUES, dateLangue } from './langues.js?v=16';
 import { pageSecret, clicSecret, chargerSecret } from './secret-espace.js?v=1';
 import { jeuxPour } from './jeux-fetes.js?v=2';
-import { espaceJeux } from './jeux-espace.js?v=3';
+import { espaceJeux } from './jeux-espace.js?v=4';
 import { pageTraditions, momentVide, lireTraditions, pagePortrait, validerPortrait, retirerPortrait } from './traditions.js?v=1';
 import { STYLES, appliquerRetouche } from './retouche.js?v=2';
 import { lireCSV, invitesDepuisCSV, telephone, telechargerCSV, personnes, declineTout, prenom, MESSAGES, remplir, planningType, POSTES, METIERS, STATUTS, euros, LIENS, DISTANCE, infractions, MESSAGES_LANGUES, proposerPlacement } from './espace.js?v=4';
@@ -51,7 +51,7 @@ const TYPES = { mariage: 'Mariage', anniversaire: 'Anniversaire', bapteme: 'Bapt
 const ROLES = { coorganisateur: 'Co-organisateur', planner: 'Wedding planner' };
 let user, E = null, evt = null, proprio = false, onglet = Q.get('onglet') || 'accueil', abonnements = [];
 let invites = [], photos = [], presences = [], livre = [], tables = [], budget = [], prestataires = [], taches = [], equipe = [], acces = [], outils = {};
-let equipesEscape = [], ditsRep = [], jeuxE = null;
+let equipesEscape = [], ditsRep = [], scoresSalle = [], bulletinsSalle = [], jeuxE = null;
 let album = [], jeuxRep = [], partage = {}, cadeaux = [], photoPour = null, msgOption = '', cameras = [], camerasCles = [];
 const MAX_CAMERAS = 3;   // direct : trois téléphones au plus par mariage
 let usageDirect = {};    // direct/compteur (secondes filmées) et direct/stats (connexions)
@@ -151,8 +151,8 @@ function ouvrir(id) {
       for (const k of ['compteur', 'stats']) abonnements.push(onSnapshot(doc(db, `events/${E}/direct/${k}`), x => { usageDirect[k] = x.data() || {}; if (onglet === 'direct') rendre(); }, () => {}));
       abonnements.push(onSnapshot(collection(db, `events/${E}/camerasCles`), x => { camerasCles = x.docs.map(d => ({ id: d.id, ...d.data() })).sort((p, q) => p.nom.localeCompare(q.nom, 'fr', { numeric: true })); if (onglet === 'direct') rendre(); }, () => {}));
       suivre('cadeaux', l => cadeaux = recents(l).reverse());
-      suivre('album', l => album = recents(l)); suivre('jeuxReponses', l => jeuxRep = l); suivre('escape', l => equipesEscape = l); suivre('ditsReponses', l => ditsRep = l);
-      jeuxE = espaceJeux({ E, a, evt: () => evt, outils: () => outils, partage: () => partage, tables: () => tables, equipes: () => equipesEscape, photos: () => photos, dits: () => ditsRep, rendre, note: noteOption, reduire: reduirePhoto });
+      suivre('album', l => album = recents(l)); suivre('jeuxReponses', l => jeuxRep = l); suivre('escape', l => equipesEscape = l); suivre('ditsReponses', l => ditsRep = l); suivre('scores', l => scoresSalle = l); suivre('bulletins', l => bulletinsSalle = l);
+      jeuxE = espaceJeux({ E, a, evt: () => evt, outils: () => outils, partage: () => partage, tables: () => tables, equipes: () => equipesEscape, photos: () => photos, dits: () => ditsRep, scores: () => scoresSalle, bulletins: () => bulletinsSalle, rendre, note: noteOption, reduire: reduirePhoto });
       suivre('partage', l => partage = Object.fromEntries(l.map(d => [d.id, d])));
       suivre('outils', l => outils = Object.fromEntries(l.map(d => [d.id, d])));
       if (proprio) suivre('acces', l => acces = recents(l));
@@ -256,7 +256,7 @@ const PAGES = {
   mur: ['Le mur photo', 'ecran', 'Les photos défilent sur grand écran pendant la fête.', '', 'mur photo écran projecteur soirée', null, 'murphoto'],
   direct: ['Le direct', 'film', 'Pour ceux qui sont loin : la fête, en direct.', '', 'direct live vidéo caméra filmer loin rediffusion', null, 'direct'],
   secret: ['Le secret confié', 'cle', 'Une personne de confiance garde la réponse. Vous la découvrez avec tout le monde.', '', 'secret révélation fille garçon surprise enveloppe', null, 'jeux'],
-  jeux: ['Les jeux', 'jeux', 'Escape game, défis photo, qui a dit ça, quiz.', () => { const n = Object.values(partage).filter(x => x.ouvert).length; return n ? `${n} ${n > 1 ? 'jeux' : 'jeu'} en cours` : ''; }, 'jeux quiz pronostics escape game coffre énigme défi photo qui a dit', null, 'jeux'],
+  jeux: ['Les jeux', 'jeux', 'Salle de jeux, escape game, défis photo, quiz.', () => { const n = Object.values(partage).filter(x => x.ouvert).length; return n ? `${n} ${n > 1 ? 'jeux' : 'jeu'} en cours` : ''; }, 'jeux quiz pronostics escape game coffre énigme défi photo qui a dit', null, 'jeux'],
   merci: ['Les remerciements', 'merci', 'Une carte avec photo pour chacun.', '', 'merci remerciement carte après', null, 'merci'],
   duree: ['Garder mes souvenirs', 'heure', 'Jusqu’à quand ils restent en ligne.', '', 'conservation durée supprimer prolonger année'],
   paiement: ['Ma formule', 'etoile', 'Votre formule, vos options, vos factures.', () => evt.formule === 'essai' ? 'À valider quand vous voulez' : nomFormule(evt.formule), 'prix payer formule option facture signature prestige'],
