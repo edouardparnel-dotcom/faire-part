@@ -38,7 +38,7 @@ const NOMS = {
   naissance: ["Birth", "Nacimiento", "Nascimento", "Nesans", "Nascita", "Geburt", "Geboorte", "Doğum", "ولادة", "新生儿", "Chào bé yêu", "Kuzaliwa", "Ìbí ọmọ"],
 };
 const T = { baby_shower: "baby", babyshower: "baby" };
-let F = null, type = "", surtitre = "", seul = false, grand = "";
+let F = null, type = "", surtitre = "", seul = false, grand = "", panneau = null;
 
 // « Les 50 ans de Nadia » : au-dessus « LES 50 ANS DE », puis « Nadia » en grand. « Inès & Karim » : deux prénoms, comme au mariage.
 export function decouper(titre, nom) {
@@ -86,7 +86,8 @@ export function installer(objets = true) {
   const ecrire = pr.fillText;
   if (objets) pr.fillText = function (x, X, Y, ...r) {
     const v = ecrire.call(this, x, X, Y, ...r), k = parseFloat(/([\d.]+)px/.exec(this.font)?.[1]);
-    if (seul && F.mot && x === grand && k >= 100 && this.canvas.height >= 1200) {
+    if (typeof x === "string" && /^mariage( de)?$/i.test(x.trim())) panneau = this.canvas;   // le petit mot ne va que sur le panneau de l’invitation, jamais sur l’objet de la réponse
+    if (seul && F.mot && x === grand && k >= 100 && this.canvas.height >= 1200 && (!panneau || panneau === this.canvas)) {
       const mots = F.mot.split(" "), L = [""], large = this.canvas.width * .62; this.save(); this.letterSpacing = "0px";
       this.font = this.font.replace(/[\d.]+px/, "84px"); for (const m of mots) { const l = (L.at(-1) + " " + m).trim(); if (this.measureText(l).width > large && L.at(-1)) L.push(m); else L[L.length - 1] = l; }
       L.forEach((l, i) => ecrire.call(this, l, X, Y + this.canvas.height * .222 + (i - (L.length - 1) / 2) * 98, large)); this.restore();
