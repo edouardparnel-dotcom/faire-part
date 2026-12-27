@@ -34,15 +34,15 @@ export async function tirer(invites, tables, alea = Math.random) {
 // Les lumières. t en secondes depuis le lancement, x = place de la table dans la salle (0 à 1), h = hasard propre au téléphone.
 // Chaque téléphone reste au moins une seconde dans le même état : jamais de clignotement rapide (épilepsie photosensible).
 export const MOTIFS = { tous: ["Tout allumer", () => true], decompte: ["Compte à rebours", t => t >= 10], rideau: ["Table après table", (t, x) => t >= x * 9], vague: ["La vague", (t, x) => (((t / 9 - x) % 1) + 1) % 1 < .3], etoiles: ["Ciel étoilé", (t, x, h) => ((t / (4.5 + 3 * h) + h * 7) % 1) < .4], souffle: ["Respirer ensemble", t => t % 7 < 4], noir: ["Éteindre", () => false] };
-export const allume = (m, t, x, h) => t >= 0 && !!MOTIFS[m]?.[1](t, x, h);
+export const allume = (m, t, x, h, tempo) => t >= 0 && !!MOTIFS[m]?.[1](t, x, h, tempo);
 
 // La salle vue de haut : l'aperçu de la télécommande, le grand écran et l'exemple jouent le même motif que les vrais téléphones
 export function salleVue(canvas, etat, nbTables = 12) {
   const g = canvas.getContext("2d"), n = Math.max(6, Math.min(24, nbTables)), L = []; let fin = false;
   const cols = n > 14 ? 6 : 4, lig = Math.ceil(n / cols); for (let i = 0; i < n; i++) for (let k = 0; k < 8; k++) L.push({ i, cx: (i % cols + .5 + (Math.floor(i / cols) % 2 ? .12 : -.12)) / cols, cy: (Math.floor(i / cols) + .5) / lig, a: k / 8 * 6.283 + i, x: i / (n - 1), h: (Math.sin(i * 91.7 + k * 13.3) * 4375.5 % 1 + 1) % 1, v: 0 });
   const dessin = () => { if (fin || !canvas.isConnected) return; requestAnimationFrame(dessin); const d = Math.min(2, devicePixelRatio), W = canvas.clientWidth * d | 0, H = canvas.clientHeight * d | 0; if (!W) return; if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
-    const { motif, t } = etat(), r = Math.min(W / cols, H / lig) * .27; g.globalCompositeOperation = "source-over"; g.fillStyle = "#0d0907"; g.fillRect(0, 0, W, H); g.fillStyle = "#2a1f18"; for (let i = 0; i < L.length; i += 8) { g.beginPath(); g.arc(L[i].cx * W, L[i].cy * H, r * .8, 0, 7); g.fill(); }
-    g.globalCompositeOperation = "lighter"; for (const p of L) { p.v += ((allume(motif, t, p.x, p.h) ? 1 : 0) - p.v) * .16; const X = p.cx * W + Math.cos(p.a) * r * 1.12, Y = p.cy * H + Math.sin(p.a) * r * 1.12, R = r * 1.25; if (p.v > .02) { const q = g.createRadialGradient(X, Y, 0, X, Y, R); q.addColorStop(0, `rgba(255,246,222,${.95 * p.v})`); q.addColorStop(.12, `rgba(255,226,170,${.55 * p.v})`); q.addColorStop(1, "rgba(255,190,110,0)"); g.fillStyle = q; g.fillRect(X - R, Y - R, 2 * R, 2 * R); } else { g.fillStyle = "#4a392c"; g.beginPath(); g.arc(X, Y, r * .07, 0, 7); g.fill(); } } };
+    const { motif, t, tempo, rvb = "255,226,170" } = etat(), r = Math.min(W / cols, H / lig) * .27; g.globalCompositeOperation = "source-over"; g.fillStyle = "#0d0907"; g.fillRect(0, 0, W, H); g.fillStyle = "#2a1f18"; for (let i = 0; i < L.length; i += 8) { g.beginPath(); g.arc(L[i].cx * W, L[i].cy * H, r * .8, 0, 7); g.fill(); }
+    g.globalCompositeOperation = "lighter"; for (const p of L) { p.v += ((allume(motif, t, p.x, p.h, tempo) ? 1 : 0) - p.v) * .16; const X = p.cx * W + Math.cos(p.a) * r * 1.12, Y = p.cy * H + Math.sin(p.a) * r * 1.12, R = r * 1.25; if (p.v > .02) { const q = g.createRadialGradient(X, Y, 0, X, Y, R); q.addColorStop(0, `rgba(255,246,222,${.95 * p.v})`); q.addColorStop(.12, `rgba(${rvb},${.55 * p.v})`); q.addColorStop(1, `rgba(${rvb},0)`); g.fillStyle = q; g.fillRect(X - R, Y - R, 2 * R, 2 * R); } else { g.fillStyle = "#4a392c"; g.beginPath(); g.arc(X, Y, r * .07, 0, 7); g.fill(); } } };
   dessin(); return () => { fin = true; };
 }
 
@@ -53,3 +53,12 @@ export async function flash() {
   const eteindre = () => { flux?.getTracks().forEach(p => p.stop()); piste = null; ok = false; }; if (!ok) eteindre();
   return { get ok() { return ok; }, mettre: v => { if (!ok || v === dernier) return; dernier = v; piste.applyConstraints({ advanced: [{ torch: v }] }).catch(() => { eteindre(); }); }, eteindre };
 }
+
+// ---------- La salle s'allume par QR code (lumiere.js). etat = { motif, depart (ms), tempo (ms), couleur }
+MOTIFS.duo = ["Un sur deux", (t, x, h) => (Math.floor(t / 3) % 2 === 0) === (h < .5)];
+MOTIFS.mesure = ["En mesure", (t, x, h, tempo) => Math.floor(t / (Math.max(1000, tempo || 2000) / 1000)) % 2 === 0];
+export const COULEURS = { or: ["Or", "#FFE2A0"], blanc: ["Blanc", "#FFFFFF"], rose: ["Rose", "#FF8FC0"], rouge: ["Rouge", "#E5484D"], vert: ["Vert", "#4CC38A"], bleu: ["Bleu", "#5B9BFF"], violet: ["Violet", "#A56BFF"] };
+// Deux battements ou plus : la salle ne change jamais plus d'une fois par seconde, quel que soit le morceau
+export const tempoDe = coups => { const d = coups.slice(1).map((c, i) => c - coups[i]).filter(x => x > 250 && x < 2000); if (d.length < 3) return 0; const b = d.reduce((a, x) => a + x, 0) / d.length; return Math.round(b * Math.ceil(1000 / b)); };
+// L'exemple public : tous les téléphones suivent la même heure, sans serveur
+export const programme = ms => { const S = ["decompte", "tous", "vague", "etoiles", "rideau", "duo", "souffle"], C = Object.keys(COULEURS), T = 14000, n = Math.floor(ms / T); return { motif: S[n % S.length], depart: n * T, tempo: 2000, couleur: C[n % C.length] }; };

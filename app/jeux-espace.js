@@ -1,7 +1,7 @@
 // Les jeux dans l'espace du couple : l'escape game des tables, les défis photo, « Qui a dit ça ? » (le quiz et les pronostics restent dans organisateur.js).
-import { lireEnigmes } from "./interlude-commun.js?v=1";
+import { lireEnigmes } from "./interlude-commun.js?v=2";
 import { db, storage, $, esc } from './commun.js?v=6';
-import { doc, setDoc, updateDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
+import { doc, setDoc, updateDoc, deleteDoc, collection, getDocs } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import { ref, uploadBytes, getDownloadURL } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js';
 import { jeuxPour, nomsFete } from './jeux-fetes.js?v=2';
 import { TYPES, manques, sceller, jouer } from './escape.js?v=2';
@@ -25,7 +25,7 @@ export function espaceJeux(c) {
   const retour = `<button type="button" class="lien-btn" data-jeu="">← Tous les jeux</button>`, info = () => `<p class="ok-msg" role="status" style="white-space:pre-line">${esc(msg)}</p>`;
 
   const titreCoffre = () => mariage() ? 'Le secret des mariés' : 'Le secret du coffre';
-  const CARTES = () => ({ interlude: ['Les interludes', 'Trois minutes entre deux plats : on se cherche, on se parle, la salle s’allume.', () => c.partage().interlude?.actif ? 'En cours' : 'Prêts à lancer'], salle: ['La salle de jeux', 'Pour patienter avant la fête : un gâteau à empiler et des paires à retrouver en 3D, un bingo, des mots mêlés et des bulletins, sur les téléphones.', () => etat(c.partage().salle)], escape: [titreCoffre(), 'Chaque table résout vos énigmes pour ouvrir un coffre.', () => etat(publie())], defis: ['Les défis photo', 'Une liste de photos à prendre pendant la fête.', () => etat(c.partage().defis)],
+  const CARTES = () => ({ lumiere: ['La salle s’allume', 'Un QR code dans la salle, tous les téléphones deviennent des lumières. Votre DJ les pilote en direct.', () => 'Prêt pour le jour J'], interlude: ['Les interludes', 'Trois minutes entre deux plats : on se cherche d’une table à l’autre et on se parle.', () => c.partage().interlude?.actif ? 'En cours' : 'Prêts à lancer'], salle: ['La salle de jeux', 'Pour patienter avant la fête : un gâteau à empiler et des paires à retrouver en 3D, un bingo, des mots mêlés et des bulletins, sur les téléphones.', () => etat(c.partage().salle)], escape: [titreCoffre(), 'Chaque table résout vos énigmes pour ouvrir un coffre.', () => etat(publie())], defis: ['Les défis photo', 'Une liste de photos à prendre pendant la fête.', () => etat(c.partage().defis)],
     dits: ['Qui a dit ça ?', 'Vos phrases fétiches : à qui sont-elles ?', () => etat(c.partage().dits)], quiz: ['Le quiz et les pronostics', 'Des questions sur vous deux, et des paris sur la soirée.', () => etat(c.partage().quiz)] });
   const menu = () => `${c.note('jeux')}<div class="jeux-cartes">${Object.entries(CARTES()).map(([k, [n, d, s]]) => `<button type="button" data-jeu="${k}"><b>${n}</b><span>${d}</span><i>${s()}</i></button>`).join('')}</div><a class="app-carte" style="display:block;text-decoration:none;color:inherit;margin-top:16px" href="jeux-imprimer.html?e=${encodeURIComponent(E)}" target="_blank" rel="noopener"><h2>Si vous préférez le papier</h2><p class="app-note">Bingo, mots mêlés, bulletins, cartes à piocher : vos feuilles prennent le décor de votre invitation et se remplissent toutes seules. Imprimez-les ou gardez le PDF.</p><b class="lien-or">Voir les jeux à imprimer →</b></a>`;
 
@@ -43,10 +43,15 @@ export function espaceJeux(c) {
       ${j.enigmes.length < 8 ? '<button type="button" class="btn petit clair" data-escape="ajouter">Ajouter une énigme</button>' : ''}
       <label style="margin-top:22px">Le secret caché dans le coffre<textarea name="secret" rows="4" maxlength="600" placeholder="Une surprise, un souvenir, un rendez-vous…">${esc(j.secret)}</textarea></label><button class="btn" style="margin-top:12px">Enregistrer</button></form>`}`;
   }
+  function vueLumiere() {
+    const e = encodeURIComponent(E); return `<div class="app-carte"><h2>La salle s’allume</h2>${c.note('jeux')}<p class="app-note">Vos invités scannent le QR code et touchent une fois l’écran. Ensuite, votre DJ allume la salle en rythme.</p>
+      <div class="puces" style="margin-top:14px"><a class="btn petit" href="lumiere.html?e=${e}&ecran" target="_blank" rel="noopener">Afficher le QR code</a><a class="btn petit clair" href="lumiere.html?e=${e}&regie" target="_blank" rel="noopener">Ouvrir la télécommande</a><button class="btn petit clair" data-lumiere="dj">Copier le lien du DJ</button></div>${info()}
+      <p class="app-note" style="margin-top:12px">Le lien du DJ ouvre la télécommande sans compte. Il ne donne accès à rien d’autre. </p><button class="btn petit clair" style="margin-top:10px" data-lumiere="couper">Annuler les liens déjà donnés</button></div>`;
+  }
   function vueInterlude() {
     const o = c.outils().interlude || {}, e = encodeURIComponent(E), x = (n, d) => `<li><span><b>${n}</b><br>${d}</span></li>`;
     return `<div class="app-carte"><h2>Les interludes</h2>${c.note('jeux')}<p class="app-note">Le téléphone donne un signe, puis chacun le range. Le jeu se passe entre vos invités.</p>
-      <ol class="classement">${x('L’autre moitié', 'Une énigme d’un côté, les réponses de l’autre, toujours à deux tables différentes.')}${x('La rencontre', 'Une question à poser à quelqu’un que l’on ne connaît pas.')}${x('La salle s’allume', 'Les flashs s’allument ensemble, table après table ou en vague. Vous choisissez en direct.')}</ol>
+      <ol class="classement">${x('L’autre moitié', 'Une énigme d’un côté, les réponses de l’autre, toujours à deux tables différentes.')}${x('La rencontre', 'Une question à poser à quelqu’un que l’on ne connaît pas.')}</ol>
       <div class="puces" style="margin-top:14px"><a class="btn petit" href="interlude.html?e=${e}&regie" target="_blank" rel="noopener">Ouvrir la télécommande</a><a class="btn petit clair" href="interlude.html?e=${e}&ecran" target="_blank" rel="noopener">Ouvrir le grand écran</a></div>
       <p class="app-note" style="margin-top:12px">La télécommande marche aussi sur le téléphone de votre DJ ou d’un témoin, s’il est dans votre équipe. ${c.tables().length > 1 ? '' : 'Placez d’abord vos invités à table : chacun cherchera alors à une autre table que la sienne.'}</p></div>
       <form class="app-carte" id="f-interlude"><h2>Vos propres questions</h2><p class="app-note">Laissez vide pour garder les nôtres.</p><label style="margin-top:12px">Les énigmes, une par ligne : question | bonne réponse | autre réponse | autre réponse<textarea name="enigmes" rows="6" maxlength="8000" placeholder="Où se sont-ils rencontrés ? | À Lyon | À Lille | À Nantes">${esc((o.enigmes || []).map(y => [y.q, ...y.r].join(' | ')).join('\n'))}</textarea></label><label style="margin-top:16px">Les questions de rencontre, une par ligne<textarea name="rencontres" rows="5" maxlength="4000">${esc((o.rencontres || []).join('\n'))}</textarea></label><button class="btn" style="margin-top:12px">Enregistrer</button>${info()}</form>`;
@@ -89,12 +94,14 @@ export function espaceJeux(c) {
   }
 
   return {
-    vue: quiz => !ouvert ? menu() : `<p style="margin:0 0 12px">${retour}</p>${ouvert === 'interlude' ? vueInterlude() : ouvert === 'salle' ? vueSalle() : ouvert === 'escape' ? vueEscape() : ouvert === 'defis' ? vueDefis() : ouvert === 'dits' ? vueDits() : quiz()}`,
+    vue: quiz => !ouvert ? menu() : `<p style="margin:0 0 12px">${retour}</p>${ouvert === 'lumiere' ? vueLumiere() : ouvert === 'interlude' ? vueInterlude() : ouvert === 'salle' ? vueSalle() : ouvert === 'escape' ? vueEscape() : ouvert === 'defis' ? vueDefis() : ouvert === 'dits' ? vueDits() : quiz()}`,
     async clic(d) {
       if ('jeu' in d) { ouvert = d.jeu; msg = ''; c.rendre(); scrollTo(0, 0); return true; }
-      if (!(d.salle || d.escape || d.defis || d.dits || 'escapeRetirer' in d)) return false;
+      if (!(d.lumiere || d.salle || d.escape || d.defis || d.dits || 'escapeRetirer' in d)) return false;
       if (occupe) return true; occupe = true;
       try {
+        if (d.lumiere === 'dj') { const k = [...crypto.getRandomValues(new Uint8Array(15))].map(v => 'abcdefghjkmnpqrstuvwxyz23456789'[v % 31]).join(''), l = new URL(`lumiere.html?e=${encodeURIComponent(E)}&dj=${k}`, location.href).href; await setDoc(D(`animateursCles/${k}`), { le: Date.now() }); msg = `Lien du DJ : ${l}`; try { await navigator.clipboard.writeText(l); msg = `Lien copié. ${l}`; } catch {} }
+        if (d.lumiere === 'couper') { for (const x of (await getDocs(collection(db, `events/${E}/animateursCles`))).docs) await deleteDoc(x.ref); msg = 'Les anciens liens ne marchent plus.'; }
         if (d.salle === 'zero') { if (confirm('Effacer tous les scores ?')) { for (const x of c.scores()) await deleteDoc(D(`scores/${x.id}`)); msg = 'Les scores sont remis à zéro.'; } }
         else if (d.salle) { const S = lireSalle(); if (S.bingo.length < 16) msg = 'Il faut au moins seize phrases pour le bingo.'; else { document.activeElement?.blur(); await setDoc(D('outils/salle'), S); await setDoc(D('partage/salle'), { ouvert: d.salle === 'ouvrir', ...S }); msg = d.salle === 'ouvrir' ? 'La salle est ouverte : vos invités la voient sur leur invitation.' : 'Salle fermée. Les scores et les bulletins sont gardés.'; } }
         if ('escapeRetirer' in d) { const j = lireEscape(); j.enigmes.splice(+d.escapeRetirer, 1); await garder(j); }

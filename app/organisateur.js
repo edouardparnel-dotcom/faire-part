@@ -9,7 +9,7 @@ import { httpsCallable } from 'https://www.gstatic.com/firebasejs/11.10.0/fireba
 import { LANGUES, dateLangue } from './langues.js?v=16';
 import { pageSecret, clicSecret, chargerSecret } from './secret-espace.js?v=1';
 import { jeuxPour } from './jeux-fetes.js?v=2';
-import { espaceJeux } from './jeux-espace.js?v=5';
+import { espaceJeux } from './jeux-espace.js?v=6';
 import { pageTraditions, momentVide, lireTraditions, pagePortrait, validerPortrait, retirerPortrait } from './traditions.js?v=1';
 import { STYLES, appliquerRetouche } from './retouche.js?v=2';
 import { lireCSV, invitesDepuisCSV, telephone, telechargerCSV, personnes, declineTout, prenom, MESSAGES, remplir, planningType, POSTES, METIERS, STATUTS, euros, LIENS, DISTANCE, infractions, MESSAGES_LANGUES, proposerPlacement } from './espace.js?v=4';
@@ -256,7 +256,7 @@ const PAGES = {
   mur: ['Le mur photo', 'ecran', 'Les photos défilent sur grand écran pendant la fête.', '', 'mur photo écran projecteur soirée', null, 'murphoto'],
   direct: ['Le direct', 'film', 'Pour ceux qui sont loin : la fête, en direct.', '', 'direct live vidéo caméra filmer loin rediffusion', null, 'direct'],
   secret: ['Le secret confié', 'cle', 'Une personne de confiance garde la réponse. Vous la découvrez avec tout le monde.', '', 'secret révélation fille garçon surprise enveloppe', null, 'jeux'],
-  jeux: ['Les jeux', 'jeux', 'Interludes en salle, escape game, défis photo, quiz.', () => { const n = Object.values(partage).filter(x => x.ouvert).length; return n ? `${n} ${n > 1 ? 'jeux' : 'jeu'} en cours` : ''; }, 'jeux quiz pronostics escape game coffre énigme défi photo qui a dit', null, 'jeux'],
+  jeux: ['Les jeux', 'jeux', 'La salle s’allume, escape game, défis photo, quiz.', () => { const n = Object.values(partage).filter(x => x.ouvert).length; return n ? `${n} ${n > 1 ? 'jeux' : 'jeu'} en cours` : ''; }, 'jeux quiz pronostics escape game coffre énigme défi photo qui a dit', null, 'jeux'],
   merci: ['Les remerciements', 'merci', 'Une carte avec photo pour chacun.', '', 'merci remerciement carte après', null, 'merci'],
   duree: ['Garder mes souvenirs', 'heure', 'Jusqu’à quand ils restent en ligne.', '', 'conservation durée supprimer prolonger année'],
   paiement: ['Ma formule', 'etoile', 'Votre formule, vos options, vos factures.', () => evt.formule === 'essai' ? 'À valider quand vous voulez' : nomFormule(evt.formule), 'prix payer formule option facture signature prestige'],
