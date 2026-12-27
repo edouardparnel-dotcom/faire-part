@@ -121,8 +121,8 @@ FORMULES_MARIAGE = [
 ]
 FORMULES_EVENEMENT = [
   ('Essentiel', 49, ['deroule', 'album'], ["L'invitation en 3D, à son prénom, avec sa photo", "Qui vient, avec qui, et les rappels en un geste", "Le programme sur leur téléphone", "Toutes les photos au même endroit"]),
-  ('Signature', 99, ['deroule', 'album', 'murphoto', 'livredor', 'jeux', 'langue'], ["Tout l'Essentiel", "Les jeux, sur téléphone et à imprimer", "Les photos des invités sur écran", "Le livre d'or, en voix et en vidéo", "Jusqu'à trois langues"]),
-  ('Prestige', 190, ['deroule', 'album', 'murphoto', 'livredor', 'jeux', 'langue', 'direct', 'merci', 'code', 'conservation'], ["Toute la Signature", "La fête en direct pour ceux qui sont loin", "Un merci avec photo pour chacun", "Un code pour ouvrir l'invitation", "Vos souvenirs en ligne une année de plus"]),
+  ('Signature', 99, ['deroule', 'album', 'murphoto', 'livredor', 'jeux', 'langue', 'merci'], ["Tout l'Essentiel", "Les jeux, sur téléphone et à imprimer", "Les photos des invités sur écran", "Le livre d'or, en voix et en vidéo", "Un merci avec photo pour chacun", "Jusqu'à trois langues"]),
+  ('Prestige', 190, ['deroule', 'album', 'murphoto', 'livredor', 'jeux', 'langue', 'direct', 'merci', 'code', 'conservation'], ["Toute la Signature", "La fête en direct pour ceux qui sont loin", "Un code pour ouvrir l'invitation", "Vos souvenirs en ligne une année de plus"]),
 ]
 
 SITES = [
