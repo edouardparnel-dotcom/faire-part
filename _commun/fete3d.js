@@ -22,7 +22,7 @@ const FETES = {
 };
 // Une personne différente dans chaque lieu (Parnel, 27/12). Photo : _commun/fetes/<fête>-<lieu>.jpg (marketing/photos_fetes.py). 1 = un garçon.
 const LIEUX = {
-  anniversaire: { "gatsby-3d": ["Les 30 ans d’Elias"], "opera-3d": ["Les 80 ans de Jeanne"], "paris-3d": ["Les 25 ans de Léa"], "plage-3d": ["Les 50 ans de Nadia"], "grand-hotel-3d": ["Les 60 ans d’Hélène"], "kanaval-3d": ["Les 20 ans de Samuel"], "chalet-3d": ["Les 55 ans de Marc"], "bali-3d": ["Les 35 ans de Mai"] },
+  anniversaire: { "grande-tablee-3d": ["Les 45 ans de Fatou"], "gatsby-3d": ["Les 30 ans d’Elias"], "opera-3d": ["Les 80 ans de Jeanne"], "paris-3d": ["Les 25 ans de Léa"], "plage-3d": ["Les 50 ans de Nadia"], "grand-hotel-3d": ["Les 60 ans d’Hélène"], "kanaval-3d": ["Les 20 ans de Samuel"], "chalet-3d": ["Les 55 ans de Marc"], "bali-3d": ["Les 35 ans de Mai"] },
   bapteme: { "chapelle-3d": ["Baptême de Rose"], "orangerie-3d": ["Baptême d’Alma"], "champetre-3d": ["Baptême de Louise"], "provence-3d": ["Baptême de Nathan", 1], "celeste-3d": ["Baptême de Gabriel", 1], "verriere-3d": ["Baptême d’Élise"] },
   baby: { "petit-matin-3d": ["Baby shower de Lina"], "provence-3d": ["Baby shower de Camille"], "verriere-3d": ["Baby shower de Naomi"], "lanternes-celestes": ["Baby shower de Manon"], "champetre-3d": ["Baby shower de Julie"], "orangerie-3d": ["Baby shower de Clara"], "plage-3d": ["Baby shower de Maya"] },
   gender: { "grand-secret-3d": ["Salomé & Yanis"], "lanternes-celestes": ["Inès & Karim"], "celeste-3d": ["Grâce & David"], "paris-3d": ["Sofia & Lucas"], "plage-3d": ["Marina & Hugo"], "verriere-3d": ["Emma & Paul"], "provence-3d": ["Chloé & Simon"] },
@@ -53,13 +53,15 @@ export function noms(evt) {
   const n = decouper(evt.titre, F.nom); surtitre = n.surtitre; seul = !n.b; grand = n.a;
   return { a: n.a, b: n.b };
 }
+// Ces scènes ont leur propre photo surprise
+const SURPRISES = ["grande-tablee-3d", "grand-secret-3d"];
 // La démonstration : la même scène, avec une fête d’exemple
 export function demo(P, dossier = "../_commun/fetes/") {
   const lieu = location.pathname.split("/").at(-2), [autre, lui] = (LIEUX[type] || {})[lieu] || [], { surprise, ...base } = F.demo;
   const avant = decouper(base.titre, F.nom).a, apres = autre ? decouper(autre, F.nom).a : avant;
   const dire = x => Array.isArray(x) ? x.map(dire) : typeof x !== "string" ? x : lui ? x.replaceAll(avant, apres).replace("sur elle", "sur lui").replace("pour elle", "pour lui") : x.replaceAll(avant, apres);
   const { titre, photo, ...d } = Object.fromEntries(Object.entries({ ...base, ...(autre ? { titre: autre, photo: `${type}-${lieu}.jpg` } : {}) }).map(([k, x]) => [k, k === "titre" || k === "photo" ? x : dire(x)])), n = decouper(titre, F.nom); surtitre = n.surtitre; seul = !n.b; grand = n.a;
-  Object.assign(P, d, { a: n.a, b: n.b, photo: dossier + photo }); delete P.photoY; P.surpriseFete = dossier + surprise; document.title = `${titre} · Maison Vivat`;
+  Object.assign(P, d, { a: n.a, b: n.b, photo: dossier + photo }); delete P.photoY; P.surpriseFete = dossier + (SURPRISES.includes(lieu) ? `${type}-${lieu}-surprise.jpg` : surprise); document.title = `${titre} · Maison Vivat`;
 }
 const casse = (t, modele) => modele === modele.toLocaleUpperCase("fr") ? t.toLocaleUpperCase("fr") : t;
 export function adapter(texte) {

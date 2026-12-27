@@ -7,7 +7,7 @@ import accueil_mariage as M
 import besoins as B
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LIEUX = {'grand-secret-3d': ('Le jardin du grand secret', 'Une boîte géante, un envol de ballons'), 'petit-matin-3d': ('La chambre du petit matin', 'Un mobile, des cerisiers en fleurs'), 'gatsby-3d': ('Le grand salon Gatsby', 'Or, plumes et jazz'), 'opera-3d': ('Le théâtre', 'Le rideau se lève'), 'paris-3d': ('Les toits de Paris', 'Une enseigne qui s’allume'), 'plage-3d': ('La plage', 'Une voile au coucher du soleil'),
+LIEUX = {'grande-tablee-3d': ('La grande tablée', 'Un gâteau géant, des bougies à souffler'), 'grand-secret-3d': ('Le jardin du grand secret', 'Une boîte géante, un envol de ballons'), 'petit-matin-3d': ('La chambre du petit matin', 'Un mobile, des cerisiers en fleurs'), 'gatsby-3d': ('Le grand salon Gatsby', 'Or, plumes et jazz'), 'opera-3d': ('Le théâtre', 'Le rideau se lève'), 'paris-3d': ('Les toits de Paris', 'Une enseigne qui s’allume'), 'plage-3d': ('La plage', 'Une voile au coucher du soleil'),
          'grand-hotel-3d': ('Le grand hôtel', 'L’ascenseur arrive'), 'kanaval-3d': ('Le carnaval', 'La couleur et la fête'), 'chalet-3d': ('Le chalet', 'La neige et le feu de bois'), 'bali-3d': ('Le pavillon de Bali', 'Un jardin au bout du monde'),
          'chapelle-3d': ('La chapelle au bord de mer', 'Des fleurs et des embruns'), 'orangerie-3d': ('L’orangerie', 'La lumière du matin'), 'champetre-3d': ('Le domaine du moulin', 'La glycine et la pierre'), 'provence-3d': ('La Provence', 'Une arche de fleurs, la lavande'),
          'celeste-3d': ('L’observatoire', 'Une voûte d’étoiles'), 'verriere-3d': ('La verrière', 'Un jardin d’hiver, le soir'), 'lanternes-celestes': ('Le lac aux lanternes', 'Une lumière qui s’envole')}
@@ -25,7 +25,7 @@ FETES = {
     jh2='On ne s’ennuie à aucune table.', jp='Vous répondez à quelques questions. Les jeux se construisent tout seuls, avec son prénom et ses souvenirs.',
     jeux=[('L’escape game', 'Chaque table résout vos énigmes pour ouvrir un coffre. Dedans, le secret que vous avez écrit.'), ('Le bingo des invités', '« Trouvez quelqu’un qui a une photo de Nadia à 20 ans. » Les inconnus se parlent enfin.'), ('Les défis photo', 'Une liste à relever, et les photos arrivent sur l’écran de la salle.'), ('Le quiz et les pronostics', 'Son plat préféré, sa chanson, l’heure de la première larme : le classement tombe à la fin.')],
     parcours=[('ILS REÇOIVENT', 'Son nom en grand', 'Un théâtre, une plage, un salon des années folles : ils touchent la porte, et découvrent qui l’on fête.'), ('ILS RÉPONDENT', 'En un geste', 'Qui vient, avec qui, et qui enregistre un message parce qu’il ne peut pas venir.'), ('ILS JOUENT', 'Du dîner à la piste', 'L’escape game à table, les défis photo, le quiz sur la vedette du soir.'), ('ILS GARDENT', 'Les photos et les voix', 'Tout est réuni au même endroit, à revoir en famille.')],
-    lh2='Choisissez l’entrée en scène.', lp='Huit lieux à parcourir en 3D. Son prénom, son âge et sa photo y prennent place.'),
+    lh2='Choisissez l’entrée en scène.', lp='Neuf lieux à parcourir en 3D. Son prénom, son âge et sa photo y prennent place.'),
   'bapteme': dict(
     etq='Un premier grand jour', h1='Une journée pour lui dire : voici ta famille.',
     sous='Une invitation douce, comprise par chaque génération. Des photos réunies au même endroit. Et des mots enregistrés, à lui faire écouter plus tard.',

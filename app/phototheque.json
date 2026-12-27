@@ -180,6 +180,21 @@
 "nom": "Tibeb"
 },
 {
+"src": "../grande-tablee-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "La Grande Tablée"
+},
+{
+"src": "../grande-tablee-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "La Grande Tablée"
+},
+{
+"src": "../grande-tablee-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "La Grande Tablée"
+},
+{
 "src": "../grand-secret-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "Le Jardin du Grand Secret"
