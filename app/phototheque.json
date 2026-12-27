@@ -195,6 +195,21 @@
 "nom": "Le Jardin des Roses blanches"
 },
 {
+"src": "../cabane-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "La Cabane des Grands Jours"
+},
+{
+"src": "../cabane-3d/fond.jpg",
+"cat": "Matières et fonds",
+"nom": "La Cabane des Grands Jours"
+},
+{
+"src": "../cabane-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "La Cabane des Grands Jours"
+},
+{
 "src": "../grande-tablee-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Grande Tablée"
