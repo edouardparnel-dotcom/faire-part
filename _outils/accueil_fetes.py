@@ -7,7 +7,7 @@ import accueil_mariage as M
 import besoins as B
 
 RACINE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LIEUX = {'gatsby-3d': ('Le grand salon Gatsby', 'Or, plumes et jazz'), 'opera-3d': ('Le théâtre', 'Le rideau se lève'), 'paris-3d': ('Les toits de Paris', 'Une enseigne qui s’allume'), 'plage-3d': ('La plage', 'Une voile au coucher du soleil'),
+LIEUX = {'petit-matin-3d': ('La chambre du petit matin', 'Un mobile, des cerisiers en fleurs'), 'gatsby-3d': ('Le grand salon Gatsby', 'Or, plumes et jazz'), 'opera-3d': ('Le théâtre', 'Le rideau se lève'), 'paris-3d': ('Les toits de Paris', 'Une enseigne qui s’allume'), 'plage-3d': ('La plage', 'Une voile au coucher du soleil'),
          'grand-hotel-3d': ('Le grand hôtel', 'L’ascenseur arrive'), 'kanaval-3d': ('Le carnaval', 'La couleur et la fête'), 'chalet-3d': ('Le chalet', 'La neige et le feu de bois'), 'bali-3d': ('Le pavillon de Bali', 'Un jardin au bout du monde'),
          'chapelle-3d': ('La chapelle au bord de mer', 'Des fleurs et des embruns'), 'orangerie-3d': ('L’orangerie', 'La lumière du matin'), 'champetre-3d': ('Le domaine du moulin', 'La glycine et la pierre'), 'provence-3d': ('La Provence', 'Une arche de fleurs, la lavande'),
          'celeste-3d': ('L’observatoire', 'Une voûte d’étoiles'), 'verriere-3d': ('La verrière', 'Un jardin d’hiver, le soir'), 'lanternes-celestes': ('Le lac aux lanternes', 'Une lumière qui s’envole')}
@@ -77,7 +77,7 @@ FETES = {
     jh2='Pour la première réunion de famille.', jp='Quelques feuilles à imprimer, à son prénom, pour les grands et les cousins.',
     jeux=[('Un mot à lire plus tard', 'Un conseil pour ses dix ans, un autre pour ses vingt ans. Vous gardez les bulletins.'), ('Les mots mêlés', 'Son prénom est caché dans la grille.'), ('Le bingo de la famille', '« Trouvez quelqu’un qui a gardé son doudou. »'), ('Les défis photo', 'Dans les bras de quatre personnes différentes.')],
     parcours=[('ILS REÇOIVENT', 'Son prénom', 'Une arche de fleurs, des lanternes : il apparaît, avec sa photo.'), ('ILS RÉPONDENT', 'Sans vous appeler', 'Qui vient, quel jour, et avec qui.'), ('ILS OFFRENT', 'Ce dont il a besoin', 'La liste est au même endroit, chaque cadeau n’est pris qu’une fois.'), ('IL GARDE', 'Ses premiers mots doux', 'Les photos et les voix de sa famille.')],
-    lh2='Un décor pour son arrivée.', lp='Quatre lieux à parcourir en 3D, à son prénom.'),
+    lh2='Un décor pour son arrivée.', lp='Cinq lieux à parcourir en 3D, à son prénom.'),
 }
 
 CSS = """
@@ -96,11 +96,11 @@ CSS = """
 .ft-jeux dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:30px clamp(24px,3vw,48px)}.ft-jeux dt{font-family:'Cormorant Garamond',serif;font-weight:500;font-size:28px;line-height:1.15}.ft-jeux dd{margin:8px 0 0;font-size:17px;line-height:1.55;color:#5C5246}
 .ft-jeux .papier{display:block;position:relative;aspect-ratio:1/1.02;text-decoration:none}.ft-jeux .papier img{position:absolute;width:58%;border-radius:4px;box-shadow:0 22px 50px -18px rgba(42,36,28,.5)}.ft-jeux .papier img:nth-child(1){left:0;top:9%;transform:rotate(-6deg)}.ft-jeux .papier img:nth-child(2){right:0;top:0;transform:rotate(5deg)}.ft-jeux .papier img:nth-child(3){left:21%;top:17%}
 .ft-jeux .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}.mv .ft-jeux .btn-enc{display:inline-block;background:#2A241C;color:#F8F3EA;text-decoration:none;padding:16px 28px;border-radius:999px;font-weight:600}.mv .ft-jeux .lien{color:#6B4F22;padding:16px 4px;font-weight:600}
-.ft-lieux{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.ft-lieux.six{grid-template-columns:repeat(6,minmax(0,1fr))}.ft-lieux a{display:flex;flex-direction:column;gap:4px;text-decoration:none}.ft-lieux img{width:100%;height:auto;aspect-ratio:1/1.62;object-fit:cover;object-position:50% 42%;border-radius:18px;margin-bottom:10px}
+.ft-lieux{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}.ft-lieux.six{grid-template-columns:repeat(6,minmax(0,1fr))}.ft-lieux.cinq{grid-template-columns:repeat(5,minmax(0,1fr))}.ft-lieux a{display:flex;flex-direction:column;gap:4px;text-decoration:none}.ft-lieux img{width:100%;height:auto;aspect-ratio:1/1.62;object-fit:cover;object-position:50% 42%;border-radius:18px;margin-bottom:10px}
 .mv .ft-lieux b{font-weight:600;color:#F3EDE2;font-size:17px}.mv .ft-lieux small{font-size:15px;color:#B5A994}
-@media (max-width:1100px){.ft-lieux.six{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1100px){.ft-lieux.six,.ft-lieux.cinq{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:860px){.ft-ouv{grid-template-columns:1fr;padding:20px 22px 64px}.ft-scene .fond{aspect-ratio:4/3.4}.ft-tel{width:38%;border-width:5px;border-radius:22px}.ft-val{padding:72px 22px}.ft-val .trois{grid-template-columns:1fr;gap:40px}.ft-jeux .deux{grid-template-columns:1fr}.ft-jeux dl{grid-template-columns:1fr;gap:24px}
-.ft-jeux .papier{max-width:420px;margin:0 auto;width:100%}.ft-lieux,.ft-lieux.six{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-22px;padding:0 22px 12px;gap:14px}.ft-lieux a{flex:0 0 58%;scroll-snap-align:center}}
+.ft-jeux .papier{max-width:420px;margin:0 auto;width:100%}.ft-lieux,.ft-lieux.six,.ft-lieux.cinq{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-22px;padding:0 22px 12px;gap:14px}.ft-lieux a{flex:0 0 58%;scroll-snap-align:center}}
 @media (prefers-reduced-motion:reduce){.ft-tel img{animation:none}.ft-tel img:first-child{opacity:1}}
 """
 
@@ -108,7 +108,7 @@ CSS = """
 def corps(site, pre, creer):
     import sites as S
     k, f, img = site['cle'], FETES[site['cle']], f'{pre}_commun/fetes/'
-    lieux = [x for x in S.LIEUX_FETE[k] if os.path.exists(f'{RACINE}/accueil/fetes/{k}-{x}.webp')]
+    lieux = [x for x in S.LIEUX_FETE[k] if os.path.exists(f'{RACINE}/accueil/fetes/{k}-{x}.webp')]; lieux = lieux if len(lieux) > 7 else lieux[:6]   # rangées pleines ; tous les lieux restent dans Créer
     demo = lambda s: f'{pre}{s}/faire-part.html?fete={k}'
     vue = lambda s: f'{pre}accueil/fetes/{k}-{s}.webp?v=2'
     papier = f'{pre}app/jeux-imprimer.html?demo={k}'
@@ -177,7 +177,7 @@ def corps(site, pre, creer):
 
 <section id="lieux" class="ft-val"><div class="lg">
   <div class="intro"><p class="etq">Les invitations en 3D</p><h2>{e(f['lh2'])}</h2><p>{e(f['lp'])}</p></div>
-  <div class="ft-lieux {'six' if len(lieux) == 6 else ''}">
+  <div class="ft-lieux { {5: 'cinq', 6: 'six'}.get(len(lieux), '') }">
     {''.join(f'<a href="{demo(s)}"><img src="{vue(s)}" alt="{e(LIEUX[s][0])}, invitation en 3D" width="430" height="860" loading="lazy"><b>{e(LIEUX[s][0])}</b><small>{e(LIEUX[s][1])}</small></a>' for s in lieux)}
   </div>
 </div></section>

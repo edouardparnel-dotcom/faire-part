@@ -77,9 +77,9 @@ OPTIONS_EVENEMENT = [
 # Les lieux 3D proposés pour chaque fête : la même scène que le mariage, adaptée par _commun/fete3d.js (?fete=…). Vérifiés à l'écran le 27/12.
 LIEUX_FETE = {'anniversaire': ['gatsby-3d', 'opera-3d', 'paris-3d', 'plage-3d', 'grand-hotel-3d', 'kanaval-3d', 'chalet-3d', 'bali-3d'],
   'bapteme': ['chapelle-3d', 'orangerie-3d', 'champetre-3d', 'provence-3d', 'celeste-3d', 'verriere-3d'],
-  'baby': ['provence-3d', 'verriere-3d', 'lanternes-celestes', 'champetre-3d', 'orangerie-3d', 'plage-3d'],
+  'baby': ['petit-matin-3d', 'provence-3d', 'verriere-3d', 'lanternes-celestes', 'champetre-3d', 'orangerie-3d', 'plage-3d'],
   'gender': ['lanternes-celestes', 'celeste-3d', 'paris-3d', 'plage-3d', 'verriere-3d', 'provence-3d'],
-  'naissance': ['provence-3d', 'celeste-3d', 'lanternes-celestes', 'orangerie-3d']}
+  'naissance': ['petit-matin-3d', 'provence-3d', 'celeste-3d', 'lanternes-celestes', 'orangerie-3d']}
 
 # Formules : nom, prix, options incluses, lignes affichées
 # Lancement (Parnel 14/11) : les 50 premiers couples, par paliers pour garder une date proche pendant toute la saison d'achat
