@@ -213,7 +213,7 @@
   "slug": "fond-marin",
   "nom": "Fond marin",
   "culture": "Intemporel · en 3D",
-  "famille": "Mer, neige et étoiles",
+  "famille": "Mer et étoiles",
   "img": "../fond-marin/apercus/vignette.webp"
  },
  {
@@ -248,7 +248,7 @@
   "slug": "marine-3d",
   "nom": "La Maison du Port en 3D",
   "culture": "Saint-Martin-de-Ré · en 3D",
-  "famille": "Mer, neige et étoiles",
+  "famille": "Mer et étoiles",
   "img": "../marine-3d/apercus/vignette.webp"
  },
  {
@@ -262,7 +262,7 @@
   "slug": "celeste-3d",
   "nom": "L’Observatoire du Mont-Clair en 3D",
   "culture": "Haute-Provence, la nuit · en 3D",
-  "famille": "Mer, neige et étoiles",
+  "famille": "Mer et étoiles",
   "img": "../celeste-3d/apercus/vignette.webp"
  },
  {
@@ -360,15 +360,22 @@
   "slug": "express-3d",
   "nom": "L’Express des Neiges en 3D",
   "culture": "Mariage d’hiver, wagon-salon · en 3D",
-  "famille": "Mer, neige et étoiles",
+  "famille": "Hiver, bien au chaud",
   "img": "../express-3d/apercus/vignette.webp"
  },
  {
   "slug": "cinema-3d",
   "nom": "Le Cinéma des Étoiles en 3D",
   "culture": "Mariage de cinéma, salle et plateau · en 3D",
-  "famille": "Villes et grandes soirées",
+  "famille": "Hiver, bien au chaud",
   "img": "../cinema-3d/apercus/vignette.webp"
+ },
+ {
+  "slug": "palais-de-givre-3d",
+  "nom": "Le Palais de Givre en 3D",
+  "culture": "Mariage d’hiver, palais de glace · en 3D",
+  "famille": "Hiver, bien au chaud",
+  "img": "../palais-de-givre-3d/apercus/vignette.webp"
  },
  {
   "slug": "gatsby-3d",
@@ -388,14 +395,14 @@
   "slug": "chalet-3d",
   "nom": "Chalet en 3D",
   "culture": "Hiver · en 3D",
-  "famille": "Mer, neige et étoiles",
+  "famille": "Hiver, bien au chaud",
   "img": "../chalet-3d/apercus/vignette.webp"
  },
  {
   "slug": "plage-3d",
   "nom": "Plage en 3D",
   "culture": "Bord de mer · en 3D",
-  "famille": "Mer, neige et étoiles",
+  "famille": "Mer et étoiles",
   "img": "../plage-3d/apercus/vignette.webp"
  },
  {
@@ -416,7 +423,7 @@
   "slug": "lanternes-celestes",
   "nom": "Lanternes célestes",
   "culture": "Intemporel · en 3D",
-  "famille": "Mer, neige et étoiles",
+  "famille": "Mer et étoiles",
   "img": "../lanternes-celestes/apercus/vignette.webp"
  },
  {

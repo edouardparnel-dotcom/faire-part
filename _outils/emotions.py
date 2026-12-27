@@ -82,6 +82,7 @@ EMOTIONS = {
     'bali-3d': "Le pont se balance, le jour se lève. La brume s'écarte doucement, et vos deux prénoms sont là.",
     'express-3d': "Dehors, la neige file le long des vitres. Dedans, il fait bon : le chocolat est servi, le sifflet retentit, et les portes s'ouvrent sur vos prénoms.",
     'cinema-3d': "Les lumières baissent, le pop-corn est prêt. Clap ! Le rideau se lève, et le premier rôle, c'est vous deux.",
+    'palais-de-givre-3d': 'Il fait froid dehors. Une petite flamme avance, un cœur gelé se remet à battre, et la porte fond sur vos deux prénoms.',
     'kreyol-3d': "L'odeur du café, la radio qui joue votre chanson, le parquet encore frais. On tourne la manivelle, les volets se replient, et la baie entre dans la maison avec vos prénoms.",
     'lehenga-3d': "Les œillets cueillis à l'aube, les bracelets qui tintent, le soleil qui descend sur le lac. On tire le cordon, le rideau de fleurs s'écarte, et vos prénoms apparaissent. Deux familles vont danser toute la nuit.",
     'gatsby-3d': "Le téléphone sonne : c'est ce soir. Le champagne descend de coupe en coupe, une trompette lance l'orchestre, et le grand éventail se replie sur vos prénoms. La nuit ne fait que commencer.",

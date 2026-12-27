@@ -5,7 +5,7 @@ from html import escape
 
 MER = 'mer océan plage sea beach ocean'
 FAMILLE = {'antilles': 'Antilles Caraïbes créole antillais Caribbean Creole', 'afrique': 'Afrique africain Africa African', 'mediterranee': 'Méditerranée Mediterranean',
-           'asie': 'Asie asiatique Asia Asian', 'chateaux': 'château palais castle palace', 'jardins': 'jardin campagne garden countryside', 'evasion': 'évasion', 'soirees': 'soirée ville evening city'}
+           'asie': 'Asie asiatique Asia Asian', 'chateaux': 'château palais castle palace', 'jardins': 'jardin campagne garden countryside', 'evasion': 'évasion', 'hiver': 'hiver winter neige snow intérieur indoor Noël Christmas', 'soirees': 'soirée ville evening city'}
 MOTS = {
     'kreyol-3d': f'Kréyol Martinique case maison {MER}', 'lakou-3d': 'Haïti Pétion-Ville haïtien Haiti Haitian', 'madras-3d': f'Martinique François lagon alizés lagoon {MER}',
     'karabela-3d': 'Karabela Haïti haïtien Haiti Haitian maison galeries', 'kanaval-3d': 'Kanaval Haïti haïtien Haiti Haitian baie bay carnaval',
@@ -25,6 +25,7 @@ MOTS = {
     'fond-marin': 'fond marin sous-marin mer océan underwater sea ocean', 'plage-3d': f'sable sand Antilles Caraïbes Caribbean {MER}', 'chalet-3d': 'chalet montagne neige hiver ski Alpes mountain snow winter', 'lanternes-celestes': 'lanternes lanterns lac lake nuit night',
     'celeste-3d': 'céleste étoiles stars observatoire observatory Provence nuit night', 'marine-3d': f'marine île de Ré island port harbour bateau boat France {MER}',
     'express-3d': 'train express wagon rails Megève Alpes montagne neige hiver Noël intérieur indoor mountain snow winter railway',
+    'palais-de-givre-3d': 'palais glace givre bougies Annecy Alpes neige hiver Noël intérieur indoor ice palace frost candles winter snow',
     'cinema-3d': 'cinéma cinema film movie projecteur Hollywood Lille salle velours intérieur indoor hiver winter',
     'paris-3d': 'Paris toits rooftops France', 'gatsby-3d': 'Gatsby années folles art déco Paris twenties', 'opera-3d': 'opéra opera théâtre theatre Lyon France', 'nocturne-3d': 'nocturne chapelle église chapel church Rouen Normandie Normandy nuit night France', 'soie-3d': 'soie silk Lyon France atelier workshop',
 }
