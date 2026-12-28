@@ -665,7 +665,7 @@ function murs(p) { p.x = Math.max(-2.1, Math.min(2.1, p.x)); p.z = Math.max(3.9,
 
 // ---------- Réalisme : lumière renvoyée, ombres de contact, grain des matières, usure (realisme.py)
 { const RZ = {"images": ["scans/l_bois_diff", "scans/l_bois_nor", "scans/l_ecorce_diff", "scans/l_ecorce_nor", "scans/l_pierre_diff", "scans/l_pierre_nor", "scans/l_planches_diff", "scans/l_planches_nor", "scans/l_pont_diff", "scans/l_pont_nor", "scans/p_bois_diff", "scans/p_bois_nor", "scans/v_gravier_diff", "scans/v_gravier_nor", "env", "sol"], "oeil": [0, 2.0, 12], "zone": [-8, 8, -52, 23], "renvoi": 0.8}, CUIRE = CAPTURE && location.search.includes('cuire'), IMG = {};
-  await Promise.all(RZ.images.map(n => new Promise(fin => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => { IMG[n] = i; fin(); }; i.onerror = fin; i.src = 'realisme/' + n + '.jpg'; setTimeout(fin, 9000); })));
+  await Promise.all(RZ.images.map(n => new Promise(fin => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => { IMG[n] = i; fin(); }; let e = 0; i.onerror = () => { if (e++ < 2) setTimeout(() => { i.src = 'realisme/' + n + '.jpg?e=' + e; }, 500 * e); else fin(); }; i.src = 'realisme/' + n + '.jpg'; setTimeout(fin, 9000); })));
   const texDe = {}, tex = n => texDe[n] || (texDe[n] = (() => { if (!IMG[n]) return null; const t = new THREE.Texture(IMG[n]); if (n !== 'sol') t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; t.needsUpdate = true; return t; })());
   const [X0, X1, Z0, Z1] = RZ.zone || [0, 1, 0, 1];
   const GLSL = `varying vec3 vRz; float rzh(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7))) * 43758.5453); }

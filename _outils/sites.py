@@ -75,7 +75,7 @@ OPTIONS_EVENEMENT = [
 ]
 
 # Les lieux 3D proposés pour chaque fête : la même scène que le mariage, adaptée par _commun/fete3d.js (?fete=…). Vérifiés à l'écran le 27/12.
-LIEUX_FETE = {'anniversaire': ['grande-tablee-3d', 'cabane-3d', 'gatsby-3d', 'opera-3d', 'paris-3d', 'plage-3d', 'grand-hotel-3d', 'kanaval-3d', 'chalet-3d', 'bali-3d'],
+LIEUX_FETE = {'anniversaire': ['foraine-3d', 'grande-tablee-3d', 'cabane-3d', 'gatsby-3d', 'opera-3d', 'paris-3d', 'plage-3d', 'grand-hotel-3d', 'kanaval-3d', 'chalet-3d', 'bali-3d'],
   'bapteme': ['rideau-d-eau-3d', 'chapelle-3d', 'orangerie-3d', 'champetre-3d', 'provence-3d', 'celeste-3d', 'verriere-3d'],
   'baby': ['petit-matin-3d', 'provence-3d', 'verriere-3d', 'lanternes-celestes', 'champetre-3d', 'orangerie-3d', 'plage-3d'],
   'gender': ['grand-secret-3d', 'lanternes-celestes', 'celeste-3d', 'paris-3d', 'plage-3d', 'verriere-3d', 'provence-3d'],

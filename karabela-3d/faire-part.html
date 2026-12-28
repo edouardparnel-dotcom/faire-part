@@ -769,7 +769,7 @@ function murs(p) { p.z = Math.max(4.2, Math.min(39, p.z)); const l = p.z > 28 ? 
 
 // ---------- Réalisme : lumière renvoyée, ombres de contact, grain des matières, usure (realisme.py)
 { const RZ = {"images": ["scans/c_bois_diff", "scans/c_bois_nor", "scans/l_ecorce_diff", "scans/l_ecorce_nor", "env", "sol"], "oeil": [0, 2.0, 16], "zone": [-18, 26, -34, 44], "renvoi": 0.75}, CUIRE = CAPTURE && location.search.includes('cuire'), IMG = {};
-  await Promise.all(RZ.images.map(n => new Promise(fin => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => { IMG[n] = i; fin(); }; i.onerror = fin; i.src = 'realisme/' + n + '.jpg'; setTimeout(fin, 9000); })));
+  await Promise.all(RZ.images.map(n => new Promise(fin => { const i = new Image(); i.crossOrigin = 'anonymous'; i.onload = () => { IMG[n] = i; fin(); }; let e = 0; i.onerror = () => { if (e++ < 2) setTimeout(() => { i.src = 'realisme/' + n + '.jpg?e=' + e; }, 500 * e); else fin(); }; i.src = 'realisme/' + n + '.jpg'; setTimeout(fin, 9000); })));
   const texDe = {}, tex = n => texDe[n] || (texDe[n] = (() => { if (!IMG[n]) return null; const t = new THREE.Texture(IMG[n]); if (n !== 'sol') t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; t.needsUpdate = true; return t; })());
   const [X0, X1, Z0, Z1] = RZ.zone || [0, 1, 0, 1];
   const GLSL = `varying vec3 vRz; float rzh(vec3 p){ return fract(sin(dot(p, vec3(127.1,311.7,74.7))) * 43758.5453); }

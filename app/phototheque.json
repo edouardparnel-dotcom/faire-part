@@ -250,6 +250,16 @@
 "nom": "L’Atelier du Berceau"
 },
 {
+"src": "../foraine-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "La Fête Foraine"
+},
+{
+"src": "../foraine-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "La Fête Foraine"
+},
+{
 "src": "../petit-matin-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Chambre du Petit Matin"
