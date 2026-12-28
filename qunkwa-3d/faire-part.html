@@ -1340,6 +1340,7 @@ function jouer() {
     }
     composer.render(); if (!window.__vu) { window.__vu = true; finChargement(); } requestAnimationFrame(boucle);
   }
+  scene.traverse(o => { const N = o.geometry?.attributes.normal; if (!N || o.isInstancedBufferGeometry) return; let r = 0; for (let i = 0; i < N.count; i++) { const l = Math.abs(N.getX(i)) + Math.abs(N.getY(i)) + Math.abs(N.getZ(i)); if (!(l > 1e-6)) { N.setXYZ(i, 0, 1, 0); r = 1; } } if (r) N.needsUpdate = true; });   // normales nulles
   recommencer(); boucle();
 }
 </script><script src="/_commun/compteur.js" defer></script>

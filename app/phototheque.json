@@ -240,6 +240,16 @@
 "nom": "Le Jardin du Grand Secret"
 },
 {
+"src": "../berceau-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "L’Atelier du Berceau"
+},
+{
+"src": "../berceau-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "L’Atelier du Berceau"
+},
+{
 "src": "../petit-matin-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Chambre du Petit Matin"

@@ -26,7 +26,7 @@ const LIEUX = {
   bapteme: { "rideau-d-eau-3d": ["Baptême de Noé", 1], "chapelle-3d": ["Baptême de Rose"], "orangerie-3d": ["Baptême d’Alma"], "champetre-3d": ["Baptême de Louise"], "provence-3d": ["Baptême de Nathan", 1], "celeste-3d": ["Baptême de Gabriel", 1], "verriere-3d": ["Baptême d’Élise"] },
   baby: { "petit-matin-3d": ["Baby shower de Lina"], "provence-3d": ["Baby shower de Camille"], "verriere-3d": ["Baby shower de Naomi"], "lanternes-celestes": ["Baby shower de Manon"], "champetre-3d": ["Baby shower de Julie"], "orangerie-3d": ["Baby shower de Clara"], "plage-3d": ["Baby shower de Maya"] },
   gender: { "grand-secret-3d": ["Salomé & Yanis"], "lanternes-celestes": ["Inès & Karim"], "celeste-3d": ["Grâce & David"], "paris-3d": ["Sofia & Lucas"], "plage-3d": ["Marina & Hugo"], "verriere-3d": ["Emma & Paul"], "provence-3d": ["Chloé & Simon"] },
-  naissance: { "petit-matin-3d": ["Bienvenue à Agathe"], "provence-3d": ["Bienvenue à Noé", 1], "celeste-3d": ["Bienvenue à Lila"], "lanternes-celestes": ["Bienvenue à Isaac", 1], "orangerie-3d": ["Bienvenue à Jules", 1] },
+  naissance: { "berceau-3d": ["Bienvenue à Apolline"], "petit-matin-3d": ["Bienvenue à Agathe"], "provence-3d": ["Bienvenue à Noé", 1], "celeste-3d": ["Bienvenue à Lila"], "lanternes-celestes": ["Bienvenue à Isaac", 1], "orangerie-3d": ["Bienvenue à Jules", 1] },
 };
 // en es pt ht it de nl tr ar zh vi sw yo
 const COL = ["en", "es", "pt", "ht", "it", "de", "nl", "tr", "ar", "zh", "vi", "sw", "yo"];
@@ -54,7 +54,7 @@ export function noms(evt) {
   return { a: n.a, b: n.b };
 }
 // Ces scènes ont leur propre photo surprise
-const SURPRISES = ["cabane-3d", "rideau-d-eau-3d", "grande-tablee-3d", "grand-secret-3d"];
+const SURPRISES = ["berceau-3d", "cabane-3d", "rideau-d-eau-3d", "grande-tablee-3d", "grand-secret-3d"];
 // La démonstration : la même scène, avec une fête d’exemple
 export function demo(P, dossier = "../_commun/fetes/") {
   const lieu = location.pathname.split("/").at(-2), [autre, lui, plus] = (LIEUX[type] || {})[lieu] || [], { surprise, ...base } = F.demo;
