@@ -290,6 +290,16 @@
 "nom": "Le Potager des Petits Pois"
 },
 {
+"src": "../fournil-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "La Fournée Dorée"
+},
+{
+"src": "../fournil-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "La Fournée Dorée"
+},
+{
 "src": "../petit-matin-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Chambre du Petit Matin"

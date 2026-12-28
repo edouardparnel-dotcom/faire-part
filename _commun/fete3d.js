@@ -26,7 +26,7 @@ const LIEUX = {
   bapteme: { "cloitre-3d": ["Elio", 0, { heure: "11 h 00", iso: "2027-06-20T11:00:00+02:00", merci: "Votre place est à l’ombre", prog: [["11 h 00", "La cérémonie"], ["12 h 30", "Le verre sous les arcades"], ["13 h 30", "Le grand déjeuner"], ["16 h 30", "Le gâteau et les mots pour Elio"]], tenue: ["Tenue d’été", "Des couleurs du jardin, et un chapeau pour le soleil de l’après-midi."] }], "rideau-d-eau-3d": ["Baptême de Noé", 1], "chapelle-3d": ["Baptême de Rose"], "orangerie-3d": ["Baptême d’Alma"], "champetre-3d": ["Baptême de Louise"], "provence-3d": ["Baptême de Nathan", 1], "celeste-3d": ["Baptême de Gabriel", 1], "verriere-3d": ["Baptême d’Élise"] },
   baby: { "potager-3d": ["Salomé", 0, { heure: "15 h 00", iso: "2027-05-29T15:00:00+02:00", merci: "Un petit pois vous attend", prog: [["15 h 00", "On se retrouve au potager"], ["15 h 30", "Les paris sur le prénom"], ["16 h 30", "Le goûter sous les pommiers"], ["17 h 30", "Les cadeaux et les fous rires"]], tenue: ["Jolie, et les pieds dans l’herbe", "Du vert, du blanc, une touche de soleil. Les bottes sont les bienvenues."] }], "petit-matin-3d": ["Baby shower de Lina"], "provence-3d": ["Baby shower de Camille"], "verriere-3d": ["Baby shower de Naomi"], "lanternes-celestes": ["Baby shower de Manon"], "champetre-3d": ["Baby shower de Julie"], "orangerie-3d": ["Baby shower de Clara"], "plage-3d": ["Baby shower de Maya"] },
   gender: { "teinturiers-3d": ["Maëlle & Idriss"], "grand-secret-3d": ["Salomé & Yanis"], "lanternes-celestes": ["Inès & Karim"], "celeste-3d": ["Grâce & David"], "paris-3d": ["Sofia & Lucas"], "plage-3d": ["Marina & Hugo"], "verriere-3d": ["Emma & Paul"], "provence-3d": ["Chloé & Simon"] },
-  naissance: { "berceau-3d": ["Bienvenue à Apolline"], "petit-matin-3d": ["Bienvenue à Agathe"], "provence-3d": ["Bienvenue à Noé", 1], "celeste-3d": ["Bienvenue à Lila"], "lanternes-celestes": ["Bienvenue à Isaac", 1], "orangerie-3d": ["Bienvenue à Jules", 1] },
+  naissance: { "fournil-3d": ["Gabin", 0, { heure: "11 h 00", iso: "2027-07-04T11:00:00+02:00", merci: "Une part vous attend", prog: [["11 h 00", "Gabin vous ouvre la porte"], ["11 h 30", "Le pain sort du four"], ["12 h 30", "La grande tartine à partager"], ["15 h 00", "Un mot dans son livre"]], tenue: ["Comme un dimanche", "Une tenue légère, des chaussures pour le chemin, et de l’appétit."] }], "berceau-3d": ["Bienvenue à Apolline"], "petit-matin-3d": ["Bienvenue à Agathe"], "provence-3d": ["Bienvenue à Noé", 1], "celeste-3d": ["Bienvenue à Lila"], "lanternes-celestes": ["Bienvenue à Isaac", 1], "orangerie-3d": ["Bienvenue à Jules", 1] },
 };
 // en es pt ht it de nl tr ar zh vi sw yo
 const COL = ["en", "es", "pt", "ht", "it", "de", "nl", "tr", "ar", "zh", "vi", "sw", "yo"];
@@ -54,7 +54,7 @@ export function noms(evt) {
   return { a: n.a, b: n.b };
 }
 // Ces scènes ont leur propre photo surprise
-const SURPRISES = ["potager-3d", "cloitre-3d", "teinturiers-3d", "foraine-3d", "berceau-3d", "cabane-3d", "rideau-d-eau-3d", "grande-tablee-3d", "grand-secret-3d"];
+const SURPRISES = ["fournil-3d", "potager-3d", "cloitre-3d", "teinturiers-3d", "foraine-3d", "berceau-3d", "cabane-3d", "rideau-d-eau-3d", "grande-tablee-3d", "grand-secret-3d"];
 // La démonstration : la même scène, avec une fête d’exemple
 export function demo(P, dossier = "../_commun/fetes/") {
   const lieu = location.pathname.split("/").at(-2), [autre, lui, plus] = (LIEUX[type] || {})[lieu] || [], { surprise, ...base } = F.demo;
