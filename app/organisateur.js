@@ -854,6 +854,8 @@ return { film: film || '<div class="app-carte"><p class="app-note">Avec l’opti
         ${a('code') ? `<label style="margin-top:6px">Un code pour ouvrir l’invitation (facultatif)<input name="code" maxlength="20" autocomplete="off" placeholder="${evt.codeAcces ? 'Un code est en place : tapez-en un nouveau, ou « aucun » pour le retirer' : 'Par exemple : NAIKA2027'}"></label>
         <p class="app-note">Avec un code, le faire-part, le save-the-date, le site, le mur photo, le livre d'or et le plan de table ne s'ouvrent qu'aux personnes qui le connaissent : utile si le lien général circule. Les liens personnels envoyés à vos invités s'ouvrent toujours directement.</p>` : `<p class="app-note" style="margin-top:10px">Avec l’option « Un code pour ouvrir l’invitation », votre faire-part, votre site, le mur photo et le livre d'or ne s'ouvrent qu'avec le code que vous donnez à vos invités.</p>`}
         <label class="coche" style="margin-top:6px"><input type="checkbox" name="notifReponses" ${evt.notifReponses === false ? '' : 'checked'}> Recevoir un courriel à chaque réponse, arrivée ou demande d'aide</label>
+        <label class="coche" style="margin-top:6px"><input type="checkbox" name="marque" ${evt.sansMarque ? '' : 'checked'}> Petite mention « Maison Vivat » en bas de l’invitation</label>
+        <p class="app-note">Décochez pour la retirer, sans frais.</p>
         <p class="app-note">Les invités dont vous avez l'adresse e-mail reçoivent un rappel 7 jours puis 1 jour avant la date limite s'ils n'ont pas répondu, et la veille de l'événement s'ils viennent.</p>
         ${a('direct') ? `<p class="app-note" style="margin-top:16px">Le direct filmé par vos proches se prépare dans « Le jour J › Le direct ».</p>
         <label style="margin-top:12px">Un vidéaste diffuse sur YouTube ? Son lien (non répertorié) remplace alors le direct de vos proches<input name="live" id="i-live" placeholder="https://www.youtube.com/watch?v=…"></label>` : ''}
@@ -1344,7 +1346,7 @@ document.addEventListener('submit', async ev => {
   if (id === 'f-reglages') {
     const langues = ['fr', ...Object.keys(LANGUES).filter(l => l !== 'fr' && ('lg_' + l) in f)], maxL = a('langue') ? 3 : 2;
     if (langues.length > maxL) { if ($('#m-reglages')) $('#m-reglages').textContent = `${maxL} langues au plus avec votre formule : décochez-en une.`; return; }
-    await updateDoc(doc(db, 'events', E), { titre: f.titre, date: f.date, lieu: f.lieu, modele: f.modele.trim(), dateLimiteReponse: f.dateLimiteReponse || '', notifReponses: 'notifReponses' in f, 'design.langues': langues, 'design.langueDefaut': langues.includes(f.langueDefaut) ? f.langueDefaut : 'fr' });
+    await updateDoc(doc(db, 'events', E), { titre: f.titre, date: f.date, lieu: f.lieu, modele: f.modele.trim(), dateLimiteReponse: f.dateLimiteReponse || '', notifReponses: 'notifReponses' in f, sansMarque: !('marque' in f), 'design.langues': langues, 'design.langueDefaut': langues.includes(f.langueDefaut) ? f.langueDefaut : 'fr' });
     if ('live' in f) await setDoc(doc(db, `events/${E}/prive/config`), { live: f.live.trim() }, { merge: true });
     const code = a('code') ? (f.code || '').trim() : '';
     if (code) await updateDoc(doc(db, 'events', E), { codeAcces: code.toLowerCase() === 'aucun' ? '' : await empreinte(E, code) });

@@ -143,6 +143,7 @@ def cgv(sites):
 <li>Le client compose lui-même son invitation et ses pages dans son espace en ligne : collection, textes, couleurs, langues, musique, informations pratiques. Le rendu se met à jour en direct ; il n'y a ni aperçu à attendre ni validation par Maison Vivat.</li>
 <li>Le client peut modifier ses contenus à tout moment, sans frais, tant que son espace est actif. Le changement de collection reste possible dans la formule choisie.</li>
 <li>Le client partage lui-même le lien avec ses invités, quand il le souhaite. L'espace et les options restent accessibles <b>jusqu'à 12 mois après la date de l'événement</b>.</li>
+<li>Une petite mention « Maison Vivat », avec un lien vers le site, figure en bas de l'invitation. Le client peut la retirer à tout moment, sans frais, dans les réglages de son espace.</li>
 <li>En cas de difficulté, l'assistance répond depuis l'espace du client sous 24 heures.</li>
 </ul>
 

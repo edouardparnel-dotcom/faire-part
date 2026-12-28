@@ -274,7 +274,7 @@ def corps(site, pre, creer):
 <section class="mv-std"><div class="lg">
   <div><p class="etq">Offert, dès maintenant</p><h2>Commencez par la date.</h2>
     <p>Un lieu en 3D, vos prénoms, le jour. Sur WhatsApp, vos proches touchent la porte : la date apparaît.</p>
-    <p class="petit">Sans carte bancaire. Une petite mention « Maison Vivat » figure en bas, jusqu’à ce que vous choisissiez une formule.</p></div>
+    <p class="petit">Sans carte bancaire. Une petite mention « Maison Vivat » figure en bas. Avec une formule, vous pouvez la retirer, sans frais.</p></div>
   <a class="ph" href="{pre}lakou-3d/faire-part.html?f=std"><img src="{pre}accueil/save-the-date-porte.jpg" width="300" height="649" alt="Un save-the-date en 3D : une porte s’ouvre sur deux prénoms et la date" loading="lazy"></a>
   <div class="actions"><a class="btn-or" href="{creer}&amp;std=1">Créer mon save-the-date gratuit</a><a class="lien" href="{pre}lakou-3d/faire-part.html?f=std">Voir un exemple →</a></div>
 </div></section>

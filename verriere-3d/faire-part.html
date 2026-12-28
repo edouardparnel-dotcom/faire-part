@@ -228,6 +228,7 @@ async function persoFondMarin(E) {
   N.photoInvit = X.photoInvitation || ''; N.photoInvitStyle = X.photoInvitationStyle || 'cercle'; N.photoInvitPos = X.photoInvitationPos || null;
   N.cadrage = X.photoPos ? [+X.photoPos.x / 100, +X.photoPos.y / 100, .8] : [.5, .45, .8];
   N.sansJeu = !!X.sansJeu;
+  if (!STD && evt.formule !== 'essai' && !evt.sansMarque) import('../_commun/marque.js?v=1').then(m => m.poser(evt, P.langue)).catch(() => {});
   N.sansEtapes = [...(Array.isArray(X.sansEtapes) ? X.sansEtapes : []), ...(X.tenueTitre || X.tenue ? [] : ['tenue']), ...(D.length || C.length > 1 ? [] : ['programme'])];
   N.phrase = traduit((X.phrase || '').trim());
   N.jeton = new URLSearchParams(location.search).get('g') || '';

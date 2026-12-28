@@ -251,7 +251,7 @@ def page():
 <section class="mv-std"><div class="lg">
   <div><p class="etq">Free, right now</p><h2>Start with the date.</h2>
     <p>A 3D venue, your names, the day. On WhatsApp, your loved ones tap the door: the date appears.</p>
-    <p class="petit">No card, no payment. A small “made with Maison Vivat” note sits at the bottom until you choose a plan.</p></div>
+    <p class="petit">No card, no payment. A small “made with Maison Vivat” note sits at the bottom. With a plan, you can remove it, free of charge.</p></div>
   <a class="ph" href="../lakou-3d/faire-part.html?f=std&amp;lang=en"><img src="../accueil/save-the-date-porte-en.jpg" width="300" height="649" alt="A 3D save-the-date: a door opens onto two names and the date" loading="lazy"></a>
   <div class="actions"><a class="btn-or" href="{creer}&amp;std=1">Create my free save-the-date</a><a class="lien" href="../lakou-3d/faire-part.html?f=std&amp;lang=en">See an example →</a></div>
 </div></section>

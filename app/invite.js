@@ -51,8 +51,10 @@ async function demarrer() {
   await rattacher();
   evt = (await getDoc(doc(db, 'events', E))).data(); if (evt?.type && evt.type !== 'mariage') import('../_commun/fete3d.js?v=1').then(m => m.parlerDe(evt.type)).catch(() => {});
   appliquerRetouche(evt?.perso?.retouche);
+  // Les hôtes ont retiré la mention « Maison Vivat » (Réglages) : seuls les liens légaux restent
+  if (evt?.sansMarque) { const p = document.getElementById('pied-mv'), m = p?.querySelector('a[href*="utm_source=invitation"]'); if (m) { m.nextSibling?.remove(); m.remove(); } }
   // Parrainage : une ligne discrète au pied de la page pour les invités qui se marient aussi (code créé au paiement des mariés).
-  if (evt?.type === 'mariage' && /^MV-[A-Z0-9]{5}$/.test(evt.parrainage || '')) document.getElementById('pied-mv')?.insertAdjacentHTML('afterbegin',
+  if (!evt?.sansMarque && evt?.type === 'mariage' && /^MV-[A-Z0-9]{5}$/.test(evt.parrainage || '')) document.getElementById('pied-mv')?.insertAdjacentHTML('afterbegin',
     `<a href="https://maisonvivat.com/?utm_source=invitation&partenaire=${evt.parrainage}">Vous vous mariez aussi ? -10 % avec le code ${evt.parrainage}</a><br>`);
   if (evt?.formule === 'essai') { vue.innerHTML = '<div class="app-carte" style="text-align:center"><h2 class="serif">Cette invitation se prépare</h2><p class="app-note">Les hôtes mettent la dernière main à leur invitation. Revenez très vite.</p></div>'; return; }
   onSnapshot(doc(db, `events/${E}/invites/${T}`), s => { inv = s.data(); L = langueChoisie(evt.design?.langues || ['fr'], inv?.langue, evt.design?.langueDefaut); try { rendre(); } catch (e) { console.error('Affichage de la page invité', e); } }, e => console.error('Fiche invité', e));
