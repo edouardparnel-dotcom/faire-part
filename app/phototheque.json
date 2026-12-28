@@ -375,6 +375,16 @@
 "nom": "Le Bassin aux Nymphéas"
 },
 {
+"src": "../lin-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "Le Champ de Lin"
+},
+{
+"src": "../lin-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "Le Champ de Lin"
+},
+{
 "src": "../petit-matin-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Chambre du Petit Matin"
