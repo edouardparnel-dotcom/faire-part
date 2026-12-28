@@ -280,6 +280,16 @@
 "nom": "Le Cloître aux Oliviers"
 },
 {
+"src": "../potager-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "Le Potager des Petits Pois"
+},
+{
+"src": "../potager-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "Le Potager des Petits Pois"
+},
+{
 "src": "../petit-matin-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Chambre du Petit Matin"
