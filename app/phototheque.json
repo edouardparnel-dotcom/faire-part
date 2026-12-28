@@ -380,6 +380,11 @@
 "nom": "Le Phare de la Petite Vague"
 },
 {
+"src": "../patinoire-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "La Patinoire aux Lumières"
+},
+{
 "src": "../petit-matin-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Chambre du Petit Matin"
