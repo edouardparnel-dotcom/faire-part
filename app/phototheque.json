@@ -310,6 +310,11 @@
 "nom": "La Guinguette"
 },
 {
+"src": "../hortensias-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "Le Chemin des Hortensias"
+},
+{
 "src": "../petit-matin-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Chambre du Petit Matin"
