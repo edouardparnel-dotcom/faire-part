@@ -355,6 +355,16 @@
 "nom": "La Rue des Berlingots"
 },
 {
+"src": "../bouleaux-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "La Clairière aux Bouleaux"
+},
+{
+"src": "../bouleaux-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "La Clairière aux Bouleaux"
+},
+{
 "src": "../petit-matin-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Chambre du Petit Matin"
