@@ -330,6 +330,16 @@
 "nom": "La Rue des Pelotes"
 },
 {
+"src": "../tournesols-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "Le Chemin des Tournesols"
+},
+{
+"src": "../tournesols-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "Le Chemin des Tournesols"
+},
+{
 "src": "../petit-matin-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Chambre du Petit Matin"
