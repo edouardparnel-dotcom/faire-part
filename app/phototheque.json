@@ -345,6 +345,16 @@
 "nom": "La Fête sur les Toits"
 },
 {
+"src": "../berlingots-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "La Rue des Berlingots"
+},
+{
+"src": "../berlingots-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "La Rue des Berlingots"
+},
+{
 "src": "../petit-matin-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Chambre du Petit Matin"
