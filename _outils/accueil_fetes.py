@@ -112,7 +112,7 @@ def corps(site, pre, creer):
     lieux = [x for x in S.LIEUX_FETE[k] if os.path.exists(f'{RACINE}/accueil/fetes/{k}-{x}.webp')]; lieux = lieux if len(lieux) > 7 else lieux[:6]   # rangées pleines ; tous les lieux restent dans Créer
     demo = lambda s: f'{pre}{s}/faire-part.html?fete={k}'
     vue = lambda s: f'{pre}accueil/fetes/{k}-{s}.webp?v=2'
-    papier = f'{pre}app/jeux-imprimer.html?demo={k}'; salle = f'{pre}app/salle.html?demo={k}'; lum = f'{pre}app/lumiere.html?demo={k}'
+    papier = f'{pre}app/jeux-imprimer.html?demo={k}'; salle = f'{pre}app/salle.html?demo={k}'; lum = f'{pre}app/lumiere.html?demo={k}'; ate = f'{pre}app/atelier.html?demo={k}'
     etapes = ''.join(f'<div><p class="n">{n + 1} · {e(a)}</p><h3>{e(b)}</h3><p>{e(c)}</p></div>' for n, (a, b, c) in enumerate(f['parcours']))
     def valeur(v):
         i, t, d, lien, mot = v
@@ -168,7 +168,7 @@ def corps(site, pre, creer):
     <dl>{''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in f['jeux'])}</dl>
     <div class="actions"><a class="btn-enc" href="{lum}">Voir la salle s’allumer</a><a class="lien" href="{salle}">Pour patienter avant la fête →</a><a class="lien" href="{papier}">Sur papier →</a></div>
   </div>
-  <div class="ecrans"><a href="{lum}"><img src="{pre}app/salle/lumieres.webp?v=1" alt="Les téléphones allumés autour des tables, vus de haut" loading="lazy" width="1000" height="582"><b>La salle s’allume</b><span>Un QR code dans la salle, un seul toucher. Votre DJ allume tous les téléphones ensemble, en vague ou en rythme.</span></a><a href="{lum}&amp;dj"><b>Toute la salle répond</b><span>Une question, deux couleurs, et chaque invité lève son écran. Essayez depuis la télécommande →</span></a></div>
+  <div class="ecrans"><a href="{lum}"><img src="{pre}app/salle/lumieres.webp?v=1" alt="Les téléphones allumés autour des tables, vus de haut" loading="lazy" width="1000" height="582"><b>La salle s’allume</b><span>Un QR code dans la salle, un seul toucher. Votre DJ allume tous les téléphones ensemble, en vague ou en rythme.</span></a><a href="{lum}&amp;dj"><b>Toute la salle répond</b><span>Une question, deux couleurs, et chaque invité lève son écran. Essayez depuis la télécommande →</span></a><a href="{ate}"><img src="{pre}app/salle/coffret.webp?v=1" alt="Un coffret de papier ouvert, un message roulé à l’intérieur, et des cubes de papier dont les lettres forment un mot" loading="lazy" width="1100" height="640"><b>Le coffret de papier</b><span>Un escape game à découper, plier et assembler : une pyramide qui cache un chiffre, une lanterne qui en projette un autre, un cube par table. Pliez-le à l’écran →</span></a></div>
 </div></div></section>
 
 <section id="parcours" class="mv-clair" style="padding-top:0"><div class="lg">

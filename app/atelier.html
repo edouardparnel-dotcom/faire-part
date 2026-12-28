@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Maison Vivat · Le coffret de papier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
+<style>
+@page{size:A4 portrait;margin:0}
+*{box-sizing:border-box}body{margin:0;background:#E9E1D3;color:#2A241C;font:400 17px/1.5 Karla,system-ui,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3{font-family:Italiana,serif;font-weight:400;margin:0;line-height:1.1}
+#page{max-width:1240px;margin:0 auto;padding:34px 24px 80px}h1{font-size:clamp(36px,6vw,58px)}#page>header p{max-width:620px;margin:10px 0 24px}
+.lieux{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 12px}.lieux button{flex:0 0 132px;border:1px solid #DCCFB6;background:#FFFDF8;border-radius:14px;padding:0 0 8px;overflow:hidden;font:500 14px/1.2 Karla,sans-serif;color:inherit;cursor:pointer}.lieux img{width:100%;height:62px;object-fit:cover;display:block;margin-bottom:7px}.lieux [aria-pressed=true]{border-color:#8A6A36;box-shadow:inset 0 0 0 1px #8A6A36}
+.pieces{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:8px 0 14px}.pieces button{min-height:56px;border:1px solid #CBB994;border-radius:999px;background:#FFFDF8;font:600 16px/1.15 Karla,sans-serif;color:inherit;cursor:pointer;padding:6px 12px}.pieces [aria-pressed=true]{background:#16130F;color:#F8F3EA;border-color:#16130F}
+.table{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:20px;align-items:start}#scene{position:relative;height:min(68vh,620px);min-height:380px;border-radius:22px;overflow:hidden;background:#d9cdbb}#scene canvas{display:block;width:100%!important;height:100%!important}
+.gestes{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;margin-top:14px}.gestes label{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;font-weight:600}input[type=range]{width:100%;height:44px;accent-color:#8A6A36}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;font:600 17px Karla,sans-serif;background:#16130F;color:#F8F3EA;border:1px solid #16130F;border-radius:999px;padding:8px 26px;cursor:pointer;text-decoration:none}.btn.clair{background:none;color:#16130F}
+#mot{min-height:3em;margin:12px 0 0;max-width:60ch}#feuille{background:#fff;border-radius:6px;box-shadow:0 18px 44px -22px rgba(0,0,0,.5);overflow:hidden}#feuille svg{display:block;width:100%;height:auto}
+.bas{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:48px;align-items:start}.bas h2{font-size:34px;margin-bottom:12px}.bas ol{margin:0;padding-left:22px;display:grid;gap:10px}form{display:grid;gap:16px}form label{display:grid;gap:6px;font-weight:600}form input,form textarea{min-height:52px;border:1px solid #B9A67F;border-radius:12px;background:#FFFDF8;padding:10px 14px;font:500 18px Karla,sans-serif;color:inherit;width:100%}form small{font-weight:400}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;align-items:center}
+.a4{width:210mm;height:297mm;background:#fff;color:#2A241C;padding:17mm 20mm;font-size:13.5pt;line-height:1.5}.a4 h2{font-size:33pt;margin-bottom:7mm;color:var(--j-accent)}.a4 h3{font-size:18pt;margin:7mm 0 2mm}.a4 p{margin:0 0 4mm}.a4 li{margin-bottom:2.4mm}.a4 .grand{font:700 30pt Karla,sans-serif;letter-spacing:.24em}.a4 ol,.a4 ul{margin:0;padding-left:7mm}
+#impression{display:none}
+@media (max-width:820px){.table,.bas{grid-template-columns:1fr}.pieces{grid-template-columns:1fr 1fr}.pieces button:last-child{grid-column:1/-1}#scene{height:430px}.gestes{grid-template-columns:1fr}#feuille{max-width:420px;margin:auto}}
+@media print{body{background:#fff}#page{display:none}#impression{display:block}#impression>*{display:block;break-after:page;width:210mm;height:296.6mm;overflow:hidden}#impression>*:last-child{break-after:auto}}
+</style>
+</head>
+<body>
+<main id="page"><p>Le coffret se prépare…</p></main>
+<div id="impression"></div>
+<script type="module" src="atelier.js?v=1"></script>
+</body>
+</html>
