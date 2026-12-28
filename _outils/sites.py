@@ -77,7 +77,7 @@ OPTIONS_EVENEMENT = [
 # Les lieux 3D proposés pour chaque fête : la même scène que le mariage, adaptée par _commun/fete3d.js (?fete=…). Vérifiés à l'écran le 27/12.
 LIEUX_FETE = {'anniversaire': ['piscine-3d', 'patinoire-3d', 'toits-3d', 'guinguette-3d', 'foraine-3d', 'grande-tablee-3d', 'cabane-3d', 'gatsby-3d', 'opera-3d', 'paris-3d', 'plage-3d', 'grand-hotel-3d', 'kanaval-3d', 'chalet-3d', 'bali-3d'],
   'bapteme': ['alpage-3d', 'lin-3d', 'bouleaux-3d', 'lac-3d', 'cloitre-3d', 'rideau-d-eau-3d', 'chapelle-3d', 'orangerie-3d', 'champetre-3d', 'provence-3d', 'celeste-3d', 'verriere-3d'],
-  'baby': ['montgolfieres-3d', 'citrouilles-3d', 'pelotes-3d', 'potager-3d', 'petit-matin-3d', 'provence-3d', 'verriere-3d', 'lanternes-celestes', 'champetre-3d', 'orangerie-3d', 'plage-3d'],
+  'baby': ['cabines-3d', 'montgolfieres-3d', 'citrouilles-3d', 'pelotes-3d', 'potager-3d', 'petit-matin-3d', 'provence-3d', 'verriere-3d', 'lanternes-celestes', 'champetre-3d', 'orangerie-3d', 'plage-3d'],
   'gender': ['parapluies-3d', 'nympheas-3d', 'berlingots-3d', 'hortensias-3d', 'teinturiers-3d', 'grand-secret-3d', 'lanternes-celestes', 'celeste-3d', 'paris-3d', 'plage-3d', 'verriere-3d', 'provence-3d'],
   'naissance': ['tulipes-3d', 'phare-3d', 'tournesols-3d', 'fournil-3d', 'berceau-3d', 'petit-matin-3d', 'provence-3d', 'celeste-3d', 'lanternes-celestes', 'orangerie-3d']}
 
