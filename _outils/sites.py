@@ -79,7 +79,7 @@ LIEUX_FETE = {'anniversaire': ['toits-3d', 'guinguette-3d', 'foraine-3d', 'grand
   'bapteme': ['bouleaux-3d', 'lac-3d', 'cloitre-3d', 'rideau-d-eau-3d', 'chapelle-3d', 'orangerie-3d', 'champetre-3d', 'provence-3d', 'celeste-3d', 'verriere-3d'],
   'baby': ['citrouilles-3d', 'pelotes-3d', 'potager-3d', 'petit-matin-3d', 'provence-3d', 'verriere-3d', 'lanternes-celestes', 'champetre-3d', 'orangerie-3d', 'plage-3d'],
   'gender': ['berlingots-3d', 'hortensias-3d', 'teinturiers-3d', 'grand-secret-3d', 'lanternes-celestes', 'celeste-3d', 'paris-3d', 'plage-3d', 'verriere-3d', 'provence-3d'],
-  'naissance': ['tournesols-3d', 'fournil-3d', 'berceau-3d', 'petit-matin-3d', 'provence-3d', 'celeste-3d', 'lanternes-celestes', 'orangerie-3d']}
+  'naissance': ['phare-3d', 'tournesols-3d', 'fournil-3d', 'berceau-3d', 'petit-matin-3d', 'provence-3d', 'celeste-3d', 'lanternes-celestes', 'orangerie-3d']}
 
 # Formules : nom, prix, options incluses, lignes affichées
 # Lancement (demande 14/11) : les 50 premiers couples, par paliers pour garder une date proche pendant toute la saison d'achat

@@ -375,6 +375,11 @@
 "nom": "Le Champ de Citrouilles"
 },
 {
+"src": "../phare-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "Le Phare de la Petite Vague"
+},
+{
 "src": "../petit-matin-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Chambre du Petit Matin"
