@@ -270,6 +270,16 @@
 "nom": "La Cour des Teinturiers"
 },
 {
+"src": "../cloitre-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "Le Cloître aux Oliviers"
+},
+{
+"src": "../cloitre-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "Le Cloître aux Oliviers"
+},
+{
 "src": "../petit-matin-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Chambre du Petit Matin"

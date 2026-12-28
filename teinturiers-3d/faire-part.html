@@ -72,6 +72,7 @@ body.capture .mv-desc-btn{display:none}
 #selfie input[type=text]{font:500 17px 'Karla',system-ui,sans-serif;padding:12px 16px;border-radius:24px;border:1px solid rgba(232,246,251,.7);background:rgba(255,255,255,.1);color:#fff;text-align:center;width:min(280px,80vw);outline:none}
 #selfie input.manque{border-color:#ff8a7a;box-shadow:0 0 0 3px rgba(255,138,122,.35)}
 #selfie p{margin:0;font:400 12px 'Karla',system-ui,sans-serif;color:rgba(232,246,251,.7);text-align:center}
+/*attente*/#chargement{color:#33271c}#chargement .barre{background:rgba(51,39,28,.22)}#chargement .barre i{background:#7a4a1c}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -601,7 +602,7 @@ const poserK = k => socle(k, -.05), plats = l => mergeGeometries(l.map(q => q.in
 
 // 4 · Le compte à rebours : trois cadres suspendus l'un sous l'autre à un portique
 { const g = poserK(4), W = 1.36, h = .52; for (const s of [-1, 1]) { g.add(maille(rond(.09, 2.46, .1, .012), BM, s * W / 2, 0, 0), maille(rond(.12, .09, .7, .014), BM, s * W / 2, 0, .02)); const j = maille(rond(.055, .46, .055, .008), BM, s * (W / 2 - .15), 2.02, 0); j.rotation.z = s * -.8; g.add(j); } g.add(maille(rond(W + .3, .11, .14, .014), BM, 0, 2.42, 0)); PLAQUES.etages = []; const C = [], cols = [ROS, IVO, BLE]; for (let i = 0; i < 3; i++) { const G = new THREE.Group(), y = 1.88 - i * (h + .055); G.position.set(0, y, .04); g.add(G); C.push(G); const w = .94, k = w * 460 / 980, m = matEcrit(980, 460); G.add(maille(rond(w + .11, k + .09, .035, .008), cols[i], 0, -k - .065, -.018), maille(new THREE.PlaneGeometry(w, k), m, 0, -k / 2 - .02, .0185)); PLAQUES.etages[i] = m; const c = []; for (const s of [-1, 1]) c.push(cy(.006, i ? .075 : .54, 6).translate(s * .42, i ? .052 : .28, 0)); G.add(maille(plats(c), CORD)); }
-  const mat = matEcrit(1000, 230); g.add(maille(rond(.62, .165, .03, .008), LINO, 0, 2.205, .06), maille(new THREE.PlaneGeometry(.58, .1334), mat, 0, 2.288, .0915)); PLAQUES.dateJ = matEcrit(1200, 170); g.add(maille(rond(1.06, .165, .03, .008), LINO, 0, 2.02, .06), maille(new THREE.PlaneGeometry(1.02, .1445), PLAQUES.dateJ, 0, 2.102, .0915)); for (const s of [-1, 1]) g.add(maille(drapO(.3, .9, .035, s, 18), s < 0 ? ROS : BLE, s * (W / 2 + .02), 2.545, .135));
+  const mat = matEcrit(1200, 276); g.add(maille(rond(.62, .165, .03, .008), LINO, 0, 2.205, .06), maille(new THREE.PlaneGeometry(.58, .1334), mat, 0, 2.288, .0915)); PLAQUES.dateJ = matEcrit(1200, 170); g.add(maille(rond(1.06, .165, .03, .008), LINO, 0, 2.02, .06), maille(new THREE.PlaneGeometry(1.02, .1445), PLAQUES.dateJ, 0, 2.102, .0915)); for (const s of [-1, 1]) g.add(maille(drapO(.3, .9, .035, s, 18), s < 0 ? ROS : BLE, s * (W / 2 + .02), 2.545, .135));
   ombrer(g); PLAQUES[4] = { mat, vivre: ta => C.forEach((G, i) => { G.rotation.z = .008 * Math.sin(ta * 1.1 + i * .5); }) }; VUES[4] = { c: enMonde(g, 0, 1.26, .05), haut: 5, w: 1.72, h: 2.62 }; }
 
 // 5 · La réponse : la presse à vis ; le mot est imprimé sur l'étoffe, sous le plateau
