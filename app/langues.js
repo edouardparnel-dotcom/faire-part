@@ -1504,6 +1504,23 @@ for (const [l, v] of Object.entries({
   sw: ["Uko wapi ukumbini?", "Karibu na uwanja wa dansi", "Katikati", "Nyuma", "Tayari. Acha ukurasa huu wazi na ufurahie.", "DJ atashughulikia mengine.", "Skrini yako itawaka badala ya taa.", "Gusa mahali ulipo: simu itaomba kamera ili kuwasha taa. Hakuna kinachorekodiwa."],
   yo: ["Níbo lo wà nínú yàrá?", "Nítòsí ibi ijó", "Ní àárín", "Ní ẹ̀yìn", "Ó ti ṣetán. Jẹ́ kí ojú ìwé yìí wà ní ṣíṣí, kí o sì gbádùn.", "DJ yóò ṣe ìyókù.", "Ojú fóònù rẹ yóò tàn dípò iná.", "Fọwọ́ kan ibi tí o wà: fóònù yóò béèrè kámẹ́rà láti tan iná. A kò ya ohunkóhun."]
 })) LUMIERE.forEach((q, i) => { T[l][q] ??= v[i]; });
+// Les jeux de groupe du QR code (lumiere-jeux.js)
+const GROUPE = ["Fille", "Garçon", "Vrai", "Faux", "Levez votre écran, regardez la salle.", "La prochaine question arrive.", "Posez votre téléphone sur la table, écran vers le haut, et guidez avec vos mains.", "Glacé", "Froid", "Tiède", "Chaud", "Brûlant", "Trouvé !"];
+for (const [l, v] of Object.entries({
+  en: ["Girl", "Boy", "True", "False", "Hold up your screen and look around the room.", "The next question is coming.", "Lay your phone on the table, screen up, and guide with your hands.", "Freezing", "Cold", "Warm", "Hot", "Burning", "Found!"],
+  es: ["Niña", "Niño", "Verdadero", "Falso", "Levante la pantalla y mire la sala.", "Llega la próxima pregunta.", "Deje el teléfono en la mesa, pantalla hacia arriba, y guíe con las manos.", "Helado", "Frío", "Tibio", "Caliente", "Ardiendo", "¡Encontrado!"],
+  pt: ["Menina", "Menino", "Verdadeiro", "Falso", "Levante o ecrã e olhe para a sala.", "Vem aí a próxima pergunta.", "Pouse o telemóvel na mesa, ecrã para cima, e guie com as mãos.", "Gelado", "Frio", "Morno", "Quente", "A ferver", "Encontrado!"],
+  ht: ["Ti fi", "Ti gason", "Vre", "Fo", "Leve ekran ou, gade sal la.", "Pwochen kesyon an ap vini.", "Mete telefòn ou sou tab la, ekran an anlè, epi gide ak men ou.", "Glase", "Frèt", "Tyèd", "Cho", "Ap boule", "Li jwenn!"],
+  it: ["Femmina", "Maschio", "Vero", "Falso", "Alza lo schermo e guarda la sala.", "Arriva la prossima domanda.", "Posa il telefono sul tavolo, schermo in su, e guida con le mani.", "Gelato", "Freddo", "Tiepido", "Caldo", "Bollente", "Trovato!"],
+  de: ["Mädchen", "Junge", "Richtig", "Falsch", "Halte den Bildschirm hoch und schau in den Saal.", "Die nächste Frage kommt.", "Lege das Handy auf den Tisch, Bildschirm nach oben, und leite mit deinen Händen.", "Eiskalt", "Kalt", "Lauwarm", "Heiß", "Glühend", "Gefunden!"],
+  nl: ["Meisje", "Jongen", "Waar", "Niet waar", "Houd je scherm omhoog en kijk de zaal rond.", "De volgende vraag komt eraan.", "Leg je telefoon op tafel, scherm omhoog, en gids met je handen.", "IJskoud", "Koud", "Lauw", "Warm", "Gloeiend heet", "Gevonden!"],
+  tr: ["Kız", "Erkek", "Doğru", "Yanlış", "Ekranınızı kaldırın, salona bakın.", "Sıradaki soru geliyor.", "Telefonu ekranı yukarı masaya koyun, ellerinizle yol gösterin.", "Buz gibi", "Soğuk", "Ilık", "Sıcak", "Yanıyor", "Buldu!"],
+  ar: ["بنت", "ولد", "صحيح", "خطأ", "ارفع شاشتك وانظر إلى القاعة.", "السؤال التالي قادم.", "ضع هاتفك على الطاولة والشاشة إلى الأعلى، وأرشد بيديك.", "متجمد", "بارد", "دافئ", "ساخن", "ملتهب", "وجده!"],
+  zh: ["女孩", "男孩", "对", "错", "举起屏幕，看看全场。", "下一个问题马上就来。", "把手机屏幕朝上放在桌上，用掌声来引导。", "冰冷", "冷", "温", "热", "滚烫", "找到了！"],
+  vi: ["Bé gái", "Bé trai", "Đúng", "Sai", "Giơ màn hình lên và nhìn quanh phòng.", "Câu hỏi tiếp theo sắp đến.", "Đặt điện thoại lên bàn, màn hình ngửa lên, và dẫn đường bằng tiếng vỗ tay.", "Băng giá", "Lạnh", "Ấm", "Nóng", "Bỏng cháy", "Tìm thấy rồi!"],
+  sw: ["Msichana", "Mvulana", "Kweli", "Si kweli", "Inua skrini yako, tazama ukumbi.", "Swali linalofuata linakuja.", "Weka simu mezani, skrini juu, na uongoze kwa mikono yako.", "Barafu", "Baridi", "Vuguvugu", "Moto", "Inaungua", "Amepata!"],
+  yo: ["Obìnrin", "Ọkùnrin", "Òótọ́", "Irọ́", "Gbé ojú fóònù rẹ sókè, wo yàrá.", "Ìbéèrè tó kàn ń bọ̀.", "Gbé fóònù sórí tábìlì, ojú rẹ̀ sókè, kí o sì fi ọwọ́ rẹ darí.", "Yìnyín", "Tútù", "Lọ́wọ́ọ́wọ́", "Gbóná", "Ó ń jó", "Ó ti rí i!"]
+})) GROUPE.forEach((q, i) => { T[l][q] ??= v[i]; });
 export const traduire = (langue, texte) => T[langue]?.[texte] ?? texte;
 // Texte écrit par les organisateurs : la version de la langue si elle existe (« texte@en »), sinon l'original.
 export const champ = (objet, nom, langue) => (langue && langue !== 'fr' && objet?.[`${nom}@${langue}`]) || objet?.[nom] || '';

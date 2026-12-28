@@ -168,7 +168,7 @@ def corps(site, pre, creer):
     <dl>{''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a, b in f['jeux'])}</dl>
     <div class="actions"><a class="btn-enc" href="{lum}">Voir la salle s’allumer</a><a class="lien" href="{salle}">Pour patienter avant la fête →</a><a class="lien" href="{papier}">Sur papier →</a></div>
   </div>
-  <div class="ecrans"><a href="{lum}"><img src="{pre}app/salle/lumieres.webp?v=1" alt="Les téléphones allumés autour des tables, vus de haut" loading="lazy" width="1000" height="582"><b>La salle s’allume</b><span>Un QR code dans la salle, un seul toucher. Votre DJ allume tous les téléphones ensemble, en vague ou en rythme.</span></a></div>
+  <div class="ecrans"><a href="{lum}"><img src="{pre}app/salle/lumieres.webp?v=1" alt="Les téléphones allumés autour des tables, vus de haut" loading="lazy" width="1000" height="582"><b>La salle s’allume</b><span>Un QR code dans la salle, un seul toucher. Votre DJ allume tous les téléphones ensemble, en vague ou en rythme.</span></a><a href="{lum}&amp;dj"><b>Toute la salle répond</b><span>Une question, deux couleurs, et chaque invité lève son écran. Essayez depuis la télécommande →</span></a></div>
 </div></div></section>
 
 <section id="parcours" class="mv-clair" style="padding-top:0"><div class="lg">
