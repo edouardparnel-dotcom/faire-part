@@ -365,6 +365,16 @@
 "nom": "La Clairière aux Bouleaux"
 },
 {
+"src": "../citrouilles-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "Le Champ de Citrouilles"
+},
+{
+"src": "../citrouilles-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "Le Champ de Citrouilles"
+},
+{
 "src": "../petit-matin-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Chambre du Petit Matin"
