@@ -385,6 +385,16 @@
 "nom": "La Patinoire aux Lumières"
 },
 {
+"src": "../nympheas-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "Le Bassin aux Nymphéas"
+},
+{
+"src": "../nympheas-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "Le Bassin aux Nymphéas"
+},
+{
 "src": "../petit-matin-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Chambre du Petit Matin"
