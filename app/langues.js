@@ -1521,6 +1521,7 @@ for (const [l, v] of Object.entries({
   sw: ["Msichana", "Mvulana", "Kweli", "Si kweli", "Inua skrini yako, tazama ukumbi.", "Swali linalofuata linakuja.", "Weka simu mezani, skrini juu, na uongoze kwa mikono yako.", "Barafu", "Baridi", "Vuguvugu", "Moto", "Inaungua", "Amepata!"],
   yo: ["Obìnrin", "Ọkùnrin", "Òótọ́", "Irọ́", "Gbé ojú fóònù rẹ sókè, wo yàrá.", "Ìbéèrè tó kàn ń bọ̀.", "Gbé fóònù sórí tábìlì, ojú rẹ̀ sókè, kí o sì fi ọwọ́ rẹ darí.", "Yìnyín", "Tútù", "Lọ́wọ́ọ́wọ́", "Gbóná", "Ó ń jó", "Ó ti rí i!"]
 })) GROUPE.forEach((q, i) => { T[l][q] ??= v[i]; });
+for (const [l, v] of Object.entries({"en": "Listen, your turn is coming.", "es": "Escuche, pronto le toca.", "pt": "Ouça, é quase a sua vez.", "ht": "Koute, pwochen fwa se ou menm.", "it": "Ascolta, tra poco tocca a te.", "de": "Hör zu, gleich bist du dran.", "nl": "Luister, jij bent zo aan de beurt.", "tr": "Dinleyin, sıra size geliyor.", "ar": "استمع، سيأتي دورك قريباً.", "zh": "请听，马上轮到您。", "vi": "Hãy lắng nghe, sắp đến lượt bạn.", "sw": "Sikiliza, zamu yako inakuja.", "yo": "Gbọ́, ó máa tó kàn ọ́."})) T[l]["Écoutez, c’est bientôt à vous."] ??= v;
 export const traduire = (langue, texte) => T[langue]?.[texte] ?? texte;
 // Texte écrit par les organisateurs : la version de la langue si elle existe (« texte@en »), sinon l'original.
 export const champ = (objet, nom, langue) => (langue && langue !== 'fr' && objet?.[`${nom}@${langue}`]) || objet?.[nom] || '';

@@ -42,3 +42,6 @@ button:focus-visible,a:focus-visible{outline:3px solid #5B8DEF;outline-offset:3p
 .in-lumiere>.lu-jeu{position:absolute!important;inset:0;min-height:0}.lu-jeu .lu-camps button{min-height:clamp(180px,46vh,420px)}.lu-tel .lu-jeu .lu-camps button{min-height:190px}
 .lu-onglets{display:grid;grid-template-columns:repeat(3,1fr)}.lu-onglets button{padding:4px 6px;font-size:clamp(15px,4vw,18px);line-height:1.15}
 @media (min-width:1000px){.lu-dj:has(.lu-tel){max-width:1180px;grid-template-columns:1fr 280px;column-gap:44px;grid-auto-rows:min-content}.lu-dj:has(.lu-tel)>*{grid-column:1}.lu-dj:has(.lu-tel)>div:has(.lu-tel){grid-column:2;grid-row:2/9}}
+.lu-onglets{grid-template-columns:repeat(4,1fr)}@media (max-width:520px){.lu-onglets{grid-template-columns:1fr 1fr}}
+.lu-etapes{list-style:none;margin:0;padding:0;display:grid;gap:8px}.lu-etapes button{width:100%;min-height:54px;text-align:start;border:2px solid #6b5a45;border-radius:14px;background:none;color:inherit;padding:8px 16px;font-size:18px;font-weight:600}.lu-etapes button[aria-pressed=true]{background:#FFE2A0;color:#17100C;border-color:#FFE2A0}.lu-etapes small{opacity:.7;font-size:15px;font-weight:400}.lu-ens button{min-height:62px}
+.lu-tel .lu-jeu h1{font-size:27px!important}
