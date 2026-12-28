@@ -26,11 +26,18 @@
 <style>.std-offert :is(#formules,#options,.total,h2:has(+ #formules),h2:has(+ #options),.case:has(#c-debut)){display:none}</style>
 <main class="conteneur creer">
   <div class="colonne">
-    <span class="etq">Composer</span>
+    <span class="etq">Gratuit pour commencer</span>
     <h1 class="serif">Votre <em id="h-objet">espace</em>, en quelques minutes</h1>
-    <p class="doux" id="intro">Le prix s'affiche au fur et à mesure. Vous validerez l'aperçu avant toute mise en ligne.</p>
+    <p class="doux" id="intro">Commencez par les prénoms. Tout le reste se change plus tard, et vous ne payez qu'au moment d'envoyer.</p>
 
-    <h2 class="etape-titre"><span>I</span> La collection</h2>
+    <h2 class="etape-titre"><span>I</span> Qui, et quand ?</h2>
+    <div class="champs">
+      <label>Prénom ou prénoms<input id="f-noms" placeholder="Awa et Thomas"></label>
+      <label>Date<input id="f-date" type="date"></label>
+      <label class="large">Où ? (facultatif)<input id="f-lieu" placeholder="Domaine des Tilleuls, Montreuil"></label>
+    </div>
+
+    <h2 class="etape-titre"><span>II</span> Le décor de votre invitation</h2>
   <form class="chercher" id="lieux" role="search" action="">
     <label for="chercher">Chercher un lieu</label>
     <div class="chercher-champ"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
@@ -42,17 +49,10 @@
     <div class="vignettes" id="modeles"></div>
     <button type="button" class="btn clair" id="plus-lieux" hidden>Voir plus</button>
 
-    <h2 class="etape-titre"><span>II</span> Vos informations</h2>
-    <div class="champs">
-      <label>Prénoms ou titre<input id="f-noms" placeholder="Awa et Thomas"></label>
-      <label>Date<input id="f-date" type="date"></label>
-      <label class="large">Lieu<input id="f-lieu" placeholder="Domaine des Tilleuls, Montreuil"></label>
-    </div>
-
-    <h2 class="etape-titre"><span>III</span> De quoi avez-vous besoin ?</h2>
+    <h2 class="etape-titre"><span>III</span> Votre formule</h2>
     <div class="choix-formules" id="formules"></div>
 
-    <h2 class="etape-titre"><span>IV</span> Envie d’un peu plus ?</h2>
+    <h2 class="etape-titre"><span>IV</span> Des options, si vous voulez</h2>
     <div id="options"></div>
   </div>
 
