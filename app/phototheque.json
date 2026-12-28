@@ -385,6 +385,21 @@
 "nom": "Le Champ de Lin"
 },
 {
+"src": "../alpage-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "L’Alpage en Fleurs"
+},
+{
+"src": "../montgolfieres-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "Le Pré aux Montgolfières"
+},
+{
+"src": "../montgolfieres-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "Le Pré aux Montgolfières"
+},
+{
 "src": "../petit-matin-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Chambre du Petit Matin"
