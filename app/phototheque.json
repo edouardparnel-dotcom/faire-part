@@ -420,6 +420,11 @@
 "nom": "La Rue aux Parapluies"
 },
 {
+"src": "../cabines-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "La Plage aux Cabines"
+},
+{
 "src": "../petit-matin-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Chambre du Petit Matin"
