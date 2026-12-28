@@ -260,6 +260,16 @@
 "nom": "La Fête Foraine"
 },
 {
+"src": "../teinturiers-3d/lieu.webp",
+"cat": "Lieux",
+"nom": "La Cour des Teinturiers"
+},
+{
+"src": "../teinturiers-3d/photo.jpg",
+"cat": "Ambiances",
+"nom": "La Cour des Teinturiers"
+},
+{
 "src": "../petit-matin-3d/lieu.webp",
 "cat": "Lieux",
 "nom": "La Chambre du Petit Matin"
