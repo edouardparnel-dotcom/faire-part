@@ -122,3 +122,11 @@ body.dans .entete{display:none}
 .etat-valide{margin:0 0 18px;padding:12px 16px;border-radius:14px;background:#F3EADA;color:#5E4520;font-weight:600;font-size:16px;line-height:1.4}.etat-valide.oui{background:#E4F0E8;color:#1F5B40}
 .moment{border:1px solid #E5DCCB;border-radius:18px;padding:16px 18px;margin:0 0 14px;display:grid;gap:12px}.moment legend{padding:0 8px;font-weight:600;color:#8A6A36}
 .portrait-duo{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 16px}.portrait-duo figure{margin:0;flex:0 1 240px}.portrait-duo img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px}.portrait-duo figcaption{margin-top:6px;font-size:14px;color:#6B6052}
+
+/* Retour au site sans se déconnecter, et menu du haut visible aussi sur téléphone */
+.vers-site{flex:none;color:#D8CFC0;text-decoration:none;font-size:16px;padding:9px 4px}.vers-site:hover{color:#fff}
+.entete .nav a[hidden]{display:none!important}.entete .nav a{font-size:15.5px;letter-spacing:0;padding:11px 0}
+@media(max-width:860px){.entete .nav a:not([hidden]){display:inline-block!important}.entete .nav{gap:16px}.vers-site{display:none}}
+@media(max-width:600px){.entete .conteneur{height:auto;flex-wrap:wrap;gap:0 14px;padding-block:12px 4px}.entete .marque{width:100%}.entete .nav{width:100%;overflow-x:auto}}
+.b-google{display:flex!important;align-items:center;justify-content:center;gap:10px;background:#fff!important;color:#2A241C!important;border-color:#CFC4B0!important}.app-connexion .ou{text-align:center;margin:2px 0;color:var(--doux);font-size:15px}
+.lien-nu{font:inherit;font-size:15.5px;background:none;border:0;color:#6F5428;text-decoration:underline;cursor:pointer;padding:12px;justify-self:center}

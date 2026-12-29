@@ -87,6 +87,7 @@ const aujourdhui = () => new Date().toISOString().slice(0, 10);
 
 exigerOrganisateur(vue, u => {
   user = u; $('#b-sortir').hidden = false;
+  u.getIdTokenResult().then(r => { if (r.claims.admin) $('#b-tableau').hidden = false; }).catch(() => {});
   if (Q.get('rejoindre')) return rejoindre(Q.get('rejoindre'), Q.get('code'));
   Q.get('e') ? ouvrir(Q.get('e')) : liste();
 });
@@ -104,18 +105,23 @@ async function liste() {
         <label>Type<select name="type">${Object.entries(TYPES).map(([k, v]) => `<option value="${k}" ${nouveau === k ? 'selected' : ''}>${v}</option>`).join('')}</select></label>
         <label>Prénoms ou titre<input name="titre" required maxlength="120" placeholder="Awa et Thomas" value="${esc(Q.get('noms') || '')}"></label>
         <label>Date et heure<input name="date" type="datetime-local" required value="${esc(dateQ)}"></label>
-        <label>Lieu<input name="lieu" required placeholder="Domaine des Tilleuls" value="${esc(Q.get('lieu') || '')}"></label>
+        <label>Lieu (facultatif)<input name="lieu" placeholder="Domaine des Tilleuls" value="${esc(Q.get('lieu') || '')}"></label>
       </div><button class="btn">${nouveau ? 'Ouvrir mon espace' : 'Créer'}</button></form>`;
   const cartes = `${miens.docs.map(d => carte(d.id, d.data())).join('')}${autres.docs.map(d => carte(d.id, d.data(), d.data().role)).join('')}`;
   vue.innerHTML = nouveau ? `<div class="app-haut"><div><span class="etq">Bienvenue</span><h1 class="serif">Votre espace</h1></div></div>${form}${cartes ? `<h2 style="margin-top:32px">Vos autres événements</h2>${cartes}` : ''}`
     : `<div class="app-haut"><div><span class="etq">Bonjour</span><h1 class="serif">Vos événements</h1></div></div>
     ${cartes}${miens.empty && autres.empty ? '<p class="app-note">Aucun événement pour l\'instant.</p>' : ''}${form}`;
-  $('#f-evt').addEventListener('submit', async ev => {
-    ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target));
+  const creer = async f => {
     const r = await addDoc(collection(db, 'events'), { owner: user.uid, type: f.type, titre: f.titre, date: f.date, lieu: f.lieu, modele: Q.get('modele') || '',
       formule: 'essai', options: [], ceremonies: [{ cle: 'principale', nom: f.type === 'mariage' ? 'Cérémonie' : 'La fête', date: f.date, lieu: f.lieu }], creeLe: serverTimestamp() });
-    location.href = `?e=${r.id}` + (Q.has('std') ? '&onglet=envois' : Q.get('nouveau') ? `&formule=${encodeURIComponent(Q.get('formule') || '')}&options=${encodeURIComponent(Q.get('options') || '')}` : '');
-  });
+    location.replace(`?e=${r.id}` + (Q.has('std') ? '&onglet=envois' : Q.get('nouveau') ? `&formule=${encodeURIComponent(Q.get('formule') || '')}&options=${encodeURIComponent(Q.get('options') || '')}` : ''));
+  };
+  $('#f-evt').addEventListener('submit', ev => { ev.preventDefault(); creer(Object.fromEntries(new FormData(ev.target))); });
+  // Tout a déjà été saisi sur la page « Créer » : on ne redemande rien, l'espace s'ouvre directement.
+  if (TYPES[nouveau] && Q.get('noms') && Q.get('date')) {
+    vue.innerHTML = '<div class="app-carte app-connexion"><span class="etq">Un instant</span><h1 class="serif">Votre espace se prépare</h1></div>';
+    creer({ type: nouveau, titre: Q.get('noms').slice(0, 120), date: dateQ, lieu: Q.get('lieu') || '' }).catch(e => { console.error('Création', e); vue.innerHTML = '<div class="app-carte app-connexion"><h1 class="serif">La connexion a coupé</h1><p class="app-note">Rechargez la page : vos prénoms et votre date sont gardés.</p></div>'; });
+  }
 }
 
 // ── Rejoindre l'équipe d'un événement avec le lien reçu du propriétaire ─────
@@ -298,14 +304,14 @@ function pageRubrique(r) {
   return `<div class="titre-page"><h1>${nom}</h1>${aide ? `<p>${aide}</p>` : ''}</div>${bande.length ? `<div class="apercu-souvenirs">${bande.map(p => `<img src="${esc(p.url)}" alt="" loading="lazy">`).join('')}</div>` : ''}
     <div class="tuiles">${P.map(tuile).join('')}</div>
     ${Q2.length ? `<details class="plus-loin" data-cle="plus-${r}"><summary>Aller plus loin</summary><div class="tuiles">${Q2.map(tuile).join('')}</div></details>` : ''}
-    ${r === 'compte' ? '<div class="actions-page" style="margin-top:30px"><a class="btn clair" href="organisateur.html">Mes autres événements</a><button type="button" class="btn clair" data-sortir="1">Se déconnecter</button></div>' : ''}`;
+    ${r === 'compte' ? '<div class="actions-page" style="margin-top:30px"><a class="btn clair" href="organisateur.html">Mes autres fêtes</a><a class="btn clair" href="../index.html">Accueil du site, sans me déconnecter</a><button type="button" class="btn clair" data-sortir="1">Se déconnecter</button></div>' : ''}`;
 }
 function barreHaut() {
   const ici = rubriqueDe(onglet), n = cartes.length;
-  return `<div class="barre-haut"><a class="marque-e" href="organisateur.html" aria-label="Maison Vivat, vos événements"></a>
+  return `<div class="barre-haut"><a class="marque-e" href="../index.html" title="Accueil du site" aria-label="Maison Vivat, accueil du site"></a>
     <nav class="entrees" aria-label="Votre espace">${[['accueil', 'Accueil', 'accueil'], ['invitation', 'Invitation', 'invitation'], ['gens', 'Invités', 'gens'], ['preparatifs', 'Préparatifs', 'liste'], ['souvenirs', 'Souvenirs', 'coeur']].filter(([k]) => k === 'accueil' || permis(k))
       .map(([k, nom, ic]) => `<button type="button" data-onglet="${k}" class="${k === ici ? 'actif' : ''}" ${k === ici ? 'aria-current="page"' : ''}>${ico(ICO[ic])}${nom}${k === 'gens' && n ? `<em aria-label="${n} à valider">${n}</em>` : ''}</button>`).join('')}</nav>
-    <button type="button" class="mon-compte ${ici === 'compte' ? 'actif' : ''}" data-onglet="compte">Mon compte</button></div>`;
+    <a class="vers-site" href="../index.html">Le site</a><button type="button" class="mon-compte ${ici === 'compte' ? 'actif' : ''}" data-onglet="compte">Mon compte</button></div>`;
 }
 function entetePage() {
   if (onglet === 'accueil' || RUBRIQUES[onglet]) return '';
@@ -594,8 +600,8 @@ const VUES = {
     const etat = i => i.reponduLe ? '<span class="ok">A répondu</span>' : i.relance ? `Relancé ${i.relance.n > 1 ? i.relance.n + ' fois, ' : ''}le ${dateTs(i.relance.le)}` : i.envoi ? `Envoyé le ${dateTs(i.envoi.le)} (${esc(i.envoi.canal)})` : '<span class="attente">À envoyer</span>';
     const lienStd = new URL(`fp.html?e=${encodeURIComponent(E)}&f=std`, location.href).href;
     const offert = evt.formule === 'essai' ? `<div class="app-carte" style="border-left:4px solid var(--accent, #A8834A)"><h2>Votre save-the-date en 3D est offert</h2>
-        <p class="app-note" style="margin-bottom:12px">Annoncez la date dès maintenant, sans rien payer : copiez le lien de votre save-the-date et partagez-le sur WhatsApp (vos groupes de famille, vos amis). Une petite mention « créé gratuitement avec Maison Vivat » apparaît en bas ; elle disparaît quand vous validez votre formule. Le faire-part et le site du mariage partiront ensuite, avec un lien personnel pour chaque invité.</p>
-        <a class="btn" href="${esc(lienStd)}" target="_blank" rel="noopener">Voir mon save-the-date</a> <button class="btn clair" data-copier-std="1">Copier le lien à partager</button><p class="ok-msg" id="m-std"></p></div>` : '';
+        <p class="app-note" style="margin-bottom:12px">Un seul lien pour toute la famille. Une petite mention « créé avec Maison Vivat » reste en bas tant que vous n’avez pas choisi de formule.</p><div class="actions-page">
+        <a class="btn" href="${esc(lienStd)}" target="_blank" rel="noopener">Voir mon save-the-date</a><button class="btn clair" data-copier-std="1" data-whatsapp="1">Envoyer sur WhatsApp</button><button class="btn clair" data-copier-std="1">Copier le lien</button></div><p class="ok-msg" id="m-std"></p></div>` : '';
     return `${offert}<div class="app-carte"><h2>Envoyer les invitations</h2>
         <p class="app-note">Chaque invité reçoit son lien personnel, avec son prénom. Le message part de votre téléphone ou de votre messagerie : vos proches reconnaissent votre numéro, et rien ne finit en indésirable. Chaque envoi est noté ici, pour savoir qui relancer.</p>
         <div class="app-onglets">${Object.entries({ aenvoyer: `À envoyer (${invites.filter(i => !i.envoi).length})`, relance: `Sans réponse (${invites.filter(i => i.envoi && !i.reponduLe).length})`, tous: `Tous (${invites.length})` }).map(([k, v]) => `<button data-filtre-envoi="${k}" class="${k === filtreEnvoi ? 'actif' : ''}">${v}</button>`).join('')}</div>
@@ -1059,6 +1065,7 @@ document.addEventListener('click', async ev => {
   if (d.retirerCamera) { await deleteDoc(doc(db, `events/${E}/camerasCles/${d.retirerCamera}`)); return; }
   if (d.filtreEnvoi) { filtreEnvoi = d.filtreEnvoi; return rendre(); }
   if (d.copierStd) {   // save-the-date offert : on l'ouvre aux invités (stdOffert) et on copie le lien général
+    if (d.whatsapp) window.open('https://wa.me/?text=' + encodeURIComponent(`${evt.titre} : gardez la date !\n` + new URL(`fp.html?e=${encodeURIComponent(E)}&f=std`, location.href).href), '_blank', 'noopener');
     if (!evt.stdOffert) await updateDoc(doc(db, 'events', E), { stdOffert: true });
     const l = new URL(`fp.html?e=${encodeURIComponent(E)}&f=std`, location.href).href;
     await navigator.clipboard?.writeText(l).catch(() => {});

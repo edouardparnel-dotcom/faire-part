@@ -27,6 +27,12 @@
   .adm th, .adm td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #F0EADC; vertical-align: top; }
   .adm th { background: #F6F0E6; font-weight: 500; }
   .adm td.n { text-align: right; white-space: nowrap; }
+  .entete .nav a[hidden]{display:none!important}
+  @media (max-width: 860px) { .entete .nav a:not([hidden]) { display: inline-block !important; } .entete .conteneur { height: auto; flex-wrap: wrap; padding-block: 12px; } }
+  .adm-parcours { background: #fff; border: 1px solid #E8E1CF; border-radius: 14px; padding: 14px 16px; display: grid; gap: 9px; }
+  .adm-parcours div { display: grid; grid-template-columns: 190px 1fr 56px; gap: 12px; align-items: center; }
+  .adm-parcours i { height: 18px; background: #C9A86A; border-radius: 4px; } .adm-parcours b { text-align: right; font-size: 1.15rem; }
+  @media (max-width: 600px) { .adm-tuiles { grid-template-columns: 1fr 1fr; } .adm-parcours div { grid-template-columns: 130px 1fr 44px; font-size: .92rem; } .adm-deux { grid-template-columns: minmax(0, 1fr); } }
   .adm-defile { overflow-x: auto; }
   .adm-vide { color: #6B6358; font-style: italic; }
   .adm-pastille { display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: .78rem; background: #F0EADC; }
@@ -36,9 +42,9 @@
 <body>
 <header class="entete"><div class="conteneur">
   <a class="marque" href="admin.html"><b>Maison Vivat</b><span>Tableau de bord</span></a>
-  <nav class="nav" aria-label="Compte"><a href="#" id="b-sortir" hidden>Se déconnecter</a></nav>
+  <nav class="nav" aria-label="Compte"><a href="../index.html">Accueil du site</a><a href="organisateur.html">Mon espace</a><a href="#" id="b-sortir" hidden>Se déconnecter</a></nav>
 </div></header>
 <main class="app" id="vue"></main>
-<script type="module" src="admin.js?v=1"></script>
+<script type="module" src="admin.js?v=2"></script>
 </body>
 </html>

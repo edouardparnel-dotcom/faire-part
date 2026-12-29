@@ -65,15 +65,21 @@ body{background:#16130F}
 .mv-std .ph{flex:none}.mv-std .ph img{display:block;width:190px;height:auto;border-radius:24px;border:6px solid #2B251E}
 .mv-std .actions{display:flex;flex-direction:column;gap:16px;align-items:center}.mv-std .lien{color:#5E4520;font-weight:600}
 @media (max-width:760px){.mv-std{padding:0 22px 60px}.mv-std>.lg{padding:30px 24px}.mv-std .ph{margin:0 auto}.mv-std .actions{width:100%}.mv-std .btn-or{width:100%;text-align:center;box-sizing:border-box}}
-/* diaporama de 3 vidéos dans un téléphone */
-.diapo{flex:1 1 380px;display:flex;flex-direction:column;align-items:center;gap:20px}
-.diapo .tel{position:relative;width:clamp(260px,22vw,340px);aspect-ratio:9/16;border-radius:38px;border:9px solid #2B251E;overflow:hidden;background:#0d0b09;box-shadow:0 30px 80px rgba(0,0,0,.55)}
-.diapo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
-.diapo video.vue{opacity:1}
-.diapo .onglets{display:flex;gap:6px;flex-wrap:nowrap;justify-content:center}
-.diapo .onglets button{font:inherit;font-size:14px;white-space:nowrap;color:#D8CFC0;background:none;border:1px solid #4A3F31;border-radius:999px;padding:9px 14px;cursor:pointer;position:relative;overflow:hidden}
+/* trois vidéos en paysage sur tout le fond du haut de page (demande, 29/12) ; au téléphone, leur version en hauteur */
+.mv{position:relative}.mv-haut{position:relative;z-index:3}.mv-haut::before{content:"";position:absolute;inset:0}
+.mv .mv-haut.pose{position:absolute;left:0;right:0;top:0}.haut-video{position:relative;padding-top:104px;overflow:hidden;background:#16130F}
+.haut-video .fond{position:absolute;inset:0}.haut-video .fond video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.1s}.haut-video .fond video.vue{opacity:1}
+.haut-video .fond::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(18,14,10,.82) 0%,rgba(18,14,10,.62) 34%,rgba(18,14,10,.12) 66%,rgba(18,14,10,0) 100%),linear-gradient(180deg,rgba(18,14,10,.62) 0,rgba(18,14,10,0) 170px),linear-gradient(0deg,rgba(18,14,10,.6) 0,rgba(18,14,10,0) 170px)}
+.haut-video .mv-ouv{position:relative;z-index:2;min-height:min(80vh,820px);box-sizing:border-box}
+.haut-video .mv-ouv .txt{flex:0 1 640px}.haut-video .mv-ouv .sous,.haut-video .mv-ouv .des{color:#F3EDE2;text-shadow:0 1px 14px rgba(0,0,0,.45)}.haut-video .mv-ouv h1{text-shadow:0 2px 26px rgba(0,0,0,.4)}
+.haut-video .juste-date{font-size:16px;color:#F3EDE2;margin:0;text-shadow:0 1px 12px rgba(0,0,0,.6)}.haut-video .juste-date a{color:#F0D9A8;font-weight:600;display:inline-block;padding:6px 0}@media(max-width:760px){.mv-ouv .juste-date{order:6;padding-bottom:44px}}
+.haut-video .btn-ligne{border-color:rgba(243,237,226,.6);background:rgba(18,14,10,.3)}
+.mv-nav a:not(.cta){text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.diapo{display:flex;flex-direction:column;gap:10px;align-items:flex-end;position:absolute;right:clamp(24px,5vw,80px);bottom:88px;max-width:440px}
+.diapo .onglets{display:flex;gap:6px}
+.diapo .onglets button{font:inherit;font-size:14px;white-space:nowrap;color:#F3EDE2;background:rgba(18,14,10,.5);border:1px solid rgba(243,237,226,.35);border-radius:999px;padding:10px 16px;cursor:pointer}
 .diapo .onglets button[aria-selected=true]{color:#16130F;background:#C9A86A;border-color:#C9A86A;font-weight:600}
-.diapo .legende{font-size:15px;color:#CFC5B5;text-align:center;max-width:330px;min-height:48px;line-height:1.55}
+.diapo .legende{font-size:16px;color:#F8F3EA;text-align:right;text-shadow:0 1px 12px rgba(0,0,0,.8)}
 /* sections */
 .mv-clair{background:#F6F1E7;color:#2A241C;padding:96px clamp(24px,5vw,80px)}
 .mv-clair .etq{color:#8A6A36}
@@ -174,10 +180,8 @@ body{background:#16130F}
   .mv-haut{padding:20px 22px}.mv-nav{gap:16px;font-size:14px}.mv-nav .masque{display:none}
   .mv-ouv{padding:28px 22px 72px;gap:44px}.mv-ouv .sous{font-size:18px}
   .mv-clair,.mv-loin,.mv-lieux,.mv-essai{padding:72px 22px}
-  .diapo .tel{width:250px}
   .mv-ouv{flex-direction:column;align-items:stretch;gap:24px}.mv-ouv .txt{display:contents}
-  .mv-ouv .etq{order:1}.mv-ouv h1{order:2}.diapo{order:6;margin:20px 0 12px}.mv-ouv .sous{order:3}.mv-ouv .des{order:4;margin:4px 0}.mv-ouv .actions{order:5}.mv-ouv .petit{order:6}.mv-ouv .lance{order:7}
-  .diapo .onglets button{font-size:13px;padding:8px 11px}
+  .mv-ouv .etq{order:1}.mv-ouv h1{order:2}.diapo{order:6}.mv-ouv .sous{order:3}.mv-ouv .des{order:4;margin:4px 0}.mv-ouv .actions{order:5}.mv-ouv .petit{order:6}.mv-ouv .lance{order:7}
 }
 /* espaces resserrés (Parnel, 28/12) : un seul rythme, et rien en double entre deux blocs de même fond */
 .mv .mv-ouv{padding-top:28px;padding-bottom:60px}.mv .mv-clair,.mv .mv-loin,.mv .mv-lieux,.mv .mv-avis,.mv .mv-essai{padding-top:60px;padding-bottom:60px}
@@ -187,6 +191,9 @@ body{background:#16130F}
 @media (max-width:760px){.mv .mv-ouv{padding:8px 22px 40px;gap:18px}.mv .mv-clair,.mv .mv-loin,.mv .mv-lieux,.mv .mv-avis,.mv .mv-essai{padding:40px 22px}.mv .mv-valeur{padding:40px 22px 0}.mv .mv-valeur+.mv-loin{padding-top:30px}.mv .mv-loin+.mv-avis{padding-top:0}.mv .mv-clair+.mv-clair{padding-top:32px}.mv .mv-lieux+.mv-essai{padding-top:0}
  .mv .mv-haut{padding-top:18px;padding-bottom:14px;gap:12px}.mv .etapes4{gap:12px;margin-top:18px}.mv .etapes4>div{position:relative;padding:18px 0 18px 132px;gap:5px;min-height:128px;justify-content:center}.mv .etapes4 .ph{position:absolute;left:0;top:0;width:132px;height:100%;aspect-ratio:auto;margin:0}.mv .etapes4>div>:not(.ph){padding-inline:18px}.mv .etapes4 h3{font-size:23px}.mv .etapes4 .n{font-size:12px;letter-spacing:.14em}
  .mv .formules3{margin-top:20px;gap:14px}.mv .formules3>div{padding:22px 20px;gap:10px}.mv .mv-ouv .des{margin:0}.mv .mv-ouv .actions{margin-top:4px;gap:10px}.mv .mv-loin .lg{gap:26px}.mv .valeurs{gap:16px}}
+@media (max-width:760px){.haut-video{padding-top:160px}.haut-video .etq{color:#F3EDE2;font-size:12.5px}.haut-video h1,.haut-video .sous,.haut-video .des{text-shadow:0 1px 16px rgba(0,0,0,.75)}.haut-video .fond::after{background:linear-gradient(180deg,rgba(18,14,10,.62) 0,rgba(18,14,10,.1) 24%,rgba(18,14,10,.6) 48%,rgba(18,14,10,.88) 72%,rgba(18,14,10,.94) 100%)}
+ .mv .haut-video .mv-ouv{min-height:calc(100svh - 160px);max-height:none;justify-content:flex-end;padding-bottom:26px;gap:14px}.haut-video .mv-ouv .txt{flex:none}.mv .diapo{display:none}}
+@media (prefers-reduced-motion:reduce){.haut-video .fond video{transition:none}}
 
 .formules3 .nomf{font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#8A6A36;margin:0}.formules3 .sombre .nomf{color:#C9A86A}
 .formules3 h3{line-height:1.12}.formules3 .prix{font-family:'Karla',sans-serif;font-weight:600;font-size:36px}
@@ -206,7 +213,7 @@ body{background:#16130F}
 @media (max-width:760px){.formules3>div{padding:28px 24px}.comparer table{font-size:14.5px}.comparer th,.comparer td{padding:11px 4px}.comparer th[scope=row]{padding-left:16px}.comparer .tg th{padding-left:16px}.comparer thead th{font-size:12px}.comparer td{width:19%;font-size:14px}.comparer summary{padding:20px 18px}}
 </style>
 <div class="mv">
-<header class="mv-haut lg">
+<header class="mv-haut lg pose">
   <a class="mv-marque" href="index.html"><span class="et" aria-hidden="true">✦</span><span class="nom">MAISON VIVAT</span><span class="dev">L’ART DE RECEVOIR</span></a>
   <nav class="mv-nav" aria-label="Sections">
     <a class="masque" href="#parcours">Comment ça marche</a><a class="masque" href="#lieux">Les invitations</a><a class="masque" href="#formules">Formules</a>
@@ -216,20 +223,20 @@ body{background:#16130F}
 </header>
 
 <main id="haut">
-<section class="mv-ouv lg">
+<section class="haut-video"><div class="fond" id="fond-video"><video poster="accueil/haut-direct.jpg" muted playsinline preload="auto" aria-label="Le direct"><source src="accueil/haut-direct.mp4" media="(min-width:761px)" type="video/mp4"><source src="accueil/haut-direct-m.mp4" type="video/mp4"></video><video poster="accueil/haut-film.jpg" muted playsinline preload="none" aria-label="Le film"><source src="accueil/haut-film.mp4" media="(min-width:761px)" type="video/mp4"><source src="accueil/haut-film-m.mp4" type="video/mp4"></video><video poster="accueil/haut-invitation.jpg" muted playsinline preload="none" aria-label="L’invitation 3D"><source src="accueil/haut-invitation.mp4" media="(min-width:761px)" type="video/mp4"><source src="accueil/haut-invitation-m.mp4" type="video/mp4"></video></div><div class="mv-ouv lg">
   <div class="txt">
     <p class="etq">Pour les mariages qui rassemblent</p>
     <h1>Un seul lien pour tout votre mariage.</h1>
-    <p class="sous">L’invitation en 3D, les réponses, la cérémonie en direct pour ceux qui sont loin, puis les photos. Vous l’envoyez sur WhatsApp ; vos invités n’installent rien.</p>
-    <p class="des"><b>88 €</b> pour l’invitation, les réponses et les photos. <b>315 €</b> avec la fête en direct. Vous préparez gratuitement, vous payez au moment d’envoyer.</p>
-    <div class="actions"><a class="btn-or" href="creer/?evt=mariage">Commencer gratuitement</a><a class="btn-ligne" href="citadelle-3d/faire-part.html">Voir un exemple</a></div>
+    <p class="sous">L’invitation, les réponses, le direct, les photos.</p>
+    <p class="des"><b>88 €</b> pour inviter. <b>315 €</b> avec le direct. La préparation est gratuite.</p>
+    <div class="actions"><a class="btn-or" href="creer/?evt=mariage">Commencer gratuitement</a><a class="btn-ligne" href="cyclades-3d/faire-part.html">Voir un exemple</a></div>
+    <p class="juste-date">Vous avez seulement la date ? <a href="creer/?evt=mariage&amp;std=1">Annoncez-la, c’est offert</a></p>
   </div>
   <div class="diapo" id="diapo">
-    <div class="tel"><video src="accueil/diapo-direct.mp4" poster="accueil/diapo-direct.jpg" muted playsinline preload="auto" aria-label="Le direct"></video><video src="accueil/diapo-film.mp4" poster="accueil/diapo-film.jpg" muted playsinline preload="metadata" aria-label="Le film"></video><video src="accueil/diapo-faire-part.mp4" poster="accueil/diapo-faire-part.jpg" muted playsinline preload="metadata" aria-label="L’invitation 3D"></video></div>
-    <div class="onglets" role="tablist" aria-label="Ce que vivent vos invités"><button type="button" role="tab" aria-selected="true" data-legende="Le jour J, la famille restée loin suit la cérémonie sur son téléphone, et vous écrit.">Le direct</button><button type="button" role="tab" aria-selected="false" data-legende="Le lendemain, le film de votre journée arrive, à partager avec tous vos invités.">Le film</button><button type="button" role="tab" aria-selected="false" data-legende="Vos invités entrent dans le lieu, trouvent trois objets cachés, et vos prénoms apparaissent.">L’invitation 3D</button></div>
+    <div class="onglets" role="tablist" aria-label="Ce que vivent vos invités"><button type="button" role="tab" aria-selected="true" data-legende="Ceux qui sont loin suivent la cérémonie.">Le direct</button><button type="button" role="tab" aria-selected="false" data-legende="Votre journée, à revoir en famille.">Le film</button><button type="button" role="tab" aria-selected="false" data-legende="Vos invités s’y promènent.">L’invitation 3D</button></div>
     <p class="legende" aria-live="polite"></p>
   </div>
-</section>
+</div></section>
 
 <section id="parcours" class="mv-clair"><div class="lg">
   <div class="intro"><p class="etq">Comment ça marche</p><h2>Le faire-part n’est que le début.</h2></div>
@@ -324,15 +331,16 @@ body{background:#16130F}
 </div>
 <script>
 (() => {
-  // Diaporama : chaque vidéo joue jusqu'au bout, puis la suivante ; un onglet touché passe directement à sa vidéo.
+  // Haut de page : chaque vidéo joue jusqu'au bout, puis la suivante ; un onglet touché passe directement à sa vidéo.
   const d = document.getElementById('diapo'); if (!d) return;
-  const vids = [...d.querySelectorAll('video')], ong = [...d.querySelectorAll('[role=tab]')], leg = d.querySelector('.legende');
+  const vids = [...document.querySelectorAll('#fond-video video')], ong = [...d.querySelectorAll('[role=tab]')], leg = d.querySelector('.legende'), calme = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let i = 0;
   const montrer = k => {
     i = k;
-    vids.forEach((v, j) => { if (j === k) { v.classList.add('vue'); v.currentTime = 0; v.play().catch(() => {}); } else { v.classList.remove('vue'); v.pause(); } });
+    vids.forEach((v, j) => { if (j === k) { v.classList.add('vue'); if (v.preload === 'none') { v.preload = 'auto'; } v.currentTime = 0; if (!calme) { v.play().catch(() => {}); } } else { v.classList.remove('vue'); setTimeout(() => { if (j !== i) { v.pause(); } }, 1200); } });
     ong.forEach((b, j) => { b.setAttribute('aria-selected', String(j === k)); });
     leg.textContent = ong[k].dataset.legende;
+    const s = vids[(k + 1) % vids.length]; if (s.preload === 'none') { setTimeout(() => { s.preload = 'auto'; }, 2500); }
   };
   vids.forEach((v, j) => { v.addEventListener('ended', () => { if (j === i) { montrer((i + 1) % vids.length); } }); });
   ong.forEach((b, j) => { b.addEventListener('click', () => { montrer(j); }); });
