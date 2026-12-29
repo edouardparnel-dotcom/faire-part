@@ -1,5 +1,5 @@
 // Page publique des cartes à imprimer : un lieu, un modèle, l'avant et le dos ; l'adresse garde le choix (?lieu=riad-3d&modele=lavis).
-import { MODELES, modelesPour, trouver, POLICES, recto, verso, ajuster } from '../app/cartes.js?v=8';
+import { MODELES, modelesPour, trouver, POLICES, recto, verso, ajuster } from '../app/cartes.js?v=9';
 const $ = id => document.getElementById(id), L = JSON.parse($('p-donnees').textContent), Q = new URLSearchParams(location.search);
 document.head.insertAdjacentHTML('beforeend', `<link rel="stylesheet" href="${POLICES}">`);
 let lieu = L.find(x => x.slug === Q.get('lieu') || x.slug === Q.get('lieu') + '-3d') || L.find(x => x.slug === 'riad-3d') || L[0], modele = trouver(Q.get('modele') || 'scene'), tour = 0;

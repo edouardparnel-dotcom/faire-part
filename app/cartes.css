@@ -22,3 +22,6 @@
 .ci.vv .serree .et b{display:inline;margin-right:.6em}
 /* Le lieu en 3D : les lignes de la pancarte, centrées sur leur hauteur */
 .ci .sc{position:absolute;height:0;display:flex;align-items:center;justify-content:center;font-size:var(--t);line-height:1;white-space:nowrap;text-align:center}.ci .sc bdi{flex:none}
+.ci-scene.vv .zone{gap:calc(3mm*var(--z,1))}.ci-scene.vv .zone .gt,.ci-scene.vv .zone .pour{margin-bottom:calc(2mm*var(--z,1))}.ci-scene.vv .et{margin-bottom:calc(1.6mm*var(--z,1))}.ci-scene.vv .et b{display:inline;margin-right:.6em;font-weight:700}
+.ci-scene.etroit.vv .qq{width:29mm}
+.ci-scene.coquille .pg{position:relative;top:-6.5mm}

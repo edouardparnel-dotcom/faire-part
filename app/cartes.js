@@ -2,7 +2,7 @@
 // Une carte = une section .ci de 154 × 216 mm : A5 (148 × 210) et 3 mm de fond perdu de chaque côté.
 // adresses relatives à ce fichier : l'espace du couple et la page publique (cartes-a-imprimer/) s'en servent
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
-const R = new URL('cartes/', import.meta.url).href, V = '?v=6' /* a changer des qu'une image de cartes/ change : sinon les navigateurs gardent l'ancienne */, LAT = 154, HAUT = 216;
+const R = new URL('cartes/', import.meta.url).href, V = '?v=7' /* a changer des qu'une image de cartes/ change : sinon les navigateurs gardent l'ancienne */, LAT = 154, HAUT = 216;
 export const POLICES = 'https://fonts.googleapis.com/css2?family=Imperial+Script&family=Mrs+Saint+Delafield&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Cinzel:wght@400;500&family=Great+Vibes&family=Pinyon+Script&family=Cinzel+Decorative:wght@400;700&family=Alex+Brush&family=Marcellus&family=Jost:wght@300;400;600&family=Limelight&family=Josefin+Sans:wght@400;600&family=Sedgwick+Ave+Display&family=Parisienne&family=Cormorant+Upright:wght@500;600&family=Ephesis&family=Italiana&family=Libre+Baskerville:ital@0;1&family=Allura&family=EB+Garamond:ital,wght@0,500;1,500&display=swap';
 // Encre, fond profond et ton de la toile de Jouy, accordés à la couleur dominante du lieu
 const PALETTES = [
@@ -31,7 +31,7 @@ export const MODELES = [
 // Le lieu en 3D (demande, 29/12) : la photo du lieu à l'arrivée, pancarte vide ; les prénoms, la date et le lieu s'écrivent dessus, avec les polices et les couleurs de la scène.
 // Fabriqué par animations-3d/fabrique/cartes (photographier.mjs puis preparer.py) : à refaire quand l'arrivée d'une scène change.
 let SCENES;
-const scenes = () => SCENES ||= fetch(R + 'scenes.json?v=1').then(r => r.json()).catch(() => ({}));
+const scenes = () => SCENES ||= fetch(R + 'scenes.json?v=2').then(r => r.json()).catch(() => ({}));
 const sceneDe = async modele => { const S = await scenes(), k = [modele, modele + '-3d'].find(x => S[x]); return k ? { slug: k, ...S[k] } : null; };
 // Les modèles proposés pour ce lieu : « Le lieu en 3D » seulement quand la scène existe.
 export const modelesPour = async modele => await sceneDe(modele) ? MODELES : MODELES.filter(m => m.id !== 'scene');
@@ -86,7 +86,7 @@ async function decor(m, o, dos) {
   const { lieux, collections } = await fiches(), nom = collections[o.modele] || collections[o.modele + '-3d'] || 'champetre', f = lieux[nom], p = ton(f.h), P = PALETTES[p], encre = m.encre || P.encre, petit = o.vignette ? 420 : 0;
   const plein = 'left:0;top:0;width:100%;height:100%', fond = n => image(`${R}fonds/${n}.webp${V}`, plein), L = (n, c) => c ? encrer(`${R}lieux/${nom}/${n}.webp${V}`, c, petit) : `${R}lieux/${nom}/${n}.webp${V}`;
   let h = '', limite = m.bas || HAUT - 20, couleur = '#FFFFFF';
-  if (m.id === 'scene') return { h: image(`${R}scenes/${m.slug}.webp${V}`, plein) + `<svg class="aplat" viewBox="0 0 154 216" preserveAspectRatio="none"><rect x="11" y="11" width="132" height="194" rx="2" fill="#FDFBF6"/></svg>`, encre, limite, couleur };
+  if (m.id === 'scene') return { h: image(`${R}scenes/${m.slug}-dos.webp${V}`, plein), encre, limite, couleur };   // le dos s'écrit sur la pancarte, sans pavé (demande, 29/12)
   if (m.id === 'jouy') {
     const t = P.toile; couleur = '#F6F1E6'; h = image(await encrer(`${R}fonds/jouy.webp${V}`, t, petit), plein);
     const v = await L('gravure', t), w = Math.min(68, 44 / f.r); h += image(v, `left:${40.5 - w / 2}mm;top:${43 - w * f.r / 2}mm;width:${w}mm`) + image(v, `left:${113.5 - w / 2}mm;top:${98 - w * f.r / 2}mm;width:${w}mm`);
@@ -130,13 +130,13 @@ export async function recto(m, o) {
 
 // invite (facultatif) : { nom, mot, lien } ; la carte porte alors son nom, un mot pour lui et son lien personnel.
 export async function verso(m, o, invite) {
-  if (m.id === 'scene') { const S = await sceneDe(o.modele); if (!S) return verso(trouver('lavis'), o, invite); await chargerPolices(S.f); m = { ...m, noms: S.L.a.p.split(',')[0].replace(/["']/g, '').trim(), slug: S.slug }; }
-  const d = await decor(m, o, true), etroit = m.cadre || m.id === 'jouy' || ['ombre', 'decoupe'].includes(m.id), pr = (o.programme || []).slice(0, PROGRAMME_MAX), police = m.maj && m.police === 'Cinzel' ? 'Cormorant Garamond' : m.police, pt = m.maj ? (m.police === 'Cinzel' ? 14.5 : m.police === 'Jost' ? 11 : 11.8) : m.pt;
-  const zone = m.id === 'jouy' ? [48, 48, 41, 40] : m.id === 'couronne' ? [36, 36, 36, 34] : m.id === 'roses' ? [46, 28, 53, 34] : m.id === 'arche' ? [45, 45, 66, 30] : m.id === 'deco' ? [30, 30, 32, 32] : m.id === 'street' ? [22, 22, 22, 26] : m.id === 'abstrait' ? [52, 18, 38, 62] : m.id === 'ombre' ? [38, 38, 44, 26] : m.id === 'decoupe' ? [38, 42, 36, 48] : m.id === 'acrylique' ? [20, 20, 20, 72] : m.id === 'scene' ? [24, 24, 26, 24] : m.id === 'lavis' || m.id === 'photo' ? [42, 24, 22, 52] : [20, 20, 20, 52];
+  if (m.id === 'scene') { const S = await sceneDe(o.modele); if (!S) return verso(trouver('lavis'), o, invite); await chargerPolices(S.f); m = { ...m, noms: S.L.a.p.split(',')[0].replace(/["']/g, '').trim(), police: S.L.lieu.p.split(',')[0].replace(/["']/g, '').trim(), pt: S.D.p || 13.5, t: S.D.p ? 28 : 44, gras: 0, slug: S.slug, D: S.D, encre: S.D.c, sombre: S.D.s ? '#' + [1, 3, 5].map(i => Math.round(parseInt(S.D.f.slice(i, i + 2), 16) * .45).toString(16).padStart(2, '0')).join('') : '' }; }
+  const d = await decor(m, o, true), etroit = m.cadre || m.D?.o || m.id === 'jouy' || ['ombre', 'decoupe'].includes(m.id), pr = (o.programme || []).slice(0, PROGRAMME_MAX), police = m.maj && m.police === 'Cinzel' ? 'Cormorant Garamond' : m.police, pt = m.maj ? (m.police === 'Cinzel' ? 14.5 : m.police === 'Jost' ? 11 : 11.8) : m.pt;
+  const zone = m.id === 'jouy' ? [48, 48, 41, 40] : m.id === 'couronne' ? [36, 36, 36, 34] : m.id === 'roses' ? [46, 28, 53, 34] : m.id === 'arche' ? [45, 45, 66, 30] : m.id === 'deco' ? [30, 30, 32, 32] : m.id === 'street' ? [22, 22, 22, 26] : m.id === 'abstrait' ? [52, 18, 38, 62] : m.id === 'ombre' ? [38, 38, 44, 26] : m.id === 'decoupe' ? [38, 42, 36, 48] : m.id === 'acrylique' ? [20, 20, 20, 72] : m.id === 'scene' ? m.D.z : m.id === 'lavis' || m.id === 'photo' ? [42, 24, 22, 52] : [20, 20, 20, 52];
   const mot = invite?.mot ? `<p class="mt">${esc(invite.mot)}</p>` : '', nom = invite ? `<p class="pour">${esc(invite.nom)}</p>` : '';
   const programme = pr.length ? `<div class="pg"><p class="gt">${esc(o.tProgramme || 'Le programme')}</p>${pr.map(x => `<p class="et"><b>${esc(x.h)}</b>${esc(x.t)}</p>`).join('')}</div>` : '';
-  return `<section class="ci vv ci-${m.id}${etroit ? ' etroit' : ''}">${aplat(d.couleur)}${d.h}${m.id === 'jouy' ? `<div class="medaillon grand" style="outline-color:${d.encre}"></div>` : ''}<div class="zone" style="left:${zone[0]}mm;right:${zone[1]}mm;top:${zone[2]}mm;bottom:${zone[3]}mm;color:${d.encre};--n:'${m.noms}';--k:${Math.min(m.t * .6, 28)}pt;font-family:'${police}',Georgia,serif;font-size:${pt}pt;${m.gras || m.police === 'Cinzel' ? 'font-weight:600;' : ''}${m.it ? '--i:italic' : ''}">${mot}${programme}
-    <div class="rp"><div class="rt">${nom || `<p class="gt">${esc(o.tReponse || 'Votre réponse')}</p>`}<p>${esc(o.reponse || 'Votre invitation s’ouvre ici')}</p></div><div class="qq">${m.sombre ? codeQR(invite?.lien || o.lien, m.sombre, OR) : codeQR(invite?.lien || o.lien, d.encre)}</div></div></div></section>`;
+  return `<section class="ci vv ci-${m.id}${etroit ? ' etroit' : ''}${m.D?.p ? ' coquille' : ''}">${aplat(d.couleur)}${d.h}${m.id === 'jouy' ? `<div class="medaillon grand" style="outline-color:${d.encre}"></div>` : ''}<div class="zone" style="left:${zone[0]}mm;right:${zone[1]}mm;top:${zone[2]}mm;bottom:${zone[3]}mm;color:${d.encre};--n:'${m.noms}';--k:${Math.min(m.t * .6, 28)}pt;font-family:'${police}',Georgia,serif;font-size:${pt}pt;${m.gras || m.police === 'Cinzel' ? 'font-weight:600;' : ''}${m.it ? '--i:italic' : ''}">${mot}${programme}
+    <div class="rp"><div class="rt">${nom || `<p class="gt">${esc(o.tReponse || 'Votre réponse')}</p>`}<p>${esc(o.reponse || 'Votre invitation s’ouvre ici')}</p></div><div class="qq">${m.sombre ? codeQR(invite?.lien || o.lien, m.sombre, m.D ? m.D.c : OR) : codeQR(invite?.lien || o.lien, d.encre)}</div></div></div></section>`;
 }
 
 // Après l'affichage : chaque texte est placé entre le haut de la carte et le toit du lieu, et réduit s'il manque de place.

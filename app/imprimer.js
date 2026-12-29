@@ -2,7 +2,7 @@
 // puis imprime la même carte pour tous ou une carte par invité (son nom, un mot pour lui et son lien personnel au dos).
 import { db, $, esc, dateLongue, majuscule, exigerOrganisateur } from './commun.js?v=8';
 import { doc, getDoc, getDocs, setDoc, collection } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
-import { modelesPour, trouver, POLICES, recto, verso, ajuster } from './cartes.js?v=8';
+import { modelesPour, trouver, POLICES, recto, verso, ajuster } from './cartes.js?v=9';
 document.head.insertAdjacentHTML('beforeend', `<link rel="stylesheet" href="${POLICES}">`);
 
 const E = new URLSearchParams(location.search).get('e'), vue = $('#vue');
