@@ -132,7 +132,7 @@ function rendre() {
   }).join('') + '</details>'; }).join('');
   // Aperçu : la photo de la collection, vos prénoms, votre date, votre lieu
   const noms = $('f-noms').value.trim() || $('f-noms').placeholder, d = $('f-date').value;
-  $('ap-img').style.backgroundImage = `url('${m.img}')`;
+  $('ap-img').style.backgroundImage = /-3d$/.test(m.slug) ? `url('../accueil/decors/${m.slug}.webp'), url('${m.img}')` : `url('${m.img}')`;   // vue d’arrivée sans aucun nom : les prénoms du couple se posent dessus
   $('ap-coll').textContent = 'Collection ' + m.nom;
   $('ap-noms').textContent = noms;
   const longue = d ? new Date(d + 'T12:00').toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : 'La date de votre événement';
