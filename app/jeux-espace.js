@@ -1,7 +1,7 @@
 // Les jeux dans l'espace du couple : l'escape game des tables, les défis photo, « Qui a dit ça ? » (le quiz et les pronostics restent dans organisateur.js).
 import { lireEnigmes } from "./interlude-commun.js?v=3";
 import { questionsPour, camps } from "./lumiere-jeux.js?v=2";
-import { db, storage, $, esc } from './commun.js?v=6';
+import { db, storage, $, esc } from './commun.js?v=7';
 import { doc, setDoc, updateDoc, deleteDoc, collection, getDocs } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import { ref, uploadBytes, getDownloadURL } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js';
 import { jeuxPour, nomsFete } from './jeux-fetes.js?v=2';

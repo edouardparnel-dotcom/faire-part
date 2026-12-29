@@ -1,5 +1,5 @@
 // Page des invités pour l'escape game : coffre.html?e=<événement>&g=<jeton>. Chaque table avance ensemble : ce qu'un téléphone trouve, les autres le voient.
-import { auth, db, $, esc, PRET } from './commun.js?v=6';
+import { auth, db, $, esc, PRET } from './commun.js?v=7';
 import { signInAnonymously, signOut } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import { doc, getDoc, setDoc, updateDoc, onSnapshot, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import { traduire, langueChoisie, RTL } from './langues.js?v=19';

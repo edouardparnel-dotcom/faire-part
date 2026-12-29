@@ -38,7 +38,7 @@ async function ouvrir() {
 }
 if (!E) { const t = DEMOS[Q.get("demo")] ? Q.get("demo") : "mariage"; evt = { type: t, ...DEMOS[t] }; const s = Q.get("decor"); evt.modele = DECORS[s] ? s : (LIEUX[t] || LIEUX_MARIAGE)[0]; ouvrir(); }
 else {
-  const { db, exigerOrganisateur } = await import("./commun.js?v=6"), fs = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js");
+  const { db, exigerOrganisateur } = await import("./commun.js?v=7"), fs = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js");
   exigerOrganisateur($("#page"), async () => { try { const d = fs.doc(db, `events/${E}/outils/atelier`); evt = (await fs.getDoc(fs.doc(db, "events", E))).data(); O = (await fs.getDoc(d)).data() || {}; garder = o => fs.setDoc(d, o); permis = (evt.options || []).includes("jeux"); await ouvrir(); } catch (err) { console.error("Atelier", err); $("#page").innerHTML = "<h1>Un instant</h1><p>Le coffret n’a pas pu être chargé. Rechargez la page.</p>"; } });
 }
 export { trous };

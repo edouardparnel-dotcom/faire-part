@@ -85,7 +85,7 @@ function telecommande(courant, envoyer, compte, { questions = questionsPour(evt)
 }
 
 async function vraie() {
-  const { auth, db, PRET, exigerOrganisateur, aLaMain } = await import("./commun.js?v=6"), { doc, getDoc, setDoc, onSnapshot, collection, serverTimestamp } = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js"), { signInAnonymously } = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js"), ch = n => doc(db, `events/${E}/${n}`); if (!PRET) return;
+  const { auth, db, PRET, exigerOrganisateur, aLaMain } = await import("./commun.js?v=7"), { doc, getDoc, setDoc, onSnapshot, collection, serverTimestamp } = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js"), { signInAnonymously } = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js"), ch = n => doc(db, `events/${E}/${n}`); if (!PRET) return;
   await auth.authStateReady(); evt = (await getDoc(doc(db, "events", E))).data(); if (!evt) throw new Error("événement inconnu"); habiller(); const file = suite(), url = new URL(`lumiere.html?e=${encodeURIComponent(E)}`, location.href).href;
   const ecouter = () => onSnapshot(ch("lumiere/etat"), s => { if (s.exists()) file.ajouter(s.data()); }, e => console.error("Lumière", e));
   // L'heure commune : celle du serveur, mesurée sur un aller-retour

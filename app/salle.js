@@ -97,7 +97,7 @@ function langue(l) { L = l; document.documentElement.lang = l; if (RTL.includes(
 if (exemple) {
   const k = DEMOS[Q.get("demo")] ? Q.get("demo") : "anniversaire", s = Q.get("decor"); evt = { type: k, ...DEMOS[k] }; evt.modele = DECORS[s] ? s : (LIEUX[k] || LIEUX_MARIAGE)[0]; langue(Q.get("lang") || "fr"); habiller(); aller();
 } else (async () => {
-  const { auth, db, PRET } = await import("./commun.js?v=6"), fs = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js"), { doc, getDoc, setDoc, onSnapshot, collection, serverTimestamp } = fs;
+  const { auth, db, PRET } = await import("./commun.js?v=7"), fs = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js"), { doc, getDoc, setDoc, onSnapshot, collection, serverTimestamp } = fs;
   const essai = Q.has("essai"), ch = n => doc(db, `events/${E}/${n}`); if (!PRET || (!G && !essai)) return attente(t("Ouvrez le lien de votre invitation en entier."));
   await auth.authStateReady();
   if (!essai) { const { signInAnonymously, signOut } = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js"), relier = async () => { const u = auth.currentUser || (await signInAnonymously(auth)).user, m = ch(`membres/${u.uid}`), s = await getDoc(m); if (!s.exists()) return setDoc(m, { token: G }); if (s.data().token !== G) { await signOut(auth); await signInAnonymously(auth); return relier(); } }; await relier(); }

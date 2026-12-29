@@ -1,6 +1,6 @@
 // L'espace des futurs parents : « Le secret confié ». Le serveur ne dit jamais la réponse ici, seulement si elle a été confiée.
 import { httpsCallable } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-functions.js";
-import { esc } from "./commun.js?v=6";
+import { esc } from "./commun.js?v=7";
 let etat = null, demande = false, msg = "", occupe = false;
 const lien = E => new URL(`secret.html?e=${encodeURIComponent(E)}&k=${encodeURIComponent(etat.lien)}`, location.href).href;
 let adresse = "";
@@ -26,7 +26,7 @@ export async function clicSecret(quoi, E, f, rendre) {
     if (quoi === "lien") { etat = {}; await appeler(E, f, "lien"); }
     if (quoi === "reveler") { await appeler(E, f, "reveler"); }
     if (quoi === "reveler" || quoi === "revoir") {
-      const { db } = await import("./commun.js?v=6"), fs = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js");
+      const { db } = await import("./commun.js?v=7"), fs = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js");
       const r = (await fs.getDoc(fs.doc(db, `events/${E}/partage/revelation`))).data(); if (r?.sexe) { (await import("./revelation.js?v=1")).montrer(r.sexe, quoi === "reveler"); }
     }
   } catch (e) { console.error("Secret", e); msg = e.code === "functions/failed-precondition" ? e.message : "Cela n’a pas abouti. Réessayez dans un instant."; }

@@ -1,6 +1,6 @@
 // Cartes à imprimer : le couple choisit un modèle parmi quatorze, dessinés sur le lieu de sa collection, corrige les textes,
 // puis imprime la même carte pour tous ou une carte par invité (son nom, un mot pour lui et son lien personnel au dos).
-import { db, $, esc, dateLongue, majuscule, exigerOrganisateur } from './commun.js?v=6';
+import { db, $, esc, dateLongue, majuscule, exigerOrganisateur } from './commun.js?v=7';
 import { doc, getDoc, getDocs, setDoc, collection } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import { MODELES, trouver, POLICES, recto, verso, ajuster } from './cartes.js?v=7';
 document.head.insertAdjacentHTML('beforeend', `<link rel="stylesheet" href="${POLICES}">`);
