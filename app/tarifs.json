@@ -15,6 +15,7 @@
     "resume": [
      "Votre invitation en 3D, à vos prénoms",
      "Qui vient, avec qui, les allergies",
+     "Plan de table, budget et prestataires",
      "Le programme du jour sur leur téléphone",
      "Toutes les photos de la fête au même endroit"
     ],
@@ -51,15 +52,16 @@
      "murphoto",
      "album",
      "merci",
-     "livreaudio"
+     "livreaudio",
+     "jeuxduo"
     ],
     "besoin": "Tout préparer au même endroit",
     "comprend": "Toute la formule Sérénité est incluse",
     "resume": [
-     "14 modèles de cartes papier, au nom de chacun",
-     "Plan de table, budget, tâches, prestataires",
-     "Le site, la cagnotte, deux langues",
-     "Les photos sur grand écran, les mercis, le livre d’or audio"
+     "15 modèles de cartes papier, au nom de chacun",
+     "Le site du mariage, dans deux langues",
+     "Vos tâches dans l’ordre, la liste de cadeaux, la cagnotte",
+     "Les photos sur grand écran, deux jeux, le livre d’or audio"
     ],
     "lancement": {
      "prix": 140,
@@ -108,7 +110,8 @@
     "resume": [
      "Le direct pour ceux qui sont loin",
      "Le livre d’or vidéo",
-     "Trois langues, le QR code à l’entrée, l’escape game"
+     "Tous les jeux, dont l’escape game",
+     "Trois langues, le QR code à l’entrée"
     ],
     "lancement": {
      "prix": 315,

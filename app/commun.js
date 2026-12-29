@@ -49,7 +49,7 @@ export function jeton() {
 export const NOMS_OPTIONS = {
   savethedate: 'Save-the-date', ceremonies: 'Invitations par cérémonie', conservation: 'Une année de plus en ligne', guide: 'Nos traditions', etranger: "Savoir qui arrive, quand, et qui a besoin d’aide",
   tenues: 'Tenues coordonnées', langue: 'Langue supplémentaire', code: "Un code pour ouvrir l’invitation", qr: "Contrôle d'entrée", direct: 'Direct privé', directplus: 'Direct étendu (5 h, 200 connexions)', montage: 'Film souvenir', deroule: 'Déroulé en direct',
-  murphoto: 'Mur photo', livredor: "Livre d'or vidéo", livreaudio: "Livre d'or audio", covoiturage: 'Covoiturage', jeux: 'Jeux', album: 'Album partagé', merci: 'Remerciements',
+  murphoto: 'Mur photo', livredor: "Livre d'or vidéo", livreaudio: "Livre d'or audio", jeuxduo: 'Défis photo et quiz', covoiturage: 'Covoiturage', jeux: 'Jeux', album: 'Album partagé', merci: 'Remerciements',
 };
 
 export function bandeau(texte) {

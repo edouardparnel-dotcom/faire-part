@@ -525,6 +525,69 @@
   "img": "../tibeb/photo.jpg"
  },
  {
+  "slug": "anniversaire-gala",
+  "nom": "Gala",
+  "culture": "Anniversaire chic",
+  "archive": "toits-3d",
+  "img": "../anniversaire-gala/photo.jpg"
+ },
+ {
+  "slug": "bapteme-nuage",
+  "nom": "Nuage",
+  "culture": "Baptême",
+  "archive": "alpage-3d",
+  "img": "../bapteme-nuage/photo.jpg"
+ },
+ {
+  "slug": "gender-reveal",
+  "nom": "Surprise",
+  "culture": "Gender reveal",
+  "archive": "berlingots-3d",
+  "img": "../gender-reveal/photo.jpg"
+ },
+ {
+  "slug": "anniversaire-disco",
+  "nom": "Disco",
+  "culture": "Anniversaire festif",
+  "archive": "foraine-3d",
+  "img": "../anniversaire-disco/photo.jpg"
+ },
+ {
+  "slug": "anniversaire-tropical",
+  "nom": "Tropical",
+  "culture": "Anniversaire en plein air",
+  "archive": "piscine-3d",
+  "img": "../anniversaire-tropical/photo.jpg"
+ },
+ {
+  "slug": "bapteme-lumiere",
+  "nom": "Lumière",
+  "culture": "Baptême sobre",
+  "archive": "cloitre-3d",
+  "img": "../bapteme-lumiere/photo.jpg"
+ },
+ {
+  "slug": "bapteme-etoiles",
+  "nom": "Petite étoile",
+  "culture": "Baptême",
+  "archive": "bouleaux-3d",
+  "img": "../bapteme-etoiles/photo.jpg"
+ },
+ {
+  "slug": "gender-boite",
+  "nom": "Boîte à ballons",
+  "culture": "Gender reveal",
+  "archive": "parapluies-3d",
+  "img": "../gender-boite/photo.jpg"
+ },
+ {
+  "slug": "gender-secret",
+  "nom": "Top secret",
+  "culture": "Gender reveal",
+  "archive": "grand-secret-3d",
+  "img": "../gender-secret/photo.jpg"
+ },
+ {
   "slug": "grand-hotel",
   "nom": "Grand Hôtel",
   "culture": "Signature · palace parisien",

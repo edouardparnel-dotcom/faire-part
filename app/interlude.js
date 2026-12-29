@@ -58,7 +58,7 @@ function demo() {
 
 // ---------- En vrai : invité, télécommande, grand écran
 async function vraie() {
-  const { auth, db, PRET, exigerOrganisateur, aLaMain } = await import("./commun.js?v=7"), { doc, getDoc, setDoc, updateDoc, onSnapshot, collection, getDocs, serverTimestamp } = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js"), ch = n => doc(db, `events/${E}/${n}`), col = n => collection(db, `events/${E}/${n}`);
+  const { auth, db, PRET, exigerOrganisateur, aLaMain } = await import("./commun.js?v=8"), { doc, getDoc, setDoc, updateDoc, onSnapshot, collection, getDocs, serverTimestamp } = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js"), ch = n => doc(db, `events/${E}/${n}`), col = n => collection(db, `events/${E}/${n}`);
   if (!PRET) return; const lireI = s => { const d = s.data({ serverTimestamps: "estimate" }); return d ? { ...d, debut: d.debut?.toMillis?.() || Date.now() } : null; };
   if (G) return invite(); const z = document.createElement("section"); z.className = "in-centre"; vue.replaceChildren(z);
   return exigerOrganisateur(z, async u => { evt = (await getDoc(doc(db, "events", E))).data(); if (!(await aLaMain(evt, E, u.uid))) { z.innerHTML = "<p>Cette page est réservée aux hôtes.</p>"; return; } habiller(); Q.has("ecran") ? ecran() : regie(); });

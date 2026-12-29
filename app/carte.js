@@ -1,5 +1,5 @@
 // Page ouverte par le QR code commun des cartes imprimées : voir l'invitation, puis répondre en écrivant son nom.
-import { db, fonctions, $, esc, heure, majuscule } from './commun.js?v=7';
+import { db, fonctions, $, esc, heure, majuscule } from './commun.js?v=8';
 import { doc, getDoc } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import { httpsCallable } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-functions.js';
 import { traduire, langueChoisie, dateLangue, LANGUES, RTL, memoriserLangue } from './langues.js?v=16';

@@ -1,12 +1,12 @@
-// Cartes à imprimer : le couple choisit un modèle parmi quatorze, dessinés sur le lieu de sa collection, corrige les textes,
+// Cartes à imprimer : le couple choisit un modèle parmi quinze, dessinés sur le lieu de sa collection, corrige les textes,
 // puis imprime la même carte pour tous ou une carte par invité (son nom, un mot pour lui et son lien personnel au dos).
-import { db, $, esc, dateLongue, majuscule, exigerOrganisateur } from './commun.js?v=7';
+import { db, $, esc, dateLongue, majuscule, exigerOrganisateur } from './commun.js?v=8';
 import { doc, getDoc, getDocs, setDoc, collection } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
-import { MODELES, trouver, POLICES, recto, verso, ajuster } from './cartes.js?v=7';
+import { modelesPour, trouver, POLICES, recto, verso, ajuster } from './cartes.js?v=8';
 document.head.insertAdjacentHTML('beforeend', `<link rel="stylesheet" href="${POLICES}">`);
 
 const E = new URLSearchParams(location.search).get('e'), vue = $('#vue');
-let evt, invites = [], c, photo = '', vu = 0, minuteur;
+let modeles = [], evt, invites = [], c, photo = '', vu = 0, minuteur;
 const modele = () => trouver(c.modele);
 const page = (nom, plus = '') => new URL(`${nom}.html?e=${encodeURIComponent(E)}${plus}`, location.href).href;
 const heureCourte = d => { const x = new Date(d); return isNaN(x) ? '' : `${x.getHours()} h${x.getMinutes() ? ' ' + String(x.getMinutes()).padStart(2, '0') : ''}`; };
@@ -35,7 +35,7 @@ async function dessiner() {
   $('#face-r').innerHTML = r; $('#face-v').innerHTML = v; mettreALechelle(); await pret($('.faces')); compter();
 }
 async function galerie() {
-  for (const m of MODELES) { const el = document.querySelector(`[data-modele=${m.id}] .vue`); el.innerHTML = await recto(m, donnees(null, true)); mettreALechelle(); pret(el); }
+  for (const m of modeles) { const el = document.querySelector(`[data-modele=${m.id}] .vue`); el.innerHTML = await recto(m, donnees(null, true)); mettreALechelle(); pret(el); }
 }
 function compter() {
   const n = c.pour === 'chacun' ? choisis().length : 1;
@@ -46,9 +46,9 @@ function garder() { clearTimeout(minuteur); $('#etat').textContent = 'Enregistre
 const champ = (n, lib, plus = '') => `<label>${lib}<input name="${n}" value="${esc(c[n])}" maxlength="80" ${plus}></label>`;
 function page_() {
   vue.innerHTML = `<div class="app-haut"><div><a class="app-note" href="organisateur.html?e=${encodeURIComponent(E)}">← Votre espace</a><h1 class="serif" style="margin-top:12px">Vos cartes à imprimer</h1>
-      <p class="app-note">Quatorze modèles dessinés autour de votre lieu. Touchez celui qui vous plaît, il s’affiche en grand aussitôt.</p></div></div>
+      <p class="app-note">Votre lieu en 3D, ou dessiné de quatorze façons. Touchez celui qui vous plaît, il s’affiche en grand aussitôt.</p></div></div>
     <div class="atelier"><div class="cote"><div class="faces"><div><p>L’avant</p><div class="vue" id="face-r" style="aspect-ratio:154/216"></div></div><div><p>Le dos</p><div class="vue" id="face-v" style="aspect-ratio:154/216"></div></div></div>
-    <div class="modeles">${MODELES.map(m => `<button type="button" class="modele" data-modele="${m.id}" aria-pressed="${m.id === modele().id}"><div class="vue" style="aspect-ratio:154/216"></div><b>${esc(m.nom)}</b><span>${esc(m.desc)}</span></button>`).join('')}</div></div>
+    <div class="modeles">${modeles.map(m => `<button type="button" class="modele" data-modele="${m.id}" aria-pressed="${m.id === modele().id}"><div class="vue" style="aspect-ratio:154/216"></div><b>${esc(m.nom)}</b><span>${esc(m.desc)}</span></button>`).join('')}</div></div>
     <form id="f-carte" autocomplete="off">
       <fieldset><legend>L’avant</legend><div class="deux">${champ('a', 'Premier prénom')}${champ('b', 'Second prénom')}</div>${champ('phrase', 'Phrase', `placeholder="${esc(modele().ti)}"`)}${champ('date', 'Date')}<div class="deux">${champ('lieu', 'Lieu')}${champ('ville', 'Ville')}</div>
         <label id="z-photo" ${c.modele === 'photo' ? '' : 'hidden'}>Votre photo<input type="file" id="i-photo" accept="image/*"></label></fieldset>
@@ -115,5 +115,5 @@ exigerOrganisateur(vue, async () => {
   const [o, l] = await Promise.all([getDoc(doc(db, `events/${E}/outils/carte`)).catch(() => null), getDocs(collection(db, `events/${E}/invites`)).catch(() => null)]);
   if (!l) { vue.innerHTML = '<p class="app-note">Ces cartes appartiennent à un autre compte.</p>'; return; }
   invites = l.docs.map(d => ({ id: d.id, ...d.data() })).sort((x, y) => x.nom.localeCompare(y.nom, 'fr'));
-  c = { ...depart(), ...(o?.data() || {}) }; page_();
+  modeles = await modelesPour(evt.modele); c = { ...depart(), modele: modeles[0].id, ...(o?.data() || {}) }; page_();
 });

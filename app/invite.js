@@ -3,7 +3,7 @@
 // livre d'or écrit, vocal ou vidéo, album en haute définition, jeux, tenues coordonnées, carte de remerciement ;
 // sa table, si les organisateurs ont choisi de la montrer. Le tout dans la langue de l'invité (option langue).
 import { prenom as appel } from './espace.js?v=11';
-import { auth, db, storage, $, esc, heure, majuscule, LOCAL, PRET, bandeau } from './commun.js?v=7';
+import { auth, db, storage, $, esc, heure, majuscule, LOCAL, PRET, bandeau } from './commun.js?v=8';
 import { signInAnonymously, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import { doc, getDoc, getDocs, setDoc, updateDoc, addDoc, deleteDoc, collection, query, where, onSnapshot, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import { ref, uploadBytes, getDownloadURL, deleteObject } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js';
@@ -62,18 +62,20 @@ async function demarrer() {
   onSnapshot(collection(db, `events/${E}/cadeaux`), s => { cadeaux = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((x, y) => (x.creeLe?.seconds || 0) - (y.creeLe?.seconds || 0)); rendre(); }, () => {});
   if (a('covoiturage')) onSnapshot(collection(db, `events/${E}/covoiturage`), s => { covoit = s.docs.map(d => ({ id: d.id, ...d.data() })); rendre(); }, () => {});
   if (a('direct')) { live = (await getDoc(doc(db, `events/${E}/prive/config`))).data()?.live || ''; rendre(); if (!live) monterDirect(); }
-  if (a('murphoto') || a('jeux')) onSnapshot(query(collection(db, `events/${E}/photos`), where('visible', '==', true)), s => { photos = recents(s.docs.map(d => ({ id: d.id, ...d.data() }))); rendreGalerie(); rendreJeux(); });
+  if (a('murphoto') || a('jeux') || a('jeuxduo')) onSnapshot(query(collection(db, `events/${E}/photos`), where('visible', '==', true)), s => { photos = recents(s.docs.map(d => ({ id: d.id, ...d.data() }))); rendreGalerie(); rendreJeux(); });
   if (a('livredor') || a('livreaudio')) onSnapshot(query(collection(db, `events/${E}/livre`), where('visible', '==', true)), s => { mots = recents(s.docs.map(d => ({ id: d.id, ...d.data() }))); rendreMots(); });
   if (a('album')) onSnapshot(query(collection(db, `events/${E}/album`), where('visible', '==', true)), s => { album = recents(s.docs.map(d => ({ id: d.id, ...d.data() }))); rendreAlbum(); });
-  if (a('jeux')) {
-    if (evt.type === 'gender') { const vuLe = Date.now(); onSnapshot(doc(db, `events/${E}/partage/revelation`), s => { const r = s.data(); if (r?.sexe) import('./revelation.js?v=1').then(m => m.montrer(r.sexe, !r.le || r.le.toMillis() > vuLe - 15e3)); }); }
+  if (a('jeux') || a('jeuxduo')) {   // Signature : les défis photo et le quiz
     onSnapshot(doc(db, `events/${E}/partage/quiz`), s => { quiz = s.data() || null; rendreJeux(); });
     onSnapshot(doc(db, `events/${E}/partage/classement`), s => { classement = s.data() || null; rendreJeux(); });
     onSnapshot(doc(db, `events/${E}/jeuxReponses/${T}`), s => { mesJeux = s.data() || null; rendreJeux(); }, () => {});
+    onSnapshot(doc(db, `events/${E}/partage/defis`), s => { defis = s.data()?.ouvert ? s.data() : null; rendreJeux(); });
+  }
+  if (a('jeux')) {
+    if (evt.type === 'gender') { const vuLe = Date.now(); onSnapshot(doc(db, `events/${E}/partage/revelation`), s => { const r = s.data(); if (r?.sexe) import('./revelation.js?v=1').then(m => m.montrer(r.sexe, !r.le || r.le.toMillis() > vuLe - 15e3)); }); }
     onSnapshot(doc(db, `events/${E}/partage/escape`), s => { coffre = s.data()?.ouvert ? s.data() : null; rendreJeux(); });
     onSnapshot(doc(db, `events/${E}/partage/interlude`), s => { interlude = s.data()?.actif ? s.data() : null; signalerInterlude(); });
     onSnapshot(doc(db, `events/${E}/partage/salle`), s => { salle = s.data()?.ouvert ? s.data() : null; rendreJeux(); });
-    onSnapshot(doc(db, `events/${E}/partage/defis`), s => { defis = s.data()?.ouvert ? s.data() : null; rendreJeux(); });
     onSnapshot(doc(db, `events/${E}/partage/dits`), s => { dits = s.data()?.ouvert ? s.data() : null; rendreJeux(); });
     onSnapshot(doc(db, `events/${E}/ditsReponses/${T}`), s => { mesDits = s.data() || null; rendreJeux(); }, () => {});
   }
@@ -127,7 +129,7 @@ function rendre() {
         <span><b>${/^https:\/\//.test(c.lien || '') ? `<a href="${esc(c.lien)}" target="_blank" rel="noopener">${esc(c.nom)}</a>` : esc(c.nom)}</b>${c.prix ? ` · ${euros(c.prix)}` : ''}</span>
         ${!c.reservePar ? `<button class="btn petit" data-reserver="${c.id}">${t("Je l'offre")}</button>` : c.reservePar === T ? `<button class="btn petit clair" data-liberer="${c.id}">${t('Annuler')}</button>` : `<span class="app-note">${t('Déjà offert')}</span>`}</li>`).join('')}</ul>
         <p class="app-note" style="margin-top:10px">${t("Réservez le cadeau que vous offrez : les autres invités le verront pris. Vous l'achetez où vous voulez.")}</p>` : ''}</div>` : ''}
-    ${a('jeux') ? `<div id="jeux"></div>` : ''}
+    ${a('jeux') || a('jeuxduo') ? `<div id="jeux"></div>` : ''}
     ${a('direct') && live ? `<div class="app-carte"><h2>${t('Le direct')}</h2><p class="app-note" style="margin-bottom:12px">${t('Vous ne pouvez pas venir ? Suivez la cérémonie ici, en direct.')}</p><div class="video"><iframe src="${esc(embed(live))}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen title="Direct"></iframe></div></div>` : ''}
     ${a('murphoto') ? `<div class="app-carte"><h2>${t('Le mur photo')}</h2><p class="app-note" style="margin-bottom:12px">${t("Partagez vos photos de la fête : elles s'affichent sur le mur.")}</p>
       <label class="btn clair" style="display:inline-block;cursor:pointer">${t('Ajouter des photos')}<input type="file" accept="image/*" multiple id="i-photo" hidden></label> <a class="btn clair" style="display:inline-block" href="mur.html?e=${encodeURIComponent(E)}&g=${encodeURIComponent(T)}" target="_blank" rel="noopener">${t('Voir le mur en grand')}</a><p class="ok-msg" id="m-photo"></p><div class="galerie" id="galerie" style="margin-top:14px"></div></div>` : ''}

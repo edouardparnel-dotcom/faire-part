@@ -2,14 +2,14 @@
 // le budget, les prestataires, le planning, le déroulé du jour J, l'équipe (co-organisateur, wedding planner),
 // les réponses en direct, les entrées, la modération des photos et du livre d'or, le lien du direct, les exports ;
 // et les options : jeux (quiz, pronostics, classement), tenues coordonnées, remerciements, album en haute définition.
-import { auth, db, storage, fonctions, $, esc, dateLongue, heure, majuscule, jeton, NOMS_OPTIONS, LOCAL, bandeau, exigerOrganisateur, deconnecter } from './commun.js?v=7';
+import { auth, db, storage, fonctions, $, esc, dateLongue, heure, majuscule, jeton, NOMS_OPTIONS, LOCAL, bandeau, exigerOrganisateur, deconnecter } from './commun.js?v=8';
 import { collection, doc, query, where, getDocs, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp, getDoc, writeBatch, increment, deleteField } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
 import { ref, deleteObject, uploadBytes, getDownloadURL } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js';
 import { httpsCallable } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-functions.js';
 import { LANGUES, dateLangue } from './langues.js?v=16';
 import { pageSecret, clicSecret, chargerSecret } from './secret-espace.js?v=2';
 import { jeuxPour } from './jeux-fetes.js?v=2';
-import { espaceJeux } from './jeux-espace.js?v=10';
+import { espaceJeux } from './jeux-espace.js?v=11';
 import { pageTraditions, momentVide, lireTraditions, pagePortrait, validerPortrait, retirerPortrait } from './traditions.js?v=2';
 import { STYLES, appliquerRetouche } from './retouche.js?v=2';
 import { lireCSV, invitesDepuisCSV, telephone, telechargerCSV, personnes, declineTout, prenom, MESSAGES, remplir, planningType, POSTES, METIERS, STATUTS, euros, LIENS, DISTANCE, infractions, MESSAGES_LANGUES, proposerPlacement } from './espace.js?v=11';
@@ -249,7 +249,7 @@ const pl = (n, un, des = un + 's') => `${n} ${n > 1 ? des : un}`;
 const PAGES = {
   fairepart: ['Personnaliser', 'plume', 'Vos prénoms, vos textes, vos photos, la musique.', '', 'modifier texte photo musique prénoms couleurs langue jeu sans jeu surprise phrase tenue date lieu hébergement histoire'],
   voir: ['Voir mon invitation', 'oeil', 'Exactement comme vos invités la recevront.', '', 'aperçu faire-part regarder', { 'data-apercu': 'fp' }],
-  papier: ['Cartes à imprimer', 'carte', 'Quatorze modèles sur votre lieu, avec QR code.', '', 'papier imprimer pdf carton qr code imprimeur', { href: () => `imprimer.html?e=${E}` }],
+  papier: ['Cartes à imprimer', 'carte', 'Quinze modèles, dont votre lieu en 3D, avec QR code.', '', 'papier imprimer pdf carton qr code imprimeur', { href: () => `imprimer.html?e=${E}` }],
   traditions: ['Nos traditions', 'coeur', 'Vos rites, expliqués avec vos mots. Rien ne part sans votre accord.', () => evt.guide?.valide ? 'Validé par vous' : evt.guide?.texte ? 'Brouillon à valider' : '', 'tradition rite coutume dot henné religion famille expliquer guide cérémonie', null, 'guide'],
   portrait: ['Notre portrait', 'visage', 'Vous deux à l’aquarelle, d’après votre photo.', () => evt.portrait?.url && !evt.portrait.choix ? 'À valider' : evt.portrait?.choix === 'valide' ? 'Validé par vous' : evt.portrait?.photo ? 'En préparation' : '', 'portrait aquarelle dessin peinture illustration', null, 'portrait'],
   ceremonies: ['Le programme', 'heure', 'Vos cérémonies, les horaires et les lieux.', () => (evt.ceremonies || []).length > 1 ? pl(evt.ceremonies.length, 'cérémonie') : '', 'cérémonie déroulé horaires mairie église dot henné soirée jour j'],
@@ -287,15 +287,15 @@ const RUBRIQUES = {
   compte: ['Mon compte', 'cle', '', ['paiement', 'equipe', 'reglages'], []]
 };
 // Formule Sérénité (clé faire-part) : l'invitation, les invités et les envois, sans le papier (dès Signature) ; la suite se découvre depuis « Ma formule ».
-// L'album et le programme du jour sont dans toutes les formules (26/12), et une option achetée ouvre toujours sa page. Tenues coordonnées : en pause (26/12), visibles seulement si déjà acquises.
-const permis = k => (k !== 'secret' || evt.type === 'gender') && (k !== 'tenues' || a('tenues')) && (evt.formule !== 'faire-part' || [...FAIRE_PART, 'fairepart', 'voir', 'collection', 'site', 'ceremonies', 'invitation', 'gens', 'souvenirs', 'album', 'presences', 'duree', 'compte'].includes(k) || !!(PAGES[k]?.[6] && a(PAGES[k][6])));
+// Le plan de table, le budget et les prestataires sont dans toutes les formules (29/12). L'album et le programme du jour aussi (26/12), et une option achetée ouvre toujours sa page. Tenues coordonnées : en pause (26/12), visibles seulement si déjà acquises.
+const permis = k => (k !== 'secret' || evt.type === 'gender') && (k !== 'tenues' || a('tenues')) && (evt.formule !== 'faire-part' || [...FAIRE_PART, 'table', 'budget', 'prestataires', 'preparatifs', 'fairepart', 'voir', 'collection', 'site', 'ceremonies', 'invitation', 'gens', 'souvenirs', 'album', 'presences', 'duree', 'compte'].includes(k) || !!(PAGES[k]?.[6] && a(PAGES[k][6])));
 const rubriqueDe = o => RUBRIQUES[o] ? o : Object.keys(RUBRIQUES).find(k => [...RUBRIQUES[k][3], ...RUBRIQUES[k][4]].includes(o)) || 'accueil';
 const lienVers = (k, contenu, classe) => { const at = PAGES[k][5]; return at?.href ? `<a class="${classe}" href="${at.href()}">${contenu}</a>` : `<button type="button" class="${classe}" ${at ? Object.entries(at).map(([n, v]) => `${n}="${v}"`).join(' ') : `data-onglet="${k}"`}>${contenu}</button>`; };
 // Une photo par cadre (demande, 29/12) : _commun/rubriques/<page>.webp ; hors mariage, une version sans mariés quand la photo en montre.
 const PHOTOS_FETE = ['ceremonies', 'photos', 'equipe', 'livredor', 'collection', 'film'];
 const photoRubrique = k => `../_commun/rubriques/${k}${evt.type !== 'mariage' && PHOTOS_FETE.includes(k) ? '-fete' : ''}.webp`;
 function tuile(k) {
-  const [nom, , aide, etat, , , option] = PAGES[k], verrou = option && !a(option) && !(option === 'livredor' && a('livreaudio')) && evt.formule !== 'essai', e = verrou ? 'En option' : typeof etat === 'function' ? etat() : etat;
+  const [nom, , aide, etat, , , option] = PAGES[k], verrou = option && !a(option) && !(option === 'livredor' && a('livreaudio')) && !(k === 'jeux' && a('jeuxduo')) && evt.formule !== 'essai', e = verrou ? 'En option' : typeof etat === 'function' ? etat() : etat;
   return lienVers(k, `<img src="${photoRubrique(k)}" alt="" width="640" height="420" loading="lazy"><b>${nom}</b><small>${aide}</small>${e ? `<em>${esc(e)}</em>` : ''}`, 'tuile');
 }
 function pageRubrique(r) {
@@ -750,7 +750,7 @@ return { film: film || '<div class="app-carte"><p class="app-note">Avec l’opti
   quiz() {
     const q = partage.quiz || {}, brouillon = outils.quiz || {}, Q = lireQuestions(brouillon.quiz ?? modeleQuiz()), P = lireQuestions((brouillon.pronos ?? modelePronos()).replace(/^(?!\*)/gm, '')).map(x => ({ ...x, bonne: undefined }));
     const scores = jeuxRep.map(r => ({ prenom: r.prenom, score: (q.questions || Q).filter((x, i) => r.quiz?.[i] === x.bonne).length })).sort((x, y) => y.score - x.score);
-    return `<div class="app-carte"><h2>Le quiz et les pronostics</h2>${noteOption('jeux')}
+    return `<div class="app-carte"><h2>Le quiz et les pronostics</h2>${a('jeuxduo') ? '' : noteOption('jeux')}
         <p class="app-note" style="margin-bottom:12px">Un quiz sur vous (avec les bonnes réponses) et des pronostics (sans bonne réponse : l'heure du premier slow, le prénom du premier enfant…). Ouvrez les jeux quand vous voulez ; les invités répondent depuis leur page, puis vous révélez les réponses et le classement.</p>
         <p><b>État :</b> ${q.revele ? 'réponses révélées' : q.ouvert ? 'ouverts aux invités' : 'pas encore ouverts'} · ${jeuxRep.length} invité${jeuxRep.length > 1 ? 's ont' : ' a'} joué</p>
         <div class="puces" style="margin-top:12px">${!q.ouvert && !q.revele ? '<button class="btn petit" data-jeux="ouvrir">Ouvrir les jeux</button>' : ''}${q.ouvert && !q.revele ? '<button class="btn petit" data-jeux="reveler">Révéler les réponses et le classement</button><button class="btn petit clair" data-jeux="fermer">Fermer sans révéler</button>' : ''}${q.revele ? '<button class="btn petit clair" data-jeux="rouvrir">Rouvrir (efface la révélation)</button>' : ''}</div>

@@ -1,7 +1,7 @@
 // Tableau de bord de la maison : visites du site, comptes, essais, collections testées, commandes et paiements.
 // Les données viennent de la fonction tableauAdmin, réservée aux comptes marqués admin (backend/outils/admin.cjs).
 import { httpsCallable } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-functions.js';
-import { fonctions, exigerOrganisateur, deconnecter, $, esc, NOMS_OPTIONS } from './commun.js?v=7';
+import { fonctions, exigerOrganisateur, deconnecter, $, esc, NOMS_OPTIONS } from './commun.js?v=8';
 
 const vue = $('#vue');
 const euros = c => (c / 100).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });

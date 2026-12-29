@@ -63,7 +63,7 @@ function ouvrir() {
 }
 if (demo) { const t = DEMOS[Q.get("demo")] ? Q.get("demo") : "anniversaire"; evt = { type: t, ...DEMOS[t] }; const s = Q.get("decor"); evt.modele = DECORS[s] ? s : (LIEUX[t] || LIEUX_MARIAGE)[0]; ouvrir(); }
 else {
-  const { db, exigerOrganisateur } = await import("./commun.js?v=7"), fs = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js");
+  const { db, exigerOrganisateur } = await import("./commun.js?v=8"), fs = await import("https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js");
   exigerOrganisateur($("#barre"), async () => {
     try {
       const lire = async n => (await fs.getDoc(fs.doc(db, `events/${E}/outils/${n}`))).data();
