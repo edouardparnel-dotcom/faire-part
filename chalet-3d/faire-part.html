@@ -860,6 +860,7 @@ if (renderer.compileAsync) { const rt0 = renderer.getRenderTarget(); renderer.se
     { vec2 q = vSolM.xz + 200.0; float D = distance(vSolM, cameraPosition), pres = exp(-D * .06); vec3 c = diffuseColor.rgb; float vert = smoothstep(.05, .20, c.g / max(max(c.r, c.b), .004) - 1.0), gd = sln(q * .21) * .5 + sln(q * .83 + 7.0) * .3 + sln(q * .045 + 3.0) * .2;
       float br = mix(.5, sln(vec2(q.x * 34.0 + sln(q * 5.0) * 4.0, q.y * 9.0)) * .65 + sln(q * 14.0) * .35, pres); vec3 h = c * mix(vec3(.50, .60, .44), vec3(1.26, 1.16, .88), smoothstep(.2, .8, gd)); h *= .62 + .76 * br; h = mix(h, h * vec3(1.32, 1.08, .66), smoothstep(.60, .84, sln(q * .52 + 20.0)) * .7);
       vec3 mi = c * mix(1.0, .74, smoothstep(.32, .75, dot(c, vec3(.3, .6, .1)))) * (.84 + .30 * gd) * (1.0 + (sln(q * 48.0) - .5) * .20 * pres); float plat = smoothstep(.35, .7, abs(normalize(cross(dFdx(vSolM), dFdy(vSolM))).y)); diffuseColor.rgb = mix(c, mix(mi, h, vert), plat); }`); }; m.needsUpdate = true; }); }
+{ const M = await import('../_commun/sols.js?v=1').catch(() => null); M?.sansRepetition(scene); }   // sol naturel : le carré de texture ne se voit plus
 if (CAPTURE) {
   window.rendre = t => new Promise(r => { image(t, t); requestAnimationFrame(() => requestAnimationFrame(r)); });
   window.pret = true;

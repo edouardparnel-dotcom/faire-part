@@ -881,6 +881,7 @@ await Promise.all(ARRIVEES);
 { const b = document.querySelector('#chargement i'); if (b) { b.style.transition = 'width 5s cubic-bezier(.2,.6,.3,1)'; b.style.width = '94%'; } }
 window.__zfin = scene.traverse(o => { const g = o.geometry, m = o.material; if (!o.isMesh || !m || Array.isArray(m) || m.polygonOffset || !/^(Plane|Circle|Shape)Geometry$/.test(g.type)) return; if (!g.boundingSphere) g.computeBoundingSphere(); if (g.boundingSphere.radius < 2.2) { m.polygonOffset = true; m.polygonOffsetFactor = -1; m.polygonOffsetUnits = -4; } });
 if (renderer.compileAsync) { const rt0 = renderer.getRenderTarget(); renderer.setRenderTarget(composer.readBuffer); try { await renderer.compileAsync(scene, camera); } catch {} renderer.setRenderTarget(rt0); }
+{ const M = await import('../_commun/sols.js?v=1').catch(() => null); M?.sansRepetition(scene); }   // sol naturel : le carré de texture ne se voit plus
 if (CAPTURE) {
   window.rendre = t => new Promise(r => { image(t, t); requestAnimationFrame(() => requestAnimationFrame(r)); });
   window.pret = true;

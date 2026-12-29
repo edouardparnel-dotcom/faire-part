@@ -788,6 +788,7 @@ window.__pres = 1; { const r = composer.render.bind(composer); composer.render =
 if (renderer.compileAsync) { const rt0 = renderer.getRenderTarget(); renderer.setRenderTarget(composer.readBuffer); try { await renderer.compileAsync(scene, camera); } catch {} renderer.setRenderTarget(rt0); }
 // deux surfaces dans le même plan : l'une passe franchement devant, plus rien ne clignote (liste : _tests/coplans.mjs sig)
 { const DEC = {"MeshStandardMaterial|cdb898|0.9|0|1#1":1}, vus = new Map(), rang = {}; scene.traverse(o => { if (!o.isMesh || Array.isArray(o.material)) return; const m = o.material; if (vus.has(m)) return; vus.set(m, 1); const s = [m.type, m.color ? m.color.getHexString() : '', m.roughness, m.metalness, m.map ? 1 : 0].join('|'), n = rang[s] = (rang[s] || 0) + 1, d = DEC[s + '#' + n]; if (d) { m.polygonOffset = true; m.polygonOffsetFactor = 0; m.polygonOffsetUnits = -d * 3; } }); }
+{ const M = await import('../_commun/sols.js?v=1').catch(() => null); M?.sansRepetition(scene); }   // sol naturel : le carré de texture ne se voit plus
 if (CAPTURE) {
   window.rendre = t => new Promise(r => { image(t, t); requestAnimationFrame(() => requestAnimationFrame(r)); });
   window.pret = true;

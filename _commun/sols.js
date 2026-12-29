@@ -14,11 +14,15 @@ export function aligne(image) {
     const d = x.getImageData(0, 0, n, n).data, L = new Float32Array(n), C = new Float32Array(n); let m = 0, v = 0; const g = i => (d[i * 4] + d[i * 4 + 1] * 2 + d[i * 4 + 2]) / 4;
     for (let i = 0; i < n * n; i++) { const e = g(i); m += e / (n * n); L[i / n | 0] += e / n; C[i % n] += e / n; }
     for (let i = 0; i < n * n; i++) v += (g(i) - m) ** 2 / (n * n);
-    const e = T => T.reduce((s, y) => s + (y - m) ** 2 / n, 0); return Math.max(e(L), e(C)) / Math.max(v, .5);
+    const e = T => T.reduce((s, y) => s + (y - m) ** 2 / n, 0), lignes = Math.max(e(L), e(C)) / Math.max(v, .5);
+    // Chevrons, damiers, briques : l'image décalée se superpose à elle-même ; un sable ou une herbe, jamais.
+    const q = 48, P = new Float32Array(q * q); for (let i = 0; i < q * q; i++) { const X = (i % q) * n / q | 0, Y = (i / q | 0) * n / q | 0; P[i] = (g(Y * n + X) + g(Y * n + (X + 1) % n) + g(((Y + 1) % n) * n + X) + g(((Y + 1) % n) * n + (X + 1) % n)) / 4 - m; }
+    let v2 = 0, motif = 0; for (const y of P) v2 += y * y; for (let b = 0; b <= q / 2; b++) for (let a = 0; a < q; a++) { if (Math.hypot(Math.min(a, q - a), b) < 5) continue; let s = 0; for (let y = 0; y < q; y++) for (let x2 = 0; x2 < q; x2++) s += P[y * q + x2] * P[((y + b) % q) * q + (x2 + a) % q]; motif = Math.max(motif, Math.abs(s) / Math.max(v2, 1)); }
+    aligne.dernier = [lignes, motif]; return Math.max(lignes, motif > .2 ? 1 : 0);
   } catch { return 1; }
 }
 export function sansRepetition(scene, seuil = .1) {
-  const faits = new Map(), releve = []; scene.updateMatrixWorld(true);
+  const faits = new Map(), releve = [], mesures = new Map(); scene.updateMatrixWorld(true);
   scene.traverse(o => {
     if (!o.isMesh || o.isInstancedMesh || Array.isArray(o.material) || !o.material.isMeshStandardMaterial || faits.has(o.material)) return;
     const m = o.material, t = m.map; if (o.name !== 'sable' && !(t && t.wrapS === 1000)) return;
@@ -26,9 +30,9 @@ export function sansRepetition(scene, seuil = .1) {
     if (X * Z < 40 || Y > Math.min(X, Z) * .2 || b.min.y > 2.5) return;
     let fois = 0; const u = o.geometry.attributes.uv; if (t && u) { let a = 1e9, c = -1e9, d = 1e9, e = -1e9; for (let i = 0; i < u.count; i++) { const p = u.getX(i), q = u.getY(i); a = Math.min(a, p); c = Math.max(c, p); d = Math.min(d, q); e = Math.max(e, q); } fois = Math.max((c - a) * t.repeat.x, (e - d) * t.repeat.y); }
     if (o.name !== 'sable' && fois < 3) return;
-    const k = t?.image ? aligne(t.image) : 0, libre = k < seuil; faits.set(m, 1); releve.push([o.name || '-', X.toFixed(0) + 'x' + Z.toFixed(0), fois.toFixed(0), k.toFixed(2), libre ? 'libre' : 'aligné'].join(' '));
-    const avant = m.onBeforeCompile, cle = m.customProgramCacheKey?.bind(m);
-    m.customProgramCacheKey = () => 'sol' + (libre ? 1 : 0) + m.uuid + (cle ? cle() : '');
+    const k = t?.image ? (mesures.has(t.image) ? mesures.get(t.image) : mesures.set(t.image, aligne(t.image)).get(t.image)) : 0, libre = k < seuil; faits.set(m, 1); releve.push([o.name || '-', X.toFixed(0) + 'x' + Z.toFixed(0), fois.toFixed(0), (t?.image ? (aligne.dernier || []).map(x => x.toFixed(2)).join('/') : '-'), libre ? 'libre' : 'aligné', (t?.image?.currentSrc || t?.image?.src || t?.name || '').split('/').pop().slice(0, 40)].join(' '));
+    const avant = m.onBeforeCompile, cle = Object.hasOwn(m, 'customProgramCacheKey') ? m.customProgramCacheKey.bind(m) : () => avant.toString();   // même recette, même programme graphique
+    m.customProgramCacheKey = () => 'sol' + (libre ? 1 : 0) + cle();
     m.onBeforeCompile = (sh, r) => { avant.call(m, sh, r);
       sh.vertexShader = 'varying vec3 vSolR;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n  vSolR = (modelMatrix * vec4(transformed, 1.0)).xyz;');
       let f = sh.fragmentShader; const deja = f.includes('vSolM');
