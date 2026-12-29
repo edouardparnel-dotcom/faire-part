@@ -7,6 +7,9 @@
   // Appareil de la maison : marqué quand on ouvre le tableau de bord dessus ; ses visites sont comptées à part.
   try { maison = localStorage.getItem("mv-maison") === "1"; } catch (e) {}
   var q = new URLSearchParams(location.search), source = q.get("utm_source") || q.get("partenaire") || "";
+  // 30/12 : un lien avec un code (Leboncoin, planner) ouvert directement sur un lieu en 3D garde aussi le code, comme _commun/partenaire.js.
+  var code = (q.get("partenaire") || "").trim().toUpperCase();
+  if (/^[A-Z0-9-]{3,24}$/.test(code)) { try { localStorage.setItem("mv-partenaire", JSON.stringify({ code: code, t: Date.now() })); } catch (e) {} }
   if (!source && document.referrer) {
     try { var h = new URL(document.referrer).hostname.replace(/^www\./, ""); if (!/(^|\.)maisonvivat\.com$/.test(h)) source = h; } catch (e) {}
   }
