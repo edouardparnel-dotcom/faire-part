@@ -62,7 +62,9 @@ export function telechargerCSV(nom, lignes) {
 // Personnes attendues pour une fiche : l'invité et ses accompagnants (déclarés s'il a répondu, sinon le maximum prévu).
 export const personnes = i => 1 + (i.reponduLe ? (i.accompagnants || 0) : (i.max || 0));
 export const declineTout = i => (i.ceremonies || []).length > 0 && (i.ceremonies || []).every(c => i.reponses?.[c] === 'non');
-export const prenom = nom => String(nom || '').trim().split(/\s+/)[0];
+// « Tante Rose », « Mme Joseph », « Famille Baptiste » : le premier mot seul ne suffit pas pour saluer.
+const TITRE = /^(tante|tatie|tata|tantine|tonton|oncle|mamie|mamy|papi|papy|papa|maman|manman|grand[- ]?(m[èe]re|p[èe]re|ma|pa)|marraine|parrain|cousine?|famille|fr[èe]re|s[œo]e?ur|pasteur|p[èe]re|m\.|mr|mme|mlle|monsieur|madame|dr|docteur|les)$/i;
+export const prenom = nom => { const m = String(nom || '').trim().split(/\s+/); return TITRE.test(m[0]) ? m.slice(0, 3).join(' ') : m[0]; };
 
 export const MESSAGES = {
   invitation: "Bonjour {prenom},\n\nNous avons la joie de vous inviter : {titre}, le {date}.\nVotre invitation personnelle, pour découvrir le programme et nous répondre :\n{lien}\n\nAvec toute notre affection",

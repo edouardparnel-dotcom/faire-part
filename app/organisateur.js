@@ -12,7 +12,7 @@ import { jeuxPour } from './jeux-fetes.js?v=2';
 import { espaceJeux } from './jeux-espace.js?v=10';
 import { pageTraditions, momentVide, lireTraditions, pagePortrait, validerPortrait, retirerPortrait } from './traditions.js?v=2';
 import { STYLES, appliquerRetouche } from './retouche.js?v=2';
-import { lireCSV, invitesDepuisCSV, telephone, telechargerCSV, personnes, declineTout, prenom, MESSAGES, remplir, planningType, POSTES, METIERS, STATUTS, euros, LIENS, DISTANCE, infractions, MESSAGES_LANGUES, proposerPlacement } from './espace.js?v=4';
+import { lireCSV, invitesDepuisCSV, telephone, telechargerCSV, personnes, declineTout, prenom, MESSAGES, remplir, planningType, POSTES, METIERS, STATUTS, euros, LIENS, DISTANCE, infractions, MESSAGES_LANGUES, proposerPlacement } from './espace.js?v=11';
 
 // Idées de surprise : les couples ne savent pas quelle image choisir ; des exemples concrets pour se projeter (demande, 21/12)
 // Collections avec une scène 3D

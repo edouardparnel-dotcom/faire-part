@@ -2,6 +2,7 @@
 // puis selon les options payées : pass d'entrée QR, infos de voyage, guide de la cérémonie, déroulé, direct, mur photo,
 // livre d'or écrit, vocal ou vidéo, album en haute définition, jeux, tenues coordonnées, carte de remerciement ;
 // sa table, si les organisateurs ont choisi de la montrer. Le tout dans la langue de l'invité (option langue).
+import { prenom as appel } from './espace.js?v=11';
 import { auth, db, storage, $, esc, heure, majuscule, LOCAL, PRET, bandeau } from './commun.js?v=7';
 import { signInAnonymously, signOut, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';
 import { doc, getDoc, getDocs, setDoc, updateDoc, addDoc, deleteDoc, collection, query, where, onSnapshot, serverTimestamp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js';
@@ -89,7 +90,7 @@ function rendre() {
   if (!inv || !evt) return;
   if (enSaisie()) return;   // ne pas effacer une saisie en cours
   const mesC = (evt.ceremonies || []).filter(c => inv.ceremonies?.includes(c.cle));
-  const prenom = inv.nom.split(' ')[0], langues = evt.design?.langues || ['fr'];
+  const prenom = appel(inv.nom), langues = evt.design?.langues || ['fr'];
   const guide = a('guide') && evt.guide?.valide ? evt.guide : null;   // seulement ce que le couple a écrit ET validé
   const merci = a('merci') && evt.merci?.actif ? evt.merci : null;
   document.documentElement.lang = L; document.documentElement.dir = RTL.includes(L) ? 'rtl' : 'ltr';
@@ -287,7 +288,7 @@ async function envoyerMedia(blob, type) {
   try {
     const chemin = `events/${E}/livre/${uid}/${Date.now()}.${ext}`, r = ref(storage, chemin);
     await uploadBytes(r, blob, { contentType: blob.type || (type === 'video' ? 'video/webm' : 'audio/webm') });
-    await addDoc(collection(db, `events/${E}/livre`), { token: T, de: (f?.de.value || inv.nom.split(' ')[0]).slice(0, 60), texte: (f?.texte.value || '').slice(0, 1000), media: { type, chemin, url: await getDownloadURL(r) }, creeLe: serverTimestamp(), visible: true });
+    await addDoc(collection(db, `events/${E}/livre`), { token: T, de: (f?.de.value || appel(inv.nom)).slice(0, 60), texte: (f?.texte.value || '').slice(0, 1000), media: { type, chemin, url: await getDownloadURL(r) }, creeLe: serverTimestamp(), visible: true });
     msgMot = t('Message envoyé, merci !'); enreg = null; rendre();
   } catch (e) { console.error('Message du livre d\'or', e); msg.className = 'app-erreur'; msg.textContent = t("Le message n'a pas pu être envoyé. Réessayez."); }
 }
@@ -338,7 +339,7 @@ document.addEventListener('submit', async ev => {
     document.activeElement?.blur();
     try {
       const depart = (f.get('depart') || '').trim(), pos = await localiser(depart), sens = f.get('sens');
-      await setDoc(doc(db, `events/${E}/covoiturage/${T}`), { sens, prenom: inv.nom.split(' ')[0].slice(0, 60), depart: depart.slice(0, 160), lat: pos.lat, lng: pos.lng,
+      await setDoc(doc(db, `events/${E}/covoiturage/${T}`), { sens, prenom: appel(inv.nom).slice(0, 60), depart: depart.slice(0, 160), lat: pos.lat, lng: pos.lng,
         places: sens === 'propose' ? +f.get('places') : 0, heure: (f.get('heure') || '').slice(0, 40), contact: (f.get('contact') || '').slice(0, 40), majLe: serverTimestamp() });
       msgCovoit = t('Trajet publié, merci.');
     } catch (e) { console.error('Covoiturage', e); msgCovoit = '!' + t("Adresse introuvable : essayez avec la ville et le code postal."); }
@@ -357,13 +358,13 @@ document.addEventListener('submit', async ev => {
   if (id === 'f-jeux') {
     const lire = (pre, n) => Object.fromEntries(Array.from({ length: n }, (_, i) => [i, f.get(pre + i)]).filter(([, v]) => v !== null).map(([i, v]) => [i, +v]));
     document.activeElement?.blur();
-    try { await setDoc(doc(db, `events/${E}/jeuxReponses/${T}`), { prenom: inv.nom.split(' ')[0], quiz: lire('q', quiz.questions?.length || 0), pronos: lire('p', quiz.pronos?.length || 0), majLe: serverTimestamp() }); $('#m-jeux').textContent = t('Réponses enregistrées. Vous pouvez les changer jusqu\'à la révélation.'); }
+    try { await setDoc(doc(db, `events/${E}/jeuxReponses/${T}`), { prenom: appel(inv.nom), quiz: lire('q', quiz.questions?.length || 0), pronos: lire('p', quiz.pronos?.length || 0), majLe: serverTimestamp() }); $('#m-jeux').textContent = t('Réponses enregistrées. Vous pouvez les changer jusqu\'à la révélation.'); }
     catch (e) { console.error('Jeux', e); }
   }
   if (id === 'f-dits') {
     const r = Object.fromEntries((dits?.dits || []).map((_, i) => [i, f.get('d' + i)]).filter(([, v]) => v !== null).map(([i, v]) => [i, +v]));
     document.activeElement?.blur();
-    try { await setDoc(doc(db, `events/${E}/ditsReponses/${T}`), { prenom: inv.nom.split(' ')[0].slice(0, 60), dits: r, majLe: serverTimestamp() }); } catch (e) { console.error('Qui a dit ça', e); }
+    try { await setDoc(doc(db, `events/${E}/ditsReponses/${T}`), { prenom: appel(inv.nom).slice(0, 60), dits: r, majLe: serverTimestamp() }); } catch (e) { console.error('Qui a dit ça', e); }
   }
   if (id === 'f-tenue') {
     document.activeElement?.blur();
@@ -380,7 +381,7 @@ document.addEventListener('change', async ev => {
     try {
       const chemin = `events/${E}/photos/${uid}/${Date.now()}-defi.jpg`, r = ref(storage, chemin), avant = photos.find(x => x.token === T && x.defi === defi);
       await uploadBytes(r, await versBlob(await preparer(fi)), { contentType: 'image/jpeg' });
-      await addDoc(collection(db, `events/${E}/photos`), { token: T, auteur: inv.nom.split(' ')[0], chemin, url: await getDownloadURL(r), creeLe: serverTimestamp(), visible: true, defi });
+      await addDoc(collection(db, `events/${E}/photos`), { token: T, auteur: appel(inv.nom), chemin, url: await getDownloadURL(r), creeLe: serverTimestamp(), visible: true, defi });
       if (avant) { await deleteObject(ref(storage, avant.chemin)).catch(() => {}); await deleteDoc(doc(db, `events/${E}/photos/${avant.id}`)).catch(() => {}); }   // « Refaire » remplace la photo du même défi
       msgDefi = t('Photo partagée, merci !');
     } catch (e) { console.error('Défi photo', e); msgDefi = t('La photo n’a pas pu être envoyée. Réessayez.'); }
@@ -396,7 +397,7 @@ document.addEventListener('change', async ev => {
       const chemin = `events/${E}/${versAlbum ? 'album' : 'photos'}/${uid}/${Date.now()}-${k}.${ext}`, r = ref(storage, chemin);
       if (versAlbum && fi.size > 40 * 1024 * 1024) throw new Error('trop lourd');
       await uploadBytes(r, versAlbum ? fi : await versBlob(await preparer(fi)), { contentType: versAlbum ? fi.type || 'image/jpeg' : 'image/jpeg' });
-      const fiche = { token: T, auteur: inv.nom.split(' ')[0], chemin, url: await getDownloadURL(r), creeLe: serverTimestamp(), visible: true };
+      const fiche = { token: T, auteur: appel(inv.nom), chemin, url: await getDownloadURL(r), creeLe: serverTimestamp(), visible: true };
       await addDoc(collection(db, `events/${E}/${versAlbum ? 'album' : 'photos'}`), versAlbum ? { ...fiche, nom: fi.name.slice(0, 120), ...await apercu(fi, chemin) } : fiche);
     }
     msg.textContent = t(fichiers.length > 1 ? 'Photos partagées, merci !' : 'Photo partagée, merci !');
