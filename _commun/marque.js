@@ -12,7 +12,7 @@ export function poser(evt, langue) {
   // sous les boutons, dans la même barre : elle apparaît et disparaît avec eux
   s.textContent = `#suite{bottom:calc(44px + env(safe-area-inset-bottom))!important}
 #mv-marque{position:absolute;left:50%;top:calc(100% + 3px);transform:translateX(-50%);white-space:nowrap;padding:8px 14px;font:500 12px/1.3 'Karla',system-ui,sans-serif;color:#fff;text-decoration:none;text-shadow:0 1px 3px rgba(0,0,0,.85),0 0 10px rgba(0,0,0,.6)}
-#mv-marque b{font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}`;
+#mv-marque b{font-weight:600;}`;
   document.head.appendChild(s);
   const a = Object.assign(document.createElement("a"), { id: "mv-marque", href: lien(evt), target: "_blank", rel: "noopener" }), t = TEXTES[langue || "fr"];
   if (t) a.append(t + " ");

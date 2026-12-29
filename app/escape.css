@@ -16,7 +16,7 @@
 .eg-form{display:flex;flex-direction:column;gap:12px;align-items:center}
 .eg-form input{width:100%;max-width:340px;min-height:50px;text-align:center;font:500 20px Karla,sans-serif;border:1px solid #A48E6E;background:#fff;color:#2B1E14;padding:8px 12px}
 .eg-btn{min-height:50px;padding:10px 30px;background:var(--j-accent,#3B2618);color:var(--j-carte,#F8F1E4);border:0;font:600 17px var(--j-texte,Karla,sans-serif);cursor:pointer}
-.eg-lien{display:block;margin:14px auto 0;min-height:44px;background:none;border:0;color:inherit;font:500 16px Karla,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.eg-lien{display:block;margin:14px auto 0;min-height:44px;background:none;border:0;color:inherit;font:500 16px Karla,sans-serif;text-decoration:none;opacity:.9;cursor:pointer}
 .eg-non{color:#A02B1C;min-height:26px;margin-top:10px!important}.eg-bon{color:#2C6A42;font-weight:600;font-size:19px}.eg-indice{font-style:italic;margin-top:6px!important}.eg-aide{font-size:15px;margin-top:10px!important}
 .eg-roues{display:flex;gap:8px;justify-content:center}.eg-roue{display:grid;background:linear-gradient(#8D6A32,#E6C684 50%,#8D6A32);color:#2B1E14;border-radius:6px;width:52px}
 .eg-roue button{height:44px;border:0;background:none;font-size:15px;color:#3B2618;cursor:pointer}.eg-roue b{font-size:30px;text-align:center;background:#FBF5E9;font-variant-numeric:tabular-nums}

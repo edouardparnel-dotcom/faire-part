@@ -236,7 +236,7 @@
 .fp-perso .photo-couple{width:120px;aspect-ratio:3/4;object-fit:cover;border:1px solid var(--filet)}
 .fp-perso-apercu{position:sticky;top:16px}
 .fp-perso-apercu .telephone{width:100%;height:680px}
-.lien-btn{font:inherit;background:none;border:0;padding:0;color:var(--rub,#A8834A);text-decoration:underline;cursor:pointer}
+.lien-btn{font:inherit;background:none;border:0;padding:0;color:var(--rub,#A8834A);text-decoration:none;font-weight:600;cursor:pointer}
 @media(max-width:900px){.fp-perso{grid-template-columns:1fr}.fp-perso-apercu{position:static}.fp-perso-apercu .telephone{max-width:360px;margin:0 auto}}
 .nuanciers{display:flex;flex-wrap:wrap;gap:8px}
 .nuancier{font:inherit;font-size:14px;display:flex;align-items:center;gap:8px;border:1px solid var(--filet);background:#fff;padding:8px 12px;cursor:pointer;color:var(--encre)}
@@ -289,3 +289,6 @@
 .jeux-habit .btn{background:var(--j-accent);border-color:var(--j-accent);color:var(--j-carte);font-family:var(--j-texte)}.jeux-habit .btn.clair{background:transparent;color:var(--j-accent)}.app .jeux-habit .defis label.btn{color:var(--j-carte)}.app .jeux-habit .defis label.btn.clair{color:var(--j-accent)}
 .jeux-habit .choix-rep label{font-family:var(--j-texte);font-size:15px;border-color:var(--j-filet);background:transparent;color:var(--j-encre)}.jeux-habit .choix-rep label.choisi{background:var(--j-accent);border-color:var(--j-accent);color:var(--j-carte)}.jeux-habit .question p b,.jeux-habit .defis{font-family:var(--j-texte)}
 .interlude{position:fixed;z-index:60;inset:auto 0 0;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:20px 22px max(20px,env(safe-area-inset-bottom));background:#17100C;color:#FFF6E2;text-decoration:none;box-shadow:0 -10px 40px rgba(0,0,0,.35)}.interlude b{font-size:22px;font-weight:600}.interlude .btn{background:#FFF6E2;color:#17100C;font-style:normal}
+
+/* liens jamais soulignés */
+:where(a){text-decoration:none}

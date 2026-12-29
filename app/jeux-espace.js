@@ -90,7 +90,7 @@ export function espaceJeux(c) {
   function essai(j) {
     document.querySelector('dialog.eg-dialogue')?.remove();
     const d = document.createElement('dialog'); d.className = 'eg-dialogue'; d.innerHTML = '<div></div>'; const h = decorJeux(c.evt()); ecritures(h); d.style.cssText = varsJeux(h); document.body.append(d);
-    if (!document.querySelector('link[href*="escape.css"]')) document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="escape.css?v=2">');
+    if (!document.querySelector('link[href*="escape.css"]')) document.head.insertAdjacentHTML('beforeend', '<link rel="stylesheet" href="escape.css?v=3">');
     const t = {}, debut = Date.now(); let fin = null; const p = jouer(d.firstElementChild, j, { lieu: h.img, noms: nomsFete(c.evt()), titre: titreCoffre(), equipe: 'Essai', quitter: 'Fermer l’essai', etat: () => ({ trouves: t, debut, fin }), trouver: (i, x) => { t[i] = x; }, finir: () => { fin = Date.now(); } });
     d.addEventListener('click', ev => { if (ev.target === d || ev.target.closest('[data-quitter]')) d.close(); }); d.addEventListener('close', () => { p.fin(); d.remove(); }); d.showModal();
   }

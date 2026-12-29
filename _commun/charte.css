@@ -84,3 +84,11 @@ body .planners-filtres button{font-size:15.5px;border:0;border-radius:999px;back
 /* une photo par cadre (29/12) */.cartes4 .avec-photo,.fonctions .avec-photo{padding:0 0 24px;overflow:hidden}.avec-photo::before{display:none!important}.avec-photo .ph{width:100%;height:auto;aspect-ratio:32/21;object-fit:cover;display:block;margin-bottom:20px}.avec-photo>:not(.ph){margin-inline:22px}
 @media (max-width:560px){.cartes4 .avec-photo,.fonctions .avec-photo{position:relative;padding:18px 0 18px 124px;min-height:124px;display:flex;flex-direction:column;justify-content:center}.avec-photo .ph{position:absolute;left:0;top:0;width:124px;height:100%;aspect-ratio:auto;margin:0}.avec-photo>:not(.ph){margin-inline:18px}.cartes4 .avec-photo h3,.fonctions .avec-photo h3{font-size:22px}.cartes4{gap:12px}}
 @media (min-width:981px){.cartes4:has(>:nth-child(5):last-child){grid-template-columns:repeat(5,1fr)}.fonctions:has(>.avec-photo:nth-child(4):last-child){grid-template-columns:repeat(4,1fr)}}
+
+/* Liens : jamais soulignés ; une teinte douce dans le texte, une pastille quand le lien est seul */
+a{text-decoration:none}
+:where(p,li,dd,td,span,small,figcaption):not(.mention)>a:not([class]){text-decoration:none;font-weight:600;background:color-mix(in srgb,currentColor 9%,transparent);transition:background .2s;padding:.12em .45em;border-radius:.5em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lien-or,.actions>.lien,.mv-std .lien{display:inline-block;text-decoration:none;font-weight:600;background:color-mix(in srgb,currentColor 9%,transparent);transition:background .2s;border:0;border-radius:999px;padding:10px 18px;font-size:16px}
+:where(p,li,dd,td,span,small,figcaption):not(.mention)>a:not([class]):hover,.lien-or:hover,.actions>.lien:hover{background:color-mix(in srgb,currentColor 18%,transparent)}
+.pied .mention a{text-decoration:none;color:#B5AB9C}.pied .mention a:hover{color:#fff}
+.legal a{text-decoration:none}.lancement-accueil a{text-decoration:none;font-weight:600}

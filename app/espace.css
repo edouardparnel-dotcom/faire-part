@@ -129,4 +129,4 @@ body.dans .entete{display:none}
 @media(max-width:860px){.entete .nav a:not([hidden]){display:inline-block!important}.entete .nav{gap:16px}.vers-site{display:none}}
 @media(max-width:600px){.entete .conteneur{height:auto;flex-wrap:wrap;gap:0 14px;padding-block:12px 4px}.entete .marque{width:100%}.entete .nav{width:100%;overflow-x:auto}}
 .b-google{display:flex!important;align-items:center;justify-content:center;gap:10px;background:#fff!important;color:#2A241C!important;border-color:#CFC4B0!important}.app-connexion .ou{text-align:center;margin:2px 0;color:var(--doux);font-size:15px}
-.lien-nu{font:inherit;font-size:15.5px;background:none;border:0;color:#6F5428;text-decoration:underline;cursor:pointer;padding:12px;justify-self:center}
+.lien-nu{font:inherit;font-size:15.5px;background:none;border:0;color:#6F5428;text-decoration:none;font-weight:600;cursor:pointer;padding:12px;justify-self:center}
