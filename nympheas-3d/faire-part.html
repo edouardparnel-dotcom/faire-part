@@ -786,6 +786,8 @@ await Promise.all(ARRIVEES);
 window.__zfin = scene.traverse(o => { const g = o.geometry, m = o.material; if (!o.isMesh || !m || Array.isArray(m) || m.polygonOffset || !/^(Plane|Circle|Shape)Geometry$/.test(g.type)) return; if (!g.boundingSphere) g.computeBoundingSphere(); if (g.boundingSphere.radius < 2.2) { m.polygonOffset = true; m.polygonOffsetFactor = -1; m.polygonOffsetUnits = -4; } });
 window.__pres = 1; { const r = composer.render.bind(composer); composer.render = (...a) => { let d = 9; for (const v of VUES) if (v) d = Math.min(d, camera.position.distanceTo(v.c)); const n = Math.min(.3, Math.max(.05, d * .3)); if (Math.abs(camera.near - n) > .001) { camera.near = n; camera.updateProjectionMatrix(); } r(...a); }; }
 if (renderer.compileAsync) { const rt0 = renderer.getRenderTarget(); renderer.setRenderTarget(composer.readBuffer); try { await renderer.compileAsync(scene, camera); } catch {} renderer.setRenderTarget(rt0); }
+// deux surfaces dans le même plan : l'une passe franchement devant, plus rien ne clignote (liste : _tests/coplans.mjs sig)
+{ const DEC = {"MeshStandardMaterial|cdb898|0.9|0|1#1":1}, vus = new Map(), rang = {}; scene.traverse(o => { if (!o.isMesh || Array.isArray(o.material)) return; const m = o.material; if (vus.has(m)) return; vus.set(m, 1); const s = [m.type, m.color ? m.color.getHexString() : '', m.roughness, m.metalness, m.map ? 1 : 0].join('|'), n = rang[s] = (rang[s] || 0) + 1, d = DEC[s + '#' + n]; if (d) { m.polygonOffset = true; m.polygonOffsetFactor = 0; m.polygonOffsetUnits = -d * 3; } }); }
 if (CAPTURE) {
   window.rendre = t => new Promise(r => { image(t, t); requestAnimationFrame(() => requestAnimationFrame(r)); });
   window.pret = true;
