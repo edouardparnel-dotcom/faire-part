@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Karla:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../_commun/maison.css?v=28">
 <style>:root{--accent:#9A6B78}</style>
-<link rel="stylesheet" href="../_commun/charte.css?v=6">
+<link rel="stylesheet" href="../_commun/charte.css?v=7">
 <script src="../_commun/partenaire.js?v=1"></script>
 <link rel="canonical" href="https://maisonvivat.com/reveal/">
 </head>
@@ -80,7 +80,8 @@ body{background:#16130F}
 .mv-clair h2{font-size:clamp(34px,4vw,46px);line-height:1.15}
 .mv-clair .intro p{font-size:18px;line-height:1.6;color:#5C5246}
 .etapes4{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:56px}
-.etapes4>div{background:#FFFDF8;border:1px solid #E5DCCB;border-radius:18px;padding:30px;display:flex;flex-direction:column;gap:14px}
+.etapes4>div{background:#FFFDF8;border:1px solid #E5DCCB;border-radius:18px;padding:0 0 28px;overflow:hidden;display:flex;flex-direction:column;gap:10px}
+.etapes4 .ph{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;margin-bottom:12px}.etapes4>div>:not(.ph){padding-inline:26px}
 .etapes4 .n{font-size:13px;letter-spacing:.2em;color:#8A6A36}
 .etapes4 h3{font-size:28px;line-height:1.15}
 .etapes4 p{font-size:16px;line-height:1.6;color:#5C5246}
@@ -183,7 +184,7 @@ body{background:#16130F}
 .mv .mv-lieux+.mv-essai{padding-top:12px}.mv .etapes4,.mv .formules3,.mv .papiers,.mv .opts{margin-top:28px;gap:18px}.mv .mv-lieux .tete{margin-bottom:26px}.mv .mv-avis .mots{margin-top:22px}
 .mv .mv-ouv .des{margin-top:14px}.mv .mv-ouv .actions{margin-top:22px}
 @media (max-width:760px){.mv .mv-ouv{padding:8px 22px 40px;gap:18px}.mv .mv-clair,.mv .mv-loin,.mv .mv-lieux,.mv .mv-avis,.mv .mv-essai{padding:40px 22px}.mv .mv-valeur{padding:40px 22px 0}.mv .mv-valeur+.mv-loin{padding-top:30px}.mv .mv-loin+.mv-avis{padding-top:0}.mv .mv-clair+.mv-clair{padding-top:32px}.mv .mv-lieux+.mv-essai{padding-top:0}
- .mv .mv-haut{padding-top:18px;padding-bottom:14px;gap:12px}.mv .etapes4{gap:0;margin-top:18px;background:#FFFDF8;border:1px solid #E5DCCB;border-radius:18px}.mv .etapes4>div{background:none;border:0;border-radius:0;padding:18px 20px;gap:6px}.mv .etapes4>div+div{border-top:1px solid #E5DCCB}
+ .mv .mv-haut{padding-top:18px;padding-bottom:14px;gap:12px}.mv .etapes4{gap:12px;margin-top:18px}.mv .etapes4>div{position:relative;padding:18px 0 18px 132px;gap:5px;min-height:128px;justify-content:center}.mv .etapes4 .ph{position:absolute;left:0;top:0;width:132px;height:100%;aspect-ratio:auto;margin:0}.mv .etapes4>div>:not(.ph){padding-inline:18px}.mv .etapes4 h3{font-size:23px}.mv .etapes4 .n{font-size:12px;letter-spacing:.14em}
  .mv .formules3{margin-top:20px;gap:14px}.mv .formules3>div{padding:22px 20px;gap:10px}.mv .mv-ouv .des{margin:0}.mv .mv-ouv .actions{margin-top:4px;gap:10px}.mv .mv-loin .lg{gap:26px}.mv .valeurs{gap:16px}}
 
 .formules3 .nomf{font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#8A6A36;margin:0}.formules3 .sombre .nomf{color:#C9A86A}
@@ -267,7 +268,7 @@ body{background:#16130F}
 
 <section id="parcours" class="mv-clair" style="padding-top:0"><div class="lg">
   <div class="intro"><p class="etq">De l’invitation au souvenir</p><h2>L’invitation n’est que le début.</h2></div>
-  <div class="etapes4"><div><p class="n">1 · ILS REÇOIVENT</p><h3>Une question, pas une réponse</h3><p>Une boîte géante au fond d’un jardin, vos deux prénoms, et le doute.</p></div><div><p class="n">2 · ILS VOTENT</p><h3>Et défendent leur camp</h3><p>Chacun répond, donne son pronostic et choisit sa couleur.</p></div><div><p class="n">3 · ILS CRIENT</p><h3>Ici et au loin</h3><p>Cinq, quatre, trois : la couleur arrive sur tous les écrans, et vous la découvrez avec eux.</p></div><div><p class="n">4 · VOUS GARDEZ</p><h3>Tous les visages</h3><p>Les photos et les messages, réunis pour le bébé.</p></div></div>
+  <div class="etapes4"><div><img class="ph" src="../_commun/rubriques/reveal-question.webp" alt="" width="640" height="420" loading="lazy"><p class="n">1 · ILS REÇOIVENT</p><h3>Une question, pas une réponse</h3></div><div><img class="ph" src="../_commun/rubriques/reveal-vote.webp" alt="" width="640" height="420" loading="lazy"><p class="n">2 · ILS VOTENT</p><h3>Et défendent leur camp</h3></div><div><img class="ph" src="../_commun/rubriques/reveal-cri.webp" alt="" width="640" height="420" loading="lazy"><p class="n">3 · ILS CRIENT</p><h3>Ici et au loin</h3></div><div><img class="ph" src="../_commun/rubriques/tirages.webp" alt="" width="640" height="420" loading="lazy"><p class="n">4 · VOUS GARDEZ</p><h3>Tous les visages</h3></div></div>
 </div></section>
 
 <section id="lieux" class="ft-val"><div class="lg">

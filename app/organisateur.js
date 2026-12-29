@@ -74,6 +74,11 @@ const prixF = f => palierF(f)?.prix ?? f.prix;
 // Options prises avec une formule au prix de lancement : même remise (premier paiement seulement, comme le serveur).
 const prixO = (o, f, actuelle) => !actuelle && prixF(f) < f.prix && palierF(f)?.options ? Math.ceil(o.prix * palierF(f).options - 1e-9) : o.prix;
 // Nom affiché d'une formule (la clé « faire-part » s'affiche « Sérénité » depuis le 26/12/2026)
+// Grille du type de fête. Une formule venue de l'autre grille (fête devenue mariage, « Essentiel ») reste affichée comme formule actuelle : on paie la différence (même règle au serveur).
+const grilleDe = (t, type, actuelle) => {
+  const g = type === 'mariage' ? t.mariage : t.evenement, autre = type === 'mariage' ? t.evenement : t.mariage;
+  return !actuelle || g.formules[actuelle] ? g : { ...g, formules: { [actuelle]: autre.formules[actuelle] || { nom: nomFormule(actuelle), prix: 0, inclus: [] }, ...g.formules } };
+};
 const nomFormule = k => k === 'faire-part' ? 'Sérénité' : k ? k[0].toUpperCase() + k.slice(1) : '';
 // Formule Sérénité (clé faire-part) : l'invitation, les invités, les envois et les réponses ; le reste de l'espace s'ouvre en passant à une formule complète.
 const FAIRE_PART = ['accueil', 'invites', 'envois', 'paiement', 'equipe', 'reglages'];
@@ -182,6 +187,11 @@ function reponsesCartes() {
         <div class="puces" style="align-items:center">${L.length ? `<select id="lier-${r.id}" aria-label="Invité correspondant" style="width:auto;max-width:100%">${L.map(i => `<option value="${i.id}">${esc(i.nom)}${i.reponduLe ? ' (a déjà répondu)' : ''}</option>`).join('')}</select><button type="button" class="btn petit" data-carte-lier="${r.id}">C’est cette personne</button>` : ''}<button type="button" class="btn petit clair" data-carte-ajouter="${r.id}">Ajouter à ma liste</button><button type="button" class="btn petit clair" data-carte-oter="${r.id}">Écarter</button></div></div>`; }).join('')}</div>`;
 }
 
+// Une page qui échoue le dit, au lieu de laisser la précédente à l'écran (lien qui semblait mort, 29/12).
+function contenuPage() {
+  try { return RUBRIQUES[onglet] ? pageRubrique(onglet) : VUES[onglet](); }
+  catch (e) { console.error('Page', onglet, e); return '<div class="app-carte"><p class="app-note">Cette page ne s’ouvre pas pour le moment. Écrivez-nous à contact@maisonvivat.com, nous la réparons.</p></div>'; }
+}
 function rendre() {
   if (!evt) return;
   if (enSaisie()) { enAttente = true; return; }
@@ -197,7 +207,7 @@ function rendre() {
   if (garde) { garde.hidden = true; document.body.append(garde); garde.moveBefore(ancien, null); }
   vue.innerHTML = `${barreHaut()}
     ${Q.get('paiement') === 'ok' ? `<div class="app-carte bandeau-paiement ok">${evt.formule === 'essai' ? 'Paiement reçu, merci. Vos options s\'activent dans quelques secondes ; la facture arrive par courriel.' : `Paiement reçu, merci : formule ${esc(nomFormule(evt.formule))} active. La facture arrive par courriel.`}</div>` : Q.get('paiement') === 'annule' && onglet === 'paiement' ? '<div class="app-carte bandeau-paiement">Paiement annulé : rien n\'a été débité.</div>' : ''}
-    ${entetePage()}<div id="contenu">${RUBRIQUES[onglet] ? pageRubrique(onglet) : VUES[onglet]()}</div>`;
+    ${entetePage()}<div id="contenu">${contenuPage()}</div>`;
   plier();
   for (const x of brouillon) {
     const c = [...(document.getElementById(x.f)?.elements || [])].find(e => (e.name || e.id) === x.n);
@@ -275,9 +285,12 @@ const RUBRIQUES = {
 const permis = k => (k !== 'secret' || evt.type === 'gender') && (k !== 'tenues' || a('tenues')) && (evt.formule !== 'faire-part' || [...FAIRE_PART, 'fairepart', 'voir', 'collection', 'site', 'ceremonies', 'invitation', 'gens', 'souvenirs', 'album', 'presences', 'duree', 'compte'].includes(k) || !!(PAGES[k]?.[6] && a(PAGES[k][6])));
 const rubriqueDe = o => RUBRIQUES[o] ? o : Object.keys(RUBRIQUES).find(k => [...RUBRIQUES[k][3], ...RUBRIQUES[k][4]].includes(o)) || 'accueil';
 const lienVers = (k, contenu, classe) => { const at = PAGES[k][5]; return at?.href ? `<a class="${classe}" href="${at.href()}">${contenu}</a>` : `<button type="button" class="${classe}" ${at ? Object.entries(at).map(([n, v]) => `${n}="${v}"`).join(' ') : `data-onglet="${k}"`}>${contenu}</button>`; };
+// Une photo par cadre (demande, 29/12) : _commun/rubriques/<page>.webp ; hors mariage, une version sans mariés quand la photo en montre.
+const PHOTOS_FETE = ['ceremonies', 'photos', 'equipe', 'livredor', 'collection', 'film'];
+const photoRubrique = k => `../_commun/rubriques/${k}${evt.type !== 'mariage' && PHOTOS_FETE.includes(k) ? '-fete' : ''}.webp`;
 function tuile(k) {
-  const [nom, ic, aide, etat, , , option] = PAGES[k], verrou = option && !a(option) && !(option === 'livredor' && a('livreaudio')) && evt.formule !== 'essai', e = verrou ? 'En option' : typeof etat === 'function' ? etat() : etat;
-  return lienVers(k, `<i>${ico(ICO[ic])}</i><b>${nom}</b><small>${aide}</small>${e ? `<em>${esc(e)}</em>` : ''}`, 'tuile');
+  const [nom, , aide, etat, , , option] = PAGES[k], verrou = option && !a(option) && !(option === 'livredor' && a('livreaudio')) && evt.formule !== 'essai', e = verrou ? 'En option' : typeof etat === 'function' ? etat() : etat;
+  return lienVers(k, `<img src="${photoRubrique(k)}" alt="" width="640" height="420" loading="lazy"><b>${nom}</b><small>${aide}</small>${e ? `<em>${esc(e)}</em>` : ''}`, 'tuile');
 }
 function pageRubrique(r) {
   const [nom, , aide, voici, plus] = RUBRIQUES[r], P = voici.filter(permis), Q2 = plus.filter(permis);
@@ -784,7 +797,7 @@ return { film: film || '<div class="app-carte"><p class="app-note">Avec l’opti
   // ── Formule et paiement : Stripe Checkout, le montant est recalculé par le serveur ──
   paiement() {
     if (!tarifs) return '<div class="app-carte"><p class="app-note">Chargement des tarifs…</p></div>';
-    const g = evt.type === 'mariage' ? tarifs.mariage : tarifs.evenement, actuelle = evt.formule !== 'essai' ? evt.formule : null;
+    const actuelle = evt.formule && evt.formule !== 'essai' ? evt.formule : null, g = grilleDe(tarifs, evt.type, actuelle);
     const cible = choixFormule && g.formules[choixFormule] && (!actuelle || g.formules[choixFormule].prix >= g.formules[actuelle].prix) ? choixFormule : actuelle || 'signature';
     const acquises = new Set([...(evt.options || []), ...g.formules[cible].inclus]);
     const nouvelles = [...choixOptions].filter(o => g.options[o] && !acquises.has(o));

@@ -68,14 +68,14 @@ body.dans .entete{display:none}
 .titre-page{margin:0 0 26px;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
 .titre-page p{font-size:18px;color:var(--doux);max-width:660px}
 .retour{font:inherit;font-size:16px;color:#6F5428;background:none;border:0;padding:6px 0;cursor:pointer;display:inline-flex;gap:8px;align-items:center}.retour:hover{color:#2A241C}
-.tuiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:20px}
-.tuile{font:inherit;text-align:left;text-decoration:none;cursor:pointer;color:var(--encre);background:var(--papier);border:1px solid var(--filet);border-radius:24px;padding:28px 26px;display:flex;flex-direction:column;gap:8px;transition:border-color .2s,transform .2s}
+.tuiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px}
+.tuile{font:inherit;text-align:left;text-decoration:none;cursor:pointer;color:var(--encre);background:var(--papier);border:1px solid var(--filet);border-radius:24px;padding:0 0 24px;overflow:hidden;display:flex;flex-direction:column;gap:8px;transition:border-color .2s,transform .2s}
 .tuile:hover{border-color:#C9A86A;transform:translateY(-3px)}
-.tuile i{width:64px;height:64px;border-radius:50%;background:#F1E7D3;color:#6F5428;display:grid;place-items:center;margin-bottom:10px}.tuile svg{width:32px;height:32px}
+.tuile img{width:100%;height:auto;aspect-ratio:32/21;object-fit:cover;display:block;margin-bottom:12px;background:#F1E7D3}.tuile>:not(img){padding-inline:24px}
 .tuile b{font-family:'Vivat Trait','Italiana',serif;font-weight:400;font-size:27px;line-height:1.12}.tuile small{font-size:16px;line-height:1.45;color:var(--doux)}.tuile em{font-style:normal;font-size:15px;font-weight:600;color:#8A6A36;margin-top:auto;padding-top:6px}
 .plus-loin{margin-top:30px}.plus-loin>summary{display:inline-flex;gap:10px;align-items:center;font-size:17px;font-weight:600;color:#6F5428;padding:10px 0}
-.plus-loin .tuiles{margin-top:14px;gap:12px}.plus-loin .tuile{flex-direction:row;flex-wrap:wrap;align-items:center;gap:2px 14px;padding:16px 18px;border-radius:18px}
-.plus-loin .tuile i{width:46px;height:46px;margin:0}.plus-loin .tuile svg{width:24px;height:24px}.plus-loin .tuile b{font-size:21px;flex:1}.plus-loin .tuile small{flex-basis:100%;font-size:15px}.plus-loin .tuile em{flex-basis:100%;margin:0;padding:0;font-size:14px}
+.plus-loin .tuiles{margin-top:14px;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}.plus-loin .tuile{display:grid;grid-template-columns:104px 1fr;align-content:center;gap:3px 16px;padding:0;min-height:112px;border-radius:18px}
+.tuile{position:relative}.plus-loin .tuile img{position:absolute;left:0;top:0;width:104px;height:100%;aspect-ratio:auto;margin:0}.plus-loin .tuile>:not(img){grid-column:2}.plus-loin .tuile>:not(img){padding:0 16px 0 0}.plus-loin .tuile b{font-size:21px;padding-top:14px;align-self:end}.plus-loin .tuile small{font-size:15px}.plus-loin .tuile em{margin:0;font-size:14px}.plus-loin .tuile>:last-child{padding-bottom:14px}
 .apercu-souvenirs{display:flex;gap:10px;overflow-x:auto;margin-bottom:22px}.apercu-souvenirs img{height:150px;width:auto;border-radius:16px;flex:none}
 /* Invités */
 .compte-invites{display:flex;flex-wrap:wrap;gap:10px 46px;margin-bottom:22px}.compte-invites div{display:flex;flex-direction:column}.compte-invites b{font-family:'Vivat Trait','Italiana',serif;font-weight:400;font-size:46px;line-height:1}.compte-invites span{color:var(--doux);font-size:16px}
@@ -103,7 +103,7 @@ body.dans .entete{display:none}
   .entrees em{right:18%}.mon-compte{padding:7px 14px;font-size:15px}
   .heros{grid-template-columns:1fr;border-radius:24px}.heros .img{min-height:210px;order:-1}.heros .img span{bottom:14px;padding:9px 16px}.heros .dit{padding:22px 24px 26px}.heros .suite{margin-top:6px;padding-top:16px}
   .besoins{gap:12px;margin:16px 0 34px}.besoin{border-radius:20px}.besoin span{padding:60px 14px 15px}.besoin b{font-size:23px}.besoin small{font-size:14.5px}
-  .tuiles{gap:12px}.tuile{display:grid;grid-template-columns:52px 1fr;gap:2px 16px;padding:18px;border-radius:20px}.tuile i{width:52px;height:52px;grid-row:span 3;margin:0}.tuile svg{width:27px;height:27px}.tuile b{font-size:23px}.tuile small{font-size:15.5px}.tuile em{padding-top:2px}
+  .tuiles{gap:12px}.tuile,.plus-loin .tuile{display:grid;grid-template-columns:112px 1fr;align-content:center;gap:3px 16px;padding:0;min-height:120px;border-radius:20px}.tuile img,.plus-loin .tuile img{position:absolute;left:0;top:0;width:112px;height:100%;aspect-ratio:auto;margin:0}.tuile>:not(img),.plus-loin .tuile>:not(img){grid-column:2}.tuile>:not(img){padding:0 14px 0 0}.tuile b{font-size:23px;padding-top:14px;align-self:end}.tuile small{font-size:15.5px}.tuile em{margin:0;padding-top:2px}.tuile>:last-child{padding-bottom:14px}
   .plus-loin .tuile{display:grid}
   .app .inv>summary{grid-template-columns:40px minmax(0,1fr) auto;gap:11px}.app .inv>summary::after{content:none}.inv .init{width:40px;height:40px}.inv .suite-inv{padding-left:0}.etat{font-size:13.5px;padding:5px 10px}
   .fp-perso .garder{bottom:66px}.fp-perso-apercu .telephone{margin:0 auto}

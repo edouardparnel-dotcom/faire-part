@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Italiana&family=Karla:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="_commun/maison.css?v=28">
 <style>:root{--accent:#A8834A}</style>
-<link rel="stylesheet" href="_commun/charte.css?v=6">
+<link rel="stylesheet" href="_commun/charte.css?v=7">
 <script src="_commun/partenaire.js?v=1"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://maisonvivat.com/#marque", "name": "Maison Vivat", "url": "https://maisonvivat.com/", "logo": "https://maisonvivat.com/apple-touch-icon.png", "email": "contact@maisonvivat.com", "slogan": "L'art de recevoir", "sameAs": ["https://www.tiktok.com/@maisonvivat", "https://fr.pinterest.com/maisonvivat/", "https://www.linkedin.com/company/maisonvivat/", "https://www.youtube.com/@MaisonVivat", "https://venuivo.com/prestataires/maison-vivat/", "https://bridebook.com/fr/wedding-stationery/maison-vivat-bagneux-hauts-de-seine-frBXdAKk5g"]}, {"@type": "WebSite", "@id": "https://maisonvivat.com/#site", "url": "https://maisonvivat.com/", "name": "Maison Vivat", "inLanguage": "fr-FR", "publisher": {"@id": "https://maisonvivat.com/#marque"}}, {"@type": "Service", "name": "Faire-part et site de mariage numériques", "serviceType": "Faire-part de mariage numérique", "provider": {"@id": "https://maisonvivat.com/#marque"}, "areaServed": "FR", "description": "Faire-part animé et site de mariage envoyés sur WhatsApp, dans la langue de chaque invité : une invitation par cérémonie, réponses des invités, QR code à l'entrée, mur photo et mariage en direct pour la famille restée loin.", "offers": [{"@type": "Offer", "name": "Formule Sérénité", "price": 125, "priceCurrency": "EUR", "url": "https://maisonvivat.com/#formules"}, {"@type": "Offer", "name": "Formule Signature", "price": 199, "priceCurrency": "EUR", "url": "https://maisonvivat.com/#formules"}, {"@type": "Offer", "name": "Formule Prestige", "price": 449, "priceCurrency": "EUR", "url": "https://maisonvivat.com/#formules"}]}]}</script>
 <link rel="canonical" href="https://maisonvivat.com/">
@@ -81,7 +81,8 @@ body{background:#16130F}
 .mv-clair h2{font-size:clamp(34px,4vw,46px);line-height:1.15}
 .mv-clair .intro p{font-size:18px;line-height:1.6;color:#5C5246}
 .etapes4{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:56px}
-.etapes4>div{background:#FFFDF8;border:1px solid #E5DCCB;border-radius:18px;padding:30px;display:flex;flex-direction:column;gap:14px}
+.etapes4>div{background:#FFFDF8;border:1px solid #E5DCCB;border-radius:18px;padding:0 0 28px;overflow:hidden;display:flex;flex-direction:column;gap:10px}
+.etapes4 .ph{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;margin-bottom:12px}.etapes4>div>:not(.ph){padding-inline:26px}
 .etapes4 .n{font-size:13px;letter-spacing:.2em;color:#8A6A36}
 .etapes4 h3{font-size:28px;line-height:1.15}
 .etapes4 p{font-size:16px;line-height:1.6;color:#5C5246}
@@ -184,7 +185,7 @@ body{background:#16130F}
 .mv .mv-lieux+.mv-essai{padding-top:12px}.mv .etapes4,.mv .formules3,.mv .papiers,.mv .opts{margin-top:28px;gap:18px}.mv .mv-lieux .tete{margin-bottom:26px}.mv .mv-avis .mots{margin-top:22px}
 .mv .mv-ouv .des{margin-top:14px}.mv .mv-ouv .actions{margin-top:22px}
 @media (max-width:760px){.mv .mv-ouv{padding:8px 22px 40px;gap:18px}.mv .mv-clair,.mv .mv-loin,.mv .mv-lieux,.mv .mv-avis,.mv .mv-essai{padding:40px 22px}.mv .mv-valeur{padding:40px 22px 0}.mv .mv-valeur+.mv-loin{padding-top:30px}.mv .mv-loin+.mv-avis{padding-top:0}.mv .mv-clair+.mv-clair{padding-top:32px}.mv .mv-lieux+.mv-essai{padding-top:0}
- .mv .mv-haut{padding-top:18px;padding-bottom:14px;gap:12px}.mv .etapes4{gap:0;margin-top:18px;background:#FFFDF8;border:1px solid #E5DCCB;border-radius:18px}.mv .etapes4>div{background:none;border:0;border-radius:0;padding:18px 20px;gap:6px}.mv .etapes4>div+div{border-top:1px solid #E5DCCB}
+ .mv .mv-haut{padding-top:18px;padding-bottom:14px;gap:12px}.mv .etapes4{gap:12px;margin-top:18px}.mv .etapes4>div{position:relative;padding:18px 0 18px 132px;gap:5px;min-height:128px;justify-content:center}.mv .etapes4 .ph{position:absolute;left:0;top:0;width:132px;height:100%;aspect-ratio:auto;margin:0}.mv .etapes4>div>:not(.ph){padding-inline:18px}.mv .etapes4 h3{font-size:23px}.mv .etapes4 .n{font-size:12px;letter-spacing:.14em}
  .mv .formules3{margin-top:20px;gap:14px}.mv .formules3>div{padding:22px 20px;gap:10px}.mv .mv-ouv .des{margin:0}.mv .mv-ouv .actions{margin-top:4px;gap:10px}.mv .mv-loin .lg{gap:26px}.mv .valeurs{gap:16px}}
 
 .formules3 .nomf{font-size:13px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:#8A6A36;margin:0}.formules3 .sombre .nomf{color:#C9A86A}
@@ -233,10 +234,10 @@ body{background:#16130F}
 <section id="parcours" class="mv-clair"><div class="lg">
   <div class="intro"><p class="etq">Comment ça marche</p><h2>Le faire-part n’est que le début.</h2></div>
   <div class="etapes4">
-    <div><p class="n">1 · ILS REÇOIVENT</p><h3>Une invitation qu’ils n’oublient pas</h3><p>Un lieu en 3D à visiter, avec vos prénoms au bout du chemin.</p></div>
-    <div><p class="n">2 · ILS RÉPONDENT</p><h3>En un geste, cérémonie par cérémonie</h3><p>Mairie, église, soirée : vous savez qui vient, sans tableau à tenir.</p></div>
-    <div><p class="n">3 · ILS SONT LÀ</p><h3>Même ceux qui sont loin</h3><p>La cérémonie en direct sur leur téléphone, avec la formule Prestige.</p></div>
-    <div><p class="n">4 · ILS GARDENT</p><h3>Un souvenir à partager</h3><p>Toutes les photos de la fête au même endroit.</p></div>
+    <div><img class="ph" src="_commun/rubriques/voir.webp" alt="" width="640" height="420" loading="lazy"><p class="n">1 · ILS REÇOIVENT</p><h3>Une invitation qu’ils n’oublient pas</h3></div>
+    <div><img class="ph" src="_commun/rubriques/envois.webp" alt="" width="640" height="420" loading="lazy"><p class="n">2 · ILS RÉPONDENT</p><h3>En un geste, cérémonie par cérémonie</h3></div>
+    <div><img class="ph" src="_commun/rubriques/direct.webp" alt="" width="640" height="420" loading="lazy"><p class="n">3 · ILS SONT LÀ</p><h3>Même ceux qui sont loin</h3><p>Avec la formule Prestige</p></div>
+    <div><img class="ph" src="_commun/rubriques/album.webp" alt="" width="640" height="420" loading="lazy"><p class="n">4 · ILS GARDENT</p><h3>Un souvenir à partager</h3></div>
   </div>
 </div></section>
 
