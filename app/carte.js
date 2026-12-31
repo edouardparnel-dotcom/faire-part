@@ -33,7 +33,7 @@ function rendre() {
     ${pret ? `<form class="app-carte" id="f-carte"><h2>${esc(m("suite"))}</h2><label>${esc(m("nom"))}<input name="nom" autocomplete="name" maxlength="80" required></label>
       <fieldset class="rep"><label><input type="radio" name="present" value="oui" required>${esc(tr("Je serai là"))}</label><label><input type="radio" name="present" value="non">${esc(m("non"))}</label></fieldset>
       <div id="suite" hidden style="gap:14px"><label>${esc(m("combien"))}<input name="personnes" type="number" min="1" max="12" value="1" inputmode="numeric"></label><label>${esc(tr("Régime, allergies"))}<input name="regime" maxlength="120"></label></div>
-      <label>${esc(tr("Un mot pour les mariés"))}<textarea name="message" rows="3" maxlength="500"></textarea></label>
+      <label>${esc(tr(evt.type === "mariage" ? "Un mot pour les mariés" : "Un mot pour les organisateurs"))}<textarea name="message" rows="3" maxlength="500"></textarea></label>
       <input class="pot" name="site" tabindex="-1" autocomplete="off" aria-hidden="true"><button class="btn">${esc(tr("Envoyer ma réponse"))}</button><p class="app-erreur" id="err" role="alert"></p></form>` : ""}</div>`;
 }
 vue.addEventListener("change", ev => {

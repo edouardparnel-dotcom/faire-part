@@ -237,6 +237,13 @@ export function lecteur(conteneur, E, { muet = false, camFixe = null, t = x => x
     nourrit = false;
   }
   setInterval(() => { if (mse && pret) nourrir(); }, 1000);
+  // Le son d'un morceau finit parfois un peu avant l'image (salle sombre, caméra à 20 images par seconde) : le trou, trop large pour être
+  // franchi tout seul, figeait la lecture. On passe alors au morceau suivant, déjà reçu.
+  setInterval(() => {
+    if (!mse || !pret || A.paused || A.seeking || A.readyState > 2) return;
+    const b = A.buffered, x = A.currentTime;
+    for (let i = 0; i < b.length; i++) if (b.start(i) > x && b.start(i) - x < 1) { A.currentTime = b.start(i) + 0.01; return; }
+  }, 200);
   async function lancerMSE() {
     A.style.visibility = 'visible'; B.style.visibility = 'hidden';
     try { if (!ms) await ouvrirMS(); } catch (e) { secours(); return; }

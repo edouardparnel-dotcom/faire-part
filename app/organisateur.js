@@ -59,7 +59,7 @@ const lienCamera = k => new URL(`filmer.html?e=${encodeURIComponent(E)}&k=${enco
 let tarifs = null, paiements = [], choixFormule = Q.get('formule') || '', choixOptions = new Set((Q.get('options') || '').split(',').filter(Boolean)), msgPaiement = '', msgPublier = '', offreC = null;
 let COLLECTIONS = [], choisirCollection = false, familleLieux = '', NUANCIERS = {};
 fetch('../_commun/nuanciers.json?v=3').then(r => r.json()).then(l => { NUANCIERS = l; rendre(); }).catch(() => {});
-fetch('collections.json?v=4').then(r => r.json()).then(l => { COLLECTIONS = l; rendre(); }).catch(() => {});
+fetch('collections.json?v=5').then(r => r.json()).then(l => { COLLECTIONS = l; rendre(); }).catch(() => {});
 let filtreEnvoi = 'aenvoyer', apercuImport = null, msgImport = '', avantPlacement = null, msgPlacement = '', recherche = '', enAttente = false;
 
 // Le lien partagé ouvre le faire-part personnel (fp.html) ; son bouton « Répondre » mène à la page invité.

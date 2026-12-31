@@ -292,3 +292,7 @@
 
 /* liens jamais soulignés */
 :where(a){text-decoration:none}
+
+.app-grille:has(input[type="datetime-local"]){grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}
+.app-grille>label{min-width:0}
+.app input[type="datetime-local"]{min-width:0;width:100%}
