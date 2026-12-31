@@ -20,10 +20,10 @@
      "Toutes les photos de la fête au même endroit"
     ],
     "lancement": {
-     "prix": 88,
-     "jusqu": "2027-01-01T00:00:00+01:00",
+     "prix": 107,
+     "jusqu": "2027-04-01T00:00:00+02:00",
      "places": 50,
-     "options": 0.7,
+     "options": 0.85,
      "paliers": [
       {
        "jusqu": "2027-01-01T00:00:00+01:00",
@@ -36,7 +36,7 @@
        "options": 0.85
       }
      ],
-     "texte": "pour les 50 premiers couples, jusqu’au 31 décembre. Prix habituel : 125 €"
+     "texte": "pour les 50 premiers couples, jusqu’au 31 mars. Prix habituel : 125 €"
     }
    },
    "signature": {
@@ -64,10 +64,10 @@
      "Les photos sur grand écran, deux jeux, le livre d’or audio"
     ],
     "lancement": {
-     "prix": 140,
-     "jusqu": "2027-01-01T00:00:00+01:00",
+     "prix": 170,
+     "jusqu": "2027-04-01T00:00:00+02:00",
      "places": 50,
-     "options": 0.7,
+     "options": 0.85,
      "paliers": [
       {
        "jusqu": "2027-01-01T00:00:00+01:00",
@@ -80,7 +80,7 @@
        "options": 0.85
       }
      ],
-     "texte": "pour les 50 premiers couples, jusqu’au 31 décembre. Prix habituel : 199 €"
+     "texte": "pour les 50 premiers couples, jusqu’au 31 mars. Prix habituel : 199 €"
     }
    },
    "prestige": {
@@ -114,10 +114,10 @@
      "Trois langues, le QR code à l’entrée"
     ],
     "lancement": {
-     "prix": 315,
-     "jusqu": "2027-01-01T00:00:00+01:00",
+     "prix": 382,
+     "jusqu": "2027-04-01T00:00:00+02:00",
      "places": 50,
-     "options": 0.7,
+     "options": 0.85,
      "paliers": [
       {
        "jusqu": "2027-01-01T00:00:00+01:00",
@@ -130,7 +130,7 @@
        "options": 0.85
       }
      ],
-     "texte": "pour les 50 premiers couples, jusqu’au 31 décembre. Prix habituel : 449 €"
+     "texte": "pour les 50 premiers couples, jusqu’au 31 mars. Prix habituel : 449 €"
     }
    }
   },
