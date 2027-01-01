@@ -817,7 +817,7 @@ function jouer() {
   const $ = id => document.getElementById(id), consigne = $('consigne'), rejouer = $('rejouer'), hud = $('hud'), fleche = $('fleche');
   const borne = (v, a, b) => Math.max(a, Math.min(b, v)), ecartAngle = (a, b) => Math.atan2(Math.sin(a - b), Math.cos(a - b));
   const cibles = [scene.getObjectByName('sable'), scene.getObjectByName('rocs'), scene.getObjectByName('coraux'), coquille];
-  const RECIT = ['La fougère se déroule', 'Les clochettes tintent', 'Sa médaille s’illumine'], ORDRE = [0, 1, 2], QUETE = [{ o: 'fougere', bas: .62 }, { o: 'muguet', bas: .66 }, { o: 'medaille', bas: .58 }];
+  const RECIT = ['La fougère se déroule', 'Les clochettes tintent', 'Sa médaille s’illumine'], ORDRE = [0, 1, 2], QUETE = [{ o: 'fougere', bas: .62 }, { o: 'muguet', bas: .66 }, { o: 'medaille', bas: .321 }];
   // ---------- Trois trouvailles différentes, trois gestes différents (demande, 23/12 : « redondant de retrouver 3 fois le même objet »)
   const mT = (c, r = .6, m = 0, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m, ...o });
   const tour = (pts, n = 32) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r, y)), n);

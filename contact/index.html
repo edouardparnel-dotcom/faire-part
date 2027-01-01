@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Contact · Maison Vivat</title>
+<meta name="description" content="Une question sur votre invitation, votre fête ou votre espace ? Écrivez à Maison Vivat, réponse par écrit sous 24 heures.">
+<meta property="og:title" content="Contact · Maison Vivat">
+<meta property="og:description" content="Une question sur votre invitation, votre fête ou votre espace ? Écrivez à Maison Vivat, réponse par écrit sous 24 heures.">
+<meta property="og:image" content="https://maisonvivat.com/kreyol/photo.jpg">
+<meta name="theme-color" content="#16130F">
+<meta name="p:domain_verify" content="e429689e0f4edbe6245b75c5ab73d5c7">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Karla:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../_commun/maison.css?v=28">
+<style>:root{--accent:#A8834A}</style>
+<link rel="stylesheet" href="../_commun/charte.css?v=8">
+<script src="../_commun/partenaire.js?v=1"></script>
+<style>
+.contact-haut{align-items:start}
+.contact-haut .photo-contact{width:min(460px,100%);aspect-ratio:3/2;object-fit:cover;display:block;margin-top:34px;border-radius:14px}
+.contact-form{background:#FFFDF8;color:#16130F;border-radius:18px;padding:34px 32px;display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
+.contact-form h2:focus{outline:0}.contact-form h2{grid-column:1/-1;font-family:var(--titre,Italiana,serif);font-weight:400;font-size:32px;line-height:1.15;margin:0 0 2px;color:#16130F}
+.contact-form label{display:grid;gap:7px;font-size:16px;color:#16130F;min-width:0;align-content:start}
+.contact-form .large{grid-column:1/-1}
+.contact-form label i{font-style:normal;color:#6B6153}
+.contact-form input,.contact-form select,.contact-form textarea{width:100%;min-width:0;box-sizing:border-box;font:inherit;font-size:17px;color:#16130F;background:#fff;border:1px solid #B9AA8E;border-radius:10px;padding:13px 14px;min-height:50px}
+.contact-form textarea{min-height:140px;resize:vertical;line-height:1.5}
+.contact-form :is(input,select,textarea):focus-visible{outline:2px solid #8A6A36;outline-offset:1px;border-color:#8A6A36}
+.contact-form [aria-invalid=true]{border-color:#A3321F}
+.contact-form .pg{position:absolute;left:-9999px;width:1px;height:1px;min-height:0;padding:0}
+.ouverture .contact-form button{grid-column:1/-1;font:600 17px Karla,sans-serif;background:#16130F;color:#F8F3EA;border:0;border-radius:999px;padding:17px 30px;min-height:54px;cursor:pointer}
+.ouverture .contact-form button:hover{background:#3A3022}.contact-form button:disabled{opacity:.5;cursor:wait}
+.ouverture .contact-form p{grid-column:1/-1;margin:0;max-width:none;font-size:15px;line-height:1.5;color:#5C5246}
+.ouverture .contact-form p.etat{font-size:17px;color:#16130F}.ouverture .contact-form p.etat.al{color:#A3321F}.contact-form p.etat:empty{display:none}
+.contact-form a{color:#6B4F22}
+@media (max-width:860px){.contact-haut .photo-contact{display:none}.contact-form{padding:26px 18px;margin:0 -4px}}
+@media (max-width:520px){.contact-form{grid-template-columns:1fr}}
+</style>
+<link rel="canonical" href="https://maisonvivat.com/contact/">
+</head>
+<body>
+<header class="entete"><div class="conteneur">
+  <a class="marque" href="../index.html"><b>Maison Vivat</b><span>Contact</span></a>
+  <nav class="nav" aria-label="Sections"><a href="../collections/">Les lieux</a><a href="../index.html#formules">Formules</a><a class="espace" href="../app/organisateur.html">Mon espace</a><a class="rdv" href="../creer/?evt=mariage">Créer mon espace</a></nav>
+</div></header>
+<main id="haut">
+  <div class="conteneur ouverture contact-haut">
+    <div class="revele">
+      <span class="etq">Contact</span>
+      <h1>Parlez-nous<br>de <em>votre fête</em></h1>
+      <p>Une question, une idée, un doute avant de commencer ? Écrivez-nous, nous répondons par écrit sous 24 heures.</p>
+      <img class="photo-contact" src="../accueil/vue-lakou.webp" alt="">
+    </div>
+    <form class="contact-form" id="contact" novalidate>
+      <h2>Votre message</h2>
+      <label>Votre prénom<input name="prenom" autocomplete="given-name" maxlength="60" required></label>
+      <label>Votre e-mail<input name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" required></label>
+      <label>Votre fête<select name="fete"><option>Mariage</option><option>Anniversaire</option><option>Baptême</option><option>Gender reveal</option><option>Baby shower</option><option>Naissance</option><option>Je suis professionnel</option><option>Autre</option></select></label>
+      <label><span>La date <i>(si vous la connaissez)</i></span><input name="date" type="date"></label>
+      <label class="large">Votre message<textarea name="message" maxlength="1300" required></textarea></label>
+      <input class="pg" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <p class="etat" role="status"></p>
+      <button type="submit">Envoyer mon message</button>
+      <p>Votre adresse sert seulement à vous répondre. <a href="../confidentialite/index.html">Confidentialité</a></p>
+    </form>
+  </div>
+</main>
+<footer class="pied"><div class="conteneur">
+  <div><b>Maison Vivat</b><p>L'art de recevoir, dès l'invitation. Tout se fait en ligne ; nous répondons par écrit sous 24 heures.</p></div>
+  <div><h4>Nos maisons</h4><ul>
+        <li><a href="../index.html" aria-current="page">Mariage</a></li>
+        <li><a href="../anniversaires/index.html">Anniversaires</a></li>
+        <li><a href="../baptemes/index.html">Baptêmes</a></li>
+        <li><a href="../reveal/index.html">Gender reveal</a></li>
+        <li><a href="../baby-shower/index.html">Baby shower</a></li>
+        <li><a href="../naissances/index.html">Naissances</a></li>
+  </ul></div>
+  <div><h4>Par tradition</h4><ul><li><a href="../faire-part-mariage-haitien/">Mariage haïtien</a></li><li><a href="../faire-part-mariage-antillais/">Mariage antillais et créole</a></li><li><a href="../faire-part-mariage-africain/">Mariage africain</a></li><li><a href="../invitation-dot-mariage-coutumier/">Dot et coutumier</a></li><li><a href="../faire-part-mariage-maghrebin/">Mariage marocain, algérien et tunisien</a></li><li><a href="../faire-part-mariage-asiatique/">Mariage indien, chinois, vietnamien, coréen ou japonais</a></li></ul></div>
+  <div><h4>Pour votre mariage</h4><ul><li><a href="../faire-part-mariage-multilingue/">Dans la langue de chacun</a></li><li><a href="../invitations-par-ceremonie/">Chaque cérémonie, ses invités</a></li><li><a href="../faire-part-mariage-anime/">Faire-part animé</a></li><li><a href="../faire-part-mariage-whatsapp/">Faire-part sur WhatsApp</a></li><li><a href="../mariage-en-direct/">Le mariage en direct</a></li><li><a href="../site-mariage-invites/">Le site des invités</a></li><li><a href="../qr-code-entree-mariage/">Le QR code à l&#x27;entrée</a></li><li><a href="../mur-photo-mariage/">Le mur photo</a></li><li><a href="../escape-game-mariage/">L’escape game</a></li></ul></div>
+  <div><h4>Pour vous</h4><ul><li><a href="../creer/?evt=mariage">Créer mon espace</a></li><li><a href="../espace/#tableau">Essayer l'espace mariage</a></li><li><a href="../app/organisateur.html">Mon espace (déjà client)</a></li><li><a href="../index.html#formules">Formules</a></li><li><a href="../index.html#assistance" data-assistante>Assistance</a></li><li><a href="../contact/">Nous écrire</a></li><li><a href="../partenaires/index.html">Wedding planners</a></li><li><a href="../journal/">Le Journal</a></li></ul></div>
+  <p class="mention"><a href="../mentions-legales/index.html">Mentions légales</a> · <a href="../confidentialite/index.html">Confidentialité</a> · <a href="../cgv/index.html">CGV</a> · démonstrations : personnes et lieux fictifs, photos Pexels</p>
+</div></footer>
+<script>
+  // Apparitions au défilement, et boutons de démonstration.
+  const vu = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('vu'); vu.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  document.querySelectorAll('.revele').forEach(el => vu.observe(el));
+  document.querySelectorAll('[data-demo]').forEach(b => b.addEventListener('click', () => document.getElementById(b.dataset.demo).style.display = 'block'));
+  document.querySelectorAll('video.survol-arche').forEach(v => { const a = v.parentElement;
+    a.addEventListener('mouseenter', () => v.play().catch(() => {})); a.addEventListener('mouseleave', () => v.pause()); });
+  // Décor en parallaxe : chaque élément glisse à sa vitesse quand la section défile (rien si le mouvement réduit est demandé).
+  const paral = [...document.querySelectorAll('.paral')];
+  if (paral.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    let attente = false;
+    const bouge = () => { attente = false; const mi = innerHeight / 2;
+      for (const el of paral) { const r = el.parentElement.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) continue;
+        el.style.transform = `translate3d(0,${((r.top + r.height / 2 - mi) * -parseFloat(el.dataset.v)).toFixed(1)}px,0) rotate(var(--r))`; } };
+    addEventListener('scroll', () => { if (!attente) { attente = true; requestAnimationFrame(bouge); } }, { passive: true }); bouge();
+  }
+  // Survol d'une collection : son ouverture se joue (chargée au premier survol), puis s'arrête en partant.
+  document.querySelectorAll('.oeuvre, .vignette-cat.reelle').forEach(o => {
+    const v = o.querySelector('video.survol'); if (!v) return;
+    o.addEventListener('mouseenter', () => { if (!v.src) v.src = v.dataset.src; v.currentTime = 0; v.play().then(() => o.classList.add('joue')).catch(() => {}); });
+    o.addEventListener('mouseleave', () => { o.classList.remove('joue'); v.pause(); });
+  });
+</script>
+<script>
+(function () {
+  var API = window.MV_ASSISTANTE_API || "https://europe-west9-maison-vivat.cloudfunctions.net/", f = document.getElementById("contact"), n = f.querySelector(".etat"), b = f.querySelector("button"), c = f.elements;
+  var evt = new URLSearchParams(location.search).get("evt"), types = { mariage: "Mariage", anniversaire: "Anniversaire", bapteme: "Baptême", gender: "Gender reveal", baby: "Baby shower", naissance: "Naissance" };
+  if (types[evt]) { c.fete.value = types[evt]; }
+  var erreur = function (champ, texte) { n.className = "etat al"; n.textContent = texte; champ.setAttribute("aria-invalid", "true"); champ.focus(); };
+  f.addEventListener("input", function (e) { e.target.removeAttribute("aria-invalid"); });
+  f.addEventListener("submit", function (e) {
+    e.preventDefault(); n.className = "etat"; n.textContent = "";
+    if (!c.prenom.value.trim()) { erreur(c.prenom, "Indiquez votre prénom."); return; }
+    if (!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(c.email.value.trim())) { erreur(c.email, "Vérifiez votre adresse e-mail : c’est là que nous vous répondrons."); return; }
+    if (c.message.value.trim().length < 5) { erreur(c.message, "Écrivez votre message."); return; }
+    var d = c.date.value ? new Date(c.date.value + "T12:00").toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }) : "";
+    var texte = c.message.value.trim() + "\n\n" + c.prenom.value.trim() + "\n" + [c.fete.value, d].filter(Boolean).join(", ");
+    b.disabled = true; b.textContent = "Envoi…";
+    fetch(API + "assistanteTransmettre", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email: c.email.value.trim(), question: texte, site: c.site.value, page: "/contact/" }) })
+      .then(function (r) { if (!r.ok) { throw new Error(String(r.status)); }
+        var h = document.createElement("h2"), p = document.createElement("p"); h.textContent = "Merci " + c.prenom.value.trim() + ", c’est envoyé."; h.tabIndex = -1; p.textContent = "Nous vous répondons par écrit sous 24 heures, à " + c.email.value.trim() + ". Pensez à regarder dans vos indésirables."; f.replaceChildren(h, p); h.focus({ preventScroll: true }); f.scrollIntoView({ block: "center" }); })
+      .catch(function (err) { console.error("Contact", err); b.disabled = false; b.textContent = "Envoyer mon message"; n.className = "etat al"; n.textContent = "Votre message n’est pas parti. Réessayez dans un instant, ou écrivez à contact@maisonvivat.com."; });
+  });
+})();
+</script>
+<script src="/_commun/compteur.js" defer></script>
+<script src="/_commun/assistante.js?v=2" defer></script>
+</body>
+</html>
